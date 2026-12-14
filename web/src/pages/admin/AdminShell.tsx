@@ -7,7 +7,7 @@ import { authApi } from '../../api/client';
 import UserMenu from '../../components/UserMenu';
 import { Toaster } from '../../components/admin/toast';
 
-export type MucAdmin = 'tong-quan' | 'hoc-sinh' | 'bai-nop' | 'noi-dung';
+export type MucAdmin = 'tong-quan' | 'hoc-sinh' | 'bai-nop' | 'noi-dung' | 'de-test' | 'hoc-lieu';
 
 type Props = {
   phien: PhienNguoiDung;
@@ -22,7 +22,9 @@ const MUC: { key: MucAdmin; nhan: string; icon: string; duong: string; san: bool
   { key: 'tong-quan', nhan: 'Tổng quan', icon: '▦', duong: '/admin', san: true },
   { key: 'hoc-sinh', nhan: 'Học sinh & tài khoản', icon: '▤', duong: '/admin/students', san: true },
   { key: 'bai-nop', nhan: 'Theo dõi bài nộp', icon: '✎', duong: '/admin/submissions', san: true },
-  { key: 'noi-dung', nhan: 'Nội dung 4 tuần', icon: '☰', duong: '/admin/content', san: true }
+  { key: 'noi-dung', nhan: 'Nội dung 4 tuần', icon: '☰', duong: '/admin/content', san: true },
+  { key: 'de-test', nhan: 'Bài kiểm tra', icon: '✓', duong: '/admin/tests', san: true },
+  { key: 'hoc-lieu', nhan: 'Kho học liệu', icon: '▶', duong: '/admin/resources', san: true }
 ];
 
 const NHAN_VAI: Record<string, string> = {
@@ -41,7 +43,7 @@ export default function AdminShell({ phien, tieuDe, phuDe, dangChon, onDoiMatKha
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col border-r border-line bg-surface lg:flex">
         <div className="flex h-[74px] shrink-0 items-center gap-3 border-b border-line px-4">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-primary">
-            <img src="/chong-chong-v3.png" alt="" width={26} height={26} className="h-[26px] w-[26px] object-contain" />
+            <img src="/logo-chong-chong-256.webp" alt="" width={26} height={26} className="h-[26px] w-[26px] object-contain" />
           </span>
           <span className="min-w-0">
             <span className="flex items-center gap-1.5">

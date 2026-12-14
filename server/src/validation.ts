@@ -76,8 +76,42 @@ export const SubmissionSchema = z.object({
   ban_goc_id: z.string().uuid().nullable().optional(),
   phien_ban_app: z.string().max(32).nullable().optional(),
   phien_ban_noi_dung: z.string().max(32).nullable().optional(),
-  so_lan_dan: z.number().int().min(0).max(100_000).optional()
+  so_lan_dan: z.number().int().min(0).max(100_000).optional(),
+
+  // --- Phần nâng cấp (chỉ lưu khi lớp ở chế độ N; chế độ G bị bỏ qua) ---
+  buoi: z.string().max(32).nullable().optional(),
+  truc_muc_tieu: BaiText,
+  truc_tro_ngai: BaiText,
+  truc_ke_hoach: BaiText,
+  doi_cach_lam: z.boolean().optional(),
+  doi_cach_tra_loi: z.string().max(32).nullable().optional(),
+  doi_cach_ly_do: BaiText,
+  goi_y_muc: z.coerce.number().int().min(0).max(3).optional(),
+  nghi_vap: BaiText,
+  nghi_vi_sao: z.string().max(32).nullable().optional(),
+  nghi_vi_sao_khac: BaiText,
+  nghi_lan_sau: BaiText,
+  cau_hoi_tu_dat: BaiText,
+  noi_giong_nhau: BaiText,
+  noi_nguyen_li: BaiText,
+  noi_dung_khac: BaiText,
+  chia_se_hoi: BaiText,
+  chia_se_nhan: BaiText,
+  chia_se_sua: BaiText,
+  ban_1_van_ban: BaiText,
+  ban_1_anh: z.string().uuid().nullable().optional(),
+  ban_2_van_ban: BaiText,
+  ban_2_anh: z.string().uuid().nullable().optional()
 });
+
+/** Ảnh Bản 1/Bản 2 đã nén phía trình duyệt, gửi dạng base64 trong JSON. */
+export const UploadSchema = z.object({
+  tenTep: z.string().trim().max(160).optional(),
+  kieuMime: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+  duLieuBase64: z.string().min(16).max(3_000_000)
+});
+
+export const CheDoSchema = z.enum(['N', 'G']);
 
 export const DraftSchema = z.object({
   tuan: TuanSchema,
@@ -112,7 +146,88 @@ export const ContentSchema = z.object({
   duration: z.coerce.number().int().min(0).max(600).default(0),
   quy_trinh: z.string().max(80).optional(),
   letter: z.record(z.string(), z.unknown()).default({}),
-  steps: z.array(BuocNoiDungSchema).min(1, 'Mỗi tuần phải có ít nhất một bước').max(40)
+  steps: z.array(BuocNoiDungSchema).min(1, 'Mỗi tuần phải có ít nhất một bước').max(40),
+
+  /**
+   * Ba mức gợi ý cho bước Thử ở chế độ N. Tuần 1–2 chỉ dùng Mức 1–2;
+   * tuần 3–4 dùng được cả ba. Giáo viên nhập trong trang quản trị.
+   */
+  goi_y_muc: z.array(z.string().max(3_000)).max(3).default([]),
+  /**
+   * "Nguyên lí của giáo viên" — TUYỆT ĐỐI không gửi xuống học sinh trước khi
+   * học sinh nộp bài. `docChoHocSinh` loại bỏ trường này.
+   */
+  nguyen_li_giao_vien: z.string().max(20_000).default('')
 });
 
 export type ContentInput = z.infer<typeof ContentSchema>;
+
+// =====================================================================
+//  Module Test + Kho học liệu mở rộng
+// =====================================================================
+
+const CauHoiTestSchema = z.object({
+  id: z.string().uuid().optional(),
+  noiDung: z.string().trim().min(1, 'Câu hỏi không được để trống').max(5000),
+  luaChon: z
+    .array(
+      z.object({
+        khoa: z.string().trim().min(1).max(4),
+        nhan: z.string().trim().max(2000)
+      })
+    )
+    .min(2, 'Mỗi câu cần ít nhất 2 lựa chọn')
+    .max(6, 'Mỗi câu tối đa 6 lựa chọn'),
+  dapAnDung: z.string().trim().min(1).max(4),
+  giaiThich: z.string().max(5000).default('')
+});
+
+export const TestInputSchema = z.object({
+  tieuDe: z.string().trim().min(1, 'Tiêu đề bài test không được để trống').max(200),
+  moTa: z.string().max(5000).default(''),
+  thuTu: z.coerce.number().int().min(0).max(100_000).default(0),
+  dangMo: z.boolean().default(false),
+  thoiGianPhut: z.preprocess(
+    v => (v === '' || v === null || v === undefined ? undefined : v),
+    z.coerce.number().int().min(1).max(600).optional()
+  ),
+  cauHoi: z.array(CauHoiTestSchema).min(1, 'Đề test cần ít nhất một câu hỏi').max(200)
+});
+
+export const TestSubmitSchema = z.object({
+  ma: z.string().trim().min(1).max(64),
+  lop: z.string().trim().min(1).max(64),
+  traLoi: z.record(z.string(), z.string().max(8)),
+  thoiGianLamGiay: z.coerce.number().int().min(0).max(86_400).optional()
+});
+
+export const ResourceSchema = z.object({
+  id: z.string().uuid().optional(),
+  danhMuc: z.enum(['hoat_hinh', 'so_tay', 'truyen_tranh', 'game']),
+  tieuDe: z.string().trim().min(1, 'Tiêu đề học liệu không được để trống').max(200),
+  moTa: z.string().max(5000).default(''),
+  anhBia: z.string().trim().max(2000).default(''),
+  thuTu: z.coerce.number().int().min(0).max(100_000).default(0),
+  congKhai: z.boolean().default(false),
+  urlChinh: z.string().trim().max(2000).default(''),
+  noiDung: z
+    .object({
+      trang: z.array(z.string().trim().max(2000)).max(300).default([]),
+      cheDoDoc: z.enum(['cuon', 'lat']).optional()
+    })
+    .default({ trang: [] })
+});
+
+export const ResourceImportSchema = z.object({
+  items: z.array(ResourceSchema).min(1).max(300)
+});
+
+export const ResourceUploadSchema = z.object({
+  tenTep: z.string().trim().max(160).optional(),
+  kieuMime: z.enum(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf']),
+  duLieuBase64: z.string().min(16).max(22_000_000)
+});
+
+export type CauHoiTestInput = z.infer<typeof CauHoiTestSchema>;
+export type TestInput = z.infer<typeof TestInputSchema>;
+export type ResourceInput = z.infer<typeof ResourceSchema>;

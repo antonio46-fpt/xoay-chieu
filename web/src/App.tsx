@@ -1,19 +1,46 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { authApi, type PhienNguoiDung } from './api/client';
 import LoginPage from './pages/LoginPage';
 import Dashboard from './pages/Dashboard';
-import WeekPage from './pages/WeekPage';
-import ReviewPage from './pages/ReviewPage';
-import ChangePasswordPage from './pages/ChangePasswordPage';
-import AdminOverview from './pages/admin/AdminOverview';
-import AdminStudents from './pages/admin/AdminStudents';
-import AdminSubmissions from './pages/admin/AdminSubmissions';
-import AdminContent from './pages/admin/AdminContent';
 import { batDauTheoDoiMang } from './lib/queue';
 import { datNoiDungMoi, type Tuan } from './content';
 import { api } from './api/client';
 
-type ManHinh = { ten: 'dashboard' } | { ten: 'week'; tuan: number } | { ten: 'review' };
+// Các màn hình ít dùng hoặc nặng (quản trị, làm bài, đổi mật khẩu) được tách
+// thành chunk riêng để điện thoại yếu không phải tải toàn bộ JavaScript ngay.
+const WeekPage = lazy(() => import('./pages/WeekPage'));
+const WeekPageN = lazy(() => import('./pages/WeekPageN'));
+const TienBoPage = lazy(() => import('./pages/TienBoPage'));
+const ChangePasswordPage = lazy(() => import('./pages/ChangePasswordPage'));
+const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'));
+const AdminStudents = lazy(() => import('./pages/admin/AdminStudents'));
+const AdminSubmissions = lazy(() => import('./pages/admin/AdminSubmissions'));
+const AdminContent = lazy(() => import('./pages/admin/AdminContent'));
+const AdminTests = lazy(() => import('./pages/admin/AdminTests'));
+const AdminResources = lazy(() => import('./pages/admin/AdminResources'));
+const TestPage = lazy(() => import('./pages/TestPage'));
+const HocLieuPage = lazy(() => import('./pages/HocLieuPage'));
+
+type ManHinh =
+  | { ten: 'dashboard' }
+  | { ten: 'week'; tuan: number }
+  | { ten: 'review' }
+  | { ten: 'test' }
+  | { ten: 'hoc-lieu' };
+
+function ChoTai({ children }: { children: ReactNode }): JSX.Element {
+  return (
+    <Suspense
+      fallback={
+        <div className="grid min-h-screen place-items-center px-4" role="status" aria-live="polite">
+          <p className="text-sm text-ink-muted">Đang tải giao diện…</p>
+        </div>
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
 
 /**
  * Trạng thái cấp cao nhất: đang kiểm tra phiên → chưa đăng nhập → đã đăng nhập.
@@ -72,6 +99,19 @@ export default function App(): JSX.Element {
     };
   }, []);
 
+  // Điều hướng chung của 3 khu vực học sinh + các mục phụ.
+  function diTheoMuc(key: string, dongDoiMatKhau = false): void {
+    if (key === 'doi-mat-khau') {
+      setDangDoiMatKhau(true);
+      return;
+    }
+    if (dongDoiMatKhau) setDangDoiMatKhau(false);
+    if (key === 'hanh-trinh') setManHinh({ ten: 'dashboard' });
+    else if (key === 'bai-test') setManHinh({ ten: 'test' });
+    else if (key === 'hoc-lieu') setManHinh({ ten: 'hoc-lieu' });
+    else if (key === 'bai-da-nop') setManHinh({ ten: 'review' });
+  }
+
   if (dangKiemTra) {
     return (
       <div className="grid min-h-screen place-items-center" role="status" aria-live="polite">
@@ -91,18 +131,48 @@ export default function App(): JSX.Element {
   if (laVaiQuanTri) {
     const duong = window.location.pathname;
     if (duong.startsWith('/admin/students')) {
-      return <AdminStudents phien={phien} />;
+      return (
+        <ChoTai>
+          <AdminStudents phien={phien} />
+        </ChoTai>
+      );
     }
     if (duong.startsWith('/admin/submissions')) {
-      return <AdminSubmissions phien={phien} />;
+      return (
+        <ChoTai>
+          <AdminSubmissions phien={phien} />
+        </ChoTai>
+      );
     }
     if (duong.startsWith('/admin/content')) {
-      return <AdminContent phien={phien} />;
+      return (
+        <ChoTai>
+          <AdminContent phien={phien} />
+        </ChoTai>
+      );
+    }
+    if (duong.startsWith('/admin/tests')) {
+      return (
+        <ChoTai>
+          <AdminTests phien={phien} />
+        </ChoTai>
+      );
+    }
+    if (duong.startsWith('/admin/resources')) {
+      return (
+        <ChoTai>
+          <AdminResources phien={phien} />
+        </ChoTai>
+      );
     }
     if (!duong.startsWith('/admin')) {
       window.location.assign('/admin');
     }
-    return <AdminOverview phien={phien} />;
+    return (
+      <ChoTai>
+        <AdminOverview phien={phien} />
+      </ChoTai>
+    );
   }
 
   if (phien.user.role !== 'student') {
@@ -132,31 +202,29 @@ export default function App(): JSX.Element {
   // Bắt buộc đổi mật khẩu ở lần đăng nhập đầu: chặn mọi màn hình khác.
   if (phien.user.phaiDoiMatKhau) {
     return (
-      <ChangePasswordPage
-        batBuoc
-        onXong={() => {
-          setPhien({ ...phien, user: { ...phien.user, phaiDoiMatKhau: false } });
-        }}
-      />
+      <ChoTai>
+        <ChangePasswordPage
+          batBuoc
+          onXong={() => {
+            setPhien({ ...phien, user: { ...phien.user, phaiDoiMatKhau: false } });
+          }}
+        />
+      </ChoTai>
     );
   }
 
   if (dangDoiMatKhau) {
     return (
-      <ChangePasswordPage
-        batBuoc={false}
-        onXong={() => setDangDoiMatKhau(false)}
-        onHuy={() => setDangDoiMatKhau(false)}
-        phien={phien}
-        onNavigate={key => {
-          if (key === 'hanh-trinh') setDangDoiMatKhau(false);
-          if (key === 'bai-da-nop') {
-            setDangDoiMatKhau(false);
-            setManHinh({ ten: 'review' });
-          }
-        }}
-        onLoggedOut={() => setPhien(null)}
-      />
+      <ChoTai>
+        <ChangePasswordPage
+          batBuoc={false}
+          onXong={() => setDangDoiMatKhau(false)}
+          onHuy={() => setDangDoiMatKhau(false)}
+          phien={phien}
+          onNavigate={key => diTheoMuc(key, true)}
+          onLoggedOut={() => setPhien(null)}
+        />
+      </ChoTai>
     );
   }
 
@@ -177,29 +245,67 @@ export default function App(): JSX.Element {
         </div>
       );
     }
-    return <AdminOverview phien={phien} />;
+    return (
+      <ChoTai>
+        <AdminOverview phien={phien} />
+      </ChoTai>
+    );
   }
 
+  const maHocSinh = phien.student?.ma ?? phien.user.username;
+
   if (manHinh.ten === 'week') {
+    // Chế độ N (Nâng cấp) do mã lớp quyết định ở máy chủ; chế độ G giữ nguyên
+    // màn hình cũ. Nếu chưa rõ, mặc định G để không lộ phần nâng cấp.
+    if (phien.student?.cheDo === 'N') {
+      return (
+        <ChoTai>
+          <WeekPageN
+            tuan={manHinh.tuan}
+            ma={maHocSinh}
+            onThoat={() => setManHinh({ ten: 'dashboard' })}
+            onDaNop={() => undefined}
+          />
+        </ChoTai>
+      );
+    }
     return (
-      <WeekPage
-        tuan={manHinh.tuan}
-        onThoat={() => setManHinh({ ten: 'dashboard' })}
-        onDaNop={() => undefined}
-      />
+      <ChoTai>
+        <WeekPage
+          tuan={manHinh.tuan}
+          ma={maHocSinh}
+          onThoat={() => setManHinh({ ten: 'dashboard' })}
+          onDaNop={() => undefined}
+        />
+      </ChoTai>
     );
   }
 
   if (manHinh.ten === 'review') {
     return (
-      <ReviewPage
-        phien={phien}
-        onNavigate={key => {
-          if (key === 'hanh-trinh') setManHinh({ ten: 'dashboard' });
-          if (key === 'doi-mat-khau') setDangDoiMatKhau(true);
-        }}
-        onLoggedOut={() => setPhien(null)}
-      />
+      <ChoTai>
+        <TienBoPage
+          phien={phien}
+          onNavigate={key => diTheoMuc(key)}
+          onLoggedOut={() => setPhien(null)}
+        />
+      </ChoTai>
+    );
+  }
+
+  if (manHinh.ten === 'test') {
+    return (
+      <ChoTai>
+        <TestPage phien={phien} onNavigate={key => diTheoMuc(key)} onLoggedOut={() => setPhien(null)} />
+      </ChoTai>
+    );
+  }
+
+  if (manHinh.ten === 'hoc-lieu') {
+    return (
+      <ChoTai>
+        <HocLieuPage phien={phien} onNavigate={key => diTheoMuc(key)} onLoggedOut={() => setPhien(null)} />
+      </ChoTai>
     );
   }
 
@@ -209,6 +315,8 @@ export default function App(): JSX.Element {
       onLoggedOut={() => setPhien(null)}
       onOpenWeek={tuan => setManHinh({ ten: 'week', tuan })}
       onOpenReview={() => setManHinh({ ten: 'review' })}
+      onOpenTest={() => setManHinh({ ten: 'test' })}
+      onOpenHocLieu={() => setManHinh({ ten: 'hoc-lieu' })}
       onOpenChangePassword={() => setDangDoiMatKhau(true)}
     />
   );

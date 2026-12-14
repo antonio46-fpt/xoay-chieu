@@ -3,7 +3,7 @@
  */
 import { useState, type ReactNode } from 'react';
 import UserMenu from './UserMenu';
-import StarFall from './StarFall';
+import BottomNav from './BottomNav';
 
 export type MucDieuHuong = { key: string; nhan: string; icon: string };
 
@@ -16,6 +16,8 @@ type Props = {
   cacMuc: MucDieuHuong[];
   dangChon: string;
   onChon: (key: string) => void;
+  /** Hiển thị thanh điều hướng dưới 3 khu vực chính (bản điện thoại). */
+  thanhDuoi?: { dangChon: string; onChon: (key: string) => void };
   onDoiMatKhau?: () => void;
   onDangXuat: () => void;
   children: ReactNode;
@@ -32,6 +34,7 @@ export default function AppShell({
   cacMuc,
   dangChon,
   onChon,
+  thanhDuoi,
   onDoiMatKhau,
   onDangXuat,
   children
@@ -40,7 +43,6 @@ export default function AppShell({
   // Đọc ngay lúc khởi tạo, không qua useEffect: nếu để useEffect thì mỗi lần
   // chuyển trang sidebar sẽ chạy animation từ 260px về 76px, trông như giật.
   const [thuGon, setThuGon] = useState(() => localStorage.getItem(KHOA_THU_GON) === '1');
-  const [quayNhanh, setQuayNhanh] = useState(false);
 
   function doiThuGon(): void {
     setThuGon(v => {
@@ -50,28 +52,24 @@ export default function AppShell({
   }
 
   function bamLogo(): void {
-    setQuayNhanh(true);
     onChon('hanh-trinh');
     setMoMenu(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }
 
   return (
     <div className="relative min-h-screen">
-      {/* Nền trời sao */}
+      {/* Nền trời sao (ảnh WebP nhẹ, không hiệu ứng chuyển động) */}
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-repeat"
         aria-hidden
-        style={{ backgroundImage: 'url(/nen-sao.jpg)', backgroundSize: 'min(100%, 900px) auto' }}
+        style={{ backgroundImage: 'url(/nen-sao-720.webp)', backgroundSize: 'min(100%, 900px) auto' }}
       />
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden style={{ background: 'rgba(4,14,26,0.35)' }} />
 
-      {/* Sao vàng rơi */}
-      <StarFall soLuong={44} />
-
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-line bg-surface transition-all duration-200 ${
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-line bg-surface ${
           thuGon ? 'lg:w-[76px]' : 'lg:w-[260px]'
         } w-[260px] ${moMenu ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
       >
@@ -83,19 +81,16 @@ export default function AppShell({
           <button
             type="button"
             onClick={bamLogo}
-            onAnimationEnd={() => setQuayNhanh(false)}
             aria-label="Về trang chủ"
             title="Về trang chủ"
-            className={`grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-primary transition hover:brightness-110 ${
-              quayNhanh ? 'logo-bam' : ''
-            }`}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-primary transition hover:brightness-110"
           >
             <img
-              src="/chong-chong-v3.png"
+              src="/logo-chong-chong-256.webp"
               alt=""
               width={30}
               height={30}
-              className="h-[26px] w-[26px] animate-spin object-contain [animation-duration:18s]"
+              className="h-[26px] w-[26px] object-contain"
             />
           </button>
           <span className={`min-w-0 ${thuGon ? 'lg:hidden' : ''}`}>
@@ -162,7 +157,7 @@ export default function AppShell({
       )}
 
       {/* Vùng nội dung */}
-      <div className={`relative z-10 transition-all duration-200 ${thuGon ? 'lg:pl-[76px]' : 'lg:pl-[260px]'}`}>
+      <div className={`relative z-10 ${thuGon ? 'lg:pl-[76px]' : 'lg:pl-[260px]'}`}>
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 lg:px-6">
           <button
             type="button"
@@ -181,8 +176,12 @@ export default function AppShell({
           <UserMenu ma={ma} lop={lop} vai={vai ?? 'student'} onDoiMatKhau={onDoiMatKhau} onDangXuat={onDangXuat} />
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6">{children}</main>
+        <main className={`mx-auto max-w-6xl px-4 pt-6 lg:px-6 ${thanhDuoi ? 'pb-28 lg:pb-6' : 'pb-6'}`}>
+          {children}
+        </main>
       </div>
+
+      {thanhDuoi && <BottomNav dangChon={thanhDuoi.dangChon} onChon={thanhDuoi.onChon} />}
     </div>
   );
 }

@@ -16,8 +16,10 @@ export default {
         danger: { DEFAULT: '#B91C1C', soft: '#FEE2E2' }
       },
       fontFamily: {
+        // Một họ chữ duy nhất cho cả nội dung và tiêu đề: giảm một yêu cầu
+        // Google Fonts và tránh nhảy chữ trên mạng chậm.
         sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+        display: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
       },
       borderRadius: { card: '16px' },
       boxShadow: {

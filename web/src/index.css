@@ -154,66 +154,6 @@ aside nav button:hover {
   }
 }
 
-/* ---------------- Sao vàng rơi (chỉ dùng ở trang đăng nhập) ---------------- */
-.star-fall {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.star-fall i {
-  position: absolute;
-  top: 0;
-  left: var(--x);
-  width: var(--s);
-  height: var(--s);
-  opacity: 0;
-  background: linear-gradient(180deg, #fff3c4 0%, #fcd34d 45%, #d97706 100%);
-  clip-path: polygon(
-    50% 0%,
-    61% 35%,
-    98% 35%,
-    68% 57%,
-    79% 91%,
-    50% 70%,
-    21% 91%,
-    32% 57%,
-    2% 35%,
-    39% 35%
-  );
-  filter: drop-shadow(0 0 7px rgba(252, 211, 77, 0.85));
-  animation: xc-star-fall var(--d) linear var(--delay) infinite;
-  will-change: transform, opacity;
-}
-
-@keyframes xc-star-fall {
-  0% {
-    transform: translate3d(0, -12vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-
-  10% {
-    opacity: var(--o);
-  }
-
-  88% {
-    opacity: var(--o);
-  }
-
-  100% {
-    transform: translate3d(var(--sway), 112vh, 0) rotate(210deg);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .star-fall {
-    display: none;
-  }
-}
-
 /* ---------------- Chế độ tối (giữ cho trang đăng nhập) ---------------- */
 .dark body {
   background-color: #071e26;
@@ -341,64 +281,9 @@ aside nav button[aria-current='page']::before {
   opacity: 0.9;
 }
 
-aside nav button::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-18deg);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
-}
-
-aside nav button:hover::after {
-  opacity: 1;
-  animation: xc-nav-sheen 0.75s ease;
-}
-
-@keyframes xc-nav-sheen {
-  from {
-    left: -60%;
-  }
-
-  to {
-    left: 120%;
-  }
-}
-
 .dark aside nav button::before {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 62%);
 }
-
-.dark aside nav button::after {
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  aside nav button:hover::after {
-    animation: none;
-  }
-}
-
-/* Logo bấm: xoay 720 độ một lần */
-.logo-bam {
-  animation: xc-logo-xoay 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes xc-logo-xoay {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(720deg);
-  }
-}
-
 
 @keyframes xc-menu-in {
   from {
@@ -420,6 +305,18 @@ aside nav button:hover::after {
 
   to {
     transform: translateX(0);
+  }
+}
+
+/* Điện thoại yếu / người dùng chọn giảm chuyển động: tắt mọi animation, transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

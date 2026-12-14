@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { ApiError, authApi, meApi, type PhienNguoiDung, type TongQuan } from '../api/client';
 import { soBaiCho, theoDoi } from '../lib/queue';
 import AppShell from '../components/AppShell';
+import { MUC_HOC_SINH } from '../lib/menu';
 
 type Props = {
   phien: PhienNguoiDung;
   onLoggedOut: () => void;
   onOpenWeek: (tuan: number) => void;
   onOpenReview: () => void;
+  onOpenTest: () => void;
+  onOpenHocLieu: () => void;
   onOpenChangePassword: () => void;
 };
 
@@ -29,6 +32,8 @@ export default function Dashboard({
   onLoggedOut,
   onOpenWeek,
   onOpenReview,
+  onOpenTest,
+  onOpenHocLieu,
   onOpenChangePassword
 }: Props): JSX.Element {
   const [tongQuan, setTongQuan] = useState<TongQuan | null>(null);
@@ -65,6 +70,13 @@ export default function Dashboard({
   const daNop = tongQuan?.soTuanDaNop ?? 0;
   const phanTram = Math.round((daNop / 4) * 100);
 
+  function diTheoMuc(key: string): void {
+    if (key === 'bai-da-nop') onOpenReview();
+    if (key === 'bai-test') onOpenTest();
+    if (key === 'hoc-lieu') onOpenHocLieu();
+    if (key === 'doi-mat-khau') onOpenChangePassword();
+  }
+
   const theThongKe = [
     { nhan: 'Tuần đã nộp', giaTri: `${daNop}/4`, mau: 'bg-primary-soft text-primary', icon: '✓' },
     { nhan: 'Hoàn thành', giaTri: `${phanTram}%`, mau: 'bg-success-soft text-success', icon: '▲' },
@@ -80,16 +92,10 @@ export default function Dashboard({
       lop={hocSinh?.lop ?? ''}
       vai={phien.user.role}
       onDoiMatKhau={onOpenChangePassword}
-      cacMuc={[
-        { key: 'hanh-trinh', nhan: 'Hành trình', icon: '▦' },
-        { key: 'bai-da-nop', nhan: 'Bài đã nộp', icon: '▤' },
-        { key: 'doi-mat-khau', nhan: 'Đổi mật khẩu', icon: '⚿' }
-      ]}
+      cacMuc={MUC_HOC_SINH}
       dangChon="hanh-trinh"
-      onChon={key => {
-        if (key === 'bai-da-nop') onOpenReview();
-        if (key === 'doi-mat-khau') onOpenChangePassword();
-      }}
+      thanhDuoi={{ dangChon: 'hanh-trinh', onChon: diTheoMuc }}
+      onChon={diTheoMuc}
       onDangXuat={() => {
         void authApi.logout().finally(onLoggedOut);
       }}
@@ -153,7 +159,7 @@ export default function Dashboard({
         <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-4">
           <h2 className="text-[17px] font-semibold">Bốn tuần, bốn trải nghiệm</h2>
           <button type="button" onClick={onOpenReview} className="text-[13px] font-semibold text-primary hover:underline">
-            Xem bài đã nộp
+            Tiến bộ của em
           </button>
         </div>
 

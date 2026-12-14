@@ -11,9 +11,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ApiError, api, type TongQuan } from '../api/client';
 import { demTu, layTuan, PHIEN_BAN_NOI_DUNG, THANG_TU_DANH_GIA, type Buoc, type O } from '../content';
 import { xepCho } from '../lib/queue';
+import { docNhapTrenMay, luuNhapTrenMay, xoaNhapTrenMay } from '../lib/nhap';
 
 type Props = {
   tuan: number;
+  /** Mã tự tạo của học sinh — dùng làm khoá bản nháp tạm trên máy. */
+  ma: string;
   onThoat: () => void;
   onDaNop: () => void;
   /** Trạng thái tuần này từ tổng quan, để biết đã nộp trước đó chưa. */
@@ -29,7 +32,7 @@ const NHAN_LUU: Record<TrangThaiLuu, string> = {
   loi: 'Chưa lưu được – kiểm tra mạng'
 };
 
-export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): JSX.Element {
+export default function WeekPage({ tuan, ma, onThoat, onDaNop, trangThai }: Props): JSX.Element {
   const duLieuTuan = useMemo(() => layTuan(tuan), [tuan]);
 
   const [giaTri, setGiaTri] = useState<Record<string, string>>({});
@@ -43,6 +46,7 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
   const [loiNop, setLoiNop] = useState<string | null>(null);
   const [daNopXong, setDaNopXong] = useState(false);
   const [soLanDan, setSoLanDan] = useState(0);
+  const [khoiPhucMay, setKhoiPhucMay] = useState(false);
 
   const mutationId = useRef<string>(crypto.randomUUID());
   const submissionId = useRef<string>(crypto.randomUUID());
@@ -51,22 +55,80 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
   const daSuaLanDau = useRef(false);
 
   // ------------------------------------------------------- tải bản nháp
+  // Bản lưu tạm trên máy (localStorage) được khôi phục nếu mới hơn bản máy
+  // chủ — ví dụ khi mất mạng hoặc trình duyệt yếu tự tải lại giữa chừng.
   useEffect(() => {
     let huy = false;
     setDangTai(true);
-    api<{ revision: number; cacO: Record<string, string> }>(`/api/me/drafts/${tuan}`)
+    const nhapMay = docNhapTrenMay(ma, tuan);
+    if (nhapMay) {
+      setGiaTri(nhapMay.giaTri);
+      giaTriMoiNhat.current = nhapMay.giaTri;
+    }
+
+    api<{ revision: number; cacO: Record<string, string>; capNhatLuc?: string | null }>(`/api/me/drafts/${tuan}`)
       .then(kq => {
         if (huy) return;
+        // Đọc lại bản tạm mới nhất: học sinh có thể vừa gõ trong lúc chờ máy chủ.
+        const banMayMoiNhat = docNhapTrenMay(ma, tuan) ?? nhapMay;
+        const lucMayChu = kq.capNhatLuc ? Date.parse(kq.capNhatLuc) : 0;
+        const mayMoiHon = Boolean(banMayMoiNhat && banMayMoiNhat.capNhatLuc > lucMayChu);
+        const giaTriDung = mayMoiHon && banMayMoiNhat ? banMayMoiNhat.giaTri : (kq.cacO ?? {});
         setRevision(kq.revision);
-        setGiaTri(kq.cacO ?? {});
-        giaTriMoiNhat.current = kq.cacO ?? {};
-        // Đã có nháp trên máy chủ thì đó là trạng thái "đã lưu", không phải
-        // "chưa lưu" — tránh hiểu nhầm là mất dữ liệu.
-        setTrangThaiLuu(kq.revision > 0 ? 'da-luu' : 'chua-luu');
+        setGiaTri(giaTriDung);
+        giaTriMoiNhat.current = giaTriDung;
+
+        if (mayMoiHon && banMayMoiNhat) {
+          setKhoiPhucMay(true);
+          setTrangThaiLuu('chua-luu');
+          // Đẩy bản trên máy lên máy chủ ngay với đúng revision vừa đọc.
+          void api<{ revision: number }>(`/api/me/drafts/${tuan}`, {
+            method: 'PUT',
+            body: {
+              tuan,
+              mutationId: mutationId.current,
+              expectedRevision: kq.revision,
+              cac_o: banMayMoiNhat.giaTri
+            }
+          })
+            .then(kqLuu => {
+              if (huy) return;
+              setRevision(kqLuu.revision);
+              setTrangThaiLuu('da-luu');
+            })
+            .catch((e: unknown) => {
+              if (huy) return;
+              if (e instanceof ApiError && e.code === 'XUNG_DOT_PHIEN_BAN') {
+                setLoiXungDot(
+                  'Bản nháp đã đổi ở thiết bị khác. Bản trên máy chủ đang mới hơn — hãy tải lại để tránh ghi đè.'
+                );
+              }
+              setTrangThaiLuu('loi');
+            });
+        } else {
+          // Đã có nháp trên máy chủ thì đó là trạng thái "đã lưu", không phải
+          // "chưa lưu" — tránh hiểu nhầm là mất dữ liệu.
+          setTrangThaiLuu(kq.revision > 0 ? 'da-luu' : 'chua-luu');
+          if (banMayMoiNhat) {
+            // Máy chủ mới hơn: đồng bộ lại bản tạm để lần sau không khôi phục nhầm bản cũ.
+            luuNhapTrenMay(ma, tuan, giaTriDung, lucMayChu || Date.now());
+          }
+        }
       })
       .catch(() => {
         if (huy) return;
-        setLoiXungDot('Không tải được bản nháp. Bạn vẫn có thể làm bài và nộp.');
+        const banMay = docNhapTrenMay(ma, tuan) ?? nhapMay;
+        if (banMay) {
+          setGiaTri(banMay.giaTri);
+          giaTriMoiNhat.current = banMay.giaTri;
+          setKhoiPhucMay(true);
+          setTrangThaiLuu('loi');
+        }
+        setLoiXungDot(
+          banMay
+            ? 'Không tải được bản nháp trên máy chủ. Đã khôi phục bản lưu tạm trên máy này — bạn vẫn có thể làm bài và nộp.'
+            : 'Không tải được bản nháp. Bạn vẫn có thể làm bài và nộp.'
+        );
       })
       .finally(() => {
         if (!huy) setDangTai(false);
@@ -74,7 +136,7 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
     return () => {
       huy = true;
     };
-  }, [tuan]);
+  }, [ma, tuan]);
 
   // ---------------------------------------------------------- lưu nháp
   const luuNhap = useCallback(async (): Promise<void> => {
@@ -105,11 +167,11 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
   }, [revision, tuan]);
 
   function datGiaTri(key: string, value: string): void {
-    setGiaTri(truoc => {
-      const moi = { ...truoc, [key]: value };
-      giaTriMoiNhat.current = moi;
-      return moi;
-    });
+    const moi = { ...giaTriMoiNhat.current, [key]: value };
+    giaTriMoiNhat.current = moi;
+    setGiaTri(moi);
+    // Ghi ngay xuống máy để không mất chữ nếu trình duyệt tải lại đột ngột.
+    luuNhapTrenMay(ma, tuan, moi);
     daSuaLanDau.current = true;
     if (henGioLuu.current !== null) window.clearTimeout(henGioLuu.current);
     henGioLuu.current = window.setTimeout(() => {
@@ -174,6 +236,7 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
         method: 'POST',
         body: { id: submissionId.current, ...duLieuGui }
       });
+      xoaNhapTrenMay(ma, tuan);
       setDaNopXong(true);
       onDaNop();
     } catch (e) {
@@ -197,11 +260,11 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
       <div
         className="pointer-events-none fixed inset-0 z-0 bg-repeat"
         aria-hidden
-        style={{ backgroundImage: 'url(/nen-sao.jpg)', backgroundSize: 'min(100%, 900px) auto' }}
+        style={{ backgroundImage: 'url(/nen-sao-720.webp)', backgroundSize: 'min(100%, 900px) auto' }}
       />
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden style={{ background: 'rgba(4,14,26,0.35)' }} />
 
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <button
             type="button"
@@ -252,6 +315,12 @@ export default function WeekPage({ tuan, onThoat, onDaNop, trangThai }: Props): 
           <div role="alert" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
             {loiXungDot}
           </div>
+        )}
+
+        {khoiPhucMay && (
+          <p role="status" className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+            Đã khôi phục bản nháp tạm lưu trên máy này.
+          </p>
         )}
 
         <section className="card mt-4 space-y-5">

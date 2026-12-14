@@ -1,0 +1,62 @@
+[
+  {
+    "danhMuc": "hoat_hinh",
+    "tieuDe": "Phim ngắn mẫu — thay link video của bạn",
+    "moTa": "Dán link YouTube, link Google Drive (chế độ xem trước) hoặc file .mp4 vào urlChinh.",
+    "anhBia": "https://drive.google.com/file/d/THAY_BANG_ID_ANH_BIA/view",
+    "thuTu": 1,
+    "congKhai": false,
+    "urlChinh": "https://drive.google.com/file/d/THAY_BANG_ID_VIDEO/view"
+  },
+  {
+    "danhMuc": "so_tay",
+    "tieuDe": "Sổ tay mẫu — PDF",
+    "moTa": "Dán link PDF Google Drive vào urlChinh, hoặc dùng trang ảnh trong noiDung.trang.",
+    "anhBia": "",
+    "thuTu": 1,
+    "congKhai": false,
+    "urlChinh": "https://drive.google.com/file/d/THAY_BANG_ID_PDF/view",
+    "noiDung": { "trang": [] }
+  },
+  {
+    "danhMuc": "so_tay",
+    "tieuDe": "Sổ tay mẫu — ảnh từng trang",
+    "moTa": "Mỗi phần tử trong noiDung.trang là một ảnh trang (theo thứ tự đọc).",
+    "anhBia": "",
+    "thuTu": 2,
+    "congKhai": false,
+    "urlChinh": "",
+    "noiDung": {
+      "trang": [
+        "https://drive.google.com/file/d/THAY_BANG_ID_TRANG_1/view",
+        "https://drive.google.com/file/d/THAY_BANG_ID_TRANG_2/view"
+      ]
+    }
+  },
+  {
+    "danhMuc": "truyen_tranh",
+    "tieuDe": "Truyện mẫu — thay các trang ảnh",
+    "moTa": "Mỗi dòng/trang là một ảnh. Học sinh có thể cuộn dọc hoặc lật trang.",
+    "anhBia": "https://drive.google.com/file/d/THAY_BANG_ID_ANH_BIA/view",
+    "thuTu": 1,
+    "congKhai": false,
+    "urlChinh": "",
+    "noiDung": {
+      "trang": [
+        "https://drive.google.com/file/d/THAY_BANG_ID_TRANG_1/view",
+        "https://drive.google.com/file/d/THAY_BANG_ID_TRANG_2/view",
+        "https://drive.google.com/file/d/THAY_BANG_ID_TRANG_3/view"
+      ],
+      "cheDoDoc": "cuon"
+    }
+  },
+  {
+    "danhMuc": "game",
+    "tieuDe": "Game mẫu — thay link trò chơi",
+    "moTa": "Dán link HTML5 game (hoặc link nhúng iframe) vào urlChinh.",
+    "anhBia": "",
+    "thuTu": 1,
+    "congKhai": false,
+    "urlChinh": "https://THAY-BANG-LINK-GAME-CUA-BAN"
+  }
+]

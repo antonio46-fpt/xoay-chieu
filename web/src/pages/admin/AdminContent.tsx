@@ -64,6 +64,16 @@ export default function AdminContent({ phien }: { phien: PhienNguoiDung }): JSX.
     });
   }
 
+  function suaGoiYMuc(index: number, giaTri: string): void {
+    setBanNhap(cur => {
+      if (!cur) return cur;
+      const mang = [...(cur.goi_y_muc ?? [])];
+      while (mang.length < 3) mang.push('');
+      mang[index] = giaTri;
+      return { ...cur, goi_y_muc: mang };
+    });
+  }
+
   async function luu(): Promise<void> {
     if (!banNhap) return;
     setDangLuu(true);
@@ -179,6 +189,52 @@ export default function AdminContent({ phien }: { phien: PhienNguoiDung }): JSX.
                   />
                 </div>
               </div>
+            </section>
+
+            <section className="card space-y-3">
+              <h2 className="font-display text-[15px] font-bold text-ink-strong">
+                Chế độ N — Gợi ý 3 mức cho bước Thử
+              </h2>
+              <p className="text-[12px] leading-relaxed text-ink-muted">
+                Tuần 1–2 học sinh chỉ mở được Mức 1–2; Mức 3 dành cho tuần 3–4. Học sinh phải nhập nội dung vào ô
+                &quot;Em đã thử gì?&quot; trước, rồi mở lần lượt từng mức — không nhảy cóc.
+              </p>
+              {[0, 1, 2].map(i => (
+                <div key={i}>
+                  <label
+                    htmlFor={`goi-y-${i}`}
+                    className="mb-1 block text-[12px] font-semibold text-ink-strong"
+                  >
+                    Mức {i + 1}
+                  </label>
+                  <textarea
+                    id={`goi-y-${i}`}
+                    className="field-input min-h-[64px]"
+                    maxLength={3000}
+                    value={(banNhap.goi_y_muc ?? [])[i] ?? ''}
+                    onChange={e => suaGoiYMuc(i, e.target.value)}
+                    placeholder={`Nội dung gợi ý Mức ${i + 1}`}
+                  />
+                </div>
+              ))}
+            </section>
+
+            <section className="card space-y-3">
+              <h2 className="font-display text-[15px] font-bold text-ink-strong">
+                Nguyên lí của giáo viên
+              </h2>
+              <p className="text-[12px] leading-relaxed text-ink-muted">
+                Nội dung này không được gửi xuống giao diện học sinh trước khi nộp bài. Học sinh chỉ thấy sau khi bấm
+                Nộp bài thành công (áp dụng chế độ N).
+              </p>
+              <textarea
+                id="nguyen-li-giao-vien"
+                className="field-input min-h-[110px]"
+                maxLength={20000}
+                value={banNhap.nguyen_li_giao_vien ?? ''}
+                onChange={e => setBanNhap({ ...banNhap, nguyen_li_giao_vien: e.target.value })}
+                placeholder="Câu trả lời / nguyên lí giáo viên muốn học sinh đối chiếu sau khi nộp"
+              />
             </section>
 
             <section className="card space-y-3">

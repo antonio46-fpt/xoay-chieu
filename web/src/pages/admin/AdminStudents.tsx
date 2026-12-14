@@ -19,7 +19,7 @@ type HocSinh = {
 };
 
 type KetQua = { page: number; pageSize: number; total: number; items: HocSinh[] };
-type Lop = { id: string; ten: string; truong: string; soHocSinh: number };
+type Lop = { id: string; ma: string; ten: string; truong: string; cheDo: 'N' | 'G'; soHocSinh: number };
 
 const TIEN_DO = [
   { key: 'all', nhan: 'Mọi tiến độ' },
@@ -94,6 +94,19 @@ export default function AdminStudents({ phien }: { phien: PhienNguoiDung }): JSX
       .then(kq => setLopDanhSach(kq.items))
       .catch(() => setLopDanhSach([]));
   }, []);
+
+  async function doiCheDo(lop: Lop, cheDo: 'N' | 'G'): Promise<void> {
+    const truoc = lop.cheDo;
+    if (truoc === cheDo) return;
+    setLopDanhSach(cur => cur.map(l => (l.id === lop.id ? { ...l, cheDo } : l)));
+    try {
+      await api(`/api/admin/classes/${lop.id}/mode`, { method: 'PATCH', body: { cheDo } });
+      toast(`Lớp ${lop.ma} chuyển sang chế độ ${cheDo === 'N' ? 'N (Nâng cấp)' : 'G (Gốc)'}.`);
+    } catch (e) {
+      setLopDanhSach(cur => cur.map(l => (l.id === lop.id ? { ...l, cheDo: truoc } : l)));
+      toast(e instanceof ApiError ? e.message : 'Không đổi được chế độ lớp.', 'loi');
+    }
+  }
 
   async function doiTrangThai(hs: HocSinh): Promise<void> {
     try {
@@ -234,6 +247,60 @@ export default function AdminStudents({ phien }: { phien: PhienNguoiDung }): JSX
           </a>
         </div>
       </div>
+
+      {/* Cấu hình chế độ hoạt động theo mã lớp */}
+      <details className="card mb-4">
+        <summary className="cursor-pointer text-[14px] font-semibold text-ink-strong">
+          Chế độ hoạt động theo mã lớp (N/G)
+          <span className="ml-2 text-[12px] font-normal text-ink-muted">
+            {lopDanhSach.filter(l => l.cheDo === 'N').length} lớp N ·{' '}
+            {lopDanhSach.filter(l => l.cheDo !== 'N').length} lớp G
+          </span>
+        </summary>
+        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
+          Lớp chế độ <strong>N (Nâng cấp)</strong> thấy Thẻ trục, Gợi ý 3 mức, Nhật ký 3 dòng, Cầu nối 3 nhịp, Hỏi 1 –
+          Nhận 1 – Sửa 1 và Bản 1/Bản 2 ở tuần 4. Lớp <strong>G (Gốc)</strong> giữ nguyên giao diện cũ. Mọi bài nộp
+          của cả hai chế độ đều được ghi thêm một dòng vào Google Sheet.
+        </p>
+        {lopDanhSach.length === 0 ? (
+          <p className="mt-3 text-[13px] text-ink-muted">Chưa có lớp nào hoặc không tải được danh sách lớp.</p>
+        ) : (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-[13px]">
+              <thead className="border-b border-line text-[11px] uppercase tracking-wide text-ink-muted">
+                <tr>
+                  <th className="px-2 py-2">Mã lớp</th>
+                  <th className="px-2 py-2">Tên lớp</th>
+                  <th className="px-2 py-2">Trường</th>
+                  <th className="px-2 py-2 text-right">Học sinh</th>
+                  <th className="px-2 py-2">Chế độ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lopDanhSach.map(l => (
+                  <tr key={l.id} className="border-b border-line/60 last:border-0">
+                    <td className="px-2 py-2 font-semibold text-ink-strong">{l.ma || '—'}</td>
+                    <td className="px-2 py-2 text-ink">{l.ten}</td>
+                    <td className="px-2 py-2 text-ink-muted">{l.truong}</td>
+                    <td className="px-2 py-2 text-right tabular-nums text-ink">{l.soHocSinh}</td>
+                    <td className="px-2 py-2">
+                      <select
+                        aria-label={`Chế độ lớp ${l.ma}`}
+                        className="field-input max-w-[150px] py-1.5 text-[13px]"
+                        value={l.cheDo === 'N' ? 'N' : 'G'}
+                        onChange={e => void doiCheDo(l, e.target.value === 'N' ? 'N' : 'G')}
+                      >
+                        <option value="G">G — Gốc</option>
+                        <option value="N">N — Nâng cấp</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </details>
 
       {/* Bảng */}
       <div className="card overflow-hidden p-0">

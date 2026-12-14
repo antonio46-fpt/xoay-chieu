@@ -1,0 +1,30 @@
+{
+  "tieuDe": "Bài kiểm tra mẫu (sửa lại theo nội dung của bạn)",
+  "moTa": "Đề mẫu để xem định dạng JSON. Dán vào Quản trị → Bài kiểm tra → Nhập JSON, sửa câu hỏi rồi bật Mở đề.",
+  "thuTu": 1,
+  "dangMo": false,
+  "thoiGianPhut": 10,
+  "cauHoi": [
+    {
+      "noiDung": "Ví dụ câu 1: Khi giải thích một bài học, cách nào giúp em biết mình đã hiểu thật sự?",
+      "luaChon": [
+        { "khoa": "A", "nhan": "Đọc lại nhiều lần cho thuộc lòng" },
+        { "khoa": "B", "nhan": "Tự kể lại bằng lời của mình không nhìn vở" },
+        { "khoa": "C", "nhan": "Chép lại nguyên văn từ sách" },
+        { "khoa": "D", "nhan": "Chỉ cần nhớ tên bài" }
+      ],
+      "dapAnDung": "B",
+      "giaiThich": "Hiểu thật sự là có thể diễn đạt lại bằng lời của chính mình; đọc thuộc chưa chắc đã hiểu."
+    },
+    {
+      "noiDung": "Ví dụ câu 2: Điền vào chỗ trống — Mỗi lần thử một cách làm mới, điều quan trọng là em biết ___.",
+      "luaChon": [
+        { "khoa": "A", "nhan": "Cách đó giúp gì và chưa hợp ở đâu" },
+        { "khoa": "B", "nhan": "Mình đã làm đúng hay sai" },
+        { "khoa": "C", "nhan": "Bạn nào làm nhanh nhất" }
+      ],
+      "dapAnDung": "A",
+      "giaiThich": "Mục tiêu là quan sát cách học nào hợp với mình, không phải xếp đúng/sai hay so với bạn khác."
+    }
+  ]
+}

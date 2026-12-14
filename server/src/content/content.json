@@ -405,7 +405,13 @@
           ],
           "hints": []
         }
-      ]
+      ],
+      "goi_y_muc": [
+        "Thử kể lại bằng lời của mình cho một người bạn tưởng như chưa biết gì — không nhìn vở.",
+        "Chỗ nào em bí nhất khi kể? Viết ra đúng chỗ đó rồi thử giải thích lại từ đầu.",
+        "Nếu phải dạy lại cho một bạn nhỏ hơn, em sẽ dùng ví dụ nào?"
+      ],
+      "nguyen_li_giao_vien": "Hiểu thật sự là có thể diễn đạt lại bằng lời của chính mình cho người khác nghe, nhận ra chỗ mình còn bí và biết tự tìm cách bổ khuyết — chứ không phải thuộc lòng."
     },
     {
       "tuan": 2,
@@ -620,7 +626,13 @@
           ],
           "hints": []
         }
-      ]
+      ],
+      "goi_y_muc": [
+        "Nhớ lại một cách học em đã nghe ai đó làm: vẽ sơ đồ, kể lại thành chuyện, tự ra câu hỏi, làm bài ngược…",
+        "Chọn một cách khác hẳn cách em quen, thử trong 5 phút rồi ghi lại cảm giác.",
+        "Cách mới giúp em ở chỗ nào? Có chỗ nào nó chưa hợp với em không?"
+      ],
+      "nguyen_li_giao_vien": "Cách học hiệu quả không cố định: mỗi người cần thử nhiều cách, quan sát cách nào hợp với mình và linh hoạt đổi cách khi hoàn cảnh thay đổi."
     },
     {
       "tuan": 3,
@@ -873,7 +885,13 @@
           ],
           "hints": []
         }
-      ]
+      ],
+      "goi_y_muc": [
+        "Trước khi kể lý lẽ của mình, thử nghĩ: bạn kia sẽ nói gì nếu đứng ở phía ngược lại?",
+        "Lý lẽ mạnh nhất của phía bên kia là gì? Viết nó bằng lời tử tế nhất có thể.",
+        "Hai phía có thể cùng đồng ý ở điểm nào?"
+      ],
+      "nguyen_li_giao_vien": "Một vấn đề thường có thể nhìn từ nhiều phía; hiểu người khác bắt đầu từ việc thử diễn đạt lý lẽ của họ một cách công bằng."
     },
     {
       "tuan": 4,
@@ -1095,7 +1113,13 @@
           ],
           "hints": []
         }
-      ]
+      ],
+      "goi_y_muc": [
+        "Nhớ lại một việc chưa như ý: phần nào em thay đổi được, phần nào ngoài tầm tay em?",
+        "Nhìn bản sản phẩm đầu, chọn một chỗ nhỏ em muốn sửa lại cho rõ hơn.",
+        "Nhờ một bạn xem và góp ý; chọn một góp ý rồi sửa Bản 2."
+      ],
+      "nguyen_li_giao_vien": "Điều mình mang đi tiếp là thói quen nhìn lại: tách việc trong tầm kiểm soát, chọn một bước nhỏ, thử, nhận góp ý và sửa — rồi lặp lại ở nơi mới."
     }
   ],
   "scope": {

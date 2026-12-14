@@ -78,9 +78,11 @@ export async function api<T>(path: string, yeuCau: YeuCau = {}): Promise<T> {
 
 export type Vai = 'student' | 'teacher' | 'coordinator' | 'admin' | 'super_admin' | 'research_viewer';
 
+export type CheDo = 'N' | 'G';
+
 export type PhienNguoiDung = {
   user: { username: string; role: Vai; phaiDoiMatKhau: boolean };
-  student: { ma: string; truong: string; lop: string } | null;
+  student: { ma: string; truong: string; lop: string; lopMa?: string; cheDo?: CheDo } | null;
 };
 
 export type TuanTrangThai = {
@@ -92,9 +94,18 @@ export type TuanTrangThai = {
 };
 
 export type TongQuan = {
-  hocSinh: { ma: string; truong: string; lop: string };
+  hocSinh: { ma: string; truong: string; lop: string; lopMa?: string; cheDo?: CheDo };
   soTuanDaNop: number;
   cacTuan: TuanTrangThai[];
+};
+
+export type KetQuaNopBai = {
+  ok: true;
+  id: string;
+  daChe?: boolean;
+  daNhanTruocDo?: boolean;
+  /** Chỉ có ở chế độ N, chỉ trả sau khi nộp thành công. */
+  nguyenLiGiaoVien?: string;
 };
 
 export const authApi = {
@@ -113,8 +124,102 @@ export type BaiNopTomTat = { id: string; tuan: number; nhanLuc: string; daChe: b
 
 export type BaiNopChiTiet = Record<string, unknown>;
 
+export type TienBo = {
+  hocSinh: { ma: string; lop: string; truong: string; lopMa?: string; cheDo?: CheDo };
+  items: BaiNopChiTiet[];
+};
+
 export const meApi = {
   overview: () => api<TongQuan>('/api/me/overview'),
   submissions: () => api<{ items: BaiNopTomTat[] }>('/api/me/submissions'),
-  submission: (id: string) => api<{ baiNop: BaiNopChiTiet }>(`/api/me/submissions/${id}`)
+  submission: (id: string) => api<{ baiNop: BaiNopChiTiet }>(`/api/me/submissions/${id}`),
+  /** Tra cứu "Tiến bộ của em" bằng Mã tự tạo; máy chủ chỉ trả dữ liệu của phiên. */
+  progress: (ma: string) => api<TienBo>(`/api/me/progress?ma=${encodeURIComponent(ma)}`)
+};
+
+// =====================================================================
+//  Module Test
+// =====================================================================
+
+export type LuaChonCauHoi = { khoa: string; nhan: string };
+
+export type CauHoiBaiTest = {
+  id: string;
+  soThuTu: number;
+  noiDung: string;
+  luaChon: LuaChonCauHoi[];
+};
+
+export type BaiTest = {
+  id: string;
+  tieuDe: string;
+  moTa: string;
+  thoiGianPhut: number | null;
+  cauHoi: CauHoiBaiTest[];
+};
+
+export type BaiTestTomTat = {
+  id: string;
+  tieuDe: string;
+  moTa: string;
+  thuTu: number;
+  thoiGianPhut: number | null;
+  soCau: number;
+  soLanLam: number;
+  diemCaoNhat: number | null;
+  lanCuoiLuc: string | null;
+};
+
+export type ChiTietKetQuaBaiTest = {
+  cauHoiId: string;
+  soThuTu: number;
+  noiDung: string;
+  daChon: string | null;
+  dapAnDung: string;
+  dung: boolean;
+  giaiThich: string;
+};
+
+export type KetQuaBaiTest = {
+  id: string;
+  testId: string;
+  tenBaiTest: string;
+  diem: number;
+  diemToiDa: number;
+  soCauDung: number;
+  tongSoCau: number;
+  thoiGianNop: string;
+  chiTiet: ChiTietKetQuaBaiTest[];
+};
+
+export const baiTestApi = {
+  list: () => api<{ items: BaiTestTomTat[] }>('/api/me/tests'),
+  lay: (id: string) => api<BaiTest>(`/api/me/tests/${id}`),
+  nop: (
+    id: string,
+    goi: { ma: string; lop: string; traLoi: Record<string, string>; thoiGianLamGiay?: number }
+  ) => api<KetQuaBaiTest>(`/api/me/tests/${id}/submit`, { method: 'POST', body: goi })
+};
+
+// =====================================================================
+//  Kho học liệu mở rộng
+// =====================================================================
+
+export type DanhMucHocLieu = 'hoat_hinh' | 'so_tay' | 'truyen_tranh' | 'game';
+
+export type HocLieu = {
+  id: string;
+  danhMuc: DanhMucHocLieu;
+  tieuDe: string;
+  moTa: string;
+  anhBia: string;
+  thuTu: number;
+  congKhai: boolean;
+  urlChinh: string;
+  noiDung: { trang: string[]; cheDoDoc?: 'cuon' | 'lat' };
+  capNhatLuc?: string;
+};
+
+export const hocLieuApi = {
+  list: () => api<{ items: HocLieu[] }>('/api/me/resources')
 };

@@ -17,7 +17,26 @@ export type TuanNoiDung = {
   quy_trinh?: string;
   letter: Record<string, unknown>;
   steps: Record<string, unknown>[];
+  /** Ba mức gợi ý bước Thử ở chế độ N (giáo viên nhập trong quản trị). */
+  goi_y_muc?: string[];
+  /** "Nguyên lí của giáo viên" — chỉ trả sau khi học sinh nộp bài. */
+  nguyen_li_giao_vien?: string;
 };
+
+/**
+ * Bản ghi trong CSDL có thể được tạo từ phiên bản nội dung cũ (chưa có các
+ * trường nâng cấp). Bổ sung từ bản gốc trong content.json để tính năng mới
+ * chạy được ngay mà không cần quản trị viên lưu lại từng tuần.
+ */
+function boSungTruongNangCao(tuan: TuanNoiDung): TuanNoiDung {
+  const goc = tuanMacDinh(tuan.tuan);
+  if (!goc) return tuan;
+  return {
+    ...tuan,
+    goi_y_muc: tuan.goi_y_muc ?? goc.goi_y_muc ?? [],
+    nguyen_li_giao_vien: tuan.nguyen_li_giao_vien ?? goc.nguyen_li_giao_vien ?? ''
+  };
+}
 
 const tatCaGoc: TuanNoiDung[] = (
   JSON.parse(readFileSync(new URL('./content.json', import.meta.url), 'utf8')) as { weeks: TuanNoiDung[] }
@@ -74,16 +93,23 @@ export async function docTatCa(db: pg.Pool): Promise<BanGhiNoiDung[]> {
   return rows.map(r => ({
     tuan: r.tuan,
     tieuDe: r.tieu_de,
-    noiDung: r.noi_dung,
+    noiDung: boSungTruongNangCao(r.noi_dung),
     capNhatLuc: r.cap_nhat_luc,
     capNhatBoi: r.username
   }));
 }
 
-/** Nội dung cho giao diện học sinh: chỉ phần cần thiết, bỏ cột quản trị. */
+/**
+ * Nội dung cho giao diện học sinh: chỉ phần cần thiết, bỏ cột quản trị.
+ * Trường `nguyen_li_giao_vien` bị loại bỏ ở đây để học sinh không thể đọc
+ * trước đáp án qua DevTools; máy chủ chỉ trả trường này trong phản hồi nộp bài.
+ */
 export async function docChoHocSinh(db: pg.Pool): Promise<TuanNoiDung[]> {
   const ds = await docTatCa(db);
-  return ds.map(d => d.noiDung);
+  return ds.map(d => {
+    const { nguyen_li_giao_vien: _an, ...conLai } = d.noiDung;
+    return conLai;
+  });
 }
 
 export async function docMotTuan(db: pg.Pool, so: number): Promise<BanGhiNoiDung | null> {
@@ -106,7 +132,7 @@ export async function docMotTuan(db: pg.Pool, so: number): Promise<BanGhiNoiDung
   return {
     tuan: row.tuan,
     tieuDe: row.tieu_de,
-    noiDung: row.noi_dung,
+    noiDung: boSungTruongNangCao(row.noi_dung),
     capNhatLuc: row.cap_nhat_luc,
     capNhatBoi: row.username
   };

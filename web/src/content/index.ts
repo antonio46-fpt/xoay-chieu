@@ -44,6 +44,13 @@ export type Tuan = {
   quy_trinh?: string;
   letter: LaThu;
   steps: Buoc[];
+  /** Ba mức gợi ý cho bước Thử ở chế độ N (giáo viên nhập trong quản trị). */
+  goi_y_muc?: string[];
+  /**
+   * "Nguyên lí của giáo viên" — chỉ có trong dữ liệu quản trị; máy chủ loại
+   * bỏ trường này trước khi gửi nội dung xuống học sinh.
+   */
+  nguyen_li_giao_vien?: string;
 };
 
 type NoiDung = {

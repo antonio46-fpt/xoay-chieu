@@ -7,7 +7,9 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { can, type Quyen } from '../policy.ts';
-import { CreateStudentSchema, PaginationSchema, ContentSchema } from '../validation.ts';
+import { CheDoSchema, CreateStudentSchema, PaginationSchema, ContentSchema } from '../validation.ts';
+import { kichHoatDongBoSheet } from '../sheet/sync.ts';
+import { kichHoatDongBoTestSheet } from '../sheet/testSync.ts';
 import { docTatCa, docMotTuan, luuTuan, khoiPhucMacDinh } from '../content/store.ts';
 import { hashPassword } from '../security/password.ts';
 import { query, queryOne, transaction } from '../db.ts';
@@ -59,7 +61,7 @@ async function ghiNhatKy(
 }
 
 export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db } = opts;
+  const { db, config } = opts;
 
   // ------------------------------------------------------- tổng quan
   app.get('/overview', async (request: FastifyRequest, reply: FastifyReply) => {
@@ -142,9 +144,9 @@ export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pr
   app.get('/classes', async (request: FastifyRequest, reply: FastifyReply) => {
     if (!(await canQuyen(request, reply, db, 'student.manage'))) return;
 
-    const rows = await query<{ id: string; ten: string; truong: string; so_hs: string }>(
+    const rows = await query<{ id: string; ma: string; ten: string; truong: string; che_do: string; so_hs: string }>(
       db,
-      `select c.id, c.ten, s.ten as truong,
+      `select c.id, c.ma, c.ten, c.che_do, s.ten as truong,
               (select count(*) from students st where st.class_id = c.id)::text as so_hs
          from classes c
          join schools s on s.id = c.school_id
@@ -152,8 +154,40 @@ export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pr
     );
 
     return reply.send({
-      items: rows.map(r => ({ id: r.id, ten: r.ten, truong: r.truong, soHocSinh: Number(r.so_hs) }))
+      items: rows.map(r => ({
+        id: r.id,
+        ma: r.ma,
+        ten: r.ten,
+        truong: r.truong,
+        cheDo: r.che_do === 'N' ? 'N' : 'G',
+        soHocSinh: Number(r.so_hs)
+      }))
     });
+  });
+
+  // ------------------------------------- cấu hình chế độ N/G theo mã lớp
+  app.patch('/classes/:id/mode', async (request: FastifyRequest, reply: FastifyReply) => {
+    const phien = await canQuyen(request, reply, db, 'school.manage');
+    if (!phien) return;
+
+    const { id } = request.params as { id: string };
+    const daKiem = CheDoSchema.safeParse((request.body as { cheDo?: unknown } | null)?.cheDo);
+    if (!daKiem.success) {
+      return reply.code(400).send({ error: 'DU_LIEU_KHONG_HOP_LE', message: 'Chế độ chỉ nhận N hoặc G.' });
+    }
+
+    const lop = await queryOne<{ id: string; ma: string; ten: string }>(
+      db,
+      `update classes set che_do = $2, cap_nhat_luc = now()
+        where id = $1 returning id, ma, ten`,
+      [id, daKiem.data]
+    );
+    if (!lop) {
+      return reply.code(404).send({ error: 'KHONG_TIM_THAY', message: 'Không tìm thấy lớp.' });
+    }
+
+    await ghiNhatKy(db, phien.user.id, 'class.mode', 'class', lop.id, { ma: lop.ma, cheDo: daKiem.data }, request.ip);
+    return reply.send({ ok: true, id: lop.id, ma: lop.ma, ten: lop.ten, cheDo: daKiem.data });
   });
 
   // -------------------------------------------------- danh sách học sinh
@@ -731,5 +765,63 @@ export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pr
         nguoiThucHien: r.username
       }))
     });
+  });
+
+  // ------------------------------------------- đồng bộ Google Sheet
+  app.get('/sheet-sync', async (request: FastifyRequest, reply: FastifyReply) => {
+    if (!(await canQuyen(request, reply, db, 'student.manage'))) return;
+
+    const rows = await query<{ trang_thai: string; n: string }>(
+      db,
+      `select trang_thai, count(*)::text as n from sheet_outbox group by trang_thai`
+    );
+    const dem = new Map(rows.map(r => [r.trang_thai, Number(r.n)]));
+    const rowsTest = await query<{ trang_thai: string; n: string }>(
+      db,
+      `select trang_thai, count(*)::text as n from test_sheet_outbox group by trang_thai`
+    );
+    const demTest = new Map(rowsTest.map(r => [r.trang_thai, Number(r.n)]));
+    return reply.send({
+      daCauHinh: Boolean(config.SHEET_SYNC_URL),
+      cho: dem.get('cho') ?? 0,
+      daGui: dem.get('da_gui') ?? 0,
+      loi: dem.get('loi') ?? 0,
+      sheetTestTab: config.SHEET_TEST_TAB?.trim() || 'BaiTest',
+      testCho: demTest.get('cho') ?? 0,
+      testDaGui: demTest.get('da_gui') ?? 0,
+      testLoi: demTest.get('loi') ?? 0
+    });
+  });
+
+  app.post('/sheet-sync/retry', async (request: FastifyRequest, reply: FastifyReply) => {
+    const phien = await canQuyen(request, reply, db, 'student.manage');
+    if (!phien) return;
+
+    const ketQua = await query<{ submission_id: string }>(
+      db,
+      `update sheet_outbox
+          set trang_thai = 'cho', so_lan_thu = 0, thu_sau = now(), loi = null
+        where trang_thai = 'loi'
+        returning submission_id`
+    );
+    const ketQuaTest = await query<{ attempt_id: string }>(
+      db,
+      `update test_sheet_outbox
+          set trang_thai = 'cho', so_lan_thu = 0, thu_sau = now(), loi = null
+        where trang_thai = 'loi'
+        returning attempt_id`
+    );
+    await ghiNhatKy(
+      db,
+      phien.user.id,
+      'sheet.retry',
+      'sheet_outbox',
+      null,
+      { soDong: ketQua.length, soDongTest: ketQuaTest.length },
+      request.ip
+    );
+    kichHoatDongBoSheet(db, config);
+    kichHoatDongBoTestSheet(db, config);
+    return reply.send({ ok: true, daDuaLai: ketQua.length, daDuaLaiTest: ketQuaTest.length });
   });
 }

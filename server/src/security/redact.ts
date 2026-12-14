@@ -45,7 +45,24 @@ export const O_NOI_DUNG = [
   'noi',
   'san_pham',
   'chia_se',
-  'kiem_soat'
+  'kiem_soat',
+  // --- các ô tự do của chế độ N ---
+  'truc_muc_tieu',
+  'truc_tro_ngai',
+  'truc_ke_hoach',
+  'doi_cach_ly_do',
+  'nghi_vap',
+  'nghi_vi_sao_khac',
+  'nghi_lan_sau',
+  'cau_hoi_tu_dat',
+  'noi_giong_nhau',
+  'noi_nguyen_li',
+  'noi_dung_khac',
+  'chia_se_hoi',
+  'chia_se_nhan',
+  'chia_se_sua',
+  'ban_1_van_ban',
+  'ban_2_van_ban'
 ] as const;
 
 export type BaiNopTho = Partial<Record<(typeof O_NOI_DUNG)[number], string | null | undefined>>;

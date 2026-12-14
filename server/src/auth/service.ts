@@ -112,7 +112,16 @@ export async function dangNhap(
 export type PhienHopLe = {
   sessionId: string;
   user: NguoiDung;
-  student: { id: string; ma: string; truong: string; lop: string } | null;
+  student: {
+    id: string;
+    ma: string;
+    truong: string;
+    lop: string;
+    /** Mã lớp — khoá cấu hình chế độ N/G. */
+    lopMa: string;
+    /** Chế độ của lớp: 'N' (nâng cấp) hoặc 'G' (gốc). */
+    cheDo: 'N' | 'G';
+  } | null;
 };
 
 export async function docPhien(db: pg.Pool, token: string): Promise<PhienHopLe | null> {
@@ -129,11 +138,13 @@ export async function docPhien(db: pg.Pool, token: string): Promise<PhienHopLe |
     ma: string | null;
     truong: string | null;
     lop: string | null;
+    lop_ma: string | null;
+    che_do: string | null;
   }>(
     db,
     `select s.id as session_id, u.id, u.username, u.role, u.student_id,
             u.dang_hoat_dong, u.phai_doi_mat_khau, u.so_lan_sai, u.khoa_den,
-            st.ma, sc.ten as truong, c.ten as lop
+            st.ma, sc.ten as truong, c.ten as lop, c.ma as lop_ma, c.che_do
        from sessions s
        join users u on u.id = s.user_id
        left join students st on st.id = u.student_id
@@ -164,7 +175,14 @@ export async function docPhien(db: pg.Pool, token: string): Promise<PhienHopLe |
     },
     student:
       row.student_id && row.ma
-        ? { id: row.student_id, ma: row.ma, truong: row.truong ?? '', lop: row.lop ?? '' }
+        ? {
+            id: row.student_id,
+            ma: row.ma,
+            truong: row.truong ?? '',
+            lop: row.lop ?? '',
+            lopMa: row.lop_ma ?? '',
+            cheDo: row.che_do === 'N' ? 'N' : 'G'
+          }
         : null
   };
 }

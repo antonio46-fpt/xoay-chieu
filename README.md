@@ -188,8 +188,8 @@ server/            API Fastify (đang dùng)
   scripts/         migrate, create-admin, seed-demo
   test/            27 đơn vị + 32 tích hợp
 web/               React + Vite + Tailwind (đang dùng)
-  src/components/  AppShell, UserMenu, StarFall
-  src/pages/       Login, Dashboard, Week, Review, ChangePassword
+  src/components/  AppShell, UserMenu
+  src/pages/       Login, Dashboard, Week, WeekPageN, TienBo (Tiến bộ của em), ChangePassword
   src/content/     nội dung 4 tuần (chép nguyên từ bản 2.x)
 db/migrations/     SQL có phiên bản
 supabase/          lược đồ tham chiếu (chưa dùng)
@@ -228,6 +228,19 @@ POST /api/auth/login              đăng nhập
 POST /api/auth/logout             đăng xuất, thu hồi phiên
 GET  /api/auth/me                 phiên hiện tại
 POST /api/auth/change-password    đổi mật khẩu
+GET  /api/me/progress?ma=...      Tiến bộ của em (chỉ dữ liệu của phiên)
+```
+
+**Bài Test & Học liệu mở rộng**
+
+```
+GET  /api/me/tests                danh sách đề đang mở
+GET  /api/me/tests/:id            câu hỏi (không kèm đáp án)
+POST /api/me/tests/:id/submit     chấm điểm, trả kết quả chi tiết
+GET  /api/me/resources            học liệu đang công khai (4 danh mục)
+GET  /api/admin/tests             quản trị đề (CRUD)
+GET  /api/admin/resources         quản trị học liệu (CRUD + /import + /files)
+GET  /api/hoc-lieu/tep/:id        tệp học liệu tải lên (yêu cầu đăng nhập)
 ```
 
 **Học sinh**
@@ -313,6 +326,9 @@ Xem `docs/DEPLOYMENT_CHECKLIST.md` để có danh sách đầy đủ.
 | [docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx](docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx) | Tài liệu công nghệ cho hội đồng |
 | [docs/Lo_trinh_day_doc_code_3_tuan.docx](docs/Lo_trinh_day_doc_code_3_tuan.docx) | Giáo án 15 buổi dạy người mới |
 | [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) | Danh sách kiểm triển khai |
+| [docs/NANG_CAP_N.md](docs/NANG_CAP_N.md) | Đợt thực nghiệm mới: phân luồng N/G, trường nhập liệu theo tuần, đồng bộ Google Sheet |
+| [docs/UU_TIEN_2.md](docs/UU_TIEN_2.md) | Trang “Tiến bộ của em”, kiểm tra quyền riêng tư, tối ưu hiệu năng điện thoại và bản nháp tạm trên máy |
+| [docs/TEST_VA_HOC_LIEU.md](docs/TEST_VA_HOC_LIEU.md) | Module Test (trắc nghiệm, chấm tự động) và Kho học liệu 4 danh mục; nhập nhanh từ Google Drive |
 | [docs/GOP_Y_31-10.md](docs/GOP_Y_31-10.md) | Đối chiếu 19 góp ý của nhóm |
 
 ---

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { ApiError, authApi, type PhienNguoiDung } from '../api/client';
 import AppShell from '../components/AppShell';
+import { MUC_HOC_SINH } from '../lib/menu';
 
 type Props = {
   batBuoc: boolean;
@@ -136,12 +137,9 @@ export default function ChangePasswordPage({ batBuoc, onXong, onHuy, phien, onNa
       phuDe={phien.student ? `${phien.student.truong} · ${phien.student.lop}` : undefined}
       ma={phien.student?.ma ?? phien.user.username}
       lop={phien.student?.lop ?? ''}
-      cacMuc={[
-        { key: 'hanh-trinh', nhan: 'Hành trình', icon: '▦' },
-        { key: 'bai-da-nop', nhan: 'Bài đã nộp', icon: '▤' },
-        { key: 'doi-mat-khau', nhan: 'Đổi mật khẩu', icon: '⚿' }
-      ]}
+      cacMuc={MUC_HOC_SINH}
       dangChon="doi-mat-khau"
+      thanhDuoi={onNavigate ? { dangChon: 'doi-mat-khau', onChon: onNavigate } : undefined}
       onChon={key => onNavigate?.(key)}
       onDangXuat={() => {
         void authApi.logout().finally(() => onLoggedOut?.());

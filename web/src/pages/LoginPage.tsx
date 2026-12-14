@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import StarFall from '../components/StarFall';
 import { ApiError, authApi, type PhienNguoiDung } from '../api/client';
 
 type Props = { onSuccess: (phien: PhienNguoiDung) => void };
@@ -55,18 +54,16 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
         }}
       />
 
-      <StarFall soLuong={20} />
-
       <div className="relative z-10 mx-auto grid min-h-screen max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-8">
         {/* Cột trái: thương hiệu */}
         <section className="text-center lg:text-left">
           <div className="flex justify-center lg:justify-start">
             <img
-              src="/chong-chong-v3.png"
+              src="/logo-chong-chong-256.webp"
               alt=""
               width={176}
               height={176}
-              className="h-[128px] w-[128px] animate-spin object-contain drop-shadow-[0_16px_30px_rgba(3,20,28,0.7)] [animation-duration:14s] lg:h-[176px] lg:w-[176px]"
+              className="h-[128px] w-[128px] object-contain lg:h-[176px] lg:w-[176px]"
             />
           </div>
 
@@ -105,7 +102,7 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
           <form
             onSubmit={gui}
             noValidate
-            className="mx-auto w-full max-w-[420px] rounded-2xl border border-white/15 bg-[#06232e]/70 p-6 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8"
+            className="mx-auto w-full max-w-[420px] rounded-2xl border border-white/15 bg-[#06232e]/90 p-6 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)] sm:p-8"
           >
             <h2 className="text-[20px] font-bold text-white">Đăng nhập</h2>
             <p className="mt-1 text-[13px] text-[#9cc4d0]">Dùng tài khoản do giáo viên cấp.</p>
