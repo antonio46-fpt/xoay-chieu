@@ -413,6 +413,12 @@ export default function AdminTests({ phien }: { phien: PhienNguoiDung }): JSX.El
                         <td className="px-4 py-3 tabular-nums">{t.diemTrungBinh == null ? '—' : t.diemTrungBinh.toFixed(2)}</td>
                         <td className="px-4 py-3">
                           <div className="flex flex-wrap justify-end gap-1.5">
+                            <a
+                              href={`/admin/test-results?testId=${encodeURIComponent(t.id)}`}
+                              className="btn-ghost min-h-[32px] px-2.5 py-1 text-[12px]"
+                            >
+                              Kết quả
+                            </a>
                             <button
                               type="button"
                               className="btn-ghost min-h-[32px] px-2.5 py-1 text-[12px]"

@@ -1,6 +1,6 @@
 /**
- * Quy tắc của chế độ N (Nâng cấp) — dùng chung cho kiểm tra bài nộp và
- * đồng bộ Google Sheet. Không import gì từ Fastify để test được thuần.
+ * Quy tắc của chế độ N (Nâng cấp) — dùng chung cho kiểm tra bài nộp.
+ * Không import gì từ Fastify để test được thuần.
  *
  * Quy tắc theo tuần:
  *   - Tuần 1–2: Gợi ý tối đa Mức 2; ô "Em tự đặt một câu hỏi" chưa xuất hiện.

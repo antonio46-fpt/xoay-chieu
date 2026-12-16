@@ -260,7 +260,7 @@ export default function AdminStudents({ phien }: { phien: PhienNguoiDung }): JSX
         <p className="mt-2 text-[12px] leading-relaxed text-ink-muted">
           Lớp chế độ <strong>N (Nâng cấp)</strong> thấy Thẻ trục, Gợi ý 3 mức, Nhật ký 3 dòng, Cầu nối 3 nhịp, Hỏi 1 –
           Nhận 1 – Sửa 1 và Bản 1/Bản 2 ở tuần 4. Lớp <strong>G (Gốc)</strong> giữ nguyên giao diện cũ. Mọi bài nộp
-          của cả hai chế độ đều được ghi thêm một dòng vào Google Sheet.
+          của cả hai chế độ đều được lưu trong cơ sở dữ liệu của máy chủ.
         </p>
         {lopDanhSach.length === 0 ? (
           <p className="mt-3 text-[13px] text-ink-muted">Chưa có lớp nào hoặc không tải được danh sách lớp.</p>

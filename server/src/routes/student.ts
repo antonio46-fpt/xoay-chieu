@@ -16,7 +16,6 @@ import { cheBaiNop } from '../security/redact.ts';
 import { DraftSchema, SubmissionSchema, UploadSchema } from '../validation.ts';
 import { docChoHocSinh, docMotTuan } from '../content/store.ts';
 import { kiemTraBaiNangCao } from '../nangCao.ts';
-import { kichHoatDongBoSheet } from '../sheet/sync.ts';
 import { maTuTaoKhop } from '../maTuTao.ts';
 
 type PhienHocSinh = {
@@ -100,7 +99,7 @@ function kieuAnhTheoChuKy(buf: Buffer): 'image/jpeg' | 'image/png' | 'image/webp
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function studentRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db, config } = opts;
+  const { db } = opts;
 
   // ------------------------------------------------- nội dung bốn tuần
   app.get('/content', async (request: FastifyRequest, reply: FastifyReply) => {
@@ -434,18 +433,8 @@ export async function studentRoutes(app: FastifyInstance, opts: PhuThuocRoute): 
         [hs.studentId, bai.tuan, bai.id]
       );
 
-      // Đưa dòng vào hàng đợi Google Sheet trong cùng giao dịch.
-      await client.query(
-        `insert into sheet_outbox (submission_id) values ($1)
-         on conflict (submission_id) do nothing`,
-        [bai.id]
-      );
-
       return { id: bai.id };
     });
-
-    // Gửi Sheet ngay (không chờ) — lỗi Sheet không làm hỏng việc nộp bài.
-    kichHoatDongBoSheet(db, config);
 
     const nguyenLi = await nguyenLiCuaTuan(bai.tuan);
     return reply.code(201).send({

@@ -1,7 +1,9 @@
 # Ưu tiên 2 — “Tiến bộ của em” và tối ưu cho điện thoại yếu
 
-Bổ sung ngày 14/12/2026, tiếp nối `docs/NANG_CAP_N.md`. Không thay đổi luồng
-đồng bộ Google Sheet (mỗi bài nộp vẫn sinh đúng một dòng qua `sheet_outbox`).
+Bổ sung ngày 14/12/2026, tiếp nối `docs/NANG_CAP_N.md`.
+
+> **Cập nhật 16/12/2026:** đồng bộ Google Sheet đã bị gỡ cùng `sheet_outbox`;
+> bài nộp chỉ lưu trong PostgreSQL.
 
 ## 1. Rà soát gamification
 

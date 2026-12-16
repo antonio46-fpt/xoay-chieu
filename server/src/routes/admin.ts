@@ -8,8 +8,6 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { can, type Quyen } from '../policy.ts';
 import { CheDoSchema, CreateStudentSchema, PaginationSchema, ContentSchema } from '../validation.ts';
-import { kichHoatDongBoSheet } from '../sheet/sync.ts';
-import { kichHoatDongBoTestSheet } from '../sheet/testSync.ts';
 import { docTatCa, docMotTuan, luuTuan, khoiPhucMacDinh } from '../content/store.ts';
 import { hashPassword } from '../security/password.ts';
 import { query, queryOne, transaction } from '../db.ts';
@@ -61,7 +59,7 @@ async function ghiNhatKy(
 }
 
 export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db, config } = opts;
+  const { db } = opts;
 
   // ------------------------------------------------------- tổng quan
   app.get('/overview', async (request: FastifyRequest, reply: FastifyReply) => {
@@ -767,61 +765,4 @@ export async function adminRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pr
     });
   });
 
-  // ------------------------------------------- đồng bộ Google Sheet
-  app.get('/sheet-sync', async (request: FastifyRequest, reply: FastifyReply) => {
-    if (!(await canQuyen(request, reply, db, 'student.manage'))) return;
-
-    const rows = await query<{ trang_thai: string; n: string }>(
-      db,
-      `select trang_thai, count(*)::text as n from sheet_outbox group by trang_thai`
-    );
-    const dem = new Map(rows.map(r => [r.trang_thai, Number(r.n)]));
-    const rowsTest = await query<{ trang_thai: string; n: string }>(
-      db,
-      `select trang_thai, count(*)::text as n from test_sheet_outbox group by trang_thai`
-    );
-    const demTest = new Map(rowsTest.map(r => [r.trang_thai, Number(r.n)]));
-    return reply.send({
-      daCauHinh: Boolean(config.SHEET_SYNC_URL),
-      cho: dem.get('cho') ?? 0,
-      daGui: dem.get('da_gui') ?? 0,
-      loi: dem.get('loi') ?? 0,
-      sheetTestTab: config.SHEET_TEST_TAB?.trim() || 'BaiTest',
-      testCho: demTest.get('cho') ?? 0,
-      testDaGui: demTest.get('da_gui') ?? 0,
-      testLoi: demTest.get('loi') ?? 0
-    });
-  });
-
-  app.post('/sheet-sync/retry', async (request: FastifyRequest, reply: FastifyReply) => {
-    const phien = await canQuyen(request, reply, db, 'student.manage');
-    if (!phien) return;
-
-    const ketQua = await query<{ submission_id: string }>(
-      db,
-      `update sheet_outbox
-          set trang_thai = 'cho', so_lan_thu = 0, thu_sau = now(), loi = null
-        where trang_thai = 'loi'
-        returning submission_id`
-    );
-    const ketQuaTest = await query<{ attempt_id: string }>(
-      db,
-      `update test_sheet_outbox
-          set trang_thai = 'cho', so_lan_thu = 0, thu_sau = now(), loi = null
-        where trang_thai = 'loi'
-        returning attempt_id`
-    );
-    await ghiNhatKy(
-      db,
-      phien.user.id,
-      'sheet.retry',
-      'sheet_outbox',
-      null,
-      { soDong: ketQua.length, soDongTest: ketQuaTest.length },
-      request.ip
-    );
-    kichHoatDongBoSheet(db, config);
-    kichHoatDongBoTestSheet(db, config);
-    return reply.send({ ok: true, daDuaLai: ketQua.length, daDuaLaiTest: ketQuaTest.length });
-  });
 }

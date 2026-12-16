@@ -7,7 +7,7 @@ import { authApi } from '../../api/client';
 import UserMenu from '../../components/UserMenu';
 import { Toaster } from '../../components/admin/toast';
 
-export type MucAdmin = 'tong-quan' | 'hoc-sinh' | 'bai-nop' | 'noi-dung' | 'de-test' | 'hoc-lieu';
+export type MucAdmin = 'tong-quan' | 'hoc-sinh' | 'bai-nop' | 'noi-dung' | 'de-test' | 'ket-qua-test' | 'hoc-lieu';
 
 type Props = {
   phien: PhienNguoiDung;
@@ -24,6 +24,7 @@ const MUC: { key: MucAdmin; nhan: string; icon: string; duong: string; san: bool
   { key: 'bai-nop', nhan: 'Theo dõi bài nộp', icon: '✎', duong: '/admin/submissions', san: true },
   { key: 'noi-dung', nhan: 'Nội dung 4 tuần', icon: '☰', duong: '/admin/content', san: true },
   { key: 'de-test', nhan: 'Bài kiểm tra', icon: '✓', duong: '/admin/tests', san: true },
+  { key: 'ket-qua-test', nhan: 'Kết quả Bài Test', icon: '▥', duong: '/admin/test-results', san: true },
   { key: 'hoc-lieu', nhan: 'Kho học liệu', icon: '▶', duong: '/admin/resources', san: true }
 ];
 

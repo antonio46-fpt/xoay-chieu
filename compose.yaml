@@ -38,13 +38,6 @@ services:
       COOKIE_SECRET: ${COOKIE_SECRET:?Set COOKIE_SECRET in Arcane .env}
       TRUST_PROXY: "true"
       CORS_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to public HTTPS origin without trailing slash}
-      # Đồng bộ Google Sheet (tuỳ chọn). Để trống nếu chưa dùng; bài nộp vẫn
-      # vào hàng đợi sheet_outbox và tự gửi khi cấu hình.
-      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-}
-      SHEET_SYNC_URL: ${SHEET_SYNC_URL:-}
-      SHEET_SYNC_SECRET: ${SHEET_SYNC_SECRET:-}
-      # Tab riêng cho kết quả Bài Test (Nhật ký vẫn dùng tab mặc định BaiNop).
-      SHEET_TEST_TAB: ${SHEET_TEST_TAB:-BaiTest}
     depends_on:
       db:
         condition: service_healthy

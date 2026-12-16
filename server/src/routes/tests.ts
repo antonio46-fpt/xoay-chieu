@@ -2,8 +2,8 @@
  * Module Test — API học sinh và quản trị.
  *
  * Học sinh chỉ nhận nội dung câu hỏi + lựa chọn; đáp án đúng và giải thích
- * không bao giờ được gửi trước khi nộp. Máy chủ chấm điểm, lưu `test_attempts`
- * và đẩy một dòng vào `test_sheet_outbox` trong cùng giao dịch.
+ * không bao giờ được gửi trước khi nộp. Máy chủ chấm điểm và lưu `test_attempts`;
+ * quản trị xem kết quả từng lượt qua `/api/admin/test-results`.
  */
 import { randomUUID } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -21,7 +21,6 @@ import {
   type CauHoiBaiTest
 } from '../testLogic.ts';
 import { TestInputSchema, TestSubmitSchema } from '../validation.ts';
-import { kichHoatDongBoTestSheet } from '../sheet/testSync.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -102,7 +101,7 @@ function testAdminApi(r: HangTest): Record<string, unknown> {
 // =====================================================================
 
 export async function studentTestRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db, config } = opts;
+  const { db } = opts;
 
   app.get('/', async (request: FastifyRequest, reply: FastifyReply) => {
     const hs = await layHocSinh(request, db);
@@ -262,17 +261,8 @@ export async function studentTestRoutes(app: FastifyInstance, opts: PhuThuocRout
         ]
       );
 
-      await client.query(
-        `insert into test_sheet_outbox (attempt_id) values ($1)
-         on conflict (attempt_id) do nothing`,
-        [attemptId]
-      );
-
       return them.rows[0];
     });
-
-    // Đồng bộ tab test (không chờ; lỗi Sheet không làm hỏng kết quả trả về).
-    kichHoatDongBoTestSheet(db, config);
 
     return reply.code(201).send({
       id: attemptId,

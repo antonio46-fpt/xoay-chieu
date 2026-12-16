@@ -201,6 +201,14 @@ export const TestSubmitSchema = z.object({
   thoiGianLamGiay: z.coerce.number().int().min(0).max(86_400).optional()
 });
 
+/** Bộ lọc danh sách kết quả Bài Test trong khu quản trị. */
+export const TestResultQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(25),
+  q: z.string().trim().max(100).optional(),
+  testId: z.string().uuid().optional()
+});
+
 export const ResourceSchema = z.object({
   id: z.string().uuid().optional(),
   danhMuc: z.enum(['hoat_hinh', 'so_tay', 'truyen_tranh', 'game']),

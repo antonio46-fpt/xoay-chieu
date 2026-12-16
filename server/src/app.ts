@@ -15,11 +15,9 @@ import { studentRoutes } from './routes/student.ts';
 import { adminRoutes } from './routes/admin.ts';
 import { importRoutes } from './routes/importExport.ts';
 import { staffRoutes } from './routes/staff.ts';
-import { mediaRoutes } from './routes/media.ts';
 import { adminTestRoutes, studentTestRoutes } from './routes/tests.ts';
+import { adminTestResultRoutes } from './routes/testResults.ts';
 import { adminResourceRoutes, resourceFileRoutes, studentResourceRoutes } from './routes/resources.ts';
-import { batDauDongBoSheet } from './sheet/sync.ts';
-import { batDauDongBoTestSheet } from './sheet/testSync.ts';
 
 export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   const app = Fastify({
@@ -92,18 +90,14 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   await app.register(adminRoutes, { prefix: '/api/admin', db, config });
   await app.register(importRoutes, { prefix: '/api/admin', db, config });
   await app.register(staffRoutes, { prefix: '/api/staff', db, config });
-  await app.register(mediaRoutes, { prefix: '/api', db, config });
 
-  // Module Test + Kho học liệu mở rộng.
+  // Module Test + Kết quả Bài Test + Kho học liệu mở rộng.
   await app.register(studentTestRoutes, { prefix: '/api/me/tests', db, config });
   await app.register(adminTestRoutes, { prefix: '/api/admin/tests', db, config });
+  await app.register(adminTestResultRoutes, { prefix: '/api/admin/test-results', db, config });
   await app.register(studentResourceRoutes, { prefix: '/api/me/resources', db, config });
   await app.register(adminResourceRoutes, { prefix: '/api/admin/resources', db, config });
   await app.register(resourceFileRoutes, { prefix: '/api/hoc-lieu', db, config });
-
-  // Đồng bộ Google Sheet chạy nền nếu SHEET_SYNC_URL được cấu hình.
-  const dungDongBoSheet = batDauDongBoSheet(db, config);
-  const dungDongBoTestSheet = batDauDongBoTestSheet(db, config);
 
   // Phản hồi lỗi thống nhất. Không lộ stack trace ra ngoài khi production.
   app.setErrorHandler((loi: Error & { statusCode?: number }, request, reply) => {
@@ -123,8 +117,6 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   );
 
   app.addHook('onClose', async () => {
-    dungDongBoSheet();
-    dungDongBoTestSheet();
     await closePool();
   });
 

@@ -1,8 +1,13 @@
-# Nâng cấp đợt thực nghiệm mới — phân luồng N/G, trường nhập liệu mới, đồng bộ Google Sheet
+# Nâng cấp đợt thực nghiệm mới — phân luồng N/G, trường nhập liệu mới
 
 Tài liệu kỹ thuật cho thay đổi ngày 14/12/2026. Nguyên tắc giữ nguyên: **không
 thu thập họ tên**, mọi định danh dùng **Mã tự tạo** (`students.ma`), bài nộp
 bất biến, chế độ G giữ nguyên giao diện cũ.
+
+> **Cập nhật 16/12/2026:** đồng bộ Google Sheet/Apps Script đã được gỡ khỏi bản
+> chạy. Dữ liệu chỉ lưu trong PostgreSQL của máy chủ; kết quả Bài Test xem tại
+> **Quản trị → Kết quả Bài Test** (`/admin/test-results`). Các đoạn nói về bảng
+> outbox/Sheet bên dưới chỉ còn tính lịch sử.
 
 ## 1. Phân luồng theo mã lớp
 
@@ -27,7 +32,7 @@ khởi động; local: `cd server && npm run db:migrate`).
 | Bảng | Mục đích |
 |---|---|
 | `uploads` | Ảnh Bản 1/Bản 2 (tuần 4, chế độ N): `id`, `student_id`, `ten_tep`, `kieu_mime`, `kich_thuoc`, `du_lieu` (bytea), `tao_luc`. Giới hạn 2 MB sau khi nén. |
-| `sheet_outbox` | Hàng đợi đồng bộ Sheet: `submission_id` (PK), `trang_thai` (`cho`/`da_gui`/`loi`), `so_lan_thu`, `loi`, `tao_luc`, `gui_luc`, `thu_sau`. Một dòng cho mỗi bài nộp. |
+| `sheet_outbox` (ngừng dùng) | Hàng đợi đồng bộ Sheet cũ. Từ 16/12/2026 không còn ghi/đọc; bảng còn giữ trong lịch sử migration. |
 
 ### Cột mới của `submissions` (chỉ ghi lúc INSERT, bài nộp vẫn bất biến)
 
@@ -86,43 +91,16 @@ Kiểm tra ở cả client (`web/src/pages/WeekPageN.tsx`) và máy chủ
   JPEG/PNG/WebP và dung lượng tối đa 2 MB;
   ảnh gắn vào bài nộp phải thuộc chính học sinh (`ANH_KHONG_HOP_LE` nếu không).
 
-## 4. Đồng bộ Google Sheet (cả N và G)
+## 4. Đồng bộ Google Sheet — đã bỏ
 
-- Mỗi bài nộp tạo một dòng `sheet_outbox` trong **cùng giao dịch** với bài nộp.
-- Sau khi trả lời học sinh, worker gửi ngay; ngoài ra quét mỗi 5 giây. Lỗi
-  Sheet không ảnh hưởng việc nộp bài; thử lại theo backoff, tối đa 20 lần rồi
-  chuyển `loi`.
-- Apps Script dùng `LockService` và kiểm cột **ID nộp** để append tuần tự,
-  không ghi đè, không ghi trùng khi thử lại; ô bắt đầu bằng `= + - @` được ghi
-  thành văn bản thuần để chặn chèn công thức. Xem `tools/google-sheet-sync/`.
-- Biến môi trường máy chủ (đã thêm vào `compose.yaml` và `.env.example`):
-  - `SHEET_SYNC_URL` — URL `/exec` của Apps Script Web App.
-  - `SHEET_SYNC_SECRET` — khớp `SYNC_SECRET` trong Script Properties.
-  - `PUBLIC_APP_URL` — gốc URL công khai để tạo link ảnh; nếu trống lấy
-    origin đầu tiên của `CORS_ORIGIN` (trên Arcane là `APP_ORIGIN`).
-- Link ảnh trong Sheet dạng
-  `PUBLIC_APP_URL/api/tai-lieu/<uploadId>?k=<hmac>` (không cần đăng nhập, có
-  chữ ký HMAC; không đoán được nếu thiếu chữ ký).
-- API quản trị: `GET /api/admin/sheet-sync` (đếm `cho/da_gui/loi`),
-  `POST /api/admin/sheet-sync/retry` (đưa các dòng `loi` về hàng đợi).
+Từ 16/12/2026, máy chủ **không còn** gửi bài nộp hay kết quả Bài Test lên Google
+Sheet/Apps Script. Các biến `SHEET_SYNC_URL`, `SHEET_SYNC_SECRET`,
+`PUBLIC_APP_URL` và route `/api/tai-lieu/:id` (link ảnh công khai) đã bị gỡ.
 
-### Thứ tự cột trên mỗi dòng (cố định)
-
-1. Mã tự tạo · 2. Lớp · 3. Chế độ · 4. Tuần · 5. Buổi · 6. Thời gian (giờ Việt Nam)
-7. Thẻ trục - Mục tiêu · 8. Thẻ trục - Trở ngại · 9. Thẻ trục - Kế hoạch Nếu... thì em sẽ...
-10. Đổi cách làm · 11. Đổi cách làm - Cách mới có giúp đạt mục tiêu không? · 12. Đổi cách làm - Lý do
-13. Thử - Em đã thử gì? · 14. Nghĩ - Vấp ở đâu · 15. Nghĩ - Vì sao · 16. Nghĩ - Vì sao (ghi chú)
-17. Nghĩ - Lần sau Nếu... thì em sẽ... · 18. Em tự đặt một câu hỏi
-19. Nói - Giống nhau ở đâu? · 20. Nói - Nguyên lí là gì? · 21. Nói - Dùng được ở đâu khác?
-22. Chia sẻ - Câu em hỏi bạn · 23. Chia sẻ - Góp ý em nhận được · 24. Chia sẻ - Em đã sửa chỗ nào
-25. Bản 1 - Nội dung · 26. Bản 1 - Link ảnh · 27. Bản 2 - Nội dung · 28. Bản 2 - Link ảnh
-29. Mức gợi ý đã mở (0–3)
-30–43. Các cột luồng gốc: G - Nghi 1/2/3, G - Nối, G - Dạng sản phẩm, G - Sản phẩm, G - Chia sẻ, G - Tự đánh giá, G - Phe, G - Đổi hay giữ, G - Kiểm soát, G - Ngoài kiểm soát, G - Bắt đầu, G - Thời lượng (giây)
-44. ID nộp (chống ghi trùng; không hiển thị cho học sinh)
-
-“Thời gian” định dạng `DD/MM/YYYY HH:mm:ss` giờ Việt Nam (UTC+7), sinh từ
-`submissions.nhan_luc`. “Buổi” hiện bằng số tuần (client gửi `buoi`, máy chủ
-mặc định `String(tuan)`). Không có cột họ tên.
+- Dữ liệu Nhật ký 4 tuần: lưu trong `submissions`; quản trị xem tại **Theo dõi bài nộp**.
+- Dữ liệu Bài Test: lưu trong `test_attempts`; quản trị xem tại **Kết quả Bài Test** (`/admin/test-results`).
+- Các bảng `sheet_outbox`, `test_sheet_outbox` chỉ còn là lịch sử migration; không còn worker/ghi dữ liệu.
+- Thư mục `tools/google-sheet-sync/` và script Apps Script không còn cần thiết cho bản chạy.
 
 ## 5. API mới / thay đổi
 
@@ -132,11 +110,9 @@ mặc định `String(tuan)`). Không có cột họ tên.
 | `GET /api/me/submissions/:id` | Trả thêm cột N; kèm `nguyenLiGiaoVien` nếu bài là chế độ N (học sinh đã nộp) |
 | `POST /api/me/uploads` | Upload ảnh base64 đã nén (JPEG/PNG/WebP ≤ 2 MB) |
 | `GET /api/me/uploads/:id` | Học sinh xem ảnh của chính mình |
-| `GET /api/tai-lieu/:id?k=` | Link công khai có chữ ký (dùng trong Sheet) |
 | `PATCH /api/admin/classes/:id/mode` | Đặt `cheDo` N/G cho lớp, ghi audit `class.mode` |
-| `GET /api/admin/sheet-sync` | Đếm dòng chờ / đã gửi / lỗi |
-| `POST /api/admin/sheet-sync/retry` | Đưa dòng lỗi về hàng đợi |
 | `GET /api/admin/content` / `PUT /api/admin/content/:tuan` | Nhận/lưu thêm `goi_y_muc`, `nguyen_li_giao_vien` |
+| `GET /api/admin/test-results` / `GET /api/admin/test-results/:id` | Xem kết quả từng lượt Bài Test và chi tiết (quyền `submission.read`) |
 
 ## 6. Kiểm thử nhanh
 
@@ -198,17 +174,11 @@ cd ..\web; node node_modules\typescript\bin\tsc --noEmit; node node_modules\vite
    công, phản hồi `POST /api/me/submissions` có `nguyenLiGiaoVien` và giao
    diện hiển thị.
 
-### Case 5 — Đồng bộ Sheet & chống trùng
+### Case 5 — Kết quả Bài Test
 
-1. Cấu hình `SHEET_SYNC_URL`, `SHEET_SYNC_SECRET`, `PUBLIC_APP_URL` (xem
-   `tools/google-sheet-sync/README.md`), khởi động lại API.
-2. Nộp một bài → Sheet xuất hiện đúng một dòng; tiêu đề tự tạo ở hàng 1.
-3. Gửi lại cùng `id` bài nộp (retry mạng) → không thêm dòng mới.
-4. Cho 2–3 tài khoản nộp gần như cùng lúc → mỗi bài một dòng, không ghi đè.
-5. Kiểm tra hàng đợi: `GET /api/admin/sheet-sync` → `daCauHinh: true`, `cho:
-   0`, `daGui` tăng; nếu `loi > 0` thì `POST /api/admin/sheet-sync/retry`.
-6. Khi chưa cấu hình Sheet: bài nộp vẫn thành công, `sheet_outbox` có dòng
-   `cho`; cấu hình xong worker tự gửi bù.
+Đã bỏ kiểm thử đồng bộ Sheet. Kết quả Bài Test kiểm tra theo checklist trong
+`docs/TEST_VA_HOC_LIEU.md` (mục 6): sau khi nộp, vào **Quản trị → Kết quả Bài
+Test** thấy lượt làm mới và chi tiết từng câu.
 
 ### Kiểm tra CSDL nhanh (Shell container `xoay-chieu-db-1`)
 
@@ -221,7 +191,7 @@ select che_do, tuan, goi_y_muc, buoi,
        left(coalesce(truc_muc_tieu,''), 40) as muc_tieu
   from submissions order by nhan_luc desc limit 10;
 
-select trang_thai, count(*) from sheet_outbox group by trang_thai;
+select count(*) as so_luot_test from test_attempts;
 ```
 
 ## 7. Ghi chú thiết kế
@@ -232,7 +202,5 @@ select trang_thai, count(*) from sheet_outbox group by trang_thai;
 - Trang chế độ N giới hạn đúng 4 bước Thử → Nghĩ → Nói → Chia sẻ theo yêu cầu;
   nội dung thư mở tuần vẫn hiển thị ở bước Thử. Chế độ G giữ nguyên toàn bộ
   9–11 bước như cũ.
-- Hàng đợi Sheet nằm trong CSDL nên không mất khi container khởi động lại;
-  khóa chống ghi trùng là cột cuối “ID nộp”.
-- Link ảnh trong Sheet dùng chữ ký HMAC nên mở được mà không cần đăng nhập;
-  đổi `COOKIE_SECRET` sẽ làm các link cũ trong Sheet hết hiệu lực.
+- Từ 16/12/2026, bài nộp và kết quả Bài Test chỉ lưu trong PostgreSQL; không
+  còn gửi dữ liệu sang Google Sheet/Apps Script.

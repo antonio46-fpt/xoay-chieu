@@ -3,6 +3,10 @@
 Bổ sung ngày 14/12/2026, tiếp nối `docs/NANG_CAP_N.md` và `docs/UU_TIEN_2.md`.
 Toàn bộ vẫn định danh bằng **Mã tự tạo + Lớp**, không có cột/họ tên.
 
+> **Cập nhật 16/12/2026:** đã bỏ đồng bộ Google Sheet/Apps Script và thêm trang
+> **Quản trị → Kết quả Bài Test** (`/admin/test-results`). Dữ liệu chỉ lưu trong
+> PostgreSQL.
+
 ## 1. Điều hướng
 
 Học sinh có 3 khu vực chính (menu bên trên máy tính, thanh dưới 3 nút lớn trên
@@ -13,8 +17,8 @@ Học sinh có 3 khu vực chính (menu bên trên máy tính, thanh dưới 3 n
 3. **Học liệu mở rộng** — 4 danh mục: Hoạt hình, Sổ tay, Truyện tranh, Game.
 
 Mục phụ vẫn giữ: **Tiến bộ của em**, **Đổi mật khẩu**.
-Quản trị có thêm **Bài kiểm tra** (`/admin/tests`) và **Kho học liệu**
-(`/admin/resources`) trong menu Admin.
+Quản trị có thêm **Bài kiểm tra** (`/admin/tests`), **Kết quả Bài Test**
+(`/admin/test-results`) và **Kho học liệu** (`/admin/resources`) trong menu Admin.
 
 ## 2. Lược đồ dữ liệu (migration 0005)
 
@@ -68,13 +72,11 @@ Máy chủ **không gửi** `dapAnDung` và `giaiThich` trong `GET /api/me/tests
 | `thoi_gian_lam_giay` | int null |
 | `chi_tiet` | jsonb: `[{cauHoiId, soThuTu, noiDung, daChon, dapAnDung, dung, giaiThich}]` |
 
-### 2.3. `test_sheet_outbox`
+### 2.3. Bảng outbox cũ (không còn dùng)
 
-Giống `sheet_outbox` của Nhật ký 4 tuần nhưng khoá là `attempt_id`. Tab mặc định
-`BaiTest` (đổi bằng `SHEET_TEST_TAB`). Cột Sheet: Mã tự tạo, Lớp, Tên bài test,
-Điểm số, Số câu đúng, Tổng số câu, Thời gian nộp (giờ Việt Nam), Thời gian làm
-(giây), ID bài làm. Cần dán lại `tools/google-sheet-sync/Code.gs` mới (hỗ trợ
-tham số `tab` + cột “ID bài làm”) và tạo phiên bản triển khai mới cho Web App.
+Các bảng `sheet_outbox` và `test_sheet_outbox` chỉ còn trong lịch sử migration.
+Từ 16/12/2026 máy chủ không ghi vào các bảng này, không chạy worker đồng bộ và
+không gửi dữ liệu sang Google Sheet/Apps Script.
 
 ### 2.4. `resources` — học liệu
 
@@ -122,8 +124,7 @@ nhập; `?tai=1` để tải xuống). Ảnh được nén phía trình duyệt 
 
 Khi nộp test, máy chủ kiểm tra `ma` và `lop` khớp tài khoản đang đăng nhập
 (so khớp không phân biệt hoa thường; lớp nhận mã lớp hoặc tên lớp), yêu cầu trả
-lời hết câu, chấm điểm, lưu `test_attempts` + `test_sheet_outbox` trong cùng
-giao dịch rồi trả:
+lời hết câu, chấm điểm và lưu `test_attempts` rồi trả:
 
 ```json
 {
@@ -137,7 +138,7 @@ giao dịch rồi trả:
 }
 ```
 
-### Quản trị (quyền `content.manage`)
+### Quản trị — đề test & học liệu (quyền `content.manage`)
 
 | API | Mô tả |
 |---|---|
@@ -148,7 +149,17 @@ giao dịch rồi trả:
 | `POST /api/admin/resources` / `PUT /api/admin/resources/:id` / `DELETE /api/admin/resources/:id` | Tạo/sửa/xoá học liệu |
 | `POST /api/admin/resources/import` | Nhập hàng loạt `{ "items": [...] }`; có `id` thì cập nhật, không có thì thêm mới |
 | `POST /api/admin/resources/files` | Tải tệp lên dạng base64 JSON (`tenTep`, `kieuMime`, `duLieuBase64`) |
-| `GET /api/admin/sheet-sync` / `POST /api/admin/sheet-sync/retry` | Xem hàng đợi (gồm cả test) / đưa dòng lỗi về hàng đợi |
+
+### Quản trị — kết quả Bài Test (quyền `submission.read`)
+
+| API | Mô tả |
+|---|---|
+| `GET /api/admin/test-results?testId=&q=&page=&pageSize=` | Danh sách lượt làm (mới nhất trước), kèm `tests` để lọc theo đề |
+| `GET /api/admin/test-results/:id` | Chi tiết một lượt: câu hỏi, đã chọn, đáp án đúng, đúng/sai, giải thích |
+
+Quyền `submission.read` có ở `admin`, `super_admin`, `research_viewer`. Lượt
+làm là bất biến; trang quản trị `/admin/test-results` hiển thị bảng và mở Drawer
+chi tiết. Có thể vào nhanh từ nút **Kết quả** ở `/admin/tests`.
 
 ## 4. Nhập nhanh bộ học liệu đầu tiên từ Google Drive (dành cho Admin)
 
@@ -209,9 +220,9 @@ giao dịch rồi trả:
 4. Học sinh vào **Bài Test** → chọn đề → xác nhận Mã tự tạo + Lớp → làm bài →
    **Nộp bài** → thấy ngay số câu đúng/tổng, điểm, từng câu đã chọn/đáp án
    đúng/giải thích.
-5. Kết quả lưu ở bảng `test_attempts` và tự đồng bộ sang tab Google Sheet
-   `BaiTest` (nếu đã cấu hình `SHEET_SYNC_URL`; xem lại bước cập nhật
-   `tools/google-sheet-sync/Code.gs`).
+5. Kết quả lưu ở bảng `test_attempts`. Xem trong **Quản trị → Kết quả Bài Test**
+   (`/admin/test-results`): lọc theo đề, tìm theo Mã tự tạo/lớp/tên bài, bấm
+   **Xem** để xem từng câu đúng/sai. Không còn đồng bộ Google Sheet/Apps Script.
 
 ## 5. Ghi chú kỹ thuật & hiệu năng
 
@@ -223,6 +234,8 @@ giao dịch rồi trả:
   từng trang, chế độ lật trang chỉ giữ ảnh trang hiện tại.
 - Tệp học liệu tải lên nằm trong PostgreSQL (`resource_files`), không phụ thuộc
   ổ đĩa container; ảnh được nén client (≤1280px, ~1,5 MB) trước khi gửi.
+- Kết quả từng lượt nằm trong `test_attempts`, xem tại `/admin/test-results`;
+  không gửi dữ liệu sang dịch vụ ngoài.
 - Không có thêm thư viện frontend; iframe dùng thuộc tính `loading="lazy"`.
 
 ## 6. Kiểm thử nhanh
@@ -239,10 +252,12 @@ Checklist thủ công:
    tiếp nhận `403 MA_KHONG_KHOP`); sửa Lớp sai → `403 LOP_KHONG_KHOP`.
 3. Nộp thiếu câu → nút Nộp bị khoá; gọi API thiếu câu → `400 CHUA_TRA_LOI_HET`.
 4. Nộp đủ → màn hình kết quả hiện điểm, số câu đúng/tổng, từng câu đã chọn,
-   đáp án đúng, giải thích; dữ liệu vào `test_attempts`; tab `BaiTest` có dòng.
+   đáp án đúng, giải thích; dữ liệu vào `test_attempts`. Vào
+   **Quản trị → Kết quả Bài Test** thấy lượt làm mới; bấm **Xem** thấy chi tiết.
 5. Admin thêm học liệu 1 mục mỗi danh mục, bật Công khai → học sinh thấy; tắt
    Công khai → biến mất.
 6. Truyện tranh: chuyển giữa **Cuộn dọc** và **Lật trang**, nút Trước/Sau hoạt
    động; ảnh chỉ tải khi cuộn tới trang (quan sát Network).
 7. Video/PDF/Game: iframe/video không xuất hiện cho tới khi bấm mở.
-8. Kiểm tra Sheet: `GET /api/admin/sheet-sync` có `testCho/testDaGui/testLoi`.
+8. Phân quyền kết quả: học sinh gọi `/api/admin/test-results` nhận 401/403; quản
+   trị có quyền `submission.read` xem được; bộ lọc theo đề và ô tìm kiếm hoạt động.

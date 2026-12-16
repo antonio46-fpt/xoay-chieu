@@ -6,7 +6,7 @@ Xoay Chiều là ứng dụng web chạy thật: frontend React, backend Fastify
 
 > **Không chấm điểm, không xếp hạng, không dùng AI đánh giá bài.** Hệ thống chỉ tổ chức hoạt động và lưu lại những gì học sinh viết.
 
-> **Ghi chú kiến trúc:** bản 2.8.x chạy trên Google Apps Script + Google Sheets và vẫn còn trong kho mã (`apps-script/`, `src/`) làm đường lùi. Bản 3.0.0 thay hoàn toàn phần máy chủ và cơ sở dữ liệu.
+> **Ghi chú kiến trúc:** bản 2.8.x chạy trên Google Apps Script + Google Sheets và vẫn còn trong kho mã (`apps-script/`, `src/`) làm đường lùi. Bản 3.0.0 thay hoàn toàn phần máy chủ và cơ sở dữ liệu. Bản chạy hiện tại **không còn đồng bộ Google Sheet/Apps Script**; dữ liệu và kết quả Bài Test nằm trong PostgreSQL, xem tại khu quản trị web.
 
 ---
 
@@ -326,9 +326,9 @@ Xem `docs/DEPLOYMENT_CHECKLIST.md` để có danh sách đầy đủ.
 | [docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx](docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx) | Tài liệu công nghệ cho hội đồng |
 | [docs/Lo_trinh_day_doc_code_3_tuan.docx](docs/Lo_trinh_day_doc_code_3_tuan.docx) | Giáo án 15 buổi dạy người mới |
 | [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) | Danh sách kiểm triển khai |
-| [docs/NANG_CAP_N.md](docs/NANG_CAP_N.md) | Đợt thực nghiệm mới: phân luồng N/G, trường nhập liệu theo tuần, đồng bộ Google Sheet |
+| [docs/NANG_CAP_N.md](docs/NANG_CAP_N.md) | Đợt thực nghiệm mới: phân luồng N/G, trường nhập liệu theo tuần (đã bỏ đồng bộ Google Sheet) |
 | [docs/UU_TIEN_2.md](docs/UU_TIEN_2.md) | Trang “Tiến bộ của em”, kiểm tra quyền riêng tư, tối ưu hiệu năng điện thoại và bản nháp tạm trên máy |
-| [docs/TEST_VA_HOC_LIEU.md](docs/TEST_VA_HOC_LIEU.md) | Module Test (trắc nghiệm, chấm tự động) và Kho học liệu 4 danh mục; nhập nhanh từ Google Drive |
+| [docs/TEST_VA_HOC_LIEU.md](docs/TEST_VA_HOC_LIEU.md) | Module Test (trắc nghiệm, chấm tự động, xem kết quả trong Admin) và Kho học liệu 4 danh mục; nhập nhanh từ Google Drive |
 | [docs/GOP_Y_31-10.md](docs/GOP_Y_31-10.md) | Đối chiếu 19 góp ý của nhóm |
 
 ---
