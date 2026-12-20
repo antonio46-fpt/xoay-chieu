@@ -105,6 +105,7 @@ services:
         COPY xoaychieu-web/assets ./assets
         COPY xoaychieu-web/data ./data
         COPY xoaychieu-web/media ./media
+        COPY xoaychieu-web/games ./games
         COPY xoaychieu-web/sw.js xoaychieu-web/manifest.webmanifest xoaychieu-web/robots.txt ./
         EXPOSE 80
     restart: unless-stopped
