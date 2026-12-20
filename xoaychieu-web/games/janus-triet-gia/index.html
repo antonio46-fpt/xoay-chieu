@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13284A"><title>Bốn triết gia · Xoay Chiều</title>
+<style>
+:root{--navy:#13284A;--teal:#0E8E93;--orange:#F26B1D;--cream:#FBFBF8;--gold:#F5B841;--muted:#4D6074;--line:#CCD8DC;--soft:#EDF6F4;--warm:#FFF0DF}
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;background-image:radial-gradient(ellipse at 0 0,#0e8e930c,transparent 55%),radial-gradient(ellipse at 100% 25%,#f26b1d09,transparent 50%);min-height:100vh}
+
+a{color:var(--navy);text-underline-offset:4px}
+button,input,textarea{font:inherit}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.65rem);font-weight:850}
+h2{font-size:clamp(1.35rem,4vw,1.7rem)}
+h3{font-size:1.15rem}
+h2:focus{outline:none}
+p+p{margin-top:12px}
+small,.small{font-size:.82rem}
+.muted{color:var(--muted)}
+.shell{width:min(100% - 36px,720px);margin:auto;padding:25px 0 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-size:.78rem;letter-spacing:.16em;font-weight:850}
+.topbar a{font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);font-size:.74rem;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:5px 11px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted);margin-bottom:9px}
+.hero{display:grid;grid-template-columns:1fr 112px;gap:16px;align-items:center;margin-bottom:24px}
+.hero p{margin-top:13px;max-width:47ch}
+.janus{width:100%;height:auto;overflow:visible}
+.hero .pill{margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:0 7px 25px #13284a06}
+.play-card{margin-top:16px;min-height:390px}
+.stack{display:grid;gap:12px}
+.space{margin-top:20px}
+.space-sm{margin-top:12px}
+.btn{border:2px solid var(--navy);border-radius:13px;min-height:50px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.4}
+.btn:hover:not(:disabled){background:#253F63}
+.btn.secondary{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.secondary:hover{background:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions>*{flex:1 1 190px}
+.option{display:flex;gap:13px;align-items:center;width:100%;min-height:66px;border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:left;background:#fff;color:var(--navy);line-height:1.5;font-size:.98rem;overflow-wrap:anywhere}
+.option:hover:not(:disabled){background:var(--soft);border-color:var(--teal)}
+.option .letter{display:grid;place-items:center;border-radius:9px;background:#EDF1F6;min-width:30px;min-height:30px;font-size:.8rem;font-weight:800}
+.option.right{background:#E8F5EF;border:2px solid #247452}
+.option.right .letter{background:#247452;color:#fff}
+.option.wrong{background:var(--warm);border:2px dashed #9A540C}
+.option:disabled:not(.right):not(.wrong){color:var(--muted);background:#F6F8F8}
+.feedback{margin-top:17px;border-left:4px solid var(--teal);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 16px}
+.feedback.try{border-color:var(--orange);background:var(--warm)}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback:empty{display:none}
+.quote{margin:19px 0 16px;border-left:4px solid var(--orange);background:var(--warm);padding:16px 18px;border-radius:0 13px 13px 0;font-weight:650}
+.situation{color:var(--muted);margin-top:12px}
+.progress-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;font-weight:700;margin:20px 0 9px}
+.track{height:7px;background:#DFE8E8;border-radius:20px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--teal);transition:width .25s ease}
+.tag{display:inline-block;font-size:.76rem;font-weight:750;padding:4px 9px;border-radius:7px;background:var(--soft);color:var(--navy)}
+.finish{display:grid;place-items:center;width:64px;height:64px;background:var(--gold);border-radius:50%;font-size:1.7rem;margin-bottom:17px}
+.score{font-weight:850;font-size:3.6rem;line-height:1.1;margin:19px 0 4px;letter-spacing:-.06em}
+.score span{font-size:1.35rem;letter-spacing:0;color:var(--muted);font-weight:650}
+.foot{font-size:.78rem;color:var(--muted);margin-top:23px;text-align:center}
+.note{padding:15px 18px;background:var(--soft);border-radius:14px;font-size:.9rem}
+.steps{list-style:none;display:flex;gap:7px;padding:0;margin:21px 0 0}
+.steps li{flex:1;border-radius:11px;background:#EDF1F6;padding:10px 4px;text-align:center;font-size:.78rem;font-weight:750;line-height:1.35;position:relative}
+.steps li.active{background:var(--navy);color:#fff}
+.steps li.done{background:#DDF1E8}
+.steps .num{display:block;margin-bottom:4px;font-size:.7rem}
+.choices{border:0;padding:0;margin:18px 0 0;min-width:0}
+.choices legend{font-weight:750;margin-bottom:12px}
+.radio-card{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff;cursor:pointer;line-height:1.5}
+.radio-card:has(input:checked){border:2px solid var(--teal);background:var(--soft);padding:13.5px}
+.radio-card input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--navy)}
+label[for]{display:block;font-weight:700;margin-bottom:8px}
+textarea{display:block;width:100%;min-height:105px;border:1.5px solid #8599A6;border-radius:12px;padding:12px;background:var(--cream);color:var(--navy);resize:vertical;line-height:1.5}
+textarea::placeholder{color:#5E6E7C}
+.counter{font-size:.78rem;color:var(--muted);text-align:right;margin-top:5px}
+.error{color:#8E3714;font-size:.9rem;margin-top:10px}
+.error:empty{display:none}
+.summary{background:var(--soft);padding:17px;border-radius:14px;margin-top:15px;overflow-wrap:anywhere}
+.summary.warm{background:var(--warm)}
+.summary h3{font-size:.92rem;margin-bottom:8px}
+.summary p{white-space:pre-wrap}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.8rem}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.ticket{position:relative;isolation:isolate;background:var(--navy);color:#fff;border-radius:17px;padding:26px 25px;text-align:center;border:2px solid var(--gold);margin:22px 0;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:calc(50% - 12px);z-index:-1}
+.ticket:before{left:-14px}
+.ticket:after{right:-14px}
+.ticket strong{font-size:1.65rem;display:block;color:var(--gold);letter-spacing:.035em}
+.ticket p{font-size:.84rem;margin-top:12px}
+.ticket .stamp{display:block;font-size:1.8rem;line-height:1.2;margin-bottom:10px;color:var(--gold)}
+details{margin-top:18px;color:var(--muted);font-size:.82rem}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+details ul{padding-left:20px;margin-top:0}
+.game-list{display:grid;gap:16px;margin-top:26px}
+.game-link{display:block;text-decoration:none;position:relative;transition:transform .2s,border-color .2s}
+.game-link:hover{transform:translateY(-2px);border-color:var(--teal)}
+.game-link .mini{float:right;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--soft);font-size:1.5rem;font-weight:850;margin-left:12px}
+.game-link:nth-child(2) .mini{background:var(--warm)}
+.game-link:nth-child(3) .mini{background:#FFF5D6}
+.game-link h2{margin:13px 0 9px}
+.game-link p{font-size:.94rem;color:var(--muted);max-width:48ch}
+.game-link .enter{display:inline-flex;margin-top:18px;font-size:.88rem;font-weight:800;align-items:center;gap:10px}
+.game-link .enter:after{content:"→";color:var(--navy)}
+.hub-hero{grid-template-columns:1fr 135px}
+.intro-note{border-top:1px solid var(--line);margin-top:30px;padding-top:22px;font-size:.88rem;color:var(--muted)}
+.intro-note strong{color:var(--navy)}
+[hidden]{display:none!important}
+
+@media(max-width:480px){.shell{width:calc(100% - 28px);padding-top:16px}
+.topbar{margin-bottom:22px}
+.hero{grid-template-columns:1fr 78px;gap:9px}
+.hero p{font-size:.92rem}
+.hero .pill{font-size:.65rem;padding:4px 8px}
+.hub-hero{grid-template-columns:1fr 94px}
+.card{padding:20px 17px;border-radius:18px}
+.play-card{min-height:360px}
+.option{padding:13px;gap:10px}
+.steps{gap:5px}
+.steps li{font-size:.72rem;padding:9px 2px}
+.game-link .mini{width:42px;height:42px}
+.brand{font-size:.71rem}
+.actions>*{flex-basis:100%}
+.ticket{padding:23px 18px}
+.ticket strong{font-size:1.4rem}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+}
+
+
+.avatar{width:100%;height:auto;display:block}
+.philo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.philo-card{padding:23px;min-width:0}
+.philo-card .portrait{float:right;width:66px;margin-left:8px;margin-bottom:6px}
+.philo-card h2{font-size:1.55rem;margin-top:16px}
+.philo-card h3{font-size:1rem;line-height:1.45;margin:11px 0}
+.philo-card .tag{font-size:.69rem}
+.philo-card p{font-size:.9rem}
+.cluster{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.cluster .avatar{width:100%}
+.hub-main{grid-template-columns:1fr 145px}
+.source{font-size:.74rem;line-height:1.65;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.btn:disabled{background:#E1E7EB;color:#4D6074;border-color:#C4CFD6}
+.selected{background:var(--soft)!important;border:2px solid var(--teal)!important}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;list-style:none;margin:17px 0}
+.plan li{min-width:0}
+.plan-step{height:100%;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 10px;text-align:left;color:var(--navy);font-size:.86rem;line-height:1.45;overflow-wrap:anywhere;min-height:137px;display:flex;flex-direction:column;gap:9px}
+.plan-step b{font-size:.72rem;color:var(--muted)}
+.plan-step:disabled{cursor:default}
+.plan-step.repaired{border:2px solid #247452;background:#E8F5EF}
+.plan-step.repaired b{color:#24613F}
+.swaps h3{margin-bottom:12px}
+.instruction{font-size:.86rem;color:var(--muted);margin-top:13px}
+.fish-scene{display:block;width:100%;height:auto;border-radius:15px;margin-bottom:15px;background:#EDF6F4}
+.story{font-size:.94rem}
+.sort-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.sort-card{align-items:flex-start;font-size:.9rem;min-height:102px;height:100%;padding:13px}
+.sort-card .letter{min-width:25px;min-height:25px}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.zone{border:1.5px solid var(--line);border-radius:15px;padding:12px;background:var(--soft);min-width:0}
+.zone.outside{background:var(--warm)}
+.zone button{width:100%;min-height:76px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:11px;padding:11px 8px;font-weight:800;line-height:1.4;font-size:.9rem}
+.zone button:disabled{border-color:#B6C5CC;color:#4D6074;cursor:default}
+.zone ul{list-style:none;padding:0;margin:0}
+.zone li{font-size:.8rem;line-height:1.5;border-top:1px solid #B9D4D0;margin-top:13px;padding-top:10px;overflow-wrap:anywhere}
+.zone p{font-size:.76rem;color:var(--muted);margin-top:9px}
+.sort-empty{text-align:center;border:1px dashed var(--teal);padding:15px;border-radius:13px;font-size:.9rem;background:var(--soft)}
+.reflection-choices{margin-top:15px}
+.reflection-choices .option{font-size:.92rem}
+.completed-list{padding-left:21px;font-size:.91rem}
+.completed-list li+li{margin-top:9px}
+.play-card{min-height:350px}
+.story-wrap{margin-top:15px}
+.two-summary{display:grid;gap:12px}
+.two-summary .summary{margin-top:0}
+.source em{font-style:normal}
+.philo-card .enter{clear:both}
+.game-link:nth-child(4){border-bottom:3px solid var(--gold)}
+
+@media(max-width:560px){.philo-grid{grid-template-columns:1fr}
+.philo-card{padding:21px}
+.philo-card .portrait{width:72px}
+.hub-main{grid-template-columns:1fr 100px}
+.plan{grid-template-columns:1fr;gap:8px}
+.plan-step{min-height:66px;flex-direction:row;align-items:center;padding:12px}
+.plan-step b{min-width:54px;max-width:70px;flex-shrink:0}
+.sort-tray{grid-template-columns:1fr}
+.sort-card{min-height:67px}
+.zones{gap:8px}
+.zone{padding:9px}
+.zone button{font-size:.81rem;min-height:82px}
+.source{font-size:.72rem}
+}
+
+</style></head>
+<body><main class="shell"><div class="topbar"><span class="brand">XOAY CHIỀU</span><span class="tag">Chơi được khi không có mạng</span></div><header class="hero hub-main"><div><span class="pill">HÀNH TRÌNH 4 TUẦN</span><h1>Bốn triết gia.<br>Bốn lần xoay chiều.</h1><p class="muted">Hỏi cho rõ, thử cách khác, đứng ở phía bạn, rồi chọn điều mang đi tiếp.</p></div><div class="cluster" aria-hidden="true"><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Socrates cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="m46 98 18 17 18-17" fill="none" stroke="#F5B841" stroke-width="4"/><ellipse cx="64" cy="57" rx="29" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M36 60q3 42 28 42 25 0 28-42-10 10-18 3-10 10-20 0-8 7-18-3" fill="#13284A"/><path d="M43 44q-4-12-7 0m49 0q4-12 7 0" fill="none" stroke="#13284A" stroke-width="4" stroke-linecap="round"/><path d="m55 80 9 8 9-8" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="55" r="3" fill="#13284A"/><circle cx="76" cy="55" r="3" fill="#13284A"/><path d="M62 58v10h6" fill="none" stroke="#13284A" stroke-width="2"/><circle cx="108" cy="23" r="14" fill="#F5B841"/><text x="108" y="29" font-family="system-ui,sans-serif" font-size="19" text-anchor="middle" fill="#13284A" font-weight="800">?</text></svg><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Heraclitus cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#F26B1D" stroke="#13284A" stroke-width="2.5"/><ellipse cx="64" cy="58" rx="28" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M36 55q-8-31 17-33 12-15 27 0 21 2 14 32l-13-18-13 7-14-10-18 22" fill="#13284A"/><path d="M37 68q8 38 27 38 24-4 28-38l-18 10-10-6-10 6Z" fill="#13284A"/><path d="m54 82 10 7 10-7" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="57" r="3" fill="#13284A"/><circle cx="76" cy="57" r="3" fill="#13284A"/><path d="M24 116q10-8 20 0t20 0 20 0 20 0" fill="none" stroke="#0E8E93" stroke-width="5" stroke-linecap="round"/><circle cx="108" cy="22" r="12" fill="#F5B841"/><path d="M99 22q5-6 9 0t9 0" fill="none" stroke="#13284A" stroke-width="2"/></svg><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Trang Tử cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M20 115q8-30 44-30t44 30" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="m43 96 21 18 22-18" fill="none" stroke="#FBFBF8" stroke-width="3"/><ellipse cx="64" cy="60" rx="27" ry="31" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M34 45q0-28 30-28t30 28Z" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="M30 45h68" stroke="#13284A" stroke-width="5" stroke-linecap="round"/><rect x="58" y="10" width="12" height="12" rx="4" fill="#F5B841" stroke="#13284A" stroke-width="2"/><path d="M46 76q18-9 36 0m-27 4 9 29 9-29" fill="#13284A" stroke="#13284A" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="59" r="3" fill="#13284A"/><circle cx="76" cy="59" r="3" fill="#13284A"/><path d="M98 81q10-11 18 0-8 11-18 0l-7-7v14Z" fill="#F5B841" stroke="#13284A" stroke-width="1.8"/><circle cx="111" cy="80" r="1.4" fill="#13284A"/></svg><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Epictetus cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#13284A" stroke="#13284A" stroke-width="2.5"/><path d="m41 96 25 19 21-19" fill="none" stroke="#F5B841" stroke-width="5"/><ellipse cx="64" cy="57" rx="28" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M37 49q-5-31 25-31 31 0 29 31l-14-16q-15 9-26-1Z" fill="#13284A"/><path d="M39 71q5 29 25 29t25-29l-16 9H55Z" fill="#13284A"/><path d="M54 81q10 7 20 0" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="55" r="3" fill="#13284A"/><circle cx="76" cy="55" r="3" fill="#13284A"/><circle cx="106" cy="25" r="14" fill="#F5B841"/><path d="m99 25 5 5 9-11" fill="none" stroke="#13284A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></header>
+<div class="note"><strong>Không phải thi xem ai thuộc triết học.</strong> Mỗi trò là một việc nhỏ để bạn thử cách học linh hoạt hơn. Có thể chơi riêng từng tuần.</div>
+<section class="philo-grid" aria-label="Chọn một triết gia"><a class="card game-link philo-card" href="game-socrates.html"><span class="portrait"><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Socrates cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="m46 98 18 17 18-17" fill="none" stroke="#F5B841" stroke-width="4"/><ellipse cx="64" cy="57" rx="29" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M36 60q3 42 28 42 25 0 28-42-10 10-18 3-10 10-20 0-8 7-18-3" fill="#13284A"/><path d="M43 44q-4-12-7 0m49 0q4-12 7 0" fill="none" stroke="#13284A" stroke-width="4" stroke-linecap="round"/><path d="m55 80 9 8 9-8" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="55" r="3" fill="#13284A"/><circle cx="76" cy="55" r="3" fill="#13284A"/><path d="M62 58v10h6" fill="none" stroke="#13284A" stroke-width="2"/><circle cx="108" cy="23" r="14" fill="#F5B841"/><text x="108" y="29" font-family="system-ui,sans-serif" font-size="19" text-anchor="middle" fill="#13284A" font-weight="800">?</text></svg></span><span class="tag">TUẦN 1 · TỰ NHẬN THỨC</span><h2>Socrates</h2><h3>Mình đã thật sự hiểu chưa?</h3><p>Chọn câu hỏi giúp làm rõ một nhận định rất chắc chắn. Năm lượt để tập nhận ra điều mình chưa biết.</p><span class="enter">Tập đặt câu hỏi</span></a><a class="card game-link philo-card" href="game-heraclitus.html"><span class="portrait"><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Heraclitus cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#F26B1D" stroke="#13284A" stroke-width="2.5"/><ellipse cx="64" cy="58" rx="28" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M36 55q-8-31 17-33 12-15 27 0 21 2 14 32l-13-18-13 7-14-10-18 22" fill="#13284A"/><path d="M37 68q8 38 27 38 24-4 28-38l-18 10-10-6-10 6Z" fill="#13284A"/><path d="m54 82 10 7 10-7" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="57" r="3" fill="#13284A"/><circle cx="76" cy="57" r="3" fill="#13284A"/><path d="M24 116q10-8 20 0t20 0 20 0 20 0" fill="none" stroke="#0E8E93" stroke-width="5" stroke-linecap="round"/><circle cx="108" cy="22" r="12" fill="#F5B841"/><path d="M99 22q5-6 9 0t9 0" fill="none" stroke="#13284A" stroke-width="2"/></svg></span><span class="tag">TUẦN 2 · LINH HOẠT THAY ĐỔI</span><h2>Heraclitus</h2><h3>Thử một cách khác</h3><p>Kế hoạch gặp trở ngại? Chạm để thay một bước nhỏ, vẫn giữ mục tiêu ban đầu.</p><span class="enter">Thử sửa kế hoạch</span></a><a class="card game-link philo-card" href="game-trang-tu.html"><span class="portrait"><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Trang Tử cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M20 115q8-30 44-30t44 30" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="m43 96 21 18 22-18" fill="none" stroke="#FBFBF8" stroke-width="3"/><ellipse cx="64" cy="60" rx="27" ry="31" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M34 45q0-28 30-28t30 28Z" fill="#0E8E93" stroke="#13284A" stroke-width="2.5"/><path d="M30 45h68" stroke="#13284A" stroke-width="5" stroke-linecap="round"/><rect x="58" y="10" width="12" height="12" rx="4" fill="#F5B841" stroke="#13284A" stroke-width="2"/><path d="M46 76q18-9 36 0m-27 4 9 29 9-29" fill="#13284A" stroke="#13284A" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="59" r="3" fill="#13284A"/><circle cx="76" cy="59" r="3" fill="#13284A"/><path d="M98 81q10-11 18 0-8 11-18 0l-7-7v14Z" fill="#F5B841" stroke="#13284A" stroke-width="1.8"/><circle cx="111" cy="80" r="1.4" fill="#13284A"/></svg></span><span class="tag">TUẦN 3 · CON NGƯỜI · TƯ DUY</span><h2>Trang Tử</h2><h3>Thử đứng ở phía bạn</h3><p>Nghe câu chuyện bên cầu, thử nói từ cả hai phía trước khi mở lời gợi ngẫm.</p><span class="enter">Đi qua hai góc nhìn</span></a><a class="card game-link philo-card" href="game-epictetus.html"><span class="portrait"><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Epictetus cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#13284A" stroke="#13284A" stroke-width="2.5"/><path d="m41 96 25 19 21-19" fill="none" stroke="#F5B841" stroke-width="5"/><ellipse cx="64" cy="57" rx="28" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M37 49q-5-31 25-31 31 0 29 31l-14-16q-15 9-26-1Z" fill="#13284A"/><path d="M39 71q5 29 25 29t25-29l-16 9H55Z" fill="#13284A"/><path d="M54 81q10 7 20 0" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="55" r="3" fill="#13284A"/><circle cx="76" cy="55" r="3" fill="#13284A"/><circle cx="106" cy="25" r="14" fill="#F5B841"/><path d="m99 25 5 5 9-11" fill="none" stroke="#13284A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tag">TUẦN 4 · LINH HOẠT KẾT QUẢ</span><h2>Epictetus</h2><h3>Mang điều gì đi tiếp?</h3><p>Xếp sáu thẻ đời sống học đường, phân biệt phần mình chủ động với điều không tự quyết định.</p><span class="enter">Chọn điều để chủ động</span></a></section>
+<aside class="intro-note"><p><strong>Cùng một tinh thần:</strong> Thử → Nghĩ → Nối → Chia sẻ. Bạn có thể đổi cách làm mà vẫn giữ sự tôn trọng, trung thực và mục tiêu học tập.</p><p>Các ý tưởng triết học được diễn giải ngắn từ nguồn công khai; nhân vật là tạo hình cách điệu, không phải chân dung lịch sử. Đây là tình huống để trải nghiệm, không phải bản tóm tắt đầy đủ tư tưởng của mỗi triết gia.</p><p>Không cần đăng nhập. Điểm chỉ ghi nhận lượt chơi, không đánh giá hay chẩn đoán năng lực.</p></aside>
+<p class="source">Gợi nhắc tên thành tố linh hoạt học tập: Alkan &amp; Maviş Sevim (2022). Việc ghép triết gia với từng tuần là cách tổ chức hoạt động Xoay Chiều, không phải phân loại của các tác giả.</p><footer class="foot">Bản chơi mẫu · Không thu thập dữ liệu · Không tự động lưu câu trả lời.</footer></main></body></html>

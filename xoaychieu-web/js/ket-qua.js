@@ -1,6 +1,6 @@
 (function(){var U=XCU,XC=window.XC,esc=U.esc,K=window.XC_KHAO_SAT,NC=XC.nghienCuu||{};
 var MAT=K.thanhTo.map(function(t){return t.ten;});var MAU=['#13807f','#f2b531','#ea7333','#2f6db5','#7d58b3'];
-var m=document.getElementById('noi-dung');var nguon=NC.coSoLieuThat?'that':'minh-hoa';
+var m=document.getElementById('noi-dung');var nguon='that';
 m.innerHTML='<div class="dau-trang"><div class="wrap">'+U.tieuDePH('research')+'<p>Trang tách hai phần: <b>A. Kết quả nghiên cứu của chương trình can thiệp 4 tuần</b> (trong Agility Journal) và <b>B. Minh chứng hoạt động của hệ sinh thái Agility Lab</b>. Phần B không phải đánh giá hiệu quả. Dashboard chỉ hiển thị số liệu do nhóm cung cấp. Trang không tính giá trị p và không đưa ra kết luận thống kê. Kết quả khảo sát được đọc theo hướng liên hệ, dự báo, không khẳng định tác động.</p>'+
  '<div class="tab"><button data-nguon="that">Số liệu thật của nhóm</button><button data-nguon="minh-hoa">Dữ liệu minh hoạ</button><button data-nguon="may">Phiếu trên máy này</button></div></div></div>'+
 '<section class="khoi" style="padding-top:20px"><div class="wrap"><h2>A. Chương trình can thiệp 4 tuần</h2><p style="color:var(--nhat)">Khảo sát trước, sau can thiệp; nhóm thực nghiệm và đối chứng. Kết quả chỉ nói về chương trình 4 tuần này.</p><div id="bang"></div></div></section>'+

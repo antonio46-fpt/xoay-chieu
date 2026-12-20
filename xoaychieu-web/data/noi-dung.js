@@ -283,6 +283,257 @@ window.XC = {
     "Nếu là giám khảo “chấm quá trình”, em sẽ hỏi Cám điều gì?"
    ],
    "ghiChuCauHoi": "Câu hỏi gợi ý cho website, nhóm có thể sửa."
+  },
+  {
+   "id": "cau-chuyen-vi-than",
+   "bo": "Câu chuyện linh hoạt",
+   "tieuDe": "Câu chuyện linh hoạt học tập của các vị thần",
+   "moTa": "Bộ truyện tranh kể về hành trình học tập linh hoạt của các vị thần trong thế giới thần thoại.",
+   "nangLuc": [
+    "Tự nhận thức",
+    "Linh hoạt tư duy",
+    "Linh hoạt con người",
+    "Linh hoạt thay đổi",
+    "Linh hoạt kết quả"
+   ],
+   "bia": "assets/truyen/cau-chuyen-vi-than/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/cau-chuyen-vi-than/trang-00.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-01.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-02.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-03.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-04.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-05.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-06.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-07.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-08.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-09.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-10.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-11.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-12.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-13.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-14.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-15.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-16.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-17.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-18.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-19.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-20.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-21.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-22.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-23.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-24.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-25.jpg",
+    "assets/truyen/cau-chuyen-vi-than/trang-26.jpg"
+   ],
+   "pdf": "assets/pdf/truyen-cau-chuyen-cac-vi-than.pdf",
+   "cauHoi": [
+    "Em học được điều gì về sự linh hoạt từ câu chuyện của các vị thần?"
+   ]
+  },
+  {
+   "id": "cau-chuyen-dan-gian",
+   "bo": "Câu chuyện linh hoạt",
+   "tieuDe": "Câu chuyện linh hoạt học tập của các nhân vật truyện dân gian Việt Nam",
+   "moTa": "Bộ truyện tranh kể về hành trình học tập linh hoạt của các nhân vật trong truyện dân gian Việt Nam.",
+   "nangLuc": [
+    "Tự nhận thức",
+    "Linh hoạt tư duy",
+    "Linh hoạt con người",
+    "Linh hoạt thay đổi",
+    "Linh hoạt kết quả"
+   ],
+   "bia": "assets/truyen/cau-chuyen-dan-gian/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/cau-chuyen-dan-gian/trang-00.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-01.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-02.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-03.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-04.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-05.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-06.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-07.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-08.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-09.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-10.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-11.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-12.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-13.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-14.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-15.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-16.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-17.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-18.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-19.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-20.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-21.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-22.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-23.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-24.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-25.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-26.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-27.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-28.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-29.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-30.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-31.jpg",
+    "assets/truyen/cau-chuyen-dan-gian/trang-32.jpg"
+   ],
+   "pdf": "assets/pdf/truyen-cau-chuyen-dan-gian.pdf",
+   "cauHoi": [
+    "Nhân vật dân gian nào khiến em nhớ nhất và vì sao?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-02",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 02 – Những chiếc bẫy lối mòn",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 02 – Những chiếc bẫy lối mòn, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Tự nhận thức"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-02/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-02/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-02/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-02/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-02/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-02/trang-04.jpg",
+    "assets/truyen/vua-loi-mon-tap-02/trang-05.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Trong những thói quen của Tùng, điều nào bạn từng mắc phải? Bạn muốn thay đổi nó thế nào?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-03",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 03 – Hỏi lại chính mình",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 03 – Hỏi lại chính mình, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Tự nhận thức"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-03/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-03/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-03/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-03/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-03/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-03/trang-04.jpg",
+    "assets/truyen/vua-loi-mon-tap-03/trang-05.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Hãy kể một lần bạn làm sai nhưng rút ra được một bài học đáng nhớ."
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-04",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 04 – Gọi tên nỗi sợ",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 04 – Gọi tên nỗi sợ, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Linh hoạt thay đổi"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-04/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-04/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-04/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-04/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-04/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-04/trang-04.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Khi ngại thử điều mới, bước nhỏ đầu tiên bạn có thể làm là gì?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-05",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 05 – Một bài, nhiều cách giải",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 05 – Một bài, nhiều cách giải, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Linh hoạt tư duy"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-05/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-05/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-05/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-05/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-05/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-05/trang-04.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Hãy kể một việc bạn từng giải quyết bằng hai cách khác nhau. Cách nào phù hợp hơn và vì sao?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-06",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 06 – Thử đội mũ người khác",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 06 – Thử đội mũ người khác, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Linh hoạt tư duy",
+    "Linh hoạt con người"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-06/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-06/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-06/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-06/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-06/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-06/trang-04.jpg",
+    "assets/truyen/vua-loi-mon-tap-06/trang-05.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Một lần đứng ở góc nhìn khác đã khiến bạn thay đổi suy nghĩ về điều gì?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-07",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 07 – Bạn nghĩ khác mình ở đâu?",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 07 – Bạn nghĩ khác mình ở đâu?, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Linh hoạt con người"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-07/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-07/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-07/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-07/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-07/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-07/trang-04.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Bạn sẽ hỏi gì khi nghe một quan điểm trái với mình?"
+   ]
+  },
+  {
+   "id": "vua-loi-mon-tap-08",
+   "bo": "Vua Lối Mòn – Bộ 7 tập (album ảnh)",
+   "tieuDe": "Tập 08 – Nghe hết, rồi hãy cãi",
+   "moTa": "Album ảnh truyện tranh Vua Lối Mòn – Tập 08 – Nghe hết, rồi hãy cãi, kèm câu hỏi bình luận cuối tập.",
+   "nangLuc": [
+    "Linh hoạt con người"
+   ],
+   "bia": "assets/truyen/vua-loi-mon-tap-08/bia-nho.jpg",
+   "trang": [
+    "assets/truyen/vua-loi-mon-tap-08/trang-00.jpg",
+    "assets/truyen/vua-loi-mon-tap-08/trang-01.jpg",
+    "assets/truyen/vua-loi-mon-tap-08/trang-02.jpg",
+    "assets/truyen/vua-loi-mon-tap-08/trang-03.jpg",
+    "assets/truyen/vua-loi-mon-tap-08/trang-04.jpg"
+   ],
+   "pdf": "",
+   "cauHoi": [
+    "Trong một nhóm, bạn tự tin nhất ở điểm nào? Và bạn muốn học thêm điều gì từ các bạn?"
+   ]
   }
  ],
  "phim": [
@@ -383,6 +634,199 @@ window.XC = {
    ],
    "cauHoi": [
     "Mặt nào em thấy mình mạnh nhất, mặt nào cần rèn thêm?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-gioi-thieu",
+   "tieuDe": "Vua Lối Mòn – Video giới thiệu",
+   "thoiLuong": "1:18",
+   "moTa": "Video giới thiệu bộ truyện tranh “Lật đổ ông vua Lối Mòn” của dự án Xoay Chiều.",
+   "anh": "assets/phim/vua-loi-mon-gioi-thieu.jpg",
+   "mp4": "assets/video/vua-loi-mon-gioi-thieu.mp4",
+   "youtube": "",
+   "doc": false,
+   "nangLuc": [
+    "Tự nhận thức",
+    "Linh hoạt tư duy",
+    "Linh hoạt con người",
+    "Linh hoạt thay đổi",
+    "Linh hoạt kết quả"
+   ],
+   "cauHoi": [
+    "Em thấy thói quen học tập nào của mình giống nhân vật trong phim?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "phap-su-xoay-1",
+   "tieuDe": "Pháp Sư Xoay – Clip 1: Bùa Đổi Lời gửi chat",
+   "thoiLuong": "1:01",
+   "moTa": "Clip hoạt hình ngắn về Pháp Sư Xoay và Bùa Đổi Lời gửi chat.",
+   "anh": "assets/phim/phap-su-xoay-1.jpg",
+   "mp4": "assets/video/phap-su-xoay-1.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt tư duy",
+    "Linh hoạt thay đổi"
+   ],
+   "cauHoi": [
+    "Nếu có một chiếc bùa đổi lời, em sẽ đổi lời nào và vì sao?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "lat-do-cach-03",
+   "tieuDe": "Lật đổ Vua Lối Mòn – Cách 03 (hoạt hình)",
+   "thoiLuong": "0:24",
+   "moTa": "Video hoạt hình ngắn minh hoạ Cách 03 trong bộ học liệu Lật đổ Vua Lối Mòn.",
+   "anh": "assets/phim/lat-do-cach-03.jpg",
+   "mp4": "assets/video/lat-do-cach-03.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt tư duy"
+   ],
+   "cauHoi": [
+    "Em rút ra điều gì từ đoạn hoạt hình ngắn này?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-01",
+   "tieuDe": "Tập 01 – Vua Lối Mòn (video trích đoạn)",
+   "thoiLuong": "0:40",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 01 – Vua Lối Mòn.",
+   "anh": "assets/phim/vua-loi-mon-tap-01.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-01.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Tự nhận thức"
+   ],
+   "cauHoi": [
+    "Em thấy Tùng đang gặp khó khăn gì trong học tập?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-02",
+   "tieuDe": "Tập 02 – Những chiếc bẫy lối mòn (video trích đoạn)",
+   "thoiLuong": "0:35",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 02 – Những chiếc bẫy lối mòn.",
+   "anh": "assets/phim/vua-loi-mon-tap-02.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-02.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Tự nhận thức"
+   ],
+   "cauHoi": [
+    "Trong những thói quen của Tùng, điều nào bạn từng mắc phải? Bạn muốn thay đổi nó thế nào?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-03",
+   "tieuDe": "Tập 03 – Hỏi lại chính mình (video trích đoạn)",
+   "thoiLuong": "0:35",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 03 – Hỏi lại chính mình.",
+   "anh": "assets/phim/vua-loi-mon-tap-03.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-03.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Tự nhận thức"
+   ],
+   "cauHoi": [
+    "Hãy kể một lần bạn làm sai nhưng rút ra được một bài học đáng nhớ."
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-04",
+   "tieuDe": "Tập 04 – Gọi tên nỗi sợ (video trích đoạn)",
+   "thoiLuong": "0:30",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 04 – Gọi tên nỗi sợ.",
+   "anh": "assets/phim/vua-loi-mon-tap-04.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-04.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt thay đổi"
+   ],
+   "cauHoi": [
+    "Khi ngại thử điều mới, bước nhỏ đầu tiên bạn có thể làm là gì?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-05",
+   "tieuDe": "Tập 05 – Một bài, nhiều cách giải (video trích đoạn)",
+   "thoiLuong": "0:30",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 05 – Một bài, nhiều cách giải.",
+   "anh": "assets/phim/vua-loi-mon-tap-05.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-05.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt tư duy"
+   ],
+   "cauHoi": [
+    "Hãy kể một việc bạn từng giải quyết bằng hai cách khác nhau. Cách nào phù hợp hơn và vì sao?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-06",
+   "tieuDe": "Tập 06 – Thử đội mũ người khác (video trích đoạn)",
+   "thoiLuong": "0:35",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 06 – Thử đội mũ người khác.",
+   "anh": "assets/phim/vua-loi-mon-tap-06.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-06.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt tư duy",
+    "Linh hoạt con người"
+   ],
+   "cauHoi": [
+    "Một lần đứng ở góc nhìn khác đã khiến bạn thay đổi suy nghĩ về điều gì?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-07",
+   "tieuDe": "Tập 07 – Bạn nghĩ khác mình ở đâu? (video trích đoạn)",
+   "thoiLuong": "0:30",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 07 – Bạn nghĩ khác mình ở đâu?.",
+   "anh": "assets/phim/vua-loi-mon-tap-07.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-07.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt con người"
+   ],
+   "cauHoi": [
+    "Bạn sẽ hỏi gì khi nghe một quan điểm trái với mình?"
+   ],
+   "goiYGiaoVien": ""
+  },
+  {
+   "id": "vua-loi-mon-tap-08",
+   "tieuDe": "Tập 08 – Nghe hết, rồi hãy cãi (video trích đoạn)",
+   "thoiLuong": "0:30",
+   "moTa": "Video trích đoạn có nhạc từ bộ truyện Vua Lối Mòn – Tập 08 – Nghe hết, rồi hãy cãi.",
+   "anh": "assets/phim/vua-loi-mon-tap-08.jpg",
+   "mp4": "assets/video/vua-loi-mon-tap-08.mp4",
+   "youtube": "",
+   "doc": true,
+   "nangLuc": [
+    "Linh hoạt con người"
+   ],
+   "cauHoi": [
+    "Trong một nhóm, bạn tự tin nhất ở điểm nào? Và bạn muốn học thêm điều gì từ các bạn?"
    ],
    "goiYGiaoVien": ""
   }
@@ -849,29 +1293,117 @@ window.XC = {
  "anPham": [
   {
    "id": "lich-2027",
-   "ten": "Lịch để bàn Xoay Chiều 2027",
+   "ten": "Lịch để bàn Xoay Chiều 2027 – Bản sáp màu",
    "loai": "Lịch",
-   "moTa": "15 trang (bìa, cách dùng lịch, 12 tháng, nhìn lại năm), phong cách sáp màu, mỗi tháng có 4 thử thách tuần. Khổ 15×21 cm.",
-   "anh": "assets/lich/nho/00-bia.jpg",
+   "moTa": "30 trang in 2 mặt, phong cách sáp màu, mỗi tháng có thử thách tuần. Khổ 15×21 cm.",
+   "anh": "assets/lich/nho/sap-mau/trang-00.jpg",
    "trang": [
-    "assets/lich/00-bia.jpg",
-    "assets/lich/01-cach-dung-lich.jpg",
-    "assets/lich/02-thang-01.jpg",
-    "assets/lich/03-thang-02.jpg",
-    "assets/lich/04-thang-03.jpg",
-    "assets/lich/05-thang-04.jpg",
-    "assets/lich/06-thang-05.jpg",
-    "assets/lich/07-thang-06.jpg",
-    "assets/lich/08-thang-07.jpg",
-    "assets/lich/09-thang-08.jpg",
-    "assets/lich/10-thang-09.jpg",
-    "assets/lich/11-thang-10.jpg",
-    "assets/lich/12-thang-11.jpg",
-    "assets/lich/13-thang-12.jpg",
-    "assets/lich/14-nhin-lai-nam.jpg"
+    "assets/lich/sap-mau/trang-00.jpg",
+    "assets/lich/sap-mau/trang-01.jpg",
+    "assets/lich/sap-mau/trang-02.jpg",
+    "assets/lich/sap-mau/trang-03.jpg",
+    "assets/lich/sap-mau/trang-04.jpg",
+    "assets/lich/sap-mau/trang-05.jpg",
+    "assets/lich/sap-mau/trang-06.jpg",
+    "assets/lich/sap-mau/trang-07.jpg",
+    "assets/lich/sap-mau/trang-08.jpg",
+    "assets/lich/sap-mau/trang-09.jpg",
+    "assets/lich/sap-mau/trang-10.jpg",
+    "assets/lich/sap-mau/trang-11.jpg",
+    "assets/lich/sap-mau/trang-12.jpg",
+    "assets/lich/sap-mau/trang-13.jpg",
+    "assets/lich/sap-mau/trang-14.jpg",
+    "assets/lich/sap-mau/trang-15.jpg",
+    "assets/lich/sap-mau/trang-16.jpg",
+    "assets/lich/sap-mau/trang-17.jpg",
+    "assets/lich/sap-mau/trang-18.jpg",
+    "assets/lich/sap-mau/trang-19.jpg",
+    "assets/lich/sap-mau/trang-20.jpg",
+    "assets/lich/sap-mau/trang-21.jpg",
+    "assets/lich/sap-mau/trang-22.jpg",
+    "assets/lich/sap-mau/trang-23.jpg",
+    "assets/lich/sap-mau/trang-24.jpg",
+    "assets/lich/sap-mau/trang-25.jpg",
+    "assets/lich/sap-mau/trang-26.jpg",
+    "assets/lich/sap-mau/trang-27.jpg",
+    "assets/lich/sap-mau/trang-28.jpg",
+    "assets/lich/sap-mau/trang-29.jpg"
    ],
-   "pdf": "assets/pdf/lich-de-ban-2027-ban-xem.pdf",
+   "pdf": "assets/pdf/lich-de-ban-2027-sap-mau.pdf",
    "ghiChuPdf": "Bản xem trên web (đã nén). Bản in chất lượng cao nhóm giữ riêng.",
+   "qr": ""
+  },
+  {
+   "id": "lich-2027-mau-nuoc",
+   "ten": "Lịch để bàn Xoay Chiều 2027 – Bản màu nước",
+   "loai": "Lịch",
+   "moTa": "30 trang in 2 mặt, phong cách màu nước, mỗi tháng có thử thách tuần. Khổ 15×21 cm.",
+   "anh": "assets/lich/nho/mau-nuoc/trang-00.jpg",
+   "trang": [
+    "assets/lich/mau-nuoc/trang-00.jpg",
+    "assets/lich/mau-nuoc/trang-01.jpg",
+    "assets/lich/mau-nuoc/trang-02.jpg",
+    "assets/lich/mau-nuoc/trang-03.jpg",
+    "assets/lich/mau-nuoc/trang-04.jpg",
+    "assets/lich/mau-nuoc/trang-05.jpg",
+    "assets/lich/mau-nuoc/trang-06.jpg",
+    "assets/lich/mau-nuoc/trang-07.jpg",
+    "assets/lich/mau-nuoc/trang-08.jpg",
+    "assets/lich/mau-nuoc/trang-09.jpg",
+    "assets/lich/mau-nuoc/trang-10.jpg",
+    "assets/lich/mau-nuoc/trang-11.jpg",
+    "assets/lich/mau-nuoc/trang-12.jpg",
+    "assets/lich/mau-nuoc/trang-13.jpg",
+    "assets/lich/mau-nuoc/trang-14.jpg",
+    "assets/lich/mau-nuoc/trang-15.jpg",
+    "assets/lich/mau-nuoc/trang-16.jpg",
+    "assets/lich/mau-nuoc/trang-17.jpg",
+    "assets/lich/mau-nuoc/trang-18.jpg",
+    "assets/lich/mau-nuoc/trang-19.jpg",
+    "assets/lich/mau-nuoc/trang-20.jpg",
+    "assets/lich/mau-nuoc/trang-21.jpg",
+    "assets/lich/mau-nuoc/trang-22.jpg",
+    "assets/lich/mau-nuoc/trang-23.jpg",
+    "assets/lich/mau-nuoc/trang-24.jpg",
+    "assets/lich/mau-nuoc/trang-25.jpg",
+    "assets/lich/mau-nuoc/trang-26.jpg",
+    "assets/lich/mau-nuoc/trang-27.jpg",
+    "assets/lich/mau-nuoc/trang-28.jpg",
+    "assets/lich/mau-nuoc/trang-29.jpg"
+   ],
+   "pdf": "assets/pdf/lich-de-ban-2027-mau-nuoc.pdf",
+   "ghiChuPdf": "Bản xem trên web (đã nén). Bản in chất lượng cao nhóm giữ riêng.",
+   "qr": ""
+  },
+  {
+   "id": "bo-the-xoay-chieu",
+   "ten": "Bộ thẻ Xoay Chiều (in A4, cắt A6)",
+   "loai": "Bộ thẻ học tập",
+   "moTa": "Bộ thẻ học liệu gồm Thẻ Trục, Thẻ Suy Nghĩ, Thẻ Thử Thách và Thẻ Kết Nối – in A4, cắt A6.",
+   "anh": "assets/an-pham/bo-the-xoay-chieu/trang-00.jpg",
+   "trang": [
+    "assets/an-pham/bo-the-xoay-chieu/trang-00.jpg",
+    "assets/an-pham/bo-the-xoay-chieu/trang-01.jpg",
+    "assets/an-pham/bo-the-xoay-chieu/trang-02.jpg"
+   ],
+   "pdf": "assets/pdf/bo-the-xoay-chieu-a4-cat-a6.pdf",
+   "ghiChuPdf": "Bản in A4 cắt A6.",
+   "qr": ""
+  },
+  {
+   "id": "thu-triet-hoc",
+   "ten": "Hộp thư triết học 4 tuần (A5)",
+   "loai": "Ấn phẩm khác",
+   "moTa": "Bốn lá thư triết học cho 4 tuần học tập (Socrates, Heraclitus, Trang Tử, Epictetus), khổ A5.",
+   "anh": "assets/an-pham/thu-triet-hoc/trang-00.jpg",
+   "trang": [
+    "assets/an-pham/thu-triet-hoc/trang-00.jpg",
+    "assets/an-pham/thu-triet-hoc/trang-01.jpg",
+    "assets/an-pham/thu-triet-hoc/trang-02.jpg",
+    "assets/an-pham/thu-triet-hoc/trang-03.jpg"
+   ],
+   "pdf": "assets/pdf/thu-triet-hoc-4-tuan-a5.pdf",
+   "ghiChuPdf": "Bản xem trên web.",
    "qr": ""
   },
   {
@@ -985,6 +1517,42 @@ window.XC = {
    "ten": "Kế hoạch chu trình 4 tuần Xoay Chiều",
    "moTa": "Mục tiêu, sáu bước một chu trình, nội dung từng tuần, vai trò ứng dụng và giải pháp theo nhóm học sinh.",
    "file": "assets/pdf/ke-hoach-chu-trinh-4-tuan.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 01",
+   "moTa": "Phương án tổ chức hoạt động đọc truyện tranh Vua Lối Mòn trong lớp học.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-01.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 02: Lạng Sơn",
+   "moTa": "Phương án tổ chức hoạt động gắn với địa phương Lạng Sơn.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-02.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 03: Bản in màu",
+   "moTa": "Phương án sử dụng bản in màu truyện Vua Lối Mòn trong hoạt động lớp.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-03.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 04: Đổi vai 5 phút",
+   "moTa": "Phương án đổi vai nhân vật trong 5 phút để luyện tập linh hoạt góc nhìn.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-04.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 05: Thử 10 phút thôi mà",
+   "moTa": "Phương án thử một cách học mới trong 10 phút.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-05.pdf",
+   "loai": "Kế hoạch"
+  },
+  {
+   "ten": "Lật đổ Vua Lối Mòn – Cách 06: Kế hoạch B dự phòng",
+   "moTa": "Phương án dự phòng khi kế hoạch ban đầu gặp trở ngại.",
+   "file": "assets/pdf/lat-do-vua-loi-mon-cach-06.pdf",
    "loai": "Kế hoạch"
   },
   {

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13284A"><title>Lịch sử · Nhìn nguyên nhân nhiều chiều · Xoay Chiều</title>
+<style>
+:root{--navy:#13284A;--teal:#0E8E93;--orange:#F26B1D;--cream:#FBFBF8;--gold:#F5B841;--muted:#4D6074;--line:#CCD8DC;--soft:#EDF6F4;--warm:#FFF0DF}
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;background-image:radial-gradient(ellipse at 0 0,#0e8e930c,transparent 55%),radial-gradient(ellipse at 100% 25%,#f26b1d09,transparent 50%);min-height:100vh}
+
+a{color:var(--navy);text-underline-offset:4px}
+button,input,textarea{font:inherit}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.65rem);font-weight:850}
+h2{font-size:clamp(1.35rem,4vw,1.7rem)}
+h3{font-size:1.15rem}
+h2:focus{outline:none}
+p+p{margin-top:12px}
+small,.small{font-size:.82rem}
+.muted{color:var(--muted)}
+.shell{width:min(100% - 36px,720px);margin:auto;padding:25px 0 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-size:.78rem;letter-spacing:.16em;font-weight:850}
+.topbar a{font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);font-size:.74rem;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:5px 11px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted);margin-bottom:9px}
+.hero{display:grid;grid-template-columns:1fr 112px;gap:16px;align-items:center;margin-bottom:24px}
+.hero p{margin-top:13px;max-width:47ch}
+.janus{width:100%;height:auto;overflow:visible}
+.hero .pill{margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:0 7px 25px #13284a06}
+.play-card{margin-top:16px;min-height:390px}
+.stack{display:grid;gap:12px}
+.space{margin-top:20px}
+.space-sm{margin-top:12px}
+.btn{border:2px solid var(--navy);border-radius:13px;min-height:50px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.4}
+.btn:hover:not(:disabled){background:#253F63}
+.btn.secondary{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.secondary:hover{background:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions>*{flex:1 1 190px}
+.option{display:flex;gap:13px;align-items:center;width:100%;min-height:66px;border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:left;background:#fff;color:var(--navy);line-height:1.5;font-size:.98rem;overflow-wrap:anywhere}
+.option:hover:not(:disabled){background:var(--soft);border-color:var(--teal)}
+.option .letter{display:grid;place-items:center;border-radius:9px;background:#EDF1F6;min-width:30px;min-height:30px;font-size:.8rem;font-weight:800}
+.option.right{background:#E8F5EF;border:2px solid #247452}
+.option.right .letter{background:#247452;color:#fff}
+.option.wrong{background:var(--warm);border:2px dashed #9A540C}
+.option:disabled:not(.right):not(.wrong){color:var(--muted);background:#F6F8F8}
+.feedback{margin-top:17px;border-left:4px solid var(--teal);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 16px}
+.feedback.try{border-color:var(--orange);background:var(--warm)}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback:empty{display:none}
+.quote{margin:19px 0 16px;border-left:4px solid var(--orange);background:var(--warm);padding:16px 18px;border-radius:0 13px 13px 0;font-weight:650}
+.situation{color:var(--muted);margin-top:12px}
+.progress-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;font-weight:700;margin:20px 0 9px}
+.track{height:7px;background:#DFE8E8;border-radius:20px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--teal);transition:width .25s ease}
+.tag{display:inline-block;font-size:.76rem;font-weight:750;padding:4px 9px;border-radius:7px;background:var(--soft);color:var(--navy)}
+.finish{display:grid;place-items:center;width:64px;height:64px;background:var(--gold);border-radius:50%;font-size:1.7rem;margin-bottom:17px}
+.score{font-weight:850;font-size:3.6rem;line-height:1.1;margin:19px 0 4px;letter-spacing:-.06em}
+.score span{font-size:1.35rem;letter-spacing:0;color:var(--muted);font-weight:650}
+.foot{font-size:.78rem;color:var(--muted);margin-top:23px;text-align:center}
+.note{padding:15px 18px;background:var(--soft);border-radius:14px;font-size:.9rem}
+.steps{list-style:none;display:flex;gap:7px;padding:0;margin:21px 0 0}
+.steps li{flex:1;border-radius:11px;background:#EDF1F6;padding:10px 4px;text-align:center;font-size:.78rem;font-weight:750;line-height:1.35;position:relative}
+.steps li.active{background:var(--navy);color:#fff}
+.steps li.done{background:#DDF1E8}
+.steps .num{display:block;margin-bottom:4px;font-size:.7rem}
+.choices{border:0;padding:0;margin:18px 0 0;min-width:0}
+.choices legend{font-weight:750;margin-bottom:12px}
+.radio-card{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff;cursor:pointer;line-height:1.5}
+.radio-card:has(input:checked){border:2px solid var(--teal);background:var(--soft);padding:13.5px}
+.radio-card input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--navy)}
+label[for]{display:block;font-weight:700;margin-bottom:8px}
+textarea{display:block;width:100%;min-height:105px;border:1.5px solid #8599A6;border-radius:12px;padding:12px;background:var(--cream);color:var(--navy);resize:vertical;line-height:1.5}
+textarea::placeholder{color:#5E6E7C}
+.counter{font-size:.78rem;color:var(--muted);text-align:right;margin-top:5px}
+.error{color:#8E3714;font-size:.9rem;margin-top:10px}
+.error:empty{display:none}
+.summary{background:var(--soft);padding:17px;border-radius:14px;margin-top:15px;overflow-wrap:anywhere}
+.summary.warm{background:var(--warm)}
+.summary h3{font-size:.92rem;margin-bottom:8px}
+.summary p{white-space:pre-wrap}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.8rem}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.ticket{position:relative;isolation:isolate;background:var(--navy);color:#fff;border-radius:17px;padding:26px 25px;text-align:center;border:2px solid var(--gold);margin:22px 0;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:calc(50% - 12px);z-index:-1}
+.ticket:before{left:-14px}
+.ticket:after{right:-14px}
+.ticket strong{font-size:1.65rem;display:block;color:var(--gold);letter-spacing:.035em}
+.ticket p{font-size:.84rem;margin-top:12px}
+.ticket .stamp{display:block;font-size:1.8rem;line-height:1.2;margin-bottom:10px;color:var(--gold)}
+details{margin-top:18px;color:var(--muted);font-size:.82rem}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+details ul{padding-left:20px;margin-top:0}
+.game-list{display:grid;gap:16px;margin-top:26px}
+.game-link{display:block;text-decoration:none;position:relative;transition:transform .2s,border-color .2s}
+.game-link:hover{transform:translateY(-2px);border-color:var(--teal)}
+.game-link .mini{float:right;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--soft);font-size:1.5rem;font-weight:850;margin-left:12px}
+.game-link:nth-child(2) .mini{background:var(--warm)}
+.game-link:nth-child(3) .mini{background:#FFF5D6}
+.game-link h2{margin:13px 0 9px}
+.game-link p{font-size:.94rem;color:var(--muted);max-width:48ch}
+.game-link .enter{display:inline-flex;margin-top:18px;font-size:.88rem;font-weight:800;align-items:center;gap:10px}
+.game-link .enter:after{content:"→";color:var(--navy)}
+.hub-hero{grid-template-columns:1fr 135px}
+.intro-note{border-top:1px solid var(--line);margin-top:30px;padding-top:22px;font-size:.88rem;color:var(--muted)}
+.intro-note strong{color:var(--navy)}
+[hidden]{display:none!important}
+
+@media(max-width:480px){.shell{width:calc(100% - 28px);padding-top:16px}
+.topbar{margin-bottom:22px}
+.hero{grid-template-columns:1fr 78px;gap:9px}
+.hero p{font-size:.92rem}
+.hero .pill{font-size:.65rem;padding:4px 8px}
+.hub-hero{grid-template-columns:1fr 94px}
+.card{padding:20px 17px;border-radius:18px}
+.play-card{min-height:360px}
+.option{padding:13px;gap:10px}
+.steps{gap:5px}
+.steps li{font-size:.72rem;padding:9px 2px}
+.game-link .mini{width:42px;height:42px}
+.brand{font-size:.71rem}
+.actions>*{flex-basis:100%}
+.ticket{padding:23px 18px}
+.ticket strong{font-size:1.4rem}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+}
+
+
+.subject-icon{width:100%;height:auto;display:block}
+.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.subject-card{min-width:0;padding:23px}
+.subject-card:first-child{border:2px solid var(--teal);background:linear-gradient(150deg,#fff,#F2F9F7)}
+.subject-card .portrait{float:right;width:62px;margin-left:9px;margin-bottom:9px}
+.subject-card h2{font-size:1.5rem;margin:16px 0 10px}
+.subject-card p{font-size:.91rem}
+.subject-card .tag{font-size:.7rem}
+.cluster{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.hub-main{grid-template-columns:1fr 138px}
+.source{font-size:.75rem;color:var(--muted);line-height:1.65;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+.reading{font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.85;background:#FFF9EF;padding:20px;border-left:4px solid var(--orange);border-radius:0 14px 14px 0;margin-top:16px;font-size:.98rem}
+.reading-title{font-size:.9rem;font-weight:850;margin-bottom:8px}
+.reading .author-note{font-size:.74rem;line-height:1.6;color:var(--muted);margin-top:13px}
+.original-story{margin-top:15px}
+.original-story summary{font-weight:750;color:var(--navy)}
+.stage-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.number{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;background:var(--gold);color:var(--navy);font-weight:850;border-radius:12px}
+.stage-header p{margin:0}
+.btn:disabled{background:#E1E7EB;color:var(--muted);border-color:#C4CFD6;cursor:default}
+.reading-output{white-space:pre-wrap;overflow-wrap:anywhere}
+.path-box{background:var(--soft);border-radius:15px;padding:18px;margin:17px 0}
+.path-box h3{font-size:.95rem;margin-bottom:12px}
+.formula{font-size:1.3rem;font-weight:800;letter-spacing:.015em;line-height:1.65;overflow-wrap:anywhere}
+.math-steps{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.math-steps li{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 15px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+.comparison .path-box{margin:0}
+.comparison p{font-size:.9rem}
+.history-list{display:grid;gap:16px;margin-top:19px}
+.cause-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:15px;min-width:0}
+.cause-card h3{font-size:.83rem;color:var(--muted);margin-bottom:7px}
+.lens-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.lens-options label{flex:1;min-width:90px;font-size:.79rem;line-height:1.4;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #AABDC6;border-radius:10px;padding:11px 7px;min-height:46px;background:var(--cream);font-weight:700}
+.lens-options label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.lens-options input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0;margin:0}
+.lens-note{font-size:.79rem;color:var(--muted);margin-top:10px}
+.lens-counts{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 0}
+.lens-counts span{background:var(--soft);border-radius:8px;font-size:.78rem;font-weight:750;padding:6px 9px}
+.hypothesis{background:var(--warm);border:2px dashed #A8621E;border-radius:14px;padding:17px;margin-top:17px}
+.hypothesis strong{font-size:.8rem;letter-spacing:.04em;display:block;margin-bottom:9px}
+.hypothesis p{overflow-wrap:anywhere}
+.hypothesis .small{margin-top:12px;color:#5C4B38}
+.summary h3{line-height:1.45}
+.replay-note{font-size:.85rem;color:var(--muted);margin-top:12px}
+.lab-scene{width:100%;height:auto;display:block;border-radius:14px;background:var(--soft);margin-top:15px}
+.completed-list{padding-left:22px;font-size:.92rem}
+.completed-list li+li{margin-top:8px}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.suggestions .tag{background:var(--warm)}
+.selected{background:var(--soft)!important;border:2px solid var(--teal)!important}
+.play-card{min-height:350px}
+.narrative-notice{font-size:.79rem;color:var(--muted);margin-top:12px}
+.history-summary{display:grid;gap:10px;margin-top:18px}
+.history-summary h3{font-size:.95rem}
+.history-summary ul{padding-left:20px;font-size:.85rem;margin:10px 0 0}
+.two-summary{display:grid;gap:12px}
+.two-summary .summary{margin-top:0}
+
+@media(max-width:560px){.subject-grid{grid-template-columns:1fr}
+.subject-card{padding:21px}
+.subject-card .portrait{width:65px}
+.hub-main{grid-template-columns:1fr 90px}
+.reading{padding:16px;font-size:.95rem}
+.comparison{grid-template-columns:1fr}
+.formula{font-size:1.15rem}
+.lens-options label{min-width:73px;font-size:.72rem;padding:11px 5px}
+.cause-card{padding:14px}
+.hypothesis{padding:15px}
+}
+
+</style></head><body><main class="shell"><nav class="topbar" aria-label="Điều hướng"><span class="brand">XOAY CHIỀU</span><a href="index.html">← Bốn môn học</a></nav><header class="hero"><div><span class="pill">LỊCH SỬ</span><p class="eyebrow">Nhiều nguyên nhân · Một lập luận</p><h1>Nhìn nguyên nhân<br>nhiều chiều</h1><p class="muted">Cùng xét bối cảnh Cách mạng Pháp, đặc biệt khủng hoảng dẫn đến bước ngoặt năm 1789.</p></div><svg class="subject-icon" viewBox="0 0 128 128" role="img" aria-label="Biểu tượng ba góc nhìn lịch sử"><circle cx="64" cy="64" r="59" fill="#EDF6F4"/><path d="M21 28h86M21 99h86M33 31v65M64 31v65M95 31v65" fill="none" stroke="#13284A" stroke-width="5" stroke-linecap="round"/><path d="M18 21 64 8l46 13v8H18Z" fill="#0E8E93" stroke="#13284A" stroke-width="2"/><path d="M17 100h94v12H17Z" fill="#F5B841" stroke="#13284A" stroke-width="2"/><path d="M33 45h62M33 79h62" stroke="#F26B1D" stroke-width="3" stroke-dasharray="4 5"/></svg></header><div class="note"><strong>Kiến thức nguồn, tóm lược:</strong> Khó khăn tài chính, sức ép sinh kế, đặc quyền xã hội và khủng hoảng chính trị tương tác với nhau. Không dùng một nguyên nhân để giải thích tất cả.</div><div class="progress-label"><span id="round-label">Chặng 1 / 3 · Nhìn ba chiều</span><span id="progress-note">Thử · Nghĩ · Nối · Chia sẻ</span></div><div class="track" id="progress" role="progressbar" aria-label="Số chặng đã hoàn thành" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span style="width:0%"></span></div><section class="card play-card" id="play" aria-label="Nội dung trò chơi"></section><p class="source">Kiến thức lịch sử diễn ý từ Britannica, mục Cách mạng Pháp, và Waldinger (2023), nghiên cứu về hạn hán 1788 và bối cảnh Cách mạng Pháp. Không sử dụng số liệu nghiên cứu trong trò chơi; phần giả định được gắn nhãn riêng.</p><noscript><p class="note space">Hãy bật JavaScript trong trình duyệt để chơi trò này.</p></noscript><footer class="foot">Bản chơi mẫu · Không thu thập dữ liệu · Không tự động lưu câu trả lời.</footer></main><script>
+(()=>{'use strict';const root=document.getElementById('play');let assigned=Array(6).fill(null),remain=null;
+const labels=['Kinh tế','Chính trị','Xã hội'];
+const cards=[
+ {text:'Ngân khố hoàng gia chịu áp lực nợ và thiếu hụt tài chính.',notes:['Nhìn vào nguồn thu, chi tiêu và khả năng trả nợ của nhà nước.','Khó khăn tài chính làm việc huy động nguồn lực trở thành vấn đề của quyền lực và cải cách.','Áp lực tìm nguồn thu liên quan đến việc các nhóm trong xã hội phải gánh nghĩa vụ ra sao.']},
+ {text:'Mất mùa ở nhiều nơi năm 1788 làm khó khăn lương thực thêm gay gắt.',notes:['Nhìn vào nguồn cung lương thực và sức ép lên giá cả, sinh kế.','Khó khăn sinh kế có thể làm tăng sức ép đối với chính quyền trong bối cảnh khủng hoảng.','Thiếu lương thực làm đời sống nhiều nhóm dân cư thêm bấp bênh.']},
+ {text:'Nỗ lực cải cách thuế gặp sự chống đối của các nhóm có đặc quyền.',notes:['Nhìn vào trở ngại khi thay đổi nguồn thu để giải quyết thiếu hụt ngân sách.','Nhìn vào xung đột về quyền quyết định cải cách và huy động thuế.','Nhìn vào lợi ích khác nhau giữa các nhóm được hưởng hay không hưởng đặc quyền.']},
+ {text:'Những người bình dân có của mong muốn có tiếng nói chính trị lớn hơn.',notes:['Sự thay đổi về vị thế kinh tế đặt ra vấn đề tương quan với quyền lực.','Nhìn vào đòi hỏi tham gia và đại diện trong đời sống chính trị.','Nhìn vào vị thế và kỳ vọng của một bộ phận trong Đẳng cấp thứ ba.']},
+ {text:'Các đặc quyền đẳng cấp tạo ra sự bất bình đẳng về quyền lợi.',notes:['Quyền lợi và nghĩa vụ không đều tác động đến việc phân phối gánh nặng vật chất.','Đặc quyền cũng liên quan đến việc ai được tham gia hay tác động lên quyền lực.','Nhìn trực tiếp vào quan hệ bất bình đẳng giữa các nhóm xã hội.']},
+ {text:'Nhiều nông dân bất bình với những nghĩa vụ phong kiến còn tồn tại.',notes:['Các nghĩa vụ là gánh nặng đối với sinh kế của người nông dân.','Bất bình có thể gắn với đòi hỏi thay đổi những quy định duy trì các nghĩa vụ ấy.','Nhìn vào quan hệ và mâu thuẫn giữa nông dân với các nhóm hưởng lợi từ nghĩa vụ phong kiến.']}
+];
+const remains=['khó khăn tài chính và nợ của nhà nước chưa tự biến mất','đặc quyền đẳng cấp và bất bình đẳng quyền lợi vẫn là những vấn đề khác','đòi hỏi về tiếng nói và đại diện chính trị không chỉ phụ thuộc vào vụ mùa'];
+function focusTitle(){root.querySelector('h2').focus({preventScroll:true});}function progress(n){document.getElementById('round-label').textContent=['Chặng 1 / 3 · Nhìn ba chiều','Chặng 2 / 3 · Đổi một giả định','Chặng 3 / 3 · Giữ giới hạn','Đã hoàn thành lập luận'][n];const p=document.getElementById('progress');p.setAttribute('aria-valuenow',n);p.firstElementChild.style.width=n/3*100+'%';}
+function start(move=false){assigned=Array(6).fill(null);remain=null;progress(0);root.innerHTML=`<p class="eyebrow">01 · Một sự kiện, nhiều chiều nguyên nhân</p><h2 tabindex="-1">Bạn đọc mỗi thẻ từ góc nào?</h2><p class="situation">Chọn một góc đọc chính cho từng thẻ; có thể đổi lựa chọn. Mỗi lựa chọn sẽ mở một liên hệ khác. Để đi tiếp, hãy dùng đủ cả ba chiều ít nhất một lần.</p><p class="small muted space-sm">Các ngăn không loại trừ nhau. Đây là cách tập phân tích, không phải đáp án phân loại duy nhất.</p><div class="lens-counts" aria-live="polite" id="counts"></div><div class="history-list">${cards.map((c,i)=>`<section class="cause-card"><h3>THẺ ${i+1}</h3><p>${c.text}</p><div class="lens-options" role="group" aria-label="Chọn góc đọc cho thẻ ${i+1}">${labels.map((l,j)=>`<label><input type="radio" name="cause-${i}" value="${j}" data-card="${i}"><span>${l}</span></label>`).join('')}</div><p class="lens-note" id="note-${i}"></p></section>`).join('')}</div><p class="error" id="error" role="alert"></p><div class="actions"><button class="btn" id="next" type="button">Thử đổi một điều kiện →</button></div>`;root.querySelectorAll('[data-card]').forEach(r=>r.addEventListener('change',()=>{const i=Number(r.dataset.card),j=Number(r.value);assigned[i]=j;document.getElementById('note-'+i).textContent=cards[i].notes[j];document.getElementById('error').textContent='';counts();}));document.getElementById('next').addEventListener('click',()=>{if(assigned.some(x=>x===null)||new Set(assigned).size<3){document.getElementById('error').textContent='Hãy chọn góc cho đủ sáu thẻ và thử cả ba chiều. Có thể đổi lại một thẻ để mở góc nhìn khác.';return;}counterfactual();});counts();if(move)focusTitle();}
+function counts(){document.getElementById('counts').innerHTML=labels.map((v,i)=>`<span>${v}: ${assigned.filter(x=>x===i).length} thẻ</span>`).join('');}
+function counterfactual(){progress(1);root.innerHTML=`<p class="eyebrow">02 · Không biến giả định thành sự thật</p><h2 tabindex="-1">Nếu vụ mùa 1788 thuận lợi hơn?</h2><div class="hypothesis"><strong>GIẢ ĐỊNH ĐỂ LẬP LUẬN · KHÔNG PHẢI SỰ KIỆN</strong><p>Chỉ thử thay đổi điều kiện vụ mùa; không tự coi mọi điều kiện khác đã biến mất.</p></div><p class="instruction">Cách phát biểu nào có giới hạn hợp lý hơn?</p><div class="stack space" role="group" aria-label="Chọn suy luận giả định thận trọng">${['Cách mạng chắc chắn không thể xảy ra, vì chỉ có một nguyên nhân.','Áp lực lương thực có thể dịu bớt, nhưng chưa đủ để khẳng định toàn bộ diễn biến sau đó.','Mọi bất bình đẳng đẳng cấp sẽ tự động biến mất.'].map((v,i)=>`<button class="option" type="button" data-hyp="${i}"><span class="letter" aria-hidden="true">${i+1}</span><span>${v}</span></button>`).join('')}</div><div class="feedback" id="feedback" role="status"></div>`;root.querySelectorAll('[data-hyp]').forEach(b=>b.addEventListener('click',()=>{if(Number(b.dataset.hyp)!==1){const f=document.getElementById('feedback');f.className='feedback try';f.innerHTML='<strong>Một điều kiện đổi chưa quyết định toàn bộ lịch sử.</strong><p>Thử dùng “có thể” và giữ lại những nguyên nhân khác đã được nhận diện.</p>';return;}limit();}));focusTitle();}
+function limit(){progress(2);root.innerHTML=`<p class="eyebrow">03 · Bổ sung điều kiện và giới hạn</p><h2 tabindex="-1">Nguyên nhân nào nhắc ta không kết luận vội?</h2><p class="situation">Chọn một yếu tố khác vẫn cần xét. Cả ba đều có căn cứ trong phần kiến thức nguồn, không phải sự kiện giả định mới.</p><div class="stack space" role="group" aria-label="Chọn yếu tố còn cần xét">${remains.map((v,i)=>`<button class="option" type="button" data-remain="${i}"><span class="letter" aria-hidden="true">+</span><span>${v[0].toUpperCase()+v.slice(1)}.</span></button>`).join('')}</div>`;root.querySelectorAll('[data-remain]').forEach(b=>b.addEventListener('click',()=>{remain=Number(b.dataset.remain);finish();}));focusTitle();}
+function finish(){progress(3);root.innerHTML=`<div class="finish" aria-hidden="true">↔</div><p class="eyebrow">Đã hoàn thành · Lịch sử</p><h2 tabindex="-1">Đổi giả định, không đổi sự thật.</h2><div class="hypothesis"><strong>LẬP LUẬN GIẢ ĐỊNH BẠN ĐÃ GHÉP</strong><p>Nếu vụ mùa 1788 thuận lợi hơn, áp lực lương thực có thể dịu bớt. Nhưng ${remains[remain]}. Vì vậy, chưa đủ căn cứ để khẳng định cách mạng chắc chắn sẽ không xảy ra hoặc sẽ diễn biến theo một kịch bản cụ thể.</p><p class="small">Đây là suy luận có điều kiện để học cách giải thích, không phải một kết quả lịch sử đã xảy ra.</p></div><div class="note space"><strong>Mang theo:</strong> Sự kiện có nguồn → nhiều chiều nguyên nhân → giả định được gắn nhãn → kết luận có giới hạn.</div><details><summary>Xem lại cách bạn xếp sáu thẻ</summary><div class="history-summary" id="grouped"></div></details><div class="actions"><button class="btn" id="replay" type="button">Chơi lại</button><a class="btn secondary" href="index.html">← Bốn môn học</a></div>`;const grouped=document.getElementById('grouped');labels.forEach((l,j)=>{const d=document.createElement('div');d.className='summary';const h=document.createElement('h3');h.textContent=l;const ul=document.createElement('ul');cards.forEach((c,i)=>{if(assigned[i]===j){const li=document.createElement('li');li.textContent=c.text;ul.append(li);}});d.append(h,ul);grouped.append(d);});document.getElementById('replay').addEventListener('click',()=>start(true));focusTitle();}
+start();})();
+</script></body></html>

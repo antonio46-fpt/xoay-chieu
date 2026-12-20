@@ -70,7 +70,7 @@ function chanTrang(){
    '<p style="color:#ffd77a;font-weight:700;margin-bottom:4px">'+esc(CD.dinhDanh||'')+'</p><p style="color:#c9d0e2">'+esc(CD.slogan||'')+'<br>'+esc(CD.thongDiep||'')+'</p><small>'+esc(CD.dongChanTrang||'')+'</small></div>'+
    '<div><b>Học liệu</b><ul>'+TRANG.slice(1,6).map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[3])+'</a> <small>'+esc(t[1])+'</small></li>';}).join('')+'</ul></div>'+
    '<div><b>Dự án</b><ul>'+TRANG.slice(6).map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[3])+'</a> <small>'+esc(t[1])+'</small></li>';}).join('')+
-   '<li><a href="index.html#lan-toa">Lan toả, cuộc thi</a></li>'+(CD.fanpageUrl?'<li><a href="'+esc(CD.fanpageUrl)+'" target="_blank" rel="noopener">Fanpage Xoay Chiều ↗</a></li>':'')+'<li><a href="quan-tri.html">Quản trị nội dung</a></li><li><a href="admin.html">Quản trị &amp; CSV (Survey 5.1)</a></li></ul></div></div>'+
+   '<li><a href="index.html#lan-toa">Lan toả, cuộc thi</a></li>'+(CD.fanpageUrl?'<li><a href="'+esc(CD.fanpageUrl)+'" target="_blank" rel="noopener">Fanpage Xoay Chiều ↗</a></li>':'')+'</ul></div></div>'+
    '<p class="mt"><small>Website không thu thập thông tin cá nhân. Câu trả lời phản tư trên website chỉ lưu trong trình duyệt của máy đang dùng.</small></p></div></footer>';
   document.body.insertAdjacentHTML('beforeend',h);
 }

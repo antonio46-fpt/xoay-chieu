@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13284A"><title>Epictetus · Điều trong tay mình · Xoay Chiều</title>
+<style>
+:root{--navy:#13284A;--teal:#0E8E93;--orange:#F26B1D;--cream:#FBFBF8;--gold:#F5B841;--muted:#4D6074;--line:#CCD8DC;--soft:#EDF6F4;--warm:#FFF0DF}
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;background-image:radial-gradient(ellipse at 0 0,#0e8e930c,transparent 55%),radial-gradient(ellipse at 100% 25%,#f26b1d09,transparent 50%);min-height:100vh}
+
+a{color:var(--navy);text-underline-offset:4px}
+button,input,textarea{font:inherit}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(1.9rem,6vw,2.65rem);font-weight:850}
+h2{font-size:clamp(1.35rem,4vw,1.7rem)}
+h3{font-size:1.15rem}
+h2:focus{outline:none}
+p+p{margin-top:12px}
+small,.small{font-size:.82rem}
+.muted{color:var(--muted)}
+.shell{width:min(100% - 36px,720px);margin:auto;padding:25px 0 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-size:.78rem;letter-spacing:.16em;font-weight:850}
+.topbar a{font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);font-size:.74rem;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:5px 11px}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--muted);margin-bottom:9px}
+.hero{display:grid;grid-template-columns:1fr 112px;gap:16px;align-items:center;margin-bottom:24px}
+.hero p{margin-top:13px;max-width:47ch}
+.janus{width:100%;height:auto;overflow:visible}
+.hero .pill{margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:0 7px 25px #13284a06}
+.play-card{margin-top:16px;min-height:390px}
+.stack{display:grid;gap:12px}
+.space{margin-top:20px}
+.space-sm{margin-top:12px}
+.btn{border:2px solid var(--navy);border-radius:13px;min-height:50px;padding:11px 18px;background:var(--navy);color:#fff;text-decoration:none;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.4}
+.btn:hover:not(:disabled){background:#253F63}
+.btn.secondary{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.secondary:hover{background:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions>*{flex:1 1 190px}
+.option{display:flex;gap:13px;align-items:center;width:100%;min-height:66px;border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:left;background:#fff;color:var(--navy);line-height:1.5;font-size:.98rem;overflow-wrap:anywhere}
+.option:hover:not(:disabled){background:var(--soft);border-color:var(--teal)}
+.option .letter{display:grid;place-items:center;border-radius:9px;background:#EDF1F6;min-width:30px;min-height:30px;font-size:.8rem;font-weight:800}
+.option.right{background:#E8F5EF;border:2px solid #247452}
+.option.right .letter{background:#247452;color:#fff}
+.option.wrong{background:var(--warm);border:2px dashed #9A540C}
+.option:disabled:not(.right):not(.wrong){color:var(--muted);background:#F6F8F8}
+.feedback{margin-top:17px;border-left:4px solid var(--teal);background:var(--soft);border-radius:0 12px 12px 0;padding:14px 16px}
+.feedback.try{border-color:var(--orange);background:var(--warm)}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback:empty{display:none}
+.quote{margin:19px 0 16px;border-left:4px solid var(--orange);background:var(--warm);padding:16px 18px;border-radius:0 13px 13px 0;font-weight:650}
+.situation{color:var(--muted);margin-top:12px}
+.progress-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;font-weight:700;margin:20px 0 9px}
+.track{height:7px;background:#DFE8E8;border-radius:20px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--teal);transition:width .25s ease}
+.tag{display:inline-block;font-size:.76rem;font-weight:750;padding:4px 9px;border-radius:7px;background:var(--soft);color:var(--navy)}
+.finish{display:grid;place-items:center;width:64px;height:64px;background:var(--gold);border-radius:50%;font-size:1.7rem;margin-bottom:17px}
+.score{font-weight:850;font-size:3.6rem;line-height:1.1;margin:19px 0 4px;letter-spacing:-.06em}
+.score span{font-size:1.35rem;letter-spacing:0;color:var(--muted);font-weight:650}
+.foot{font-size:.78rem;color:var(--muted);margin-top:23px;text-align:center}
+.note{padding:15px 18px;background:var(--soft);border-radius:14px;font-size:.9rem}
+.steps{list-style:none;display:flex;gap:7px;padding:0;margin:21px 0 0}
+.steps li{flex:1;border-radius:11px;background:#EDF1F6;padding:10px 4px;text-align:center;font-size:.78rem;font-weight:750;line-height:1.35;position:relative}
+.steps li.active{background:var(--navy);color:#fff}
+.steps li.done{background:#DDF1E8}
+.steps .num{display:block;margin-bottom:4px;font-size:.7rem}
+.choices{border:0;padding:0;margin:18px 0 0;min-width:0}
+.choices legend{font-weight:750;margin-bottom:12px}
+.radio-card{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff;cursor:pointer;line-height:1.5}
+.radio-card:has(input:checked){border:2px solid var(--teal);background:var(--soft);padding:13.5px}
+.radio-card input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--navy)}
+label[for]{display:block;font-weight:700;margin-bottom:8px}
+textarea{display:block;width:100%;min-height:105px;border:1.5px solid #8599A6;border-radius:12px;padding:12px;background:var(--cream);color:var(--navy);resize:vertical;line-height:1.5}
+textarea::placeholder{color:#5E6E7C}
+.counter{font-size:.78rem;color:var(--muted);text-align:right;margin-top:5px}
+.error{color:#8E3714;font-size:.9rem;margin-top:10px}
+.error:empty{display:none}
+.summary{background:var(--soft);padding:17px;border-radius:14px;margin-top:15px;overflow-wrap:anywhere}
+.summary.warm{background:var(--warm)}
+.summary h3{font-size:.92rem;margin-bottom:8px}
+.summary p{white-space:pre-wrap}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.8rem}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.ticket{position:relative;isolation:isolate;background:var(--navy);color:#fff;border-radius:17px;padding:26px 25px;text-align:center;border:2px solid var(--gold);margin:22px 0;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:calc(50% - 12px);z-index:-1}
+.ticket:before{left:-14px}
+.ticket:after{right:-14px}
+.ticket strong{font-size:1.65rem;display:block;color:var(--gold);letter-spacing:.035em}
+.ticket p{font-size:.84rem;margin-top:12px}
+.ticket .stamp{display:block;font-size:1.8rem;line-height:1.2;margin-bottom:10px;color:var(--gold)}
+details{margin-top:18px;color:var(--muted);font-size:.82rem}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+details ul{padding-left:20px;margin-top:0}
+.game-list{display:grid;gap:16px;margin-top:26px}
+.game-link{display:block;text-decoration:none;position:relative;transition:transform .2s,border-color .2s}
+.game-link:hover{transform:translateY(-2px);border-color:var(--teal)}
+.game-link .mini{float:right;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--soft);font-size:1.5rem;font-weight:850;margin-left:12px}
+.game-link:nth-child(2) .mini{background:var(--warm)}
+.game-link:nth-child(3) .mini{background:#FFF5D6}
+.game-link h2{margin:13px 0 9px}
+.game-link p{font-size:.94rem;color:var(--muted);max-width:48ch}
+.game-link .enter{display:inline-flex;margin-top:18px;font-size:.88rem;font-weight:800;align-items:center;gap:10px}
+.game-link .enter:after{content:"→";color:var(--navy)}
+.hub-hero{grid-template-columns:1fr 135px}
+.intro-note{border-top:1px solid var(--line);margin-top:30px;padding-top:22px;font-size:.88rem;color:var(--muted)}
+.intro-note strong{color:var(--navy)}
+[hidden]{display:none!important}
+
+@media(max-width:480px){.shell{width:calc(100% - 28px);padding-top:16px}
+.topbar{margin-bottom:22px}
+.hero{grid-template-columns:1fr 78px;gap:9px}
+.hero p{font-size:.92rem}
+.hero .pill{font-size:.65rem;padding:4px 8px}
+.hub-hero{grid-template-columns:1fr 94px}
+.card{padding:20px 17px;border-radius:18px}
+.play-card{min-height:360px}
+.option{padding:13px;gap:10px}
+.steps{gap:5px}
+.steps li{font-size:.72rem;padding:9px 2px}
+.game-link .mini{width:42px;height:42px}
+.brand{font-size:.71rem}
+.actions>*{flex-basis:100%}
+.ticket{padding:23px 18px}
+.ticket strong{font-size:1.4rem}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+}
+
+
+.avatar{width:100%;height:auto;display:block}
+.philo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.philo-card{padding:23px;min-width:0}
+.philo-card .portrait{float:right;width:66px;margin-left:8px;margin-bottom:6px}
+.philo-card h2{font-size:1.55rem;margin-top:16px}
+.philo-card h3{font-size:1rem;line-height:1.45;margin:11px 0}
+.philo-card .tag{font-size:.69rem}
+.philo-card p{font-size:.9rem}
+.cluster{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.cluster .avatar{width:100%}
+.hub-main{grid-template-columns:1fr 145px}
+.source{font-size:.74rem;line-height:1.65;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.btn:disabled{background:#E1E7EB;color:#4D6074;border-color:#C4CFD6}
+.selected{background:var(--soft)!important;border:2px solid var(--teal)!important}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;list-style:none;margin:17px 0}
+.plan li{min-width:0}
+.plan-step{height:100%;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 10px;text-align:left;color:var(--navy);font-size:.86rem;line-height:1.45;overflow-wrap:anywhere;min-height:137px;display:flex;flex-direction:column;gap:9px}
+.plan-step b{font-size:.72rem;color:var(--muted)}
+.plan-step:disabled{cursor:default}
+.plan-step.repaired{border:2px solid #247452;background:#E8F5EF}
+.plan-step.repaired b{color:#24613F}
+.swaps h3{margin-bottom:12px}
+.instruction{font-size:.86rem;color:var(--muted);margin-top:13px}
+.fish-scene{display:block;width:100%;height:auto;border-radius:15px;margin-bottom:15px;background:#EDF6F4}
+.story{font-size:.94rem}
+.sort-tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.sort-card{align-items:flex-start;font-size:.9rem;min-height:102px;height:100%;padding:13px}
+.sort-card .letter{min-width:25px;min-height:25px}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.zone{border:1.5px solid var(--line);border-radius:15px;padding:12px;background:var(--soft);min-width:0}
+.zone.outside{background:var(--warm)}
+.zone button{width:100%;min-height:76px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:11px;padding:11px 8px;font-weight:800;line-height:1.4;font-size:.9rem}
+.zone button:disabled{border-color:#B6C5CC;color:#4D6074;cursor:default}
+.zone ul{list-style:none;padding:0;margin:0}
+.zone li{font-size:.8rem;line-height:1.5;border-top:1px solid #B9D4D0;margin-top:13px;padding-top:10px;overflow-wrap:anywhere}
+.zone p{font-size:.76rem;color:var(--muted);margin-top:9px}
+.sort-empty{text-align:center;border:1px dashed var(--teal);padding:15px;border-radius:13px;font-size:.9rem;background:var(--soft)}
+.reflection-choices{margin-top:15px}
+.reflection-choices .option{font-size:.92rem}
+.completed-list{padding-left:21px;font-size:.91rem}
+.completed-list li+li{margin-top:9px}
+.play-card{min-height:350px}
+.story-wrap{margin-top:15px}
+.two-summary{display:grid;gap:12px}
+.two-summary .summary{margin-top:0}
+.source em{font-style:normal}
+.philo-card .enter{clear:both}
+.game-link:nth-child(4){border-bottom:3px solid var(--gold)}
+
+@media(max-width:560px){.philo-grid{grid-template-columns:1fr}
+.philo-card{padding:21px}
+.philo-card .portrait{width:72px}
+.hub-main{grid-template-columns:1fr 100px}
+.plan{grid-template-columns:1fr;gap:8px}
+.plan-step{min-height:66px;flex-direction:row;align-items:center;padding:12px}
+.plan-step b{min-width:54px;max-width:70px;flex-shrink:0}
+.sort-tray{grid-template-columns:1fr}
+.sort-card{min-height:67px}
+.zones{gap:8px}
+.zone{padding:9px}
+.zone button{font-size:.81rem;min-height:82px}
+.source{font-size:.72rem}
+}
+
+</style></head>
+<body><main class="shell"><nav class="topbar" aria-label="Điều hướng"><span class="brand">XOAY CHIỀU</span><a href="index.html">← Bốn triết gia</a></nav>
+<header class="hero"><div><span class="pill">TUẦN 4 · EPICTETUS</span><p class="eyebrow">Mang điều gì đi tiếp?</p><h1>Điều trong tay mình</h1><p class="muted">Xếp thẻ để phân biệt lựa chọn của mình với điều không do mình quyết định hoàn toàn.</p></div><svg class="avatar" viewBox="0 0 128 128" role="img" aria-label="Nhân vật Epictetus cách điệu"><circle cx="64" cy="62" r="56" fill="#EDF6F4" stroke="#CCD8DC" stroke-width="1.5"/><path d="M22 115q7-29 42-29t42 29" fill="#13284A" stroke="#13284A" stroke-width="2.5"/><path d="m41 96 25 19 21-19" fill="none" stroke="#F5B841" stroke-width="5"/><ellipse cx="64" cy="57" rx="28" ry="34" fill="#FBFBF8" stroke="#13284A" stroke-width="2.5"/><path d="M37 49q-5-31 25-31 31 0 29 31l-14-16q-15 9-26-1Z" fill="#13284A"/><path d="M39 71q5 29 25 29t25-29l-16 9H55Z" fill="#13284A"/><path d="M54 81q10 7 20 0" fill="none" stroke="#FBFBF8" stroke-width="2.5"/><circle cx="53" cy="55" r="3" fill="#13284A"/><circle cx="76" cy="55" r="3" fill="#13284A"/><circle cx="106" cy="25" r="14" fill="#F5B841"/><path d="m99 25 5 5 9-11" fill="none" stroke="#13284A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></header><div class="note"><strong>Gợi ý từ Epictetus:</strong> Có điều thuộc về lựa chọn của ta, có điều không. “Trong tay” ở đây là phần có thể chủ động, không phải lời hứa kiểm soát mọi kết quả.</div><div class="progress-label"><span id="round-label">Đã xếp 0 / 6 thẻ</span><span id="score-label" aria-live="polite">Đúng lần đầu: 0</span></div><div class="track" id="progress" role="progressbar" aria-label="Số thẻ đã xếp" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span style="width:0%"></span></div><section class="card play-card" id="play" aria-label="Nội dung trò chơi"></section><p class="source">Nguồn ý tưởng (diễn ý): Epictetus, Cẩm nang, đoạn 1, về điều tuỳ thuộc và không tuỳ thuộc vào ta. Các tình huống học tập là minh hoạ, không phải thang đo năng lực.</p><noscript><p class="note space">Hãy bật JavaScript trong trình duyệt để chơi trò này.</p></noscript><footer class="foot">Bản chơi mẫu · Không thu thập dữ liệu · Không tự động lưu câu trả lời.</footer></main><script>
+(()=>{'use strict';
+const items=[
+ {text:'Chủ động kiểm tra nguồn trước khi dùng thông tin.',zone:'in',why:'Bạn có thể chọn cách kiểm tra và quyết định có dùng thông tin đó hay không.'},
+ {text:'Ngày mai trời có mưa đúng giờ hoạt động ngoài trời hay không.',zone:'out',why:'Bạn không quyết định thời tiết, nhưng có thể chuẩn bị phương án dự phòng.'},
+ {text:'Lựa chọn lời nói tôn trọng khi góp ý với bạn.',zone:'in',why:'Bạn có thể chủ động cân nhắc cách nói, dù không quyết định phản ứng của người nghe.'},
+ {text:'Bạn khác có đồng ý với ý kiến của mình hay không.',zone:'out',why:'Bạn có thể giải thích và lắng nghe; quyền đồng ý vẫn thuộc về người khác.'},
+ {text:'Chủ động xin góp ý và cân nhắc cách sửa bản nháp.',zone:'in',why:'Phần bạn có thể chủ động là xin góp ý và lựa chọn điều sẽ thử sửa.'},
+ {text:'Thứ hạng cuối cùng của nhóm trong một cuộc thi.',zone:'out',why:'Nỗ lực có thể góp phần tạo kết quả, nhưng thứ hạng còn phụ thuộc tiêu chí đánh giá và nhiều yếu tố khác.'}
+];
+const actions=['Chủ động xin một góp ý cụ thể để sửa bài.','Chuẩn bị một phương án khác nếu điều kiện thay đổi.','Chọn cách trao đổi tôn trọng khi kết quả chưa như ý.'];
+const root=document.getElementById('play');let selected=null,sorted=new Set(),missed=new Set(),score=0;
+function focusTitle(){root.querySelector('h2').focus({preventScroll:true});}
+function counts(){document.getElementById('round-label').textContent=`Đã xếp ${sorted.size} / 6 thẻ`;document.getElementById('score-label').textContent=`Đúng lần đầu: ${score}`;const p=document.getElementById('progress');p.setAttribute('aria-valuenow',sorted.size);p.firstElementChild.style.width=sorted.size/6*100+'%';}
+function render(move=false){selected=null;root.innerHTML=`<p class="eyebrow">Chạm một thẻ · Chọn một ngăn</p><h2 tabindex="-1">Điều này có trong tay mình?</h2><p class="instruction" id="sort-help">Chọn một thẻ rồi chạm vào ngăn phù hợp. Chưa đúng thì thử lại; điểm tính số thẻ đặt đúng ngay lần chọn đầu.</p><div class="sort-tray" id="tray" role="group" aria-label="Các thẻ chờ xếp">${items.map((v,i)=>`<button type="button" class="option sort-card" data-card="${i}" aria-pressed="false" aria-describedby="sort-help"><span class="letter" aria-hidden="true">${i+1}</span><span>${v.text}</span></button>`).join('')}</div><div class="zones"><section class="zone" aria-label="Ngăn trong tay mình"><button type="button" data-zone="in" disabled>↓ Trong tay mình</button><p>Phần mình có thể chủ động lựa chọn.</p><ul id="in-list" aria-label="Thẻ trong tay mình"></ul></section><section class="zone outside" aria-label="Ngăn ngoài tầm kiểm soát"><button type="button" data-zone="out" disabled>↓ Ngoài tầm kiểm soát</button><p>Không do mình quyết định hoàn toàn.</p><ul id="out-list" aria-label="Thẻ ngoài tầm kiểm soát"></ul></section></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="actions" id="next-wrap" hidden><button type="button" class="btn" id="next">Chọn điều mang đi tiếp →</button></div>`;root.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.card))));root.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>place(b.dataset.zone)));document.getElementById('next').addEventListener('click',reflect);counts();if(move)focusTitle();}
+function select(i){if(sorted.has(i))return;selected=i;root.querySelectorAll('[data-card]').forEach(b=>{const yes=Number(b.dataset.card)===i;b.classList.toggle('selected',yes);b.setAttribute('aria-pressed',yes?'true':'false');});root.querySelectorAll('[data-zone]').forEach(b=>b.disabled=false);const f=document.getElementById('feedback');f.classList.remove('try');f.innerHTML='<strong>Đã chọn thẻ '+(i+1)+'.</strong><p>Hãy chọn một trong hai ngăn.</p>';root.querySelector('[data-zone]').focus({preventScroll:true});root.querySelector('.zones').scrollIntoView({block:'nearest'});}
+function place(zone){if(selected===null)return;const i=selected,item=items[i],f=document.getElementById('feedback');if(zone!==item.zone){missed.add(i);f.classList.add('try');f.innerHTML=`<strong>Thẻ vẫn đang chờ — thử ngăn còn lại nhé.</strong><p>${item.why}</p>`;return;}sorted.add(i);if(!missed.has(i))score++;const li=document.createElement('li');li.textContent='✓ '+item.text;document.getElementById(zone+'-list').append(li);root.querySelector(`[data-card="${i}"]`).remove();selected=null;root.querySelectorAll('[data-zone]').forEach(b=>b.disabled=true);f.classList.remove('try');f.innerHTML=`<strong>Đã xếp vào ngăn ${zone==='in'?'Trong tay mình':'Ngoài tầm kiểm soát'}.</strong><p>${item.why}</p>`;counts();if(sorted.size===6){document.getElementById('tray').innerHTML='<p class="sort-empty">✓ Đã xếp đủ sáu thẻ. Giờ chọn một việc để mang đi tiếp.</p>';document.getElementById('next-wrap').hidden=false;document.getElementById('next').focus({preventScroll:true});}else root.querySelector('[data-card]').focus();}
+function reflect(){if(sorted.size!==6)return;root.innerHTML=`<p class="eyebrow">Đã xếp đủ sáu thẻ</p><h2 tabindex="-1">Mang điều gì đi tiếp?</h2><p class="situation">Nếu kết quả chưa như ý, bạn muốn chủ động làm việc nào? Cả ba đều có thể là một bước tốt.</p><div class="stack space" role="group" aria-label="Chọn việc mình có thể chủ động">${actions.map((v,i)=>`<button class="option" data-action="${i}" type="button"><span class="letter" aria-hidden="true">→</span><span>${v}</span></button>`).join('')}</div>`;root.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>finish(Number(b.dataset.action))));focusTitle();}
+function finish(i){root.innerHTML=`<div class="finish" aria-hidden="true">✓</div><p class="eyebrow">Đã hoàn thành · Epictetus</p><h2 tabindex="-1">Giữ phần mình có thể chủ động.</h2><div class="score">${score}<span> / 6</span></div><p><strong>Số thẻ xếp đúng ở lần chọn đầu.</strong></p><p class="small muted space-sm">Điểm chỉ ghi nhận lượt chơi, không đánh giá năng lực.</p><div class="feedback"><strong>Việc bạn mang đi</strong><p>${actions[i]}</p></div><div class="note space"><strong>Giữ lại:</strong> Không quyết định được mọi kết quả không có nghĩa là mặc kệ. Bạn vẫn có thể chuẩn bị, góp phần thay đổi điều kiện và tìm hỗ trợ.</div><p class="small muted space-sm">Thất vọng là cảm xúc bình thường. Phân biệt phần mình chủ động không phải để tự trách hay phủ nhận cảm xúc.</p><div class="actions"><button class="btn" id="replay" type="button">Chơi lại</button><a class="btn secondary" href="index.html">← Bốn triết gia</a></div>`;document.getElementById('replay').addEventListener('click',()=>{sorted=new Set();missed=new Set();score=0;render(true);});focusTitle();}
+render();})();
+</script></body></html>
