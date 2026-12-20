@@ -3,6 +3,8 @@
 Ngày thực hiện: 19/11/2026
 Phạm vi: `server/` (Fastify + PostgreSQL), `web/` (React), cấu hình CI/CD, kho mã Git.
 
+> **Lưu ý cho bản 4.0.0 (17/12/2026):** báo cáo này được thực hiện cho 3.0.0 và chưa được rà soát lại cho các thay đổi giao diện/website 4.0.0. Cần một đợt kiểm toán độc lập mới, đặc biệt cho `xoaychieu-web/` (static site dùng `innerHTML`, Google Form/Apps Script) trước khi dùng cho dữ liệu thật ở production.
+
 ---
 
 ## 1. Phương pháp

@@ -1,5 +1,7 @@
 # Triển khai Xoay Chiều 2.8.0 vào Google Sheets
 
+> **Tài liệu lịch sử — đường lùi Apps Script + Google Sheets.** Ứng dụng chính 4.0.0 chạy Fastify + PostgreSQL; deployment hiện tại dùng `server/` + `web/` + `compose.yaml`/Nginx. Xem [README.md](README.md), [AGENTS.md](AGENTS.md) và [bàn giao 4.0](docs/HUONG_DAN_BAN_GIAO_4.0.md). Website khảo sát tĩnh có hướng dẫn riêng tại [xoaychieu-web/HUONG-DAN-TRIEN-KHAI.md](xoaychieu-web/HUONG-DAN-TRIEN-KHAI.md).
+
 Bộ `apps-script/` đã có bản build sẵn; không cần cài Python hoặc Node chỉ để dán và triển khai. Bản Sites/HTML tĩnh dành cho xem thử, không phải link thu dữ liệu Google Sheets. Không sử dụng dữ liệu thật trong bước thử.
 
 ## A. Tạo nơi nhận dữ liệu

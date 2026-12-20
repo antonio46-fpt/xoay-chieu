@@ -1,5 +1,7 @@
 # Hướng dẫn đọc và sửa mã nguồn Xoay Chiều 2.8.0
 
+> **Tài liệu lịch sử — bộ Apps Script/static 2.8.x.** Ứng dụng hiện hành (Xoay Chiều 4.0.0) dùng Fastify + PostgreSQL + React. Đọc [README.md](README.md), [AGENTS.md](AGENTS.md) và [bàn giao 4.0](docs/HUONG_DAN_BAN_GIAO_4.0.md) trước khi sửa; tài liệu này chỉ dùng khi bảo trì đường lùi.
+
 ## 1. Kiến trúc và nơi dữ liệu đi qua
 
 Frontend là HTML/CSS/JavaScript thuần. `build.py` ghép cấu hình, nội dung và logic thành một HTML đầy đủ. `dist/index.html` là bản xem thử độc lập; `apps-script/Index.html` có cùng nội dung nhưng khi được Google Apps Script phục vụ sẽ có cầu nối `google.script.run`.

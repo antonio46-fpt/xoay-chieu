@@ -1,4 +1,4 @@
-# Xoay Chiều 3.0.0
+# Xoay Chiều 4.0.0
 
 **Hệ thống tổ chức hoạt động học tập 4 tuần và thu dữ liệu nghiên cứu — cho học sinh THPT Lạng Sơn**
 
@@ -6,7 +6,9 @@ Xoay Chiều là ứng dụng web chạy thật: frontend React, backend Fastify
 
 > **Không chấm điểm, không xếp hạng, không dùng AI đánh giá bài.** Hệ thống chỉ tổ chức hoạt động và lưu lại những gì học sinh viết.
 
-> **Ghi chú kiến trúc:** bản 2.8.x chạy trên Google Apps Script + Google Sheets và vẫn còn trong kho mã (`apps-script/`, `src/`) làm đường lùi. Bản 3.0.0 thay hoàn toàn phần máy chủ và cơ sở dữ liệu. Bản chạy hiện tại **không còn đồng bộ Google Sheet/Apps Script**; dữ liệu và kết quả Bài Test nằm trong PostgreSQL, xem tại khu quản trị web.
+> **Phát hành 4.0.0 — 17/12/2026.** Bản này hoàn thiện giao diện dữ liệu cho **Private Progress** (`web/src/pages/TienBoPage.tsx`) và **Admin & Survey v5.1 / CSV** (`xoaychieu-web/`), thêm migration `0006_release_4_0.sql` và đồng bộ phiên bản 4.0.0. Mã nguồn phát hành nằm ở tag `v4.0.0`. Xem [CHANGELOG.md](CHANGELOG.md) và [hướng dẫn bàn giao 4.0](docs/HUONG_DAN_BAN_GIAO_4.0.md).
+
+> **Ghi chú kiến trúc:** bản 2.8.x chạy trên Google Apps Script + Google Sheets và vẫn còn trong kho mã (`apps-script/`, `src/`) làm đường lùi. Bản 3.0.0 thay hoàn toàn phần máy chủ và cơ sở dữ liệu bằng Fastify + PostgreSQL. Bản 4.0.0 giữ kiến trúc đó, bổ sung giao diện data console và đưa website tĩnh Admin & Survey v5.1 / CSV vào `xoaychieu-web/` (website này dùng Google Form/Apps Script riêng, không phải backend của app chính). App chính **không còn đồng bộ Google Sheet/Apps Script**; dữ liệu và kết quả Bài Test nằm trong PostgreSQL.
 
 ---
 
@@ -31,12 +33,13 @@ Xoay Chiều là ứng dụng web chạy thật: frontend React, backend Fastify
 | Lớp | Công nghệ | Ghi chú |
 |---|---|---|
 | Giao diện | React 18, TypeScript, Vite 6, Tailwind CSS 3 | Build ra tệp tĩnh, Nginx phục vụ |
-| Font | Plus Jakarta Sans (tiêu đề), Be Vietnam Pro (nội dung) | Google Fonts, `display=swap` |
+| Font | Be Vietnam Pro (web chính), Plus Jakarta Sans (bộ tĩnh 2.x), JetBrains Mono (số liệu/nhãn dữ liệu) | Google Fonts, `display=swap` |
 | Máy chủ | Node.js 22+, Fastify 5, TypeScript chạy trực tiếp | Không bước build backend |
-| Cơ sở dữ liệu | PostgreSQL 16 | 15 bảng, có trigger và ràng buộc |
+| Cơ sở dữ liệu | PostgreSQL 16 | 24 bảng sau migration 0001–0006, có trigger và ràng buộc |
 | Xác thực | Cookie `httpOnly` + Argon2id | CSDL chỉ lưu băm SHA-256 của token |
 | Truy vấn | `pg` với tham số hoá | Không nối chuỗi SQL |
-| Kiểm thử | `node:test` | 59 test: 27 đơn vị + 32 tích hợp |
+| Kiểm thử | `node:test`; Playwright kiểm tra giao diện thủ công | Không có bộ unit test React; xem mục Kiểm thử |
+| Website tĩnh | HTML/CSS/JS thuần, không build | `xoaychieu-web/` — Admin & Survey v5.1 / CSV, service worker `xoaychieu-v4.1` |
 | Công cụ | Git, GitHub, Python (build, xử lý ảnh) | |
 
 **Vì sao không dùng framework nặng hơn:** quy mô 226 học sinh, ba trường, máy chủ 2 CPU / 4 GB. Fastify + Postgres chạy trong khoảng 500 MB RAM, đủ thoải mái. Không có ORM để tránh lớp trừu tượng che mất câu SQL thật.
@@ -56,7 +59,7 @@ Fastify API  ──────────────────────�
   policy.ts   sáu vai, bảng quyền
       │  pg (tham số hoá)
       ▼
-PostgreSQL 16 ── 15 bảng, trigger chặn sửa bài nộp
+PostgreSQL 16 ── 24 bảng, trigger chặn sửa bài nộp
 ```
 
 **Bốn quyết định bảo mật quan trọng:**
@@ -129,13 +132,21 @@ node --env-file=.env scripts/seed-demo.ts
 
 ```bash
 cd server
-npx tsc --noEmit      # kiểm tra kiểu
-npm test              # 27 test đơn vị, chạy không cần CSDL
+npm run typecheck
+npm test
+# Khi có PostgreSQL test: TEST_DATABASE_URL=postgres://... npm test
 
-TEST_DATABASE_URL=postgres://... npm test   # thêm 32 test tích hợp
+cd ../web
+npm run typecheck
+npm run build
 ```
 
-Test tích hợp chứng minh những điều chỉ là lời hứa ở bản cũ:
+- **Server:** chạy test `node:test`; lần kiểm tra 17/12/2026 có 45 test pass, phần tích hợp cần CSDL được bỏ qua khi thiếu `TEST_DATABASE_URL`. CI dùng PostgreSQL 16 service để chạy đầy đủ các migration và test tích hợp.
+- **Web:** kiểm tra kiểu và production build; hiện chưa có unit/UI test tự động trong repo, các luồng 4.0 được kiểm tra bằng Playwright với API mock trước khi phát hành.
+- **Static legacy:** chạy `python build.py`, sau đó `$env:PYTHONUTF8='1'; npm test` trên Windows (và `python package_source.py` khi cần đóng gói).
+- **Hướng dẫn kiểm tra đầy đủ cho model/người kế nhiệm:** [AGENTS.md](AGENTS.md) và [docs/HUONG_DAN_BAN_GIAO_4.0.md](docs/HUONG_DAN_BAN_GIAO_4.0.md).
+
+Các test tích hợp chứng minh những điều chỉ là lời hứa ở bản cũ:
 
 | Điều được chứng minh | Cách kiểm |
 |---|---|
@@ -150,7 +161,7 @@ Test tích hợp chứng minh những điều chỉ là lời hứa ở bản c�
 
 ## Bảo mật
 
-Báo cáo đầy đủ: **[docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)** — rà soát ngày 19/11/2026.
+Báo cáo đầy đủ: **[docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)** — rà soát ngày 19/11/2026 **cho bản 3.0.0**. Bản 4.0.0 chưa có báo cáo kiểm toán bảo mật độc lập mới; đây là việc còn lại trước khi tuyên bố sẵn sàng production.
 
 **Những gì đã có trong mã nguồn**
 
@@ -166,13 +177,13 @@ Báo cáo đầy đủ: **[docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)** —
 | Header | CSP `default-src 'none'`, `X-Frame-Options: DENY`, `nosniff`, HSTS khi production |
 | Chống dò mật khẩu | Đăng nhập 10 lần/phút + khoá 8 lần sai/15 phút; đổi mật khẩu 5 lần/15 phút |
 | Lỗi 500 | Giấu chi tiết ở production, có global error handler |
-| Bí mật | `.env` không vào Git; Gitleaks chặn trong CI |
+| Bí mật | `.env` không vào Git; CI quét bằng `tools/scan-secrets.mjs` (và cấu hình `.gitleaks.toml`) |
 
 **CI/CD tự động** — `.github/workflows/ci-cd.yml`, chạy mỗi push/PR vào `main`:
 
-1. Kiểm tra kiểu, `npm audit` (high+), Gitleaks, Semgrep (OWASP Top 10)
-2. 64 test trên PostgreSQL thật, gồm **5 test tấn công**: SQL injection, IDOR, leo thang quyền, header phòng thủ
-3. Build giao diện, chỉ chạy khi hai job trên xanh
+1. Kiểm tra kiểu server/web, `npm audit --omit=dev --audit-level=high`, chặn mẫu `dangerouslySetInnerHTML`/`eval` trong mã hiện hành, quét bí mật bằng `tools/scan-secrets.mjs`
+2. Áp dụng migration và chạy bộ test server trên PostgreSQL 16 thật
+3. Build giao diện và upload artifact; workflow **không tự deploy** lên `xoaychieu.ducdz.top`
 
 **Trước khi dùng thật:** xem mục 9 của báo cáo — đổi `NODE_ENV`, `COOKIE_SECRET`, dùng tài khoản CSDL hạn chế quyền (`db/roles.sql`), và đặt lại mật khẩu toàn bộ tài khoản demo.
 
@@ -186,17 +197,36 @@ server/            API Fastify (đang dùng)
   src/auth/        đăng nhập, phiên
   src/security/    argon2, token, che nội dung
   scripts/         migrate, create-admin, seed-demo
-  test/            27 đơn vị + 32 tích hợp
+  test/            test server; phần tích hợp cần PostgreSQL
 web/               React + Vite + Tailwind (đang dùng)
   src/components/  AppShell, UserMenu
   src/pages/       Login, Dashboard, Week, WeekPageN, TienBo (Tiến bộ của em), ChangePassword
   src/content/     nội dung 4 tuần (chép nguyên từ bản 2.x)
-db/migrations/     SQL có phiên bản
+  src/pages/TienBoPage.css, WeekPageN.css  theme lazy của giao diện dữ liệu
+xoaychieu-web/     Website tĩnh Admin & Survey v5.1 / CSV (đưa vào repo từ 4.0.0)
+  admin.html       Quản trị & Cấu hình
+  index.html       Website công khai; dashboard #/ket-qua
+  assets/css/data-console.css  giao diện data console dùng chung
+  apps-script/     receiver Google Sheet riêng cho phiếu khảo sát
+db/migrations/     migration SQL; 0006_release_4_0.sql cập nhật metadata phiên bản
 supabase/          lược đồ tham chiếu (chưa dùng)
-src/, apps-script/ bản 2.8.1 — đường lùi, không còn là backend chính
-tests/             17 bộ kiểm thử của bản 2.x
-docs/              tài liệu, ảnh minh chứng
+src/, apps-script/ bộ di sản 2.8.x — đường lùi, không còn là backend chính
+dist/              build của app tĩnh di sản (được commit cùng source)
+tests/             bộ kiểm thử của bản 2.x / app tĩnh
+docs/              tài liệu, ảnh minh chứng; đọc bàn giao 4.0 trước khi sửa lớn
 ```
+
+---
+
+## Website Admin & Survey v5.1 / CSV
+
+Website tĩnh đi kèm được lưu tại [xoaychieu-web/](xoaychieu-web/README.md) từ bản 4.0.0. Đây là project riêng của Xoay Chiều, không chạy qua Fastify/PostgreSQL:
+
+- `admin.html`: Quản trị & Cấu hình (cấu hình website, Survey Bản 5.1, kết quả nghiên cứu, xuất CSV, nhúng cấu hình JS).
+- `index.html#/ket-qua`: dashboard Survey v5.1 / CSV với telemetry cards và Directory Feed.
+- Không cần build; chạy local bằng `python -m http.server 8765 --bind 127.0.0.1` trong thư mục `xoaychieu-web/`.
+- Thông số cần giữ nguyên: cột CSV hiện có, `XC.csv`/`XC.parseCSV`/`XC.csvToResponses`, cơ chế nhúng config và luồng gửi phiếu Google Form/Apps Script. Xem chi tiết trong [hướng dẫn triển khai](xoaychieu-web/HUONG-DAN-TRIEN-KHAI.md) và [bàn giao 4.0](docs/HUONG_DAN_BAN_GIAO_4.0.md).
+- **Bản 5.1** là phiên bản phiếu khảo sát, khác với phiên bản phần mềm **4.0.0**. Không trộn hai số phiên bản này.
 
 ---
 
@@ -291,7 +321,7 @@ cd ../server
 pm2 start npm --name xoaychieu-api -- start
 ```
 
-Nginx làm reverse proxy: phục vụ `web/dist` ở `/`, chuyển `/api` sang cổng 3000. HTTPS bằng Let's Encrypt.
+Nginx làm reverse proxy: phục vụ `web/dist` ở `/`, chuyển `/api` sang cổng 3000. HTTPS bằng Let's Encrypt. Trong môi trường hiện tại có thêm `compose.yaml` (Arcane / Docker Compose) và các script trong `deploy/`; đọc ghi chú đầu `compose.yaml` và [hướng dẫn bàn giao 4.0](docs/HUONG_DAN_BAN_GIAO_4.0.md) trước khi triển khai.
 
 Sao lưu hằng ngày:
 
@@ -299,7 +329,9 @@ Sao lưu hằng ngày:
 pg_dump "$DATABASE_URL" | gzip > /backup/xoaychieu-$(date +%F).sql.gz
 ```
 
-Xem `docs/DEPLOYMENT_CHECKLIST.md` để có danh sách đầy đủ.
+> **Trạng thái tại thời điểm phát hành 4.0.0 (17/12/2026):** `https://xoaychieu.ducdz.top/api/health` trả `200`, nhưng giao diện công khai vẫn là bản trước 4.0. Push lên GitHub/CI **không tự deploy** production. Cần build `web/dist`, chạy `db:migrate` (gồm `0006_release_4_0.sql`), cập nhật server và triển khai lại theo quy trình vận hành.
+>
+> `docs/DEPLOYMENT_CHECKLIST.md` là checklist Apps Script 2.x lịch sử, không dùng cho backend Fastify hiện tại.
 
 ---
 
@@ -307,13 +339,16 @@ Xem `docs/DEPLOYMENT_CHECKLIST.md` để có danh sách đầy đủ.
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Backend: đăng nhập, nộp bài, nháp, CSV, giáo viên, điều phối, đổi mật khẩu | ✅ 60 test đạt |
+| Backend: đăng nhập, nộp bài, nháp, CSV, giáo viên, điều phối, đổi mật khẩu | ✅ bộ test server đạt; tích hợp cần PostgreSQL |
 | Giao diện học sinh: đăng nhập, dashboard, làm bài, xem lại, đổi mật khẩu | ✅ chạy được |
-| Chế độ tối | ✅ |
-| Trang admin: tổng quan KPI, tiến độ 4 tuần, quản lý học sinh, cấp lại mật khẩu, nhập/xuất CSV, xem chi tiết bài làm, **sửa nội dung 4 tuần** | ✅ chạy được |
+| Giao diện N-mode và Private Progress 4.0: Thẻ trục, gợi ý tuần tự, nhật ký 3 dòng, 3 nhịp, Advisory, Bản 1–Bản 2; data console Tiến bộ | ✅ chạy được, đã kiểm tra bằng Playwright mock |
+| Chế độ tối/tối ưu giao diện dữ liệu | ✅ |
+| Trang admin: tổng quan KPI, tiến độ 4 tuần, quản lý học sinh, cấp lại mật khẩu, nhập/xuất CSV, xem chi tiết bài làm, **sửa nội dung 4 tuần**, quản lý đề/học liệu | ✅ chạy được |
+| Website Admin & Survey v5.1 / CSV | ✅ đã ở trong repo `xoaychieu-web/`; ✅ dashboard/feed 4.0; ⬜ chưa deploy URL public |
+| Production `xoaychieu.ducdz.top` | ⬜ đang chạy bản trước 4.0; cần deploy lại từ tag `v4.0.0` |
 | Trang giáo viên | ⬜ API xong, chưa có giao diện |
-| Triển khai VPS | ⬜ chưa |
-| Chuyển dữ liệu từ Google Sheets | ⬜ chưa |
+| Kiểm toán bảo mật riêng cho 4.0.0 | ⬜ chưa |
+| Chuyển dữ liệu từ Google Sheets (app chính) | ⬜ chưa; website khảo sát vẫn dùng Google Form/Apps Script |
 
 ---
 
@@ -321,14 +356,21 @@ Xem `docs/DEPLOYMENT_CHECKLIST.md` để có danh sách đầy đủ.
 
 | Tệp | Nội dung |
 |---|---|
+| [AGENTS.md](AGENTS.md) | Quy tắc ngắn bắt buộc đọc trước khi model/agent khác sửa repo |
+| [CHANGELOG.md](CHANGELOG.md) | Lịch sử phát hành; mục đầu là Xoay Chiều 4.0.0 |
+| [docs/HUONG_DAN_BAN_GIAO_4.0.md](docs/HUONG_DAN_BAN_GIAO_4.0.md) | Bàn giao kỹ thuật chi tiết 4.0: kiến trúc, giao diện, CSV, cấu hình, release, việc còn lại |
+| [xoaychieu-web/README.md](xoaychieu-web/README.md) | Website Admin & Survey v5.1 / CSV và các hợp đồng dữ liệu cần giữ |
+| [xoaychieu-web/HUONG-DAN-TRIEN-KHAI.md](xoaychieu-web/HUONG-DAN-TRIEN-KHAI.md) | Hướng dẫn triển khai website cho giáo viên |
 | [SCOPE.md](SCOPE.md) | Phạm vi, quyền dữ liệu, điểm chờ chốt |
-| [docs/HUONG_DAN_DOC_CODE_CHI_TIET.md](docs/HUONG_DAN_DOC_CODE_CHI_TIET.md) | Hướng dẫn đọc mã nguồn từ A đến Z |
+| [docs/NANG_CAP_N.md](docs/NANG_CAP_N.md) | N-mode: phân luồng N/G, Thẻ trục, gợi ý, nhật ký, 3 nhịp, Bản 1–Bản 2 |
+| [docs/UU_TIEN_2.md](docs/UU_TIEN_2.md) | Trang “Tiến bộ của em”, quyền riêng tư, hiệu năng điện thoại và nháp tạm |
+| [docs/TEST_VA_HOC_LIEU.md](docs/TEST_VA_HOC_LIEU.md) | Module Test và Kho học liệu mở rộng |
+| [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md) | Kiểm toán bảo mật 3.0.0 (chưa có bản 4.0.0) |
+| [docs/HUONG_DAN_DOC_CODE_CHI_TIET.md](docs/HUONG_DAN_DOC_CODE_CHI_TIET.md) | Hướng dẫn đọc mã bộ Apps Script/static 2.x — tài liệu lịch sử, không phải kiến trúc 4.0 |
+| [docs/HUONG_DAN_DOC_CODE.md](docs/HUONG_DAN_DOC_CODE.md) | Hướng dẫn nhập môn cho bộ 2.x — lịch sử |
 | [docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx](docs/Xoay_Chieu_Cong_nghe_Chi_tiet.docx) | Tài liệu công nghệ cho hội đồng |
 | [docs/Lo_trinh_day_doc_code_3_tuan.docx](docs/Lo_trinh_day_doc_code_3_tuan.docx) | Giáo án 15 buổi dạy người mới |
-| [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) | Danh sách kiểm triển khai |
-| [docs/NANG_CAP_N.md](docs/NANG_CAP_N.md) | Đợt thực nghiệm mới: phân luồng N/G, trường nhập liệu theo tuần (đã bỏ đồng bộ Google Sheet) |
-| [docs/UU_TIEN_2.md](docs/UU_TIEN_2.md) | Trang “Tiến bộ của em”, kiểm tra quyền riêng tư, tối ưu hiệu năng điện thoại và bản nháp tạm trên máy |
-| [docs/TEST_VA_HOC_LIEU.md](docs/TEST_VA_HOC_LIEU.md) | Module Test (trắc nghiệm, chấm tự động, xem kết quả trong Admin) và Kho học liệu 4 danh mục; nhập nhanh từ Google Drive |
+| [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) | Checklist Apps Script 2.x lịch sử |
 | [docs/GOP_Y_31-10.md](docs/GOP_Y_31-10.md) | Đối chiếu 19 góp ý của nhóm |
 
 ---

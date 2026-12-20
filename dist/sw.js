@@ -1,4 +1,4 @@
-const CACHE = 'xc-73f13f41821e';
+const CACHE = 'xc-f0cdd1165e70';
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(['./', './index.html'])));

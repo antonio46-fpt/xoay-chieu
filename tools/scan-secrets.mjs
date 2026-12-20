@@ -21,7 +21,8 @@ const MAU = [
   { ten: 'Private key', re: /-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
   {
     ten: 'Chuỗi kết nối CSDL có mật khẩu',
-    re: /postgres(?:ql)?:\/\/[^\s"'@/:]+:(?!matkhau|password|doi_mat|thay_bang|test_password)[^\s"'@/]{6,}@/
+    // Bỏ qua biến shell `${...}`, placeholder `<...>` / `%...%` để không bắt nhầm mẫu trong script triển khai.
+    re: /postgres(?:ql)?:\/\/[^\s"'@/:]+:(?!\$\{|<|%|matkhau|password|doi_mat|thay_bang|test_password)[^\s"'@/]{6,}@/
   }
 ];
 

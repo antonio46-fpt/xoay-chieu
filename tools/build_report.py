@@ -1,4 +1,4 @@
-"""Tạo báo cáo sản phẩm Xoay Chiều 3.0.0 kèm ảnh minh chứng chụp từ web thật."""
+"""Tạo báo cáo sản phẩm Xoay Chiều 4.0.0 kèm ảnh minh chứng chụp từ web thật."""
 from pathlib import Path
 
 from docx import Document
@@ -8,7 +8,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 GOC = Path(__file__).resolve().parent.parent
 ANH = GOC / "docs" / "evidence"
-RA = GOC / "docs" / "BAO_CAO_SAN_PHAM_Xoay_Chieu_3.0.docx"
+RA = GOC / "docs" / "BAO_CAO_SAN_PHAM_Xoay_Chieu_4.0.docx"
 
 MAU_CHINH = RGBColor(0x0F, 0x4C, 0x5C)
 MAU_NHAT = RGBColor(0x64, 0x74, 0x8B)
@@ -84,7 +84,7 @@ def anh(path: Path, chu_thich: str) -> None:
 
 
 # ------------------------------------------------------------------ trang bìa
-tieu_de("XOAY CHIỀU 3.0.0")
+tieu_de("XOAY CHIỀU 4.0.0")
 phu_de("Hệ thống tổ chức hoạt động học tập bốn tuần và thu dữ liệu nghiên cứu")
 doc.add_paragraph()
 

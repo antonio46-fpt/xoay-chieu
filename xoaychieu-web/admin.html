@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị &amp; cấu hình – Xoay Chiều 4.0</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/data-console.css">
+</head>
+<body class="xkd-admin">
+<header class="xkd-topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span id="brand-logo"></span><span>XOAY CHIỀU<small>ADMIN &amp; SURVEY v5.1</small></span></a>
+    <span class="xkd-topbar-note">XOAY CHIỀU 4.0 <i>/</i> SURVEY v5.1 <i>/</i> CSV</span>
+    <a class="xk-btn xk-btn--ghost xkd-topbar-link" href="index.html">← Về website</a>
+  </div>
+</header>
+
+<main class="wrap xkd-wrap">
+  <header class="xkd-hero">
+    <div class="xkd-hero-main">
+      <p class="xk-kicker">XOAY CHIỀU 4.0 // ADMIN &amp; SURVEY v5.1 // CSV</p>
+      <h1>Quản trị &amp; Cấu hình</h1>
+      <p>Sửa nội dung bằng biểu mẫu, kiểm tra bản nháp, xuất tệp cấu hình và theo dõi dữ liệu Survey v5.1.</p>
+    </div>
+    <div class="xkd-hero-side">
+      <div id="admPills" class="xk-pill-row" aria-label="Trạng thái cấu hình"></div>
+      <a class="xk-btn xk-btn--secondary" href="index.html#/ket-qua">Mở Survey dashboard →</a>
+    </div>
+  </header>
+
+  <section id="admStats" class="xk-telemetry xkd-telemetry" aria-label="Chỉ số Survey v5.1"></section>
+
+  <section class="xkd-toolbar-band" aria-label="Thanh công cụ quản trị">
+    <div class="xkd-toolbar">
+      <div class="xkd-toolbar-group">
+        <span class="xkd-toolbar-label">XUẤT BẢN / DỮ LIỆU</span>
+        <div class="xk-btn-row">
+          <button class="xk-btn xk-btn--primary" id="dl" type="button" title="Tải tệp .js cấu hình của mục đang chọn để thay vào thư mục data/">⬇ Tải tệp cấu hình</button>
+          <button class="xk-btn xk-btn--secondary" id="admCsv" type="button" title="Xuất các phiếu trong Kết quả nghiên cứu theo cột code, round, group, cls, q1…q16">⬇ Xuất CSV phiếu</button>
+        </div>
+      </div>
+      <div class="xkd-toolbar-group">
+        <span class="xkd-toolbar-label">LÀM VIỆC</span>
+        <div class="xk-btn-row">
+          <button class="xk-btn xk-btn--secondary" id="save" type="button">💾 Lưu nháp</button>
+          <button class="xk-btn xk-btn--ghost" id="preview" type="button">👁 Xem trước</button>
+          <button class="xk-btn xk-btn--ghost" id="revert" type="button">↺ Bỏ nháp</button>
+        </div>
+      </div>
+      <p class="xkd-tool-status" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <div class="adm xkd-workspace">
+    <nav class="side-nav" id="snav" aria-label="Mục cấu hình"></nav>
+    <div class="xkd-editor" id="ed"></div>
+  </div>
+
+  <details class="xkd-help">
+    <summary>Hướng dẫn xuất bản &amp; phân quyền</summary>
+    <div class="xkd-help-body">
+      <p><b>Cách hoạt động:</b> Trang này giúp sửa nội dung bằng biểu mẫu, <b>không cần biết lập trình</b>. Thay đổi được lưu <b>bản nháp trên máy này</b> → bấm <b>“Xem trước”</b> để kiểm tra → bấm <b>“Tải tệp cấu hình”</b> rồi thay tệp cùng tên trong thư mục <code>data/</code> và đăng lại website.</p>
+      <p><b>Xuất CSV phiếu:</b> tải các phiếu đang có trong <b>Kết quả nghiên cứu</b> theo đúng cột <code>code, round, group, cls, q1…q16</code>. Muốn xuất CSV chi tiết kèm điểm thành tố, dùng dashboard Survey v5.1 ở mục “Kết quả nghiên cứu”.</p>
+      <p><b>Phân quyền:</b> chỉ người giữ tài khoản đăng website (Netlify/GitHub) mới đưa được thay đổi lên Internet. Người khác mở trang này chỉ sửa được bản nháp trên máy của họ, không ảnh hưởng website thật.</p>
+    </div>
+  </details>
+</main>
+
+<script src="data/config.js"></script>
+<script src="data/content.js"></script>
+<script src="data/challenge.js"></script>
+<script src="data/survey.js"></script>
+<script src="data/results.js"></script>
+<script>window.XC = { pages: {} };</script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

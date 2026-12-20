@@ -1,5 +1,7 @@
 # Checklist cấu hình deployment thử
 
+> **Tài liệu lịch sử cho đường lùi Apps Script + Google Sheets 2.x.** Deployment hiện hành của Xoay Chiều 4.0.0 dùng Fastify + PostgreSQL + `compose.yaml`/Nginx; xem [hướng dẫn bàn giao 4.0](HUONG_DAN_BAN_GIAO_4.0.md).
+
 Đây là các thao tác chủ tài khoản Google phải xác nhận, tách khỏi test mã. Chỉ dùng Sheet thử/dữ liệu giả. Chưa mục nào được coi là đạt trong phiên lập trình này.
 
 - [ ] Sheet để Hạn chế; học sinh và GVCN chỉ cần tiến độ không có quyền mở Sheet nguồn.

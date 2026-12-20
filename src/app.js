@@ -26,7 +26,7 @@ try {
   db = JSON.parse(storageSnapshot || 'null') || {
     profiles: {},
     queue: [],
-    theme: 'light'
+    theme: 'dark'
   };
   if (!db.profiles || !Array.isArray(db.queue)) throw Error('schema');
 } catch {
@@ -34,7 +34,7 @@ try {
   db = {
     profiles: {},
     queue: [],
-    theme: 'light'
+    theme: 'dark'
   };
 }
 let profile = AUTH_REQUIRED ? null : db.current || null,
@@ -227,23 +227,23 @@ function enqueue(record) {
 
 function logo() {
   return `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="32" cy="32" r="29" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.2"/>
-    <circle cx="32" cy="32" r="25" fill="none" stroke="var(--gold)" stroke-opacity=".35" stroke-dasharray="1 4"/>
-    <g class="logo-orbit">
-      <path d="M32 9C44 16 46 24 32 32C37 23 34 18 32 9Z" fill="var(--gold)"/>
-      <path d="M55 32C48 44 40 46 32 32C41 37 46 34 55 32Z" fill="var(--green)"/>
-      <path d="M32 55C20 48 18 40 32 32C27 41 30 46 32 55Z" fill="var(--rose)"/>
-      <path d="M9 32C16 20 24 18 32 32C23 27 18 30 9 32Z" fill="var(--accent)"/>
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="1.5 5"/>
+    <g class="logo-orbit" fill="none" stroke-width="1.5" stroke-linecap="round">
+      <path d="M32 11c7 7 8 14 0 21" stroke="var(--cyan)"/>
+      <path d="M53 32c-7 7-14 8-21 0" stroke="var(--emerald)"/>
+      <path d="M32 53c-7-7-8-14 0-21" stroke="var(--violet)"/>
+      <path d="M11 32c7-7 14-8 21 0" stroke="var(--cyan)"/>
     </g>
-    <path d="M32 25L39 32L32 39L25 32Z" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.2"/>
-    <circle cx="32" cy="32" r="2.5" fill="var(--gold)"/>
+    <path d="M32 25l7 7-7 7-7-7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="2.2" fill="currentColor"/>
   </svg>`;
 }
 
 function render() {
   document.body.classList.toggle('dark', db.theme === 'dark');
   // Icon SVG nhúng sẵn: không tải thư viện ngoài nên vẫn chạy khi mất mạng.
-  const svg = inner => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
+  const svg = inner => `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
   const names = [
     ['home', svg('<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'), 'Hành trình'],
     ['notebook', svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'), 'Sổ của mình'],
@@ -251,7 +251,41 @@ function render() {
     ['settings', svg('<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>'), 'Cài đặt']
   ];
   $('app').innerHTML =
-    `<div class="shell"><aside class="side"><a class="brand" id="brandHome" href="#home" aria-label="Xoay Chiều — về trang chính">${logo()}<div><strong>Xoay Chiều</strong><small>Mỗi góc nhìn, một điều mới</small></div></a><nav class="nav" aria-label="Chính">${names.map(([k,ic,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><span>${ic}</span>${n}</button>`).join('')}</nav><div class="sidefoot"><p>THỬ · NGHĨ · NỐI · CHIA SẺ</p><p>Một hành trình nhỏ.<br>Nhiều cách nhìn mới.</p><div class="profile">${profile?`<strong>${E(profile.ma)}</strong><br>${E(profile.lop)}<br><small>${E(profile.truong)}</small>`:'Chưa chọn mã học sinh'}</div><button type="button" class="small" id="staffEntry">Giáo viên / Điều phối</button></div></aside><main class="main"><header class="top"><span class="caption">HÀNH TRÌNH HỌC TẬP / ${CONTENT.so_tuan} TUẦN</span><div class="row"><span id="net" class="status" aria-live="polite"></span><button class="small" id="theme" aria-label="Đổi giao diện sáng tối">${db.theme==='dark'?svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'):svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')}</button></div></header><section id="sessionBar" class="session-bar ${profile||teacherAuth?'':'hidden'}" aria-label="Phiên đang sử dụng"><span id="sessionIdentity"></span><button id="logout" class="small" type="button">Đăng xuất <span aria-hidden="true">↗</span></button></section><div id="conflict" class="notice hidden" role="alert">Dữ liệu đã đổi ở một tab khác. Tải bản sao của tab này trước khi tải lại trang. <button id="conflictBackup">Tải bản sao tab này</button><button id="conflictReload">Tải lại trang</button></div>${previewOnly?'<div class="notice preview-notice" role="status">Đang xem thử không lưu. Bài chỉ giữ trong phiên này, mất khi tải lại hoặc đóng trang; không gửi Google Sheets. Muốn lưu lâu dài, hãy tải HTML xuống và mở bằng trình duyệt cho phép lưu dữ liệu.</div>':''}<div class="page" id="page"></div></main></div>`;
+    `<div class="shell">
+      <header class="topbar">
+        <div class="topbar-grid">
+          <a class="brand" id="brandHome" href="#home" aria-label="Xoay Chiều — về trang chính">
+            ${logo()}
+            <span class="brand-copy">
+              <span class="brand-line"><strong>XOAY CHIỀU</strong><span class="version-badge">AGILITY LAB // v4.0</span></span>
+              <small>Mỗi góc nhìn, một điều mới</small>
+            </span>
+          </a>
+          <nav class="nav" aria-label="Chính">${names.map(([k,ic,n])=>`<button type="button" data-tab="${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}><span class="nav-icon">${ic}</span><span class="nav-label">${n}</span></button>`).join('')}</nav>
+          <div class="topbar-tools">
+            <div class="mode-switch" role="radiogroup" aria-label="Chế độ mã lớp N/G">
+              <span class="mode-label" aria-hidden="true">MODE</span>
+              <label class="mode-option"><input type="radio" name="lopCheDo" value="N" checked><span>N</span></label>
+              <label class="mode-option"><input type="radio" name="lopCheDo" value="G"><span>G</span></label>
+            </div>
+            <span id="net" class="status mono" aria-live="polite"></span>
+            <button type="button" class="icon-button" id="theme" aria-label="Đổi giao diện sáng tối">${db.theme==='dark'?svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'):svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')}</button>
+            <button type="button" class="tool-button" id="staffEntry" title="Tiến độ / Quản trị — Giáo viên / Điều phối" aria-label="Tiến độ / Quản trị — Giáo viên / Điều phối">${svg('<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/>')}<span>Tiến độ</span></button>
+          </div>
+        </div>
+        <section id="sessionBar" class="session-bar mono ${profile||teacherAuth?'':'hidden'}" aria-label="Phiên đang sử dụng">
+          <span class="session-kicker" aria-hidden="true">SESSION</span>
+          <span id="sessionIdentity"></span>
+          <button id="logout" class="small" type="button">Đăng xuất <span aria-hidden="true">↗</span></button>
+        </section>
+      </header>
+      <main class="main">
+        <div class="main-inner">
+          <div id="conflict" class="notice hidden" role="alert">Dữ liệu đã đổi ở một tab khác. Tải bản sao của tab này trước khi tải lại trang. <button id="conflictBackup">Tải bản sao tab này</button><button id="conflictReload">Tải lại trang</button></div>${previewOnly?'<div class="notice preview-notice" role="status">Đang xem thử không lưu. Bài chỉ giữ trong phiên này, mất khi tải lại hoặc đóng trang; không gửi Google Sheets. Muốn lưu lâu dài, hãy tải HTML xuống và mở bằng trình duyệt cho phép lưu dữ liệu.</div>':''}
+          <div class="page" id="page"></div>
+        </div>
+      </main>
+    </div>`;
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
   $('brandHome').onclick = event => {
     event.preventDefault();
@@ -352,7 +386,66 @@ function go(t) {
 function login() {
   const schools = Core.schools(CONTENT);
   $('page').innerHTML =
-    `<div class="welcome"><p class="eyebrow">Chào bạn, rất vui được gặp</p><h1>Một góc nhìn mới<br>bắt đầu từ bạn.</h1><p class="muted">Không có câu trả lời đúng hay sai. Hãy thử, lắng nghe và ghi lại những điều mình nhận ra.</p><form id="login" class="panel"><label class="field"><span>Mã của bạn</span><input id="code" placeholder="Ví dụ định dạng: AB12-C" maxlength="8" autocomplete="off" autocapitalize="characters" required><small>Tạo mã đúng như khi làm phiếu khảo sát: 2 chữ đầu tên mẹ – ngày sinh – chữ đầu tên đệm. Không nhập họ tên.</small></label><label class="field"><span>Trường</span><select id="school"><option value="">Chọn trường</option>${schools.map(s=>`<option value="${E(s.truong)}">${E(s.truong)}${CONTENT.truong_lop_cu?.some(old=>old.truong===s.truong)?' (lớp cũ)':''}</option>`).join('')}</select></label><label class="field"><span>Lớp</span><select id="class"><option value="">Chọn lớp</option></select></label><label class="field"><span>Mật khẩu${NEEDS_PASSWORD?'':' (không bắt buộc)'}</span><input id="studentPin" type="password" autocomplete="current-password" minlength="6" maxlength="64" ${NEEDS_PASSWORD?'required':AUTH_REQUIRED?'':'disabled'}><small>${!AUTH_REQUIRED?'Đây là bản xem thử. Tài khoản thật đăng nhập tại link Apps Script do giáo viên cung cấp.':NEEDS_PASSWORD?'Dùng mật khẩu được cấp riêng cùng mã học sinh. Quên mật khẩu? Liên hệ người phụ trách để được đặt lại.':'Máy chủ đang để chế độ chỉ cần mã: có thể để trống ô này và bấm Đăng nhập.'}</small></label>${AUTH_REQUIRED?'<button id="toggleStudentPassword" type="button" class="small" aria-controls="studentPin" aria-pressed="false">Hiện mật khẩu</button>':''}<p id="loginErr" class="error" role="alert"></p><button id="loginStart" type="button" class="primary" style="width:100%">${AUTH_REQUIRED?'Đăng nhập và bắt đầu →':'Vào bản xem thử →'}</button><div id="previewFallback" class="${!AUTH_REQUIRED&&storageUnavailable&&!loadBroken&&!storageConflict?'':'hidden'}"><p class="caption">Trình xem không cho lưu dữ liệu. Bạn có thể xem thử tạm thời; bài sẽ mất khi đóng hoặc tải lại trang.</p><button id="previewStart" type="button" class="ghost" style="width:100%">Xem thử không lưu →</button></div><details style="margin-top:18px"><summary>${AUTH_REQUIRED?'Tài khoản được cấp':'Cách tạo mã theo phiếu khảo sát'}</summary>${AUTH_REQUIRED?'<p class="caption">Dùng mã trên phiếu khảo sát đã được người phụ trách đăng ký cùng trường/lớp và mật khẩu riêng được cấp. Nếu mã chưa được đăng ký hoặc bạn quên mật khẩu, hãy liên hệ người phụ trách.</p>':CONTENT.huong_dan_ma.buoc.map(b=>`<p class="caption">${E(b)}</p>`).join('')}</details></form><p class="caption">Câu trả lời lưu trên trình duyệt này${AUTH_REQUIRED?'; nháp và bài đã xử lý an toàn được đồng bộ lên Sheet để tuần sau tiếp tục':''}. Không nhập số điện thoại, địa chỉ hay thông tin nhận diện người khác. Ô có từ khóa an toàn được thay bằng “[đã ẩn – an toàn]” trước khi gửi; bản gốc vẫn ở trên máy.</p></div>`;
+    `<div class="welcome">
+      <div class="welcome-copy">
+        <p class="eyebrow">Chào bạn, rất vui được gặp</p>
+        <h1>Một góc nhìn mới<br><span class="title-ghost">bắt đầu từ bạn.</span></h1>
+        <p class="muted">Không có câu trả lời đúng hay sai. Hãy thử, lắng nghe và ghi lại những điều mình nhận ra.</p>
+        <div class="hero-tags" aria-label="Nguyên tắc">
+          <span class="hero-tag">Không chấm đúng sai</span>
+          <span class="hero-tag">Không thu họ tên</span>
+          <span class="hero-tag">4 tuần · 15–45 phút</span>
+        </div>
+        <div class="welcome-protocol" aria-label="Bốn bước trải nghiệm">
+          <span class="eyebrow">// PROTOCOL</span>
+          <div class="protocol-steps">
+            <span class="protocol-step"><b>01</b> THỬ</span>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <span class="protocol-step"><b>02</b> NGHĨ</span>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <span class="protocol-step"><b>03</b> NỐI</span>
+            <span class="protocol-arrow" aria-hidden="true">→</span>
+            <span class="protocol-step"><b>04</b> CHIA SẺ</span>
+          </div>
+        </div>
+        <p class="caption">Câu trả lời lưu trên trình duyệt này${AUTH_REQUIRED?'; nháp và bài đã xử lý an toàn được đồng bộ lên Sheet để tuần sau tiếp tục':''}. Không nhập số điện thoại, địa chỉ hay thông tin nhận diện người khác. Ô có từ khóa an toàn được thay bằng “[đã ẩn – an toàn]” trước khi gửi; bản gốc vẫn ở trên máy.</p>
+      </div>
+      <form id="login" class="panel login-panel">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <div class="card-head-copy"><p class="eyebrow mono">// ACCESS CONTROL</p><h2>Đăng nhập / Xem thử</h2></div>
+          <span class="badge">${AUTH_REQUIRED?'AUTH':'PREVIEW'}</span>
+        </div>
+        <label class="field">
+          <span>Mã của bạn</span>
+          <input id="code" placeholder="Ví dụ định dạng: AB12-C" maxlength="8" autocomplete="off" autocapitalize="characters" required>
+          <small>Tạo mã đúng như khi làm phiếu khảo sát: 2 chữ đầu tên mẹ – ngày sinh – chữ đầu tên đệm. Không nhập họ tên.</small>
+        </label>
+        <label class="field">
+          <span>Trường</span>
+          <select id="school">
+            <option value="">Chọn trường</option>${schools.map(s=>`<option value="${E(s.truong)}">${E(s.truong)}${CONTENT.truong_lop_cu?.some(old=>old.truong===s.truong)?' (lớp cũ)':''}</option>`).join('')}</select>
+        </label>
+        <label class="field">
+          <span>Lớp</span>
+          <select id="class">
+            <option value="">Chọn lớp</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Mật khẩu${NEEDS_PASSWORD?'':' (không bắt buộc)'}</span>
+          <input id="studentPin" type="password" autocomplete="current-password" minlength="6" maxlength="64" ${NEEDS_PASSWORD?'required':AUTH_REQUIRED?'':'disabled'}>
+          <small>${!AUTH_REQUIRED?'Đây là bản xem thử. Tài khoản thật đăng nhập tại link Apps Script do giáo viên cung cấp.':NEEDS_PASSWORD?'Dùng mật khẩu được cấp riêng cùng mã học sinh. Quên mật khẩu? Liên hệ người phụ trách để được đặt lại.':'Máy chủ đang để chế độ chỉ cần mã: có thể để trống ô này và bấm Đăng nhập.'}</small>
+        </label>${AUTH_REQUIRED?'<button id="toggleStudentPassword" type="button" class="small" aria-controls="studentPin" aria-pressed="false">Hiện mật khẩu</button>':''}<p id="loginErr" class="error" role="alert"></p>
+        <button id="loginStart" type="button" class="primary" style="width:100%">${AUTH_REQUIRED?'Đăng nhập và bắt đầu →':'Vào bản xem thử →'}</button>
+        <div id="previewFallback" class="${!AUTH_REQUIRED&&storageUnavailable&&!loadBroken&&!storageConflict?'':'hidden'}">
+          <p class="caption">Trình xem không cho lưu dữ liệu. Bạn có thể xem thử tạm thời; bài sẽ mất khi đóng hoặc tải lại trang.</p>
+          <button id="previewStart" type="button" class="ghost" style="width:100%">Xem thử không lưu →</button>
+        </div>
+        <details style="margin-top:18px">
+          <summary>${AUTH_REQUIRED?'Tài khoản được cấp':'Cách tạo mã theo phiếu khảo sát'}</summary>${AUTH_REQUIRED?'<p class="caption">Dùng mã trên phiếu khảo sát đã được người phụ trách đăng ký cùng trường/lớp và mật khẩu riêng được cấp. Nếu mã chưa được đăng ký hoặc bạn quên mật khẩu, hãy liên hệ người phụ trách.</p>':CONTENT.huong_dan_ma.buoc.map(b=>`<p class="caption">${E(b)}</p>`).join('')}</details>
+      </form>
+    </div>`;
   $('school').onchange = () => {
     $('class').innerHTML = '<option value="">Chọn lớp</option>' + (schools.find(s => s.truong ===
       $('school').value)?.lop || []).map(c => `<option value="${E(c)}">${E(Core.classLabel(c))}</option>`).join('');
@@ -468,7 +561,52 @@ function home() {
     confirmed = new Set([...p.history.filter(h => h.sent).map(h => h.record.tuan), ...(studentProgress?.weeks || [])]),
     nextWeek = CONTENT.weeks.find(w => p.drafts[w.tuan]) || CONTENT.weeks.find(w => !done.has(w.tuan));
   $('page').innerHTML =
-    `${LIVE?`<div class="notice" role="status">${studentProgressError?E(studentProgressError):studentProgress?'Tiến độ đã đối chiếu với Sheet. Nháp và bài cũ đã đồng bộ sẽ được khôi phục khi vào lại.':'Đang tải tiến độ từ Sheet…'} <button id="refreshProgress" type="button" class="small">Tải lại tiến độ</button></div>`:''}<section class="hero"><div><p class="eyebrow">SỔ TRẢI NGHIỆM CỦA ${E(profile.ma)}</p><h1>Thử một chút.<br>Hiểu mình thêm.</h1><p>Bốn tuần để rèn cách nhìn, thử và điều chỉnh việc học: chu trình tuần 1–2, tranh luận tuần 3, chỉnh sửa sản phẩm tuần 4. Mỗi lần thử là một cơ hội để bạn tìm ra cách của mình.</p><div class="row between"><span class="caption">Hành trình của bạn</span><strong>${done.size}/${CONTENT.so_tuan} tuần đã ${previewOnly?'thử':'lưu'}</strong></div><div class="progress" style="margin-top:10px"><i style="width:${done.size/CONTENT.so_tuan*100}%"></i></div><p class="caption sync-summary">${LIVE ? `${confirmed.size}/${CONTENT.so_tuan} tuần đã được máy chủ xác nhận` : previewOnly ? 'Bài chỉ giữ trong phiên xem thử này. Đóng hoặc tải lại trang sẽ mất bài.' : 'Bản xem thử chỉ lưu trên thiết bị này, chưa gửi Google Sheets.'}</p>${nextWeek ? `<button class="primary journey-continue" id="continueJourney">${p.drafts[nextWeek.tuan] ? 'Viết tiếp' : 'Khám phá'} tuần ${nextWeek.tuan} →</button>` : `<p class="notice">${previewOnly?'Bạn đã thử đủ bốn tuần trong phiên này.':'Bạn đã lưu đủ bốn tuần.'} Mở Sổ của mình để nhìn lại hành trình.</p>`}</div><div class="compass" aria-hidden="true"><span class="n">BỐN TUẦN KHÁM PHÁ</span><span class="s">MỖI BƯỚC LÀ MỘT KHÁM PHÁ</span></div></section><div class="row between titleline"><h3 style="margin:0">Bốn tuần, bốn trải nghiệm</h3><span class="caption">Đi theo nhịp của lớp bạn</span></div><section class="cards">${CONTENT.weeks.map((w,i)=>`<article class="card" style="--cardcolor:${['#b7791f','#0f7c70','#a83f53','#4c51bf'][i]}"><div class="row between"><span class="num">0${w.tuan}</span><span class="tag">${w.duration} phút · ${E(w.focus)}</span></div><h2>${E(w.title)}</h2><p>${E(w.letter.triet_gia)} · ${E(w.letter.tieu_de)}</p><div class="row between"><span class="week-status ${weekStatus(w.tuan).kind}">${E(weekStatus(w.tuan).text)}</span><button data-week="${w.tuan}" class="${i===0?'primary':''}">${p.drafts[w.tuan]?'Viết tiếp':done.has(w.tuan)?'Làm lượt mới':w.tuan===4?'Tạo bản 2':'Khám phá'} →</button></div></article>`).join('')}</section><div class="five">${CONTENT.mat_nang_luc.map(m=>`<div style="border-color:${E(m.mau)}"><strong>${E(m.ten)}</strong><br>${E(m.mo_ta)}</div>`).join('')}</div><p class="caption">${E(CONTENT.scope.trien_lam)}</p><footer>Không xếp hạng · Không chấm đúng sai · Lắng nghe theo cách của bạn</footer>`;
+    `${LIVE?`<div class="notice" role="status">${studentProgressError?E(studentProgressError):studentProgress?'Tiến độ đã đối chiếu với Sheet. Nháp và bài cũ đã đồng bộ sẽ được khôi phục khi vào lại.':'Đang tải tiến độ từ Sheet…'} <button id="refreshProgress" type="button" class="small">Tải lại tiến độ</button></div>`:''}<section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SỔ TRẢI NGHIỆM CỦA ${E(profile.ma)}</p>
+        <h1>Thử một chút.<br><span class="title-ghost">Hiểu mình thêm.</span></h1>
+        <p class="hero-lead">Bốn tuần để rèn cách nhìn, thử và điều chỉnh việc học: chu trình tuần 1–2, tranh luận tuần 3, chỉnh sửa sản phẩm tuần 4. Mỗi lần thử là một cơ hội để bạn tìm ra cách của mình.</p>
+        <div class="hero-tags" aria-label="Trục rèn luyện">${CONTENT.mat_nang_luc.map((m,i)=>`<span class="hero-tag"><span class="hero-tag-index">0${i+1}</span>${E(m.ten)}</span>`).join('')}</div>
+        <div class="hero-actions">${nextWeek?`<button class="primary journey-continue" id="continueJourney">${p.drafts[nextWeek.tuan]?'Viết tiếp':'Khám phá'} tuần ${nextWeek.tuan} →</button>`:`<p class="notice">${previewOnly?'Bạn đã thử đủ bốn tuần trong phiên này.':'Bạn đã lưu đủ bốn tuần.'} Mở Sổ của mình để nhìn lại hành trình.</p>`}</div>
+      </div>
+      <aside class="hero-console" aria-label="Tóm tắt hành trình">
+        <div class="console-head"><span class="mono">// TELEMETRY</span><span class="console-pill ${LIVE?'is-live':''}">${LIVE?'LIVE':previewOnly?'TEMP':'LOCAL'}</span></div>
+        <div class="console-metrics">
+          <div class="console-metric"><span class="mono">COMPLETED</span><strong>${done.size}<small>/${CONTENT.so_tuan}</small></strong></div>
+          <div class="console-metric"><span class="mono">CONFIRMED</span><strong>${confirmed.size}<small>/${CONTENT.so_tuan}</small></strong></div>
+          <div class="console-metric"><span class="mono">NEXT</span><strong>${nextWeek?`W0${nextWeek.tuan}`:'DONE'}</strong></div>
+        </div>
+        <div class="row between hero-progress-label"><span class="caption">Hành trình của bạn</span><strong class="mono">${done.size}/${CONTENT.so_tuan} tuần đã ${previewOnly?'thử':'lưu'}</strong></div>
+        <div class="progress"><i style="width:${done.size/CONTENT.so_tuan*100}%"></i></div>
+        <p class="caption sync-summary">${LIVE ? `${confirmed.size}/${CONTENT.so_tuan} tuần đã được máy chủ xác nhận` : previewOnly ? 'Bài chỉ giữ trong phiên xem thử này. Đóng hoặc tải lại trang sẽ mất bài.' : 'Bản xem thử chỉ lưu trên thiết bị này, chưa gửi Google Sheets.'}</p>
+      </aside>
+    </section>
+    <div class="row between titleline module-titleline">
+      <div class="title-stack"><p class="eyebrow">// MODULES</p><h3>Bốn tuần, bốn trải nghiệm</h3></div>
+      <span class="caption">Đi theo nhịp của lớp bạn</span>
+    </div>
+    <section class="cards">${CONTENT.weeks.map((w,i)=>`<article class="card week-card" style="--cardcolor:${['var(--cyan)','var(--emerald)','var(--violet)','var(--cyan)'][i]}">
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${[
+          '<circle cx="12" cy="12" r="8.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21"/><circle cx="12" cy="12" r="2.2"/>',
+          '<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/>',
+          '<circle cx="9" cy="7.5" r="3"/><path d="M3 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.8M21 19.5c0-2.2-1.4-4-3.6-4.9"/>',
+          '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'
+        ][i]}</svg></span>
+        <h2>${E(w.title)}</h2>
+        <span class="week-status ${weekStatus(w.tuan).kind}">${E(weekStatus(w.tuan).text)}</span>
+      </div>
+      <div class="card-meta"><span class="num">WEEK 0${w.tuan}</span><span class="tag">${w.duration} phút · ${E(w.focus)}</span></div>
+      <p class="card-desc">${E(w.letter.triet_gia)} · ${E(w.letter.tieu_de)}</p>
+      <div class="card-foot"><span class="caption mono">${w.steps.length} SCREENS</span><button data-week="${w.tuan}" class="${i===0?'primary':''}">${p.drafts[w.tuan]?'Viết tiếp':done.has(w.tuan)?'Làm lượt mới':w.tuan===4?'Tạo bản 2':'Khám phá'} →</button></div>
+    </article>`).join('')}</section>
+    <div class="row between titleline capability-titleline">
+      <div class="title-stack"><p class="eyebrow">// COMPETENCY MATRIX</p><h3>Năm trục năng lực</h3></div>
+      <span class="caption">Khung năng lực của hành trình</span>
+    </div>
+    <div class="five">${CONTENT.mat_nang_luc.map((m,i)=>`<div class="capability"><span class="capability-index mono">0${i+1}</span><strong>${E(m.ten)}</strong><p>${E(m.mo_ta)}</p></div>`).join('')}</div>
+    <p class="caption">${E(CONTENT.scope.trien_lam)}</p>
+    <footer>Không xếp hạng · Không chấm đúng sai · Lắng nghe theo cách của bạn</footer>`;
   cloudSync()?.view();
   if ($('refreshProgress')) $('refreshProgress').onclick = refreshStudentProgress;
   if (LIVE && !studentAuthorized(profile)) showStudentReauth();
@@ -544,7 +682,7 @@ function work() {
   const s = w.steps[d.step],
     a = d.answers;
   $('page').innerHTML =
-    `<div class="work"><button class="backlink" id="leave">← Hành trình của mình</button><header class="workhead"><p class="eyebrow">TUẦN ${w.tuan} · ${E(w.focus)}</p><h1>${E(w.title)}</h1><div class="row between"><span class="caption">${E(s.stage)} · ${d.step+1}/${w.steps.length} màn hình</span><span id="stepTimer" class="caption"></span></div><div class="progress" style="margin-top:10px"><i style="width:${(d.step+1)/w.steps.length*100}%"></i></div>${workflowSteps(w, d.step)}</header><section class="panel">${d.step===0?letterHTML(w):`<h2>${E(s.title)}</h2>`}${s.body?`<p>${E(s.body)}</p>`:''}${w.quy_trinh==='trien_lam_45'&&s.fields.some(f=>f.key==='san_pham')?oldProductHTML():''}${s.fields.map(f=>fieldHTML(f,a)).join('')}${s.dao_sau?.length?`<details class="probing"><summary>Thử nghĩ sâu hơn</summary>${s.dao_sau.map(q=>`<p>${E(q)}</p>`).join('')}<p class="caption">Câu hỏi gợi mở, không phải bài kiểm tra hay câu trả lời mẫu.</p></details>`:''}<div id="safety" class="hidden safety" role="status">${E(CONTENT.an_toan.loi_nhan)}${CONTENT.an_toan.lien_he?'<br>'+E(CONTENT.an_toan.lien_he):''}</div>${s.hints.length?`<button id="hint" class="small">Mình chưa biết bắt đầu thế nào</button><div id="hints">${s.hints.slice(0,d.hints[d.step]||0).map(h=>`<p class="hint">${E(h)}</p>`).join('')}</div>`:''}<div class="actions"><button id="prev" ${d.step===0?'disabled':''}>← Quay lại</button><button id="next" class="primary">${d.step===w.steps.length-1?'Lưu & nộp bài ✓':'Tiếp tục →'}</button></div><p class="caption" style="margin:18px 0 0" id="draftStatus">${previewOnly?'Bản nháp tạm trong phiên — không lưu sau khi đóng trang':'Bản nháp lưu trên máy'} · Đồng hồ chỉ gợi ý, không khóa bài</p></section></div>`;
+    `<div class="work"><button class="backlink" id="leave">← Hành trình của mình</button><header class="workhead"><p class="eyebrow">TUẦN ${w.tuan} · ${E(w.focus)}</p><h1>${E(w.title)}</h1><div class="row between"><span class="caption">${E(s.stage)} · ${d.step+1}/${w.steps.length} màn hình</span><span id="stepTimer" class="caption"></span></div><div class="progress" style="margin-top:10px"><i style="width:${(d.step+1)/w.steps.length*100}%"></i></div>${workflowSteps(w, d.step)}</header><section class="panel"><div class="card-head work-panel-head"><span class="card-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div class="card-head-copy"><p class="eyebrow">// ${E(s.stage)}</p><h2>Không gian làm bài</h2></div><span class="badge">${d.step+1}/${w.steps.length}</span></div>${d.step===0?letterHTML(w):`<h2>${E(s.title)}</h2>`}${s.body?`<p>${E(s.body)}</p>`:''}${w.quy_trinh==='trien_lam_45'&&s.fields.some(f=>f.key==='san_pham')?oldProductHTML():''}${s.fields.map(f=>fieldHTML(f,a)).join('')}${s.dao_sau?.length?`<details class="probing"><summary>Thử nghĩ sâu hơn</summary>${s.dao_sau.map(q=>`<p>${E(q)}</p>`).join('')}<p class="caption">Câu hỏi gợi mở, không phải bài kiểm tra hay câu trả lời mẫu.</p></details>`:''}<div id="safety" class="hidden safety" role="status">${E(CONTENT.an_toan.loi_nhan)}${CONTENT.an_toan.lien_he?'<br>'+E(CONTENT.an_toan.lien_he):''}</div>${s.hints.length?`<button id="hint" class="small">Mình chưa biết bắt đầu thế nào</button><div id="hints">${s.hints.slice(0,d.hints[d.step]||0).map(h=>`<p class="hint">${E(h)}</p>`).join('')}</div>`:''}<div class="actions"><button id="prev" ${d.step===0?'disabled':''}>← Quay lại</button><button id="next" class="primary">${d.step===w.steps.length-1?'Lưu & nộp bài ✓':'Tiếp tục →'}</button></div><p class="caption" style="margin:18px 0 0" id="draftStatus">${previewOnly?'Bản nháp tạm trong phiên — không lưu sau khi đóng trang':'Bản nháp lưu trên máy'} · Đồng hồ chỉ gợi ý, không khóa bài</p></section></div>`;
   $('leave').onclick = () => go('home');
   $('prev').onclick = () => {
     flushDraft();
@@ -722,7 +860,7 @@ setInterval(() => {
 function notebook() {
   const h = person().history.slice().reverse();
   $('page').innerHTML =
-    `<p class="eyebrow">NHỮNG ĐIỀU BẠN ĐÃ NHẬN RA</p><div class="row between"><h1>Sổ của mình</h1><button id="exportMine">Tải bản sao JSON ↓</button></div><p class="muted">Bài đã nộp được giữ nguyên. Làm lượt mới tạo ID mới; bản 2 tuần 4 giữ liên kết với sản phẩm gốc. Dữ liệu ở đây thuộc tài khoản đang đăng nhập. Bài đã đồng bộ được khôi phục từ Sheet; bản gốc chưa che vẫn ở thiết bị đã viết.</p>${h.length?h.map(x=>`<article class="panel" style="margin:18px 0"><div class="row between"><span class="tag">TUẦN ${x.record.tuan}${x.record.ban_goc_id ? ' · BẢN 2' : ''}</span><span class="caption">${new Date(x.record.thoi_gian).toLocaleString('vi-VN')}</span></div><h2 style="margin:15px 0">${E(CONTENT.weeks.find(w=>w.tuan===x.record.tuan)?.title)}</h2>${x.record.ban_goc_id ? '<p class="caption revision-note">Bản chỉnh sửa liên kết với sản phẩm gốc trên máy. Bài gốc được giữ nguyên.</p>' : ''}<p class="badge">${x.sent?'✓ Máy chủ đã xác nhận':LIVE?'◌ Chờ gửi — bài còn trên máy':previewOnly?'◌ Chỉ giữ tạm trong phiên xem thử':'◌ Chỉ lưu trên máy ở bản xem thử'}</p><p class="caption">${Math.floor(x.record.thoi_luong_giay/60)} phút ${x.record.thoi_luong_giay%60} giây hoạt động · Tự đánh giá mức ${x.record.tu_danh_gia}</p><details class="historydetails"><summary>Xem câu trả lời và sản phẩm</summary>${['thu_lam','nghi_1','nghi_2','nghi_3','noi','san_pham','chia_se'].map(k=>`<div class="entry"><strong>${({thu_lam:'Thử',nghi_1:'Nghĩ 1',nghi_2:'Nghĩ 2 / Thư gửi mình',nghi_3:'Nghĩ 3',noi:'Nối',san_pham:'Sản phẩm',chia_se:'Chia sẻ / Đổi hoặc giữ ý'})[k]}</strong><pre class="text">${E(x.record[k])}</pre></div>`).join('')}</details></article>`).join(''):'<div class="panel empty"><h2>Trang đầu đang chờ bạn.</h2><p>Hoàn thành một tuần để lưu trải nghiệm của mình ở đây.</p><button id="first" class="primary">Bắt đầu tuần 1 →</button></div>'}`;
+    `<p class="eyebrow">NHỮNG ĐIỀU BẠN ĐÃ NHẬN RA</p><div class="row between"><h1>Sổ của mình</h1><button id="exportMine">Tải bản sao JSON ↓</button></div><p class="muted">Bài đã nộp được giữ nguyên. Làm lượt mới tạo ID mới; bản 2 tuần 4 giữ liên kết với sản phẩm gốc. Dữ liệu ở đây thuộc tài khoản đang đăng nhập. Bài đã đồng bộ được khôi phục từ Sheet; bản gốc chưa che vẫn ở thiết bị đã viết.</p>${h.length?h.map(x=>`<article class="panel history-card"><div class="card-head"><span class="card-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div class="card-head-copy"><p class="eyebrow">// NHẬT KÝ</p><h2>${E(CONTENT.weeks.find(w=>w.tuan===x.record.tuan)?.title)}</h2></div><span class="badge ${x.sent?'is-sent':'is-pending'}">${x.sent?'✓ Máy chủ đã xác nhận':LIVE?'◌ Chờ gửi — bài còn trên máy':previewOnly?'◌ Chỉ giữ tạm trong phiên xem thử':'◌ Chỉ lưu trên máy ở bản xem thử'}</span></div><div class="row between history-meta"><span class="tag">TUẦN ${x.record.tuan}${x.record.ban_goc_id ? ' · BẢN 2' : ''}</span><span class="caption">${new Date(x.record.thoi_gian).toLocaleString('vi-VN')}</span></div>${x.record.ban_goc_id ? '<p class="caption revision-note">Bản chỉnh sửa liên kết với sản phẩm gốc trên máy. Bài gốc được giữ nguyên.</p>' : ''}<p class="caption">${Math.floor(x.record.thoi_luong_giay/60)} phút ${x.record.thoi_luong_giay%60} giây hoạt động · Tự đánh giá mức ${x.record.tu_danh_gia}</p><details class="historydetails"><summary>Xem câu trả lời và sản phẩm</summary>${['thu_lam','nghi_1','nghi_2','nghi_3','noi','san_pham','chia_se'].map(k=>`<div class="entry"><strong>${({thu_lam:'Thử',nghi_1:'Nghĩ 1',nghi_2:'Nghĩ 2 / Thư gửi mình',nghi_3:'Nghĩ 3',noi:'Nối',san_pham:'Sản phẩm',chia_se:'Chia sẻ / Đổi hoặc giữ ý'})[k]}</strong><pre class="text">${E(x.record[k])}</pre></div>`).join('')}</details></article>`).join(''):'<div class="panel empty"><h2>Trang đầu đang chờ bạn.</h2><p>Hoàn thành một tuần để lưu trải nghiệm của mình ở đây.</p><button id="first" class="primary">Bắt đầu tuần 1 →</button></div>'}`;
   $('exportMine').onclick = () => download('XoayChieu-' + profile.ma + '.json', JSON.stringify({
     profile,
     ...person()
@@ -732,7 +870,7 @@ function notebook() {
 
 function letters() {
   $('page').innerHTML =
-    `<p class="eyebrow">MỖI TUẦN, MỘT CÂU HỎI LỚN</p><h1>Hộp thư triết học</h1><p class="muted">Một lá thư nhỏ để mở đầu cuộc trò chuyện với chính mình.</p><div class="cards">${CONTENT.weeks.map(w=>`<article class="card"><span class="eyebrow">LÁ THƯ 0${w.tuan} · ${E(w.letter.triet_gia)}</span><h2>${E(w.letter.tieu_de)}</h2><p>${E(w.letter.cau_hoi_lon)}</p><button data-letter="${w.tuan}">Mở thư ↗</button></article>`).join('')}</div><div class="notice">${E(CONTENT.noi_dung_status)}</div>`;
+    `<p class="eyebrow">MỖI TUẦN, MỘT CÂU HỎI LỚN</p><h1>Hộp thư triết học</h1><p class="muted">Một lá thư nhỏ để mở đầu cuộc trò chuyện với chính mình.</p><div class="cards">${CONTENT.weeks.map(w=>`<article class="card letter-card"><div class="card-head"><span class="card-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7.5 9 5.5 9-5.5"/></svg></span><div class="card-head-copy"><p class="eyebrow">LÁ THƯ 0${w.tuan}</p><h2>${E(w.letter.tieu_de)}</h2></div><span class="tag">${E(w.letter.triet_gia)}</span></div><p class="card-desc">${E(w.letter.cau_hoi_lon)}</p><div class="card-foot"><span class="caption mono">LETTER 0${w.tuan}/04</span><button data-letter="${w.tuan}">Mở thư ↗</button></div></article>`).join('')}</div><div class="notice">${E(CONTENT.noi_dung_status)}</div>`;
   document.querySelectorAll('[data-letter]').forEach(b => b.onclick = () => {
     const w = CONTENT.weeks.find(w => w.tuan === +b.dataset.letter);
     $('letterDialog').innerHTML = letterHTML(w) + '<button id="closeLetter">Đóng thư</button>';

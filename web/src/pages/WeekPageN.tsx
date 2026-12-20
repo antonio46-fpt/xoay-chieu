@@ -9,6 +9,7 @@
  * khi lớp của học sinh có `che_do = 'N'` theo dữ liệu máy chủ.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import './WeekPageN.css';
 import { ApiError, api, type KetQuaNopBai, type TongQuan } from '../api/client';
 import { demTu, layTuan, PHIEN_BAN_NOI_DUNG } from '../content';
 import {
@@ -59,35 +60,219 @@ type PropsKhoiBan = {
   onXoaAnh: (ban: KhoaBan) => void;
 };
 
+type TrangThaiChep = 'idle' | 'da-chep' | 'loi';
+
+/** Copy text với fallback cho trình duyệt/môi trường chưa có Clipboard API. */
+async function chepVaoBoNho(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Trình duyệt chặn clipboard → thử fallback bên dưới.
+  }
+  let vung: HTMLTextAreaElement | null = null;
+  try {
+    vung = document.createElement('textarea');
+    vung.value = text;
+    vung.setAttribute('readonly', '');
+    vung.style.position = 'fixed';
+    vung.style.opacity = '0';
+    vung.style.pointerEvents = 'none';
+    document.body.appendChild(vung);
+    vung.select();
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    vung?.remove();
+  }
+}
+
+function IcoKhoa({ className = '' }: { className?: string }): JSX.Element {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      <path d="M12 15v2" />
+    </svg>
+  );
+}
+
+function IcoChep({ className = '' }: { className?: string }): JSX.Element {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h8" />
+    </svg>
+  );
+}
+
+function IcoCheck({ className = '' }: { className?: string }): JSX.Element {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m5 12 4.2 4.2L19 6.5" />
+    </svg>
+  );
+}
+
+function IcoDoiCach({ className = '' }: { className?: string }): JSX.Element {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 7h9" />
+      <path d="m10 4 3 3-3 3" />
+      <path d="M20 17h-9" />
+      <path d="m14 14-3 3 3 3" />
+    </svg>
+  );
+}
+
+function IcoInsight({ className = '' }: { className?: string }): JSX.Element {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z" />
+      <path d="M18.5 15.5l.7 1.9 1.8.6-1.8.8-.7 1.7-.7-1.7-1.8-.8 1.8-.6.7-1.9z" />
+    </svg>
+  );
+}
+
+function KhoiNguyenLi({ noiDung }: { noiDung: string | null }): JSX.Element {
+  return (
+    <aside className="xc-advisory" aria-label="Nguyên lý từ giảng viên">
+      <div className="xc-advisory-head">
+        <span className="xc-advisory-icon" aria-hidden="true">
+          <IcoInsight />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="xc-mono-label">ADVISORY // INSIGHT</p>
+          <h3 className="xc-advisory-title">Nguyên lý từ giảng viên</h3>
+        </div>
+        <span className="xc-state-chip xc-state-chip--emerald">INSIGHT</span>
+      </div>
+      <p className="xc-advisory-body">{noiDung || 'Giáo viên chưa nhập phần này cho tuần này.'}</p>
+    </aside>
+  );
+}
+
 function KhoiBan({ so, giaTri, datGiaTri, dangTai, loi, onChonAnh, onXoaAnh }: PropsKhoiBan): JSX.Element {
   const ban: KhoaBan = so === 1 ? 'ban_1' : 'ban_2';
   const kieu = kieuBan(giaTri, ban);
   const anhId = giaTri[`${ban}_anh`] ?? '';
   const inputId = `n-${ban}_file`;
   const textId = `n-${ban}_van_ban`;
+  const vanBan = giaTri[`${ban}_van_ban`] ?? '';
+  const coNoiDung = kieu === 'text' ? vanBan.trim().length > 0 : Boolean(anhId);
+  const urlAnh = anhId ? duongAnh(anhId) : '';
+
+  const [trangThaiChep, setTrangThaiChep] = useState<TrangThaiChep>('idle');
+  const henGioChep = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (henGioChep.current !== null) window.clearTimeout(henGioChep.current);
+    };
+  }, []);
+
+  function doiKieu(moi: 'text' | 'image'): void {
+    if (henGioChep.current !== null) {
+      window.clearTimeout(henGioChep.current);
+      henGioChep.current = null;
+    }
+    setTrangThaiChep('idle');
+    datGiaTri(`${ban}_kieu`, moi);
+  }
+
+  async function saoChep(): Promise<void> {
+    const duLieu =
+      kieu === 'image' ? (anhId ? new URL(duongAnh(anhId), window.location.origin).href : '') : vanBan;
+    if (!duLieu.trim()) return;
+    const thanhCong = await chepVaoBoNho(duLieu);
+    setTrangThaiChep(thanhCong ? 'da-chep' : 'loi');
+    if (henGioChep.current !== null) window.clearTimeout(henGioChep.current);
+    henGioChep.current = window.setTimeout(() => setTrangThaiChep('idle'), 1800);
+  }
 
   return (
-    <section className="space-y-3 rounded-xl border border-ink/10 bg-white/50 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold">Bản {so}</h3>
+    <section className="xc-draft-card">
+      <div className="xc-draft-head">
+        <div>
+          <p className="xc-mono-label">DRAFT // BẢN 0{so}</p>
+          <h3 className="xc-draft-title">Bản {so}</h3>
+        </div>
         <div
           role="group"
           aria-label={`Kiểu nội dung Bản ${so}`}
-          className="flex overflow-hidden rounded-lg border border-ink/15 text-xs font-semibold"
+          className="xc-segmented"
         >
           <button
             type="button"
             aria-pressed={kieu === 'text'}
-            onClick={() => datGiaTri(`${ban}_kieu`, 'text')}
-            className={`px-3 py-1.5 transition ${kieu === 'text' ? 'bg-gold/20 text-ink' : 'text-ink-muted hover:bg-ink/5'}`}
+            onClick={() => doiKieu('text')}
+            className={`xc-segmented-btn ${kieu === 'text' ? 'is-active' : ''}`}
           >
             Văn bản
           </button>
           <button
             type="button"
             aria-pressed={kieu === 'image'}
-            onClick={() => datGiaTri(`${ban}_kieu`, 'image')}
-            className={`px-3 py-1.5 transition ${kieu === 'image' ? 'bg-gold/20 text-ink' : 'text-ink-muted hover:bg-ink/5'}`}
+            onClick={() => doiKieu('image')}
+            className={`xc-segmented-btn ${kieu === 'image' ? 'is-active' : ''}`}
           >
             Hình ảnh
           </button>
@@ -95,25 +280,23 @@ function KhoiBan({ so, giaTri, datGiaTri, dangTai, loi, onChonAnh, onXoaAnh }: P
       </div>
 
       {kieu === 'text' ? (
-        <div>
-          <label htmlFor={textId} className="mb-1.5 block text-[13px] font-semibold">
+        <div className="xc-draft-editor">
+          <label htmlFor={textId} className="xc-label">
             Nội dung Bản {so}
           </label>
           <textarea
             id={textId}
-            className="field-input min-h-[110px] resize-y leading-relaxed"
+            className="field-input xc-draft-textarea"
             maxLength={6000}
             placeholder={`Viết nội dung Bản ${so} của em…`}
-            value={giaTri[`${ban}_van_ban`] ?? ''}
+            value={vanBan}
             onChange={e => datGiaTri(`${ban}_van_ban`, e.target.value)}
           />
-          <div className="mt-1 text-right text-[11px] text-ink-muted tabular-nums">
-            {(giaTri[`${ban}_van_ban`] ?? '').length}/6000
-          </div>
+          <div className="xc-counter">{vanBan.length}/6000</div>
         </div>
       ) : (
-        <div className="space-y-2">
-          <label htmlFor={inputId} className="mb-1.5 block text-[13px] font-semibold">
+        <div className="xc-draft-editor">
+          <label htmlFor={inputId} className="xc-label">
             Ảnh Bản {so}
           </label>
           <input
@@ -121,45 +304,90 @@ function KhoiBan({ so, giaTri, datGiaTri, dangTai, loi, onChonAnh, onXoaAnh }: P
             type="file"
             accept="image/*"
             disabled={dangTai}
-            className="block w-full text-sm text-ink file:mr-3 file:rounded-lg file:border-0 file:bg-gold/20 file:px-3 file:py-1.5 file:text-[13px] file:font-semibold file:text-ink disabled:opacity-60"
+            className="xc-file"
             onChange={e => {
               const tep = e.currentTarget.files?.[0];
               e.currentTarget.value = '';
               if (tep) onChonAnh(ban, tep);
             }}
           />
-          <p className="text-[11px] leading-relaxed text-ink-muted">
+          <p className="xc-draft-help">
             Ảnh được nén ngay trên máy (cạnh dài tối đa 1280px, thường dưới 1,5 MB) trước khi tải lên để tiết kiệm
             dữ liệu di động.
           </p>
-          {dangTai && <p className="text-[12px] text-ink-muted">Đang nén và tải ảnh…</p>}
+          {dangTai && (
+            <p className="xc-draft-loading" role="status">
+              Đang nén và tải ảnh…
+            </p>
+          )}
           {loi && (
-            <p role="alert" className="text-[12px] text-red-700">
+            <p role="alert" className="xc-draft-error">
               {loi}
             </p>
           )}
-          {anhId && (
-            <div className="space-y-2">
-              <img
-                src={duongAnh(anhId)}
-                alt={`Ảnh Bản ${so}`}
-                className="max-h-56 rounded-lg border border-ink/10 object-contain"
-              />
+        </div>
+      )}
+
+      <div className="xc-draft-preview">
+        <div className="xc-preview-head">
+          <p className="xc-mono-label">PREVIEW // {kieu === 'text' ? 'TEXT' : 'IMAGE'}</p>
+          <div className="xc-preview-actions">
+            {kieu === 'image' && anhId && (
               <button
                 type="button"
-                className="btn-ghost min-h-[34px] px-3 py-1 text-[12px]"
-                onClick={() => onXoaAnh(ban)}
+                className="xc-text-btn"
+                onClick={() => {
+                  setTrangThaiChep('idle');
+                  onXoaAnh(ban);
+                }}
                 disabled={dangTai}
               >
                 Xoá ảnh
               </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              className="xc-copy-btn"
+              disabled={!coNoiDung}
+              data-state={trangThaiChep}
+              onClick={() => void saoChep()}
+              aria-label={`Sao chép ${kieu === 'text' ? 'nội dung văn bản' : 'liên kết ảnh'} Bản ${so}`}
+            >
+              {trangThaiChep === 'da-chep' ? (
+                <IcoCheck className="xc-copy-icon" />
+              ) : (
+                <IcoChep className="xc-copy-icon" />
+              )}
+              <span className="xc-copy-state" aria-live="polite">
+                {trangThaiChep === 'da-chep'
+                  ? 'COPIED ✓'
+                  : trangThaiChep === 'loi'
+                    ? 'COPY FAILED'
+                    : kieu === 'image'
+                      ? 'COPY LINK'
+                      : 'COPY'}
+              </span>
+            </button>
+          </div>
         </div>
-      )}
+        {kieu === 'text' ? (
+          <div className={`xc-preview-canvas xc-preview-canvas--text ${coNoiDung ? '' : 'is-empty'}`}>
+            {coNoiDung ? <p>{vanBan}</p> : <p>Bản xem trước sẽ xuất hiện khi em viết…</p>}
+          </div>
+        ) : (
+          <div className={`xc-preview-canvas xc-preview-canvas--image ${anhId ? '' : 'is-empty'}`}>
+            {anhId ? (
+              <img src={urlAnh} alt={`Ảnh Bản ${so}`} loading="lazy" decoding="async" />
+            ) : (
+              <p>Ảnh xem trước sẽ xuất hiện sau khi em tải ảnh lên.</p>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
+
 
 export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Props): JSX.Element {
   const duLieuTuan = useMemo(() => layTuan(tuan), [tuan]);
@@ -318,9 +546,23 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
     return () => document.removeEventListener('paste', khiDan);
   }, []);
 
+  const emChonDoiCach = giaTri.doi_cach_lam === '1';
+  // Khung góc nhìn mới giữ thêm 200ms khi đóng để chuyển động mượt; dữ liệu vẫn do doi_cach_lam quyết định.
+  const [panelDoiCach, setPanelDoiCach] = useState<'an' | 'hien' | 'dong'>(emChonDoiCach ? 'hien' : 'an');
+  useEffect(() => {
+    if (emChonDoiCach) setPanelDoiCach('hien');
+    else setPanelDoiCach(trang => (trang === 'hien' ? 'dong' : trang));
+  }, [emChonDoiCach]);
+  useEffect(() => {
+    if (panelDoiCach !== 'dong') return;
+    const giamChuyenDong = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const hen = window.setTimeout(() => setPanelDoiCach('an'), giamChuyenDong ? 0 : 200);
+    return () => window.clearTimeout(hen);
+  }, [panelDoiCach]);
+
   if (!duLieuTuan) {
     return (
-      <div className="grid min-h-screen place-items-center px-4">
+      <div className="xc-n grid min-h-screen place-items-center px-4">
         <p className="card">Không tìm thấy nội dung tuần {tuan}.</p>
       </div>
     );
@@ -332,11 +574,14 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
   const maxMo = Math.min(mucToiDa, goiYDay.length);
   const mucDaMo = Math.max(0, Math.min(maxMo, Number.parseInt(giaTri.goi_y_muc ?? '0', 10) || 0));
   const thuHopLe = demTu(giaTri.thu_lam ?? '') >= MIN_TU_THU_N;
-  const emChonDoiCach = giaTri.doi_cach_lam === '1';
   const nghiViSao = giaTri.nghi_vi_sao ?? '';
   const cauMoDau = tuan <= 2 ? CAU_MO_DAU_NGHI[tuan] : undefined;
   const daNopTruocDo = trangThai?.daNop ?? false;
   const buocThu = duLieuTuan.steps.find(s => s.stage === 'Thử');
+  const nhipMot = (giaTri.noi_giong_nhau ?? '').trim().length > 0;
+  const nhipHai = (giaTri.noi_nguyen_li ?? '').trim().length > 0;
+  const nhipBa = (giaTri.noi_dung_khac ?? '').trim().length > 0;
+  const soNhipDaXong = [nhipMot, nhipHai, nhipBa].filter(Boolean).length;
 
   function moGoiY(): void {
     if (!thuHopLe || mucDaMo >= maxMo) return;
@@ -376,9 +621,9 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
   if (!(giaTri.truc_ke_hoach ?? '').trim()) thieu.push('Thẻ trục — Kế hoạch');
   if (emChonDoiCach) {
     if (!(DOI_CACH_TRA_LOI_OPTIONS as readonly string[]).includes(giaTri.doi_cach_tra_loi ?? '')) {
-      thieu.push('Đổi cách làm — Cách mới có giúp đạt mục tiêu không?');
+      thieu.push('Đổi cách tiếp cận — Cách mới có giúp đạt mục tiêu không?');
     }
-    if (!(giaTri.doi_cach_ly_do ?? '').trim()) thieu.push('Đổi cách làm — Lý do');
+    if (!(giaTri.doi_cach_ly_do ?? '').trim()) thieu.push('Đổi cách tiếp cận — Lý do');
   }
   if (!thuHopLe) thieu.push(`Thử — Em đã thử gì? (ít nhất ${MIN_TU_THU_N} từ)`);
   if (!(giaTri.nghi_vap ?? '').trim()) thieu.push('Nghĩ — Vấp ở đâu');
@@ -435,7 +680,7 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
       ...banTheoKieu('ban_1'),
       ...banTheoKieu('ban_2'),
       thoi_luong_giay: (duLieuTuan?.duration ?? 0) * 60,
-      phien_ban_app: '3.0.0',
+      phien_ban_app: '4.0.0',
       phien_ban_noi_dung: PHIEN_BAN_NOI_DUNG,
       so_lan_dan: soLanDan
     };
@@ -476,182 +721,217 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
   const sttGiaTri = (key: string): string => giaTri[key] ?? '';
 
   return (
-    <div className="relative min-h-screen">
-      <div
-        className="pointer-events-none fixed inset-0 z-0 bg-repeat"
-        aria-hidden
-        style={{ backgroundImage: 'url(/nen-sao-720.webp)', backgroundSize: 'min(100%, 900px) auto' }}
-      />
-      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden style={{ background: 'rgba(4,14,26,0.35)' }} />
-
-      <header className="sticky top-0 z-10 border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={onThoat}
-            className="rounded-lg px-2 py-1.5 text-sm font-semibold text-ink-muted transition hover:bg-ink/5 hover:text-ink"
-          >
+    <div className="xc-n relative min-h-screen">
+      <header className="xc-n-topbar">
+        <div className="xc-n-topbar-inner">
+          <button type="button" onClick={onThoat} className="xc-n-back">
             ← Về trang chính
           </button>
-          <span className="text-xs font-semibold text-ink-muted" aria-live="polite">
+          <span className="xc-n-save" data-state={trangThaiLuu} aria-live="polite">
             {NHAN_LUU[trangThaiLuu]}
           </span>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-3xl px-4 py-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5eead4]">
-          Tuần {tuan} · {duLieuTuan.title}
-        </p>
-        <h1 className="mt-2 text-[26px] font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
-          Bước {chiSoBuoc + 1}/4 · {BUOC_N[chiSoBuoc]}
-        </h1>
+      <main className="xc-n-main">
+        <div className="xc-n-pagehead">
+          <p className="xc-n-eyebrow">Tuần {tuan} · {duLieuTuan.title}</p>
+          <h1 className="xc-n-title">
+            Bước {chiSoBuoc + 1}/4 · {BUOC_N[chiSoBuoc]}
+          </h1>
+        </div>
 
-        {/* Thẻ trục — hiển thị ở đầu mỗi tuần */}
-        <section className="card mt-4 space-y-3" aria-labelledby="the-truc-title">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="the-truc-title" className="text-lg font-bold">
-              Thẻ trục
-            </h2>
+        {/* Thẻ trục tuần — Featured Asset Card */}
+        <section
+          className="card xc-axis-card mt-4"
+          aria-labelledby="the-truc-title"
+          data-view={emChonDoiCach ? 'alt' : 'base'}
+        >
+          <div className="xc-axis-top">
+            <div className="xc-axis-meta">
+              <span className="xc-axis-code">AXIS // W0{tuan}</span>
+              <span className="xc-state-chip xc-state-chip--cyan">
+                {emChonDoiCach ? 'GÓC NHÌN MỚI' : 'ACTIVE'}
+              </span>
+            </div>
             <button
               type="button"
               aria-expanded={emChonDoiCach}
+              aria-controls={emChonDoiCach ? 'xc-axis-alternate' : undefined}
               onClick={() => datGiaTri('doi_cach_lam', emChonDoiCach ? '' : '1')}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition ${
-                emChonDoiCach
-                  ? 'border-gold bg-gold/15 text-ink'
-                  : 'border-ink/15 text-ink hover:border-gold/60'
-              }`}
+              className={`xc-tactical-btn ${emChonDoiCach ? 'is-active' : ''}`}
             >
-              Đổi cách làm
+              <span className="xc-tactical-icon" aria-hidden="true">
+                <IcoDoiCach />
+              </span>
+              <span className="xc-tactical-copy">
+                <span className="xc-tactical-label">Đổi cách tiếp cận</span>
+                <span className="xc-tactical-sub">
+                  {emChonDoiCach ? 'ĐANG MỞ GÓC NHÌN MỚI' : 'MỞ GÓC NHÌN THỨ HAI'}
+                </span>
+              </span>
             </button>
           </div>
-          <p className="text-[13px] leading-relaxed text-ink-muted">
-            Ghi ngắn gọn: em muốn đạt gì trong tuần này, điều gì có thể cản em, và kế hoạch "Nếu... thì em sẽ...".
-          </p>
 
-          <div>
-            <label htmlFor="n-truc_muc_tieu" className="mb-1.5 block text-[13px] font-semibold">
-              Mục tiêu
-            </label>
-            <textarea
-              id="n-truc_muc_tieu"
-              className="field-input min-h-[64px] resize-y leading-relaxed"
-              maxLength={6000}
-              placeholder="Tuần này em muốn đạt được điều gì?"
-              value={sttGiaTri('truc_muc_tieu')}
-              onChange={e => datGiaTri('truc_muc_tieu', e.target.value)}
-            />
+          <div className="xc-axis-title-block">
+            <p className="xc-mono-label">FEATURED AXIS</p>
+            <h2 id="the-truc-title" className="xc-axis-title">
+              Thẻ trục tuần
+            </h2>
+            <p className="xc-axis-subtitle">{duLieuTuan.title}</p>
           </div>
 
-          <div>
-            <label htmlFor="n-truc_tro_ngai" className="mb-1.5 block text-[13px] font-semibold">
-              Trở ngại
-            </label>
-            <textarea
-              id="n-truc_tro_ngai"
-              className="field-input min-h-[64px] resize-y leading-relaxed"
-              maxLength={6000}
-              placeholder="Điều gì có thể làm em chậm lại hoặc bỏ dở?"
-              value={sttGiaTri('truc_tro_ngai')}
-              onChange={e => datGiaTri('truc_tro_ngai', e.target.value)}
-            />
+          <div className="xc-axis-situation">
+            <div className="xc-axis-situation-head">
+              <span className="xc-mono-label">TÌNH HUỐNG // W0{tuan}</span>
+              <span className="xc-tag xc-tag--cyan">{duLieuTuan.focus}</span>
+            </div>
+            {duLieuTuan.letter?.cau_hoi_lon && (
+              <p className="xc-axis-question">“{duLieuTuan.letter.cau_hoi_lon}”</p>
+            )}
+            <p className="xc-axis-note">
+              Ghi ngắn gọn: em muốn đạt gì trong tuần này, điều gì có thể cản em, và kế hoạch "Nếu... thì em sẽ...".
+            </p>
           </div>
 
-          <div>
-            <label htmlFor="n-truc_ke_hoach" className="mb-1.5 block text-[13px] font-semibold">
-              Kế hoạch "Nếu... thì em sẽ..."
-            </label>
-            <textarea
-              id="n-truc_ke_hoach"
-              className="field-input min-h-[64px] resize-y leading-relaxed"
-              maxLength={6000}
-              placeholder='Ví dụ: "Nếu em bí quá 5 phút, thì em sẽ thử kể lại cho bạn nghe."'
-              value={sttGiaTri('truc_ke_hoach')}
-              onChange={e => datGiaTri('truc_ke_hoach', e.target.value)}
-            />
+          <div className="xc-axis-fields">
+            <div className="xc-axis-field">
+              <label htmlFor="n-truc_muc_tieu" className="xc-field-label">
+                <span className="xc-field-no">01</span>
+                <span>Mục tiêu</span>
+              </label>
+              <textarea
+                id="n-truc_muc_tieu"
+                className="field-input xc-axis-textarea"
+                maxLength={6000}
+                placeholder="Tuần này em muốn đạt được điều gì?"
+                value={sttGiaTri('truc_muc_tieu')}
+                onChange={e => datGiaTri('truc_muc_tieu', e.target.value)}
+              />
+            </div>
+
+            <div className="xc-axis-field">
+              <label htmlFor="n-truc_tro_ngai" className="xc-field-label">
+                <span className="xc-field-no">02</span>
+                <span>Trở ngại</span>
+              </label>
+              <textarea
+                id="n-truc_tro_ngai"
+                className="field-input xc-axis-textarea"
+                maxLength={6000}
+                placeholder="Điều gì có thể làm em chậm lại hoặc bỏ dở?"
+                value={sttGiaTri('truc_tro_ngai')}
+                onChange={e => datGiaTri('truc_tro_ngai', e.target.value)}
+              />
+            </div>
+
+            <div className="xc-axis-field">
+              <label htmlFor="n-truc_ke_hoach" className="xc-field-label">
+                <span className="xc-field-no">03</span>
+                <span>Kế hoạch "Nếu... thì em sẽ..."</span>
+              </label>
+              <textarea
+                id="n-truc_ke_hoach"
+                className="field-input xc-axis-textarea"
+                maxLength={6000}
+                placeholder='Ví dụ: "Nếu em bí quá 5 phút, thì em sẽ thử kể lại cho bạn nghe."'
+                value={sttGiaTri('truc_ke_hoach')}
+                onChange={e => datGiaTri('truc_ke_hoach', e.target.value)}
+              />
+            </div>
           </div>
 
-          {emChonDoiCach && (
-            <div className="space-y-3 rounded-xl border border-gold/50 bg-gold/5 p-4">
-              <div>
-                <label htmlFor="n-doi_cach_tra_loi" className="mb-1.5 block text-[13px] font-semibold">
-                  Cách mới có giúp đạt mục tiêu không?
-                </label>
-                <select
-                  id="n-doi_cach_tra_loi"
-                  className="field-input"
-                  value={sttGiaTri('doi_cach_tra_loi')}
-                  onChange={e => datGiaTri('doi_cach_tra_loi', e.target.value)}
-                >
-                  <option value="">— Chọn —</option>
-                  {DOI_CACH_TRA_LOI_OPTIONS.map(o => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
+          {panelDoiCach !== 'an' && (
+            <div
+              id="xc-axis-alternate"
+              className={`xc-axis-alternate ${panelDoiCach === 'dong' ? 'is-closing' : ''}`}
+              role="group"
+              aria-label="Góc nhìn mới"
+            >
+              <div className="xc-axis-alternate-head">
+                <div>
+                  <p className="xc-mono-label">GÓC NHÌN MỚI // SECOND APPROACH</p>
+                  <h3 className="xc-axis-alt-title">Kiểm tra lại cách tiếp cận</h3>
+                </div>
+                <span className="xc-state-chip xc-state-chip--violet">IS-ACTIVE</span>
               </div>
-              <div>
-                <label htmlFor="n-doi_cach_ly_do" className="mb-1.5 block text-[13px] font-semibold">
-                  Lý do
-                </label>
-                <textarea
-                  id="n-doi_cach_ly_do"
-                  className="field-input min-h-[70px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Vì sao em nghĩ vậy?"
-                  value={sttGiaTri('doi_cach_ly_do')}
-                  onChange={e => datGiaTri('doi_cach_ly_do', e.target.value)}
-                />
+              <div className="xc-axis-fields">
+                <div className="xc-axis-field">
+                  <label htmlFor="n-doi_cach_tra_loi" className="xc-field-label">
+                    <span className="xc-field-no">A</span>
+                    <span>Cách mới có giúp đạt mục tiêu không?</span>
+                  </label>
+                  <select
+                    id="n-doi_cach_tra_loi"
+                    className="field-input"
+                    value={sttGiaTri('doi_cach_tra_loi')}
+                    onChange={e => datGiaTri('doi_cach_tra_loi', e.target.value)}
+                  >
+                    <option value="">— Chọn —</option>
+                    {DOI_CACH_TRA_LOI_OPTIONS.map(o => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="xc-axis-field">
+                  <label htmlFor="n-doi_cach_ly_do" className="xc-field-label">
+                    <span className="xc-field-no">B</span>
+                    <span>Lý do</span>
+                  </label>
+                  <textarea
+                    id="n-doi_cach_ly_do"
+                    className="field-input xc-axis-textarea"
+                    maxLength={6000}
+                    placeholder="Vì sao em nghĩ vậy?"
+                    value={sttGiaTri('doi_cach_ly_do')}
+                    onChange={e => datGiaTri('doi_cach_ly_do', e.target.value)}
+                  />
+                </div>
               </div>
             </div>
           )}
         </section>
 
         {/* Điều hướng bước */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <nav className="xc-n-stepnav" aria-label="Các bước làm bài">
           {BUOC_N.map((ten, i) => (
             <button
               key={ten}
               type="button"
               onClick={() => setChiSoBuoc(i)}
               aria-current={i === chiSoBuoc ? 'step' : undefined}
-              className={`h-8 rounded-lg border px-2.5 text-xs font-bold transition ${
-                i === chiSoBuoc
-                  ? 'border-[#5eead4] bg-[#5eead4]/25 text-white'
-                  : 'border-white/20 bg-white/10 text-white/75 hover:border-[#5eead4]/60 hover:text-white'
-              }`}
+              className={`xc-n-step ${i === chiSoBuoc ? 'is-current' : ''}`}
             >
-              {i + 1}. {ten}
+              <span className="xc-n-step-num">{String(i + 1).padStart(2, '0')}</span>
+              <span>{ten}</span>
             </button>
           ))}
-          <span className="ml-1 text-xs text-white/70">
+          <span className="xc-n-stepcount" aria-hidden="true">
             {chiSoBuoc + 1}/{BUOC_N.length}
           </span>
-        </div>
+        </nav>
 
         {loiXungDot && (
-          <div role="alert" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <div role="alert" className="xc-alert xc-alert--warn">
             {loiXungDot}
           </div>
         )}
 
         {khoiPhucMay && (
-          <p role="status" className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+          <p role="status" className="xc-alert xc-alert--info">
             Đã khôi phục bản nháp tạm lưu trên máy này.
           </p>
         )}
 
-        <section className="card mt-4 space-y-5">
+        <section className="card xc-n-card mt-4 space-y-5">
           {chiSoBuoc === 0 && duLieuTuan.letter?.doan && (
-            <article className="space-y-3 border-b border-ink/10 pb-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-                {duLieuTuan.letter.triet_gia}
-              </p>
-              <h2 className="text-xl font-bold">{duLieuTuan.letter.tieu_de}</h2>
+            <article className="xc-letter space-y-3 border-b border-ink/10 pb-5">
+              <p className="xc-letter-kicker">{duLieuTuan.letter.triet_gia}</p>
+              <h2 className="xc-letter-title">{duLieuTuan.letter.tieu_de}</h2>
               {duLieuTuan.letter.doan.map((doan, i) => (
-                <p key={i} className="text-[15px] leading-[1.75] text-ink">
+                <p key={i} className="xc-letter-body">
                   {doan}
                 </p>
               ))}
@@ -683,55 +963,77 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-ink/10 bg-white/50 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold">Gợi ý</h3>
-                  <span className="text-[11px] text-ink-muted">
-                    Đã mở {mucDaMo}/{mucToiDa} mức
-                  </span>
+              <section className="xc-hints" aria-labelledby="xc-hints-title">
+                <div className="xc-hints-head">
+                  <div>
+                    <p className="xc-mono-label">HINTS // SEQUENTIAL</p>
+                    <h3 id="xc-hints-title" className="xc-hints-title">Hệ thống gợi ý</h3>
+                  </div>
+                  <span className="xc-hints-count">Đã mở {mucDaMo}/{mucToiDa} mức</span>
                 </div>
 
-                <div className="grid gap-2">
+                <p className="sr-only" role="status" aria-live="polite">
+                  {mucDaMo > 0 ? `Đã mở gợi ý Mức ${mucDaMo}.` : ''}
+                </p>
+
+                <div className="xc-hint-stack">
                   {[0, 1, 2].map(i => {
                     const biKhoaTheoTuan = i >= mucToiDa;
                     const daMo = i < mucDaMo;
+                    const coNoiDung = i < maxMo;
+                    const dieuKien = biKhoaTheoTuan
+                      ? 'LOCKED // Mở từ Tuần 3'
+                      : !coNoiDung
+                        ? 'LOCKED // Chưa có gợi ý'
+                        : i === mucDaMo
+                          ? thuHopLe
+                            ? 'LOCKED // Bấm "Gợi ý" để mở'
+                            : 'LOCKED // Nhập thử cách giải để mở'
+                          : `LOCKED // Mở HINT_0${i} trước`;
                     return (
                       <div
                         key={i}
-                        className={`rounded-lg border p-3 text-[13px] ${
-                          daMo ? 'border-gold/50 bg-gold/5' : 'border-ink/10 bg-paper'
+                        className={`xc-hint-bar ${daMo ? 'is-unlocked' : 'is-locked'} ${
+                          biKhoaTheoTuan ? 'is-week-locked' : ''
                         }`}
                       >
-                        <p className="mb-1 text-xs font-bold text-ink-muted">
-                          Mức {i + 1}
-                          {biKhoaTheoTuan ? ' · khoá ở tuần 1–2' : ''}
-                        </p>
+                        <div className="xc-hint-bar-head">
+                          <span className="xc-hint-code">HINT_0{i + 1}</span>
+                          <span className="xc-hint-level">Mức {i + 1}</span>
+                          <span className={`xc-hint-state ${daMo ? 'is-open' : 'is-locked'}`}>
+                            {daMo ? 'UNLOCKED' : 'LOCKED'}
+                          </span>
+                        </div>
                         {daMo ? (
-                          <p className="whitespace-pre-wrap leading-relaxed text-ink">{goiYDay[i] ?? ''}</p>
+                          <p className="xc-hint-text">{goiYDay[i] ?? ''}</p>
                         ) : (
-                          <p className="text-ink-muted">
-                            {biKhoaTheoTuan
-                              ? 'Mức 3 chỉ mở từ Tuần 3.'
-                              : i === mucDaMo
-                                ? 'Chưa mở — bấm "Gợi ý" để mở theo thứ tự.'
-                                : 'Mở các mức trước để đến mức này.'}
-                          </p>
+                          <>
+                            <div className="xc-hint-ghost" aria-hidden="true">
+                              <span />
+                              <span />
+                              <span />
+                            </div>
+                            <div className="xc-hint-condition">
+                              <IcoKhoa className="xc-hint-lock" />
+                              <span>{dieuKien}</span>
+                            </div>
+                          </>
                         )}
                       </div>
                     );
                   })}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="xc-hints-foot">
                   <button
                     type="button"
-                    className="btn-primary min-h-[38px] px-4 py-1.5 text-[13px]"
+                    className="btn-primary xc-hints-action"
                     disabled={!thuHopLe || mucDaMo >= maxMo}
                     onClick={moGoiY}
                   >
                     Gợi ý
                   </button>
-                  <p className="text-[12px] text-ink-muted">
+                  <p className="xc-hints-help">
                     {maxMo === 0
                       ? 'Giáo viên chưa nhập gợi ý cho tuần này.'
                       : !thuHopLe
@@ -741,85 +1043,110 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
                           : 'Mỗi lần bấm mở một mức, theo thứ tự Mức 1 → Mức 2 → Mức 3.'}
                   </p>
                 </div>
-              </div>
+              </section>
             </>
           )}
 
           {/* --------------------------------------------- Bước 2 — Nghĩ */}
           {chiSoBuoc === 1 && (
             <>
-              <div>
-                <label htmlFor="n-nghi_vap" className="mb-1.5 block text-[13px] font-semibold">
-                  Vấp ở đâu
-                </label>
-                <textarea
-                  id="n-nghi_vap"
-                  className="field-input min-h-[90px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder={cauMoDau?.vap ?? 'Viết câu trả lời của em…'}
-                  value={sttGiaTri('nghi_vap')}
-                  onChange={e => datGiaTri('nghi_vap', e.target.value)}
-                />
-                {cauMoDau?.vap && (
-                  <p className="mt-1 text-[11px] text-ink-muted">Câu mở đầu gợi ý: “{cauMoDau.vap}”</p>
-                )}
+              <div className="xc-module-head">
+                <div>
+                  <p className="xc-mono-label">REFLECTION // 3 DÒNG</p>
+                  <h2 className="xc-module-title">Nhật ký phản tư</h2>
+                </div>
+                <span className={`xc-tag ${tuan <= 2 ? 'xc-tag--cyan' : 'xc-tag--violet'}`}>
+                  {tuan <= 2 ? 'GỢI MỞ // TUẦN 1–2' : 'TỰ ĐẶT CÂU HỎI // TUẦN 3–4'}
+                </span>
               </div>
 
-              <div>
-                <label htmlFor="n-nghi_vi_sao" className="mb-1.5 block text-[13px] font-semibold">
-                  Vì sao
-                  <span className="ml-1 font-normal text-ink-muted">(chọn một)</span>
-                </label>
-                <select
-                  id="n-nghi_vi_sao"
-                  className="field-input"
-                  value={nghiViSao}
-                  onChange={e => {
-                    datGiaTri('nghi_vi_sao', e.target.value);
-                    if (e.target.value !== 'Khác') datGiaTri('nghi_vi_sao_khac', '');
-                  }}
-                >
-                  <option value="">— Chọn —</option>
-                  {VI_SAO_OPTIONS.map(o => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-                {nghiViSao === 'Khác' && (
-                  <input
-                    id="n-nghi_vi_sao_khac"
-                    className="field-input mt-2"
-                    maxLength={300}
-                    placeholder="Ghi chú ngắn (tuỳ chọn)"
-                    aria-label="Ghi chú cho lựa chọn Khác"
-                    value={sttGiaTri('nghi_vi_sao_khac')}
-                    onChange={e => datGiaTri('nghi_vi_sao_khac', e.target.value)}
+              <div className="xc-journal">
+                <div className="xc-journal-row">
+                  <label htmlFor="n-nghi_vap" className="xc-field-label">
+                    <span className="xc-field-no">01</span>
+                    <span>Vấp ở đâu</span>
+                  </label>
+                  <textarea
+                    id="n-nghi_vap"
+                    className="field-input min-h-[90px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder={cauMoDau?.vap ?? 'Viết câu trả lời của em…'}
+                    value={sttGiaTri('nghi_vap')}
+                    onChange={e => datGiaTri('nghi_vap', e.target.value)}
                   />
-                )}
-              </div>
+                  {cauMoDau?.vap && (
+                    <p className="xc-prompt-line">
+                      <span className="xc-tag xc-tag--cyan">GỢI MỞ</span>
+                      <span>“{cauMoDau.vap}”</span>
+                    </p>
+                  )}
+                </div>
 
-              <div>
-                <label htmlFor="n-nghi_lan_sau" className="mb-1.5 block text-[13px] font-semibold">
-                  Lần sau "Nếu... thì em sẽ..."
-                </label>
-                <textarea
-                  id="n-nghi_lan_sau"
-                  className="field-input min-h-[90px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder={cauMoDau?.lanSau ?? 'Viết câu trả lời của em…'}
-                  value={sttGiaTri('nghi_lan_sau')}
-                  onChange={e => datGiaTri('nghi_lan_sau', e.target.value)}
-                />
-                {cauMoDau?.lanSau && (
-                  <p className="mt-1 text-[11px] text-ink-muted">Câu mở đầu gợi ý: “{cauMoDau.lanSau}”</p>
-                )}
+                <div className="xc-journal-row">
+                  <label htmlFor="n-nghi_vi_sao" className="xc-field-label">
+                    <span className="xc-field-no">02</span>
+                    <span>
+                      Vì sao
+                      <span className="xc-label-note"> (chọn một)</span>
+                    </span>
+                  </label>
+                  <select
+                    id="n-nghi_vi_sao"
+                    className="field-input"
+                    value={nghiViSao}
+                    onChange={e => {
+                      datGiaTri('nghi_vi_sao', e.target.value);
+                      if (e.target.value !== 'Khác') datGiaTri('nghi_vi_sao_khac', '');
+                    }}
+                  >
+                    <option value="">— Chọn —</option>
+                    {VI_SAO_OPTIONS.map(o => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  {nghiViSao === 'Khác' && (
+                    <input
+                      id="n-nghi_vi_sao_khac"
+                      className="field-input mt-2"
+                      maxLength={300}
+                      placeholder="Ghi chú ngắn (tuỳ chọn)"
+                      aria-label="Ghi chú cho lựa chọn Khác"
+                      value={sttGiaTri('nghi_vi_sao_khac')}
+                      onChange={e => datGiaTri('nghi_vi_sao_khac', e.target.value)}
+                    />
+                  )}
+                </div>
+
+                <div className="xc-journal-row">
+                  <label htmlFor="n-nghi_lan_sau" className="xc-field-label">
+                    <span className="xc-field-no">03</span>
+                    <span>Lần sau "Nếu... thì em sẽ..."</span>
+                  </label>
+                  <textarea
+                    id="n-nghi_lan_sau"
+                    className="field-input min-h-[90px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder={cauMoDau?.lanSau ?? 'Viết câu trả lời của em…'}
+                    value={sttGiaTri('nghi_lan_sau')}
+                    onChange={e => datGiaTri('nghi_lan_sau', e.target.value)}
+                  />
+                  {cauMoDau?.lanSau && (
+                    <p className="xc-prompt-line">
+                      <span className="xc-tag xc-tag--cyan">GỢI MỞ</span>
+                      <span>“{cauMoDau.lanSau}”</span>
+                    </p>
+                  )}
+                </div>
               </div>
 
               {tuan >= 3 && (
-                <div>
-                  <label htmlFor="n-cau_hoi_tu_dat" className="mb-1.5 block text-[13px] font-semibold">
-                    Em tự đặt một câu hỏi
+                <div className="xc-self-question">
+                  <label htmlFor="n-cau_hoi_tu_dat" className="xc-field-label">
+                    <span className="xc-field-no">+</span>
+                    <span>Em tự đặt một câu hỏi</span>
+                    <span className="xc-tag xc-tag--violet">TỰ ĐẶT // TUẦN 3–4</span>
                   </label>
                   <textarea
                     id="n-cau_hoi_tu_dat"
@@ -837,103 +1164,147 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
           {/* ---------------------------------------------- Bước 3 — Nói */}
           {chiSoBuoc === 2 && (
             <>
-              <div>
-                <label htmlFor="n-noi_giong_nhau" className="mb-1.5 block text-[13px] font-semibold">
-                  Giống nhau ở đâu?
-                </label>
-                <textarea
-                  id="n-noi_giong_nhau"
-                  className="field-input min-h-[90px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Điều này giống điều em đã biết ở chỗ nào?"
-                  value={sttGiaTri('noi_giong_nhau')}
-                  onChange={e => datGiaTri('noi_giong_nhau', e.target.value)}
-                />
-              </div>
-              <div>
-                <label htmlFor="n-noi_nguyen_li" className="mb-1.5 block text-[13px] font-semibold">
-                  Nguyên lí là gì?
-                </label>
-                <textarea
-                  id="n-noi_nguyen_li"
-                  className="field-input min-h-[90px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Em rút ra nguyên lí chung nào?"
-                  value={sttGiaTri('noi_nguyen_li')}
-                  onChange={e => datGiaTri('noi_nguyen_li', e.target.value)}
-                />
-              </div>
-              <div>
-                <label htmlFor="n-noi_dung_khac" className="mb-1.5 block text-[13px] font-semibold">
-                  Dùng được ở đâu khác?
-                </label>
-                <textarea
-                  id="n-noi_dung_khac"
-                  className="field-input min-h-[90px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Nguyên lí này còn dùng được ở đâu nữa?"
-                  value={sttGiaTri('noi_dung_khac')}
-                  onChange={e => datGiaTri('noi_dung_khac', e.target.value)}
-                />
+              <div className="xc-module-head">
+                <div>
+                  <p className="xc-mono-label">CONNECT // 3 NHỊP</p>
+                  <h2 className="xc-module-title">Kết nối 3 nhịp</h2>
+                </div>
+                <span className={`xc-tag ${soNhipDaXong === 3 ? 'xc-tag--emerald' : 'xc-tag--cyan'}`}>
+                  {soNhipDaXong}/3 nhịp
+                </span>
               </div>
 
-              {nguyenLi !== null && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                  <p className="font-semibold">Nguyên lí của giáo viên</p>
-                  <p className="mt-1 whitespace-pre-wrap leading-relaxed">
-                    {nguyenLi || 'Giáo viên chưa nhập phần này cho tuần này.'}
-                  </p>
+              <ol className="xc-beats" aria-label="Tiến trình kết nối 3 nhịp">
+                <li className={`xc-beat ${nhipMot ? 'is-done' : ''}`}>
+                  <span className="xc-beat-node">01</span>
+                  <span className="xc-beat-label">Giống nhau</span>
+                </li>
+                <li aria-hidden="true" className={`xc-beat-link ${nhipMot && nhipHai ? 'is-lit' : ''}`} />
+                <li className={`xc-beat ${nhipHai ? 'is-done' : ''}`}>
+                  <span className="xc-beat-node">02</span>
+                  <span className="xc-beat-label">Nguyên lí</span>
+                </li>
+                <li aria-hidden="true" className={`xc-beat-link ${nhipHai && nhipBa ? 'is-lit' : ''}`} />
+                <li className={`xc-beat ${nhipBa ? 'is-done' : ''}`}>
+                  <span className="xc-beat-node">03</span>
+                  <span className="xc-beat-label">Nơi khác</span>
+                </li>
+              </ol>
+
+              <div className="xc-connect-fields">
+                <div>
+                  <label htmlFor="n-noi_giong_nhau" className="xc-field-label">
+                    <span className="xc-field-no">01</span>
+                    <span>Giống nhau ở đâu?</span>
+                  </label>
+                  <textarea
+                    id="n-noi_giong_nhau"
+                    className="field-input min-h-[90px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Điều này giống điều em đã biết ở chỗ nào?"
+                    value={sttGiaTri('noi_giong_nhau')}
+                    onChange={e => datGiaTri('noi_giong_nhau', e.target.value)}
+                  />
                 </div>
-              )}
+                <div>
+                  <label htmlFor="n-noi_nguyen_li" className="xc-field-label">
+                    <span className="xc-field-no">02</span>
+                    <span>Nguyên lí là gì?</span>
+                  </label>
+                  <textarea
+                    id="n-noi_nguyen_li"
+                    className="field-input min-h-[90px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Em rút ra nguyên lí chung nào?"
+                    value={sttGiaTri('noi_nguyen_li')}
+                    onChange={e => datGiaTri('noi_nguyen_li', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="n-noi_dung_khac" className="xc-field-label">
+                    <span className="xc-field-no">03</span>
+                    <span>Dùng được ở đâu khác?</span>
+                  </label>
+                  <textarea
+                    id="n-noi_dung_khac"
+                    className="field-input min-h-[90px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Nguyên lí này còn dùng được ở đâu nữa?"
+                    value={sttGiaTri('noi_dung_khac')}
+                    onChange={e => datGiaTri('noi_dung_khac', e.target.value)}
+                  />
+                </div>
+              </div>
+
+              {nguyenLi !== null && <KhoiNguyenLi noiDung={nguyenLi} />}
             </>
           )}
 
           {/* -------------------------------------------- Bước 4 — Chia sẻ */}
           {chiSoBuoc === 3 && (
             <>
-              <div>
-                <label htmlFor="n-chia_se_hoi" className="mb-1.5 block text-[13px] font-semibold">
-                  Câu em hỏi bạn
-                </label>
-                <textarea
-                  id="n-chia_se_hoi"
-                  className="field-input min-h-[80px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Em đã hỏi bạn điều gì?"
-                  value={sttGiaTri('chia_se_hoi')}
-                  onChange={e => datGiaTri('chia_se_hoi', e.target.value)}
-                />
+              <div className="xc-module-head">
+                <div>
+                  <p className="xc-mono-label">SHARE // HỎI – NHẬN – SỬA</p>
+                  <h2 className="xc-module-title">Chia sẻ</h2>
+                </div>
+                <span className="xc-tag xc-tag--violet">HỎI 1 · NHẬN 1 · SỬA 1</span>
               </div>
-              <div>
-                <label htmlFor="n-chia_se_nhan" className="mb-1.5 block text-[13px] font-semibold">
-                  Góp ý em nhận được
-                </label>
-                <textarea
-                  id="n-chia_se_nhan"
-                  className="field-input min-h-[80px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Bạn đã góp ý cho em điều gì?"
-                  value={sttGiaTri('chia_se_nhan')}
-                  onChange={e => datGiaTri('chia_se_nhan', e.target.value)}
-                />
-              </div>
-              <div>
-                <label htmlFor="n-chia_se_sua" className="mb-1.5 block text-[13px] font-semibold">
-                  Em đã sửa chỗ nào
-                </label>
-                <textarea
-                  id="n-chia_se_sua"
-                  className="field-input min-h-[80px] resize-y leading-relaxed"
-                  maxLength={6000}
-                  placeholder="Sau khi nghe góp ý, em đã sửa điều gì?"
-                  value={sttGiaTri('chia_se_sua')}
-                  onChange={e => datGiaTri('chia_se_sua', e.target.value)}
-                />
+
+              <div className="xc-share-fields">
+                <div>
+                  <label htmlFor="n-chia_se_hoi" className="xc-field-label">
+                    <span className="xc-field-no">01</span>
+                    <span>Câu em hỏi bạn</span>
+                  </label>
+                  <textarea
+                    id="n-chia_se_hoi"
+                    className="field-input min-h-[80px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Em đã hỏi bạn điều gì?"
+                    value={sttGiaTri('chia_se_hoi')}
+                    onChange={e => datGiaTri('chia_se_hoi', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="n-chia_se_nhan" className="xc-field-label">
+                    <span className="xc-field-no">02</span>
+                    <span>Góp ý em nhận được</span>
+                  </label>
+                  <textarea
+                    id="n-chia_se_nhan"
+                    className="field-input min-h-[80px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Bạn đã góp ý cho em điều gì?"
+                    value={sttGiaTri('chia_se_nhan')}
+                    onChange={e => datGiaTri('chia_se_nhan', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="n-chia_se_sua" className="xc-field-label">
+                    <span className="xc-field-no">03</span>
+                    <span>Em đã sửa chỗ nào</span>
+                  </label>
+                  <textarea
+                    id="n-chia_se_sua"
+                    className="field-input min-h-[80px] resize-y leading-relaxed"
+                    maxLength={6000}
+                    placeholder="Sau khi nghe góp ý, em đã sửa điều gì?"
+                    value={sttGiaTri('chia_se_sua')}
+                    onChange={e => datGiaTri('chia_se_sua', e.target.value)}
+                  />
+                </div>
               </div>
 
               {tuan === 4 && (
-                <div className="space-y-3">
-                  <p className="text-sm font-semibold">Bản 1 và Bản 2 (mỗi bản chọn Văn bản hoặc Hình ảnh)</p>
+                <div className="xc-drafts">
+                  <div className="xc-drafts-head">
+                    <p className="xc-mono-label">DRAFT PREVIEW // TUẦN 4</p>
+                    <p className="xc-drafts-title">Bản 1 và Bản 2</p>
+                    <p className="xc-drafts-hint">
+                      Mỗi bản chọn Văn bản hoặc Hình ảnh. Thẻ bên dưới là bản xem trước kèm nút sao chép nhanh.
+                    </p>
+                  </div>
                   <KhoiBan
                     so={1}
                     giaTri={giaTri}
@@ -960,30 +1331,23 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
 
         {daNopXong && (
           <div className="mt-4 space-y-3">
-            <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+            <p className="xc-alert xc-alert--success">
               Đã nộp tuần {tuan}. Bạn có thể quay lại xem hoặc làm lượt mới bất cứ lúc nào.
             </p>
-            {nguyenLi !== null && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                <p className="font-semibold">Nguyên lí của giáo viên</p>
-                <p className="mt-1 whitespace-pre-wrap leading-relaxed">
-                  {nguyenLi || 'Giáo viên chưa nhập phần này cho tuần này.'}
-                </p>
-              </div>
-            )}
+            {nguyenLi !== null && <KhoiNguyenLi noiDung={nguyenLi} />}
           </div>
         )}
 
         {loiNop && (
-          <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <p role="alert" className="xc-alert xc-alert--danger">
             {loiNop}
           </p>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="xc-actionbar">
           <button
             type="button"
-            className="rounded-xl border border-ink/10 px-4 py-2.5 text-sm font-semibold text-ink-muted transition hover:bg-ink/5 disabled:opacity-40"
+            className="btn-ghost"
             onClick={() => setChiSoBuoc(i => Math.max(0, i - 1))}
             disabled={chiSoBuoc === 0}
           >
@@ -1024,7 +1388,7 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
         </div>
 
         {laBuocCuoi && thieu.length > 0 && (
-          <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+          <div className="xc-alert xc-alert--warn xc-alert--missing">
             <p className="font-semibold">Còn {thieu.length} phần cần điền trước khi nộp:</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
               {thieu.slice(0, 8).map(t => (
@@ -1036,11 +1400,11 @@ export default function WeekPageN({ tuan, ma, onThoat, onDaNop, trangThai }: Pro
           </div>
         )}
 
-        <p className="mt-8 text-center text-[11px] font-medium leading-relaxed text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+        <p className="xc-footer-note">
           Nội dung chỉ nằm trên thiết bị này cho tới khi bạn bấm nộp. Không ghi họ tên bạn bè, số điện thoại hay địa chỉ.
         </p>
 
-        {dangTai && <p className="mt-2 text-center text-xs text-ink-muted">Đang tải bản nháp…</p>}
+        {dangTai && <p className="xc-loading-note">Đang tải bản nháp…</p>}
       </main>
     </div>
   );

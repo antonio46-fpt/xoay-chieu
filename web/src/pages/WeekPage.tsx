@@ -226,7 +226,7 @@ export default function WeekPage({ tuan, ma, onThoat, onDaNop, trangThai }: Prop
       tuan,
       ...giaTri,
       thoi_luong_giay: tongGiay,
-      phien_ban_app: '3.0.0',
+      phien_ban_app: '4.0.0',
       phien_ban_noi_dung: PHIEN_BAN_NOI_DUNG,
       so_lan_dan: soLanDan
     };

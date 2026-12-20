@@ -2,8 +2,8 @@
   "name": "@xoay-chieu/server",
   "private": true,
   "type": "module",
-  "version": "3.0.0",
-  "description": "API Xoay Chiều 3.0.0 — Fastify + PostgreSQL",
+  "version": "4.0.0",
+  "description": "API Xoay Chiều 4.0.0 — Fastify + PostgreSQL",
   "engines": {
     "node": ">=22.6"
   },

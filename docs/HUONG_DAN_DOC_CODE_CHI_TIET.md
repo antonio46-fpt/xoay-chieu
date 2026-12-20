@@ -1,5 +1,7 @@
 # Xoay Chiều — giải thích toàn bộ mã nguồn (bản chi tiết)
 
+> **Tài liệu lịch sử cho bộ Apps Script/static 2.x.** Xoay Chiều 4.0.0 dùng React + Fastify + PostgreSQL; phần này không mô tả backend/giao diện hiện hành. Đọc [README](../README.md), [AGENTS.md](../AGENTS.md) và [hướng dẫn bàn giao 4.0](HUONG_DAN_BAN_GIAO_4.0.md) trước khi sửa. Chỉ dùng tài liệu này khi bảo trì đường lùi Sheets/Apps Script.
+
 Bản này đi sâu hơn `HUONG_DAN_DOC_CODE.md`: không chỉ nói hàm làm gì, mà chỉ **mã biến thành trang web như thế nào**, dữ liệu có hình dạng ra sao, và từng bước thực thi bên trong các hàm khó.
 
 Đọc xong tài liệu này, bạn hiểu được toàn bộ dự án từ dòng CSS đầu tiên đến dòng cuối cùng trong Google Sheet.

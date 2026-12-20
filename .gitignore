@@ -28,3 +28,8 @@ docs/hvt.docx
 .serve-public.cjs
 *.sqlite
 *.dump
+
+# --- Gói cập nhật/build cục bộ, sinh lại khi cần ---
+xoay-chieu-cap-nhat.bundle
+xoay-chieu-cap-nhat.patch
+xoay-chieu-web-dist.zip

@@ -33,5 +33,6 @@ regexes = [
   '''Demo12345''',
   '''MatKhau123''',
   '''MatKhau456''',
-  '''MatKhau789'''
+  '''MatKhau789''',
+  '''\$\{[A-Za-z_]+\}:\$\{[A-Za-z_]+\}@'''
 ]

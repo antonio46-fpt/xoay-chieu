@@ -52,7 +52,7 @@ export default function UserMenu({ ma, lop, vai, onDoiMatKhau, onDangXuat }: Pro
         aria-expanded={mo}
         className="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-2.5 transition hover:border-accent/40 hover:bg-canvas"
       >
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] text-[13px] font-bold text-white">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#0F766E] to-[#115E59] text-[13px] font-bold text-white">
           {ma.slice(0, 2)}
         </span>
         <span className="hidden text-[13px] font-semibold text-ink-strong sm:block">{ma}</span>
@@ -73,7 +73,7 @@ export default function UserMenu({ ma, lop, vai, onDoiMatKhau, onDangXuat }: Pro
         >
           {/* Phần 1: thông tin */}
           <div className="flex items-center gap-3 px-4 py-3.5">
-            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] text-sm font-bold text-white">
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#0F766E] to-[#115E59] text-sm font-bold text-white">
               {ma.slice(0, 2)}
             </span>
             <div className="min-w-0">

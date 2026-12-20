@@ -1,0 +1,1 @@
+Chép ảnh / PDF / video thật vào thư mục này rồi ghi đường dẫn trong data/content.js (vd: media/tai-lieu/ten-tep.jpg)

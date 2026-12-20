@@ -32,6 +32,8 @@ export type LaThu = {
   triet_gia: string;
   tieu_de: string;
   doan: string[];
+  /** Câu hỏi lớn mở đầu lá thư — dùng cho vùng tình huống ở màn N. */
+  cau_hoi_lon?: string;
   ky?: string;
   nguon?: string;
 };

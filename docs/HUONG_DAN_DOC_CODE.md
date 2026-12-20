@@ -1,5 +1,7 @@
 # Đọc mã nguồn Xoay Chiều — hướng dẫn cho người mới
 
+> **Tài liệu lịch sử cho bộ 2.x (Apps Script + trang tĩnh).** Bản 4.0.0 dùng React + Fastify + PostgreSQL; xem [README](../README.md), [AGENTS.md](../AGENTS.md) và [bàn giao 4.0](HUONG_DAN_BAN_GIAO_4.0.md) trước khi sửa.
+
 Tài liệu này giả định bạn **chưa từng đọc dự án này**, biết JavaScript cơ bản là đủ.
 Đọc theo thứ tự từ trên xuống, mỗi phần dựa vào phần trước.
 
