@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@
     </div>
     <div class="xkd-hero-side">
       <div id="admPills" class="xk-pill-row" aria-label="Trạng thái cấu hình"></div>
-      <a class="xk-btn xk-btn--secondary" href="index.html#/ket-qua">Mở Survey dashboard →</a>
+      <a class="xk-btn xk-btn--secondary" href="app.html#/ket-qua">Mở Survey dashboard →</a>
     </div>
   </header>
 
@@ -67,14 +67,14 @@
     <div class="xkd-help-body">
       <p><b>Cách hoạt động:</b> Trang này giúp sửa nội dung bằng biểu mẫu, <b>không cần biết lập trình</b>. Thay đổi được lưu <b>bản nháp trên máy này</b> → bấm <b>“Xem trước”</b> để kiểm tra → bấm <b>“Tải tệp cấu hình”</b> rồi thay tệp cùng tên trong thư mục <code>data/</code> và đăng lại website.</p>
       <p><b>Xuất CSV phiếu:</b> tải các phiếu đang có trong <b>Kết quả nghiên cứu</b> theo đúng cột <code>code, round, group, cls, q1…q16</code>. Muốn xuất CSV chi tiết kèm điểm thành tố, dùng dashboard Survey v5.1 ở mục “Kết quả nghiên cứu”.</p>
-      <p><b>Phân quyền:</b> chỉ người giữ tài khoản đăng website (Netlify/GitHub) mới đưa được thay đổi lên Internet. Người khác mở trang này chỉ sửa được bản nháp trên máy của họ, không ảnh hưởng website thật.</p>
+      <p><b>Phân quyền:</b> chỉ người giữ tài khoản đăng website (máy chủ riêng (Docker/Arcane)/GitHub) mới đưa được thay đổi lên Internet. Người khác mở trang này chỉ sửa được bản nháp trên máy của họ, không ảnh hưởng website thật.</p>
     </div>
   </details>
 </main>
 
 <script src="data/config.js"></script>
 <script src="data/content.js"></script>
-<script src="data/challenge.js"></script>
+<script src="data/challenge-cu.js"></script>
 <script src="data/survey.js"></script>
 <script src="data/results.js"></script>
 <script>window.XC = { pages: {} };</script>

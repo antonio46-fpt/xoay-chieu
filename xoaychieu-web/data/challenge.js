@@ -1,97 +1,63 @@
-/* =====================================================================
-   XOAY CHIỀU CHALLENGE – Trò chơi tình huống
-   Mỗi tình huống: chọn cách xử lý → nhận phản hồi → nhận DỮ KIỆN MỚI → điều chỉnh.
-   "points" là ĐIỂM TRẢI NGHIỆM của trò chơi (0–3), KHÔNG phải điểm thang đo nghiên cứu.
-   Có thể thêm tình huống mới bằng cách sao chép một khối { ... }.
-   ===================================================================== */
-window.XC_CHALLENGE = {
-  demo: true,
-  intro: "Mỗi tình huống là một ngã rẽ trong học tập. Hãy chọn cách xử lý, đọc phản hồi, rồi điều chỉnh khi có dữ kiện mới. Không có lựa chọn \"sai hoàn toàn\" – điều quan trọng là em đổi cách dựa trên căn cứ và vẫn giữ mục tiêu.",
-  scenarios: [
-    {
-      id: "tu-nhan-thuc", competency: "Tự nhận thức", color: "#0F8B8D",
-      title: "Điểm kiểm tra bất ngờ",
-      situation: "Em ôn Lịch sử bằng cách đọc lại sách 3 lần trước kiểm tra. Em thấy rất chắc chắn, nhưng bài kiểm tra 15 phút chỉ được 5 điểm.",
-      choices: [
-        { text: "Nghĩ do đề khó, lần sau cứ đọc nhiều lần hơn.", points: 0, feedback: "Đổ lỗi cho đề khiến em bỏ qua câu hỏi quan trọng: cách học của mình có thật sự hiệu quả? Cảm giác \"chắc chắn\" khi đọc lại sách chưa chắc là đã nhớ." },
-        { text: "Xem lại bài làm, đánh dấu những câu sai để tìm nguyên nhân.", points: 3, feedback: "Rất tốt! Em đang thu thập căn cứ về chính mình – bước đầu tiên của tự nhận thức." },
-        { text: "Hỏi bạn được điểm cao xem bạn học thế nào.", points: 2, feedback: "Học hỏi người khác là hữu ích. Nhưng trước hết hãy hiểu mình sai ở đâu để biết nên học điều gì từ bạn." }
-      ],
-      newInfo: "DỮ KIỆN MỚI: Khi xem lại, em thấy mình sai hầu hết các câu hỏi \"Vì sao…\" và \"So sánh…\", còn câu hỏi mốc thời gian thì đúng.",
-      choices2: [
-        { text: "Tiếp tục đọc lại sách, nhưng đọc chậm hơn.", points: 1, feedback: "Đọc chậm có thể giúp một chút, nhưng chưa nhắm vào điểm yếu thật: em cần luyện giải thích và so sánh, không chỉ ghi nhớ." },
-        { text: "Thử tự đặt câu hỏi \"vì sao\" và trả lời không nhìn sách, rồi kiểm tra lại.", points: 3, feedback: "Chính xác! Em đổi cách dựa trên căn cứ cụ thể, mà mục tiêu (hiểu và làm tốt bài Lịch sử) vẫn giữ nguyên." },
-        { text: "Lập bảng so sánh các sự kiện và nhờ bạn đố mình.", points: 3, feedback: "Tuyệt vời – em vừa nhắm đúng điểm yếu, vừa kết nối với bạn (cánh NỐI)." }
-      ],
-      reflect: "Em thường nhận ra cách học của mình chưa hiệu quả qua dấu hiệu nào?"
-    },
-    {
-      id: "tu-duy", competency: "Linh hoạt tư duy", color: "#F2B705",
-      title: "Bài toán bế tắc",
-      situation: "Em mắc kẹt 40 phút với một bài toán hình học, thử đi thử lại cùng một hướng kẻ đường phụ.",
-      choices: [
-        { text: "Cố thêm 1 tiếng nữa theo đúng hướng đó.", points: 0, feedback: "Kiên trì là đức tính tốt, nhưng lặp lại cùng một hướng đã thất bại nhiều lần là dấu hiệu của lối mòn." },
-        { text: "Dừng lại, vẽ lại hình và liệt kê các cách tiếp cận khác (tọa độ, véc-tơ, lượng giác…).", points: 3, feedback: "Rất tốt! Nhìn vấn đề từ nhiều góc độ là cốt lõi của linh hoạt tư duy." },
-        { text: "Bỏ qua bài đó, làm bài khác.", points: 1, feedback: "Tạm nghỉ đôi khi giúp đầu óc thông thoáng, nhưng nếu bỏ hẳn, em mất cơ hội học được cách nghĩ mới." }
-      ],
-      newInfo: "DỮ KIỆN MỚI: Thầy gợi ý: \"Bài này có thể giải bằng một bài toán tương tự trong sách giáo khoa chương trước.\"",
-      choices2: [
-        { text: "Tìm lại bài tương tự, phân tích điểm giống – khác rồi áp dụng.", points: 3, feedback: "Xuất sắc! Em biết chuyển ý tưởng từ tình huống này sang tình huống khác." },
-        { text: "Chép lời giải bài tương tự rồi thay số.", points: 1, feedback: "Có thể ra đáp án, nhưng em chưa hiểu vì sao cách đó phù hợp. Lần sau gặp bài khác em lại bế tắc." },
-        { text: "Vẫn giữ hướng của mình vì không muốn phụ thuộc gợi ý.", points: 0, feedback: "Độc lập là tốt, nhưng từ chối một căn cứ mới có giá trị thì không phải linh hoạt." }
-      ],
-      reflect: "Khi bế tắc, em có thói quen tìm thêm cách tiếp cận khác không? Kể một ví dụ."
-    },
-    {
-      id: "con-nguoi", competency: "Linh hoạt con người", color: "#E8702A",
-      title: "Nhóm có thành viên trái ý",
-      situation: "Nhóm em làm dự án về du lịch Lạng Sơn. Hùng muốn làm video, còn em và các bạn muốn làm poster. Hùng im lặng và ít đóng góp.",
-      choices: [
-        { text: "Biểu quyết theo số đông, Hùng phải làm theo.", points: 1, feedback: "Biểu quyết nhanh, nhưng Hùng có thể tiếp tục thờ ơ. Em đã bỏ lỡ việc lắng nghe lý do của bạn." },
-        { text: "Hỏi Hùng vì sao bạn muốn làm video và lắng nghe kỹ.", points: 3, feedback: "Rất tốt! Hiểu góc nhìn của người khác là nền tảng của linh hoạt con người." },
-        { text: "Tự làm phần của Hùng cho nhanh.", points: 0, feedback: "Em gánh thêm việc và nhóm không thật sự hợp tác. Mục tiêu học cách làm việc nhóm bị bỏ quên." }
-      ],
-      newInfo: "DỮ KIỆN MỚI: Hùng chia sẻ bạn có máy quay của anh trai và từng dựng video cho đội bóng trường. Cô giáo cũng cho biết sản phẩm sẽ được chiếu tại triển lãm.",
-      choices2: [
-        { text: "Kết hợp: poster làm nền, video ngắn do Hùng phụ trách.", points: 3, feedback: "Tuyệt vời! Em điều chỉnh phương án dựa trên thế mạnh của bạn và yêu cầu mới, vẫn giữ mục tiêu giới thiệu du lịch Lạng Sơn." },
-        { text: "Chuyển hẳn sang video theo ý Hùng.", points: 2, feedback: "Em đã cởi mở, nhưng hãy cân nhắc phần chuẩn bị của các bạn khác. Có cách nào tận dụng được cả hai?" },
-        { text: "Giữ nguyên poster vì đã quyết rồi.", points: 0, feedback: "Có căn cứ mới mà không xem xét lại là bỏ lỡ cơ hội làm sản phẩm tốt hơn." }
-      ],
-      reflect: "Em đã từng thay đổi suy nghĩ về một người bạn sau khi lắng nghe họ chưa?"
-    },
-    {
-      id: "thay-doi", competency: "Linh hoạt thay đổi", color: "#2F6FD0",
-      title: "Lịch học đảo lộn",
-      situation: "Em có kế hoạch ôn thi 2 tuần rất chi tiết. Đến ngày thứ 4, trường thông báo đổi lịch: kỳ thi được dời sớm lên 5 ngày.",
-      choices: [
-        { text: "Hoảng loạn, thức khuya học dồn tất cả.", points: 0, feedback: "Thay đổi đột ngột dễ gây lo lắng, nhưng học dồn và thiếu ngủ thường làm giảm hiệu quả." },
-        { text: "Xem lại kế hoạch, ưu tiên phần quan trọng và phần mình còn yếu.", points: 3, feedback: "Rất tốt! Em thích ứng với thay đổi mà vẫn giữ mục tiêu: làm bài thi tốt nhất có thể." },
-        { text: "Giữ nguyên kế hoạch cũ, phần nào chưa kịp thì thôi.", points: 1, feedback: "Bình tĩnh là tốt, nhưng kế hoạch cũ không còn phù hợp với hoàn cảnh mới." }
-      ],
-      newInfo: "DỮ KIỆN MỚI: Cô giáo công bố cấu trúc đề: 70% trắc nghiệm nội dung chương 1–3, 30% tự luận chương 4.",
-      choices2: [
-        { text: "Phân bổ thời gian theo tỉ lệ đề, luyện đề trắc nghiệm chương 1–3.", points: 3, feedback: "Chính xác! Em dùng dữ kiện mới để điều chỉnh kế hoạch có căn cứ." },
-        { text: "Chỉ học chương 4 vì là tự luận, khó hơn.", points: 1, feedback: "Chương 4 cần chú ý, nhưng bỏ qua 70% số điểm là chưa hợp lý." },
-        { text: "Không thay đổi gì vì đã ôn theo thứ tự rồi.", points: 0, feedback: "Thông tin mới quan trọng không được dùng đến – đây chính là \"lối mòn\"." }
-      ],
-      reflect: "Khi kế hoạch bị đảo lộn, điều gì giúp em giữ bình tĩnh và điều chỉnh?"
-    },
-    {
-      id: "ket-qua", competency: "Linh hoạt kết quả", color: "#7A4FB5",
-      title: "Sản phẩm bị góp ý nhiều",
-      situation: "Em nộp bài thuyết trình bản 1 về hoa hồi xứ Lạng. Cô và các bạn góp ý: nội dung dài, thiếu số liệu, hình ảnh chưa rõ.",
-      choices: [
-        { text: "Thấy buồn, cho rằng mọi người khắt khe.", points: 0, feedback: "Cảm thấy buồn là bình thường. Nhưng nếu dừng ở đó, em bỏ lỡ cơ hội làm bản 2 tốt hơn." },
-        { text: "Ghi lại tất cả góp ý, phân loại theo mức độ quan trọng.", points: 3, feedback: "Rất tốt! Biến phản hồi thành danh sách hành động là bước đầu của linh hoạt kết quả." },
-        { text: "Sửa ngay phần hình ảnh vì dễ làm nhất.", points: 1, feedback: "Bắt tay vào sửa là tốt, nhưng hãy ưu tiên điều ảnh hưởng nhiều nhất đến mục tiêu." }
-      ],
-      newInfo: "DỮ KIỆN MỚI: Em chỉ còn 2 ngày trước triển lãm, và một bạn góp ý ngược lại: \"Mình thấy nội dung dài cũng được, vì rất chi tiết.\"",
-      choices2: [
-        { text: "Cân nhắc cả hai ý kiến, rút gọn phần chính và chuyển chi tiết sang tờ rơi phụ.", points: 3, feedback: "Xuất sắc! Em chọn lọc góp ý có căn cứ và tìm phương án dung hòa trong thời gian có hạn." },
-        { text: "Không sửa gì nữa vì góp ý mâu thuẫn nhau.", points: 0, feedback: "Góp ý trái chiều là dịp để em suy nghĩ sâu hơn, không phải lý do để dừng lại." },
-        { text: "Bổ sung số liệu, giữ độ dài như cũ.", points: 2, feedback: "Bổ sung số liệu là cải tiến đúng hướng. Hãy cân nhắc thêm độ dài phù hợp với thời gian thuyết trình." }
-      ],
-      reflect: "Bản 2 của một sản phẩm em từng làm khác bản 1 như thế nào?"
-    }
-  ]
-};
+/* Xoay Chiều Challenge: tình huống trò chơi (có thể sửa).
+   "diem" là điểm trò chơi, KHÔNG phải điểm thang đo nghiên cứu. */
+window.XC_CHALLENGE = [
+ {"mat":"Tự nhận thức","tieuDe":"Bài kiểm tra 15 phút bất ngờ",
+  "tinhHuong":"Em vừa nhận bài kiểm tra Sinh: 5 điểm. Em đã chép đề cương 3 lần và nghĩ mình thuộc bài. Em làm gì đầu tiên?",
+  "luaChon":[
+   {"text":"Cất bài đi, tự nhủ “đề khó quá”.","diem":0,"phanHoi":"Đổ tại đề giúp mình đỡ buồn, nhưng không cho mình biết mình vấp ở đâu."},
+   {"text":"Đọc lại từng câu sai, đánh dấu câu mình “tưởng đã hiểu”.","diem":3,"phanHoi":"Tốt! Tìm ra chỗ “tưởng đã hiểu” là bước đầu của tự nhận thức."},
+   {"text":"Chép đề cương thêm 2 lần nữa cho chắc.","diem":1,"phanHoi":"Chăm chỉ là quý, nhưng làm nhiều hơn cùng một cách chưa chắc giải quyết được vấn đề."}],
+  "duKien":"Dữ kiện mới: em nhận ra 4 trong 5 câu sai đều là câu hỏi “vì sao”, còn câu hỏi “là gì” em làm đúng hết.",
+  "dieuChinh":[
+   {"text":"Thử tự giảng lại bài cho bạn, xem chỗ nào mình nói vấp.","diem":3,"phanHoi":"Giảng lại được mới là hiểu thật. Chỗ nói vấp chính là chỗ cần học lại."},
+   {"text":"Học thuộc thêm định nghĩa.","diem":1,"phanHoi":"Định nghĩa em đã nắm. Dữ kiện mới cho thấy vấn đề nằm ở câu hỏi “vì sao”."},
+   {"text":"Viết nhật kí học ba dòng: học gì, cách nào hiệu quả, cách nào chưa.","diem":2,"phanHoi":"Một thói quen tốt để nhìn thấy cách học của chính mình."}],
+  "phanTu":"Em thường biết mình chưa hiểu chỗ nào vào lúc nào: trước, trong hay sau bài kiểm tra?"},
+ {"mat":"Linh hoạt tư duy","tieuDe":"Đề văn lạ",
+  "tinhHuong":"Đề Ngữ văn hôm nay hỏi theo một cách em chưa gặp bao giờ. Còn 40 phút. Em làm gì?",
+  "luaChon":[
+   {"text":"Viết lại bài mẫu đã học thuộc, gần giống là được.","diem":0,"phanHoi":"Bài mẫu là lối mòn quen thuộc, dễ lạc đề khi đề đổi cách hỏi."},
+   {"text":"Dành 5 phút gạch chân từ khoá, thử nhìn đề từ hai, ba phía.","diem":3,"phanHoi":"Nhìn một vấn đề từ nhiều phía là cốt lõi của linh hoạt tư duy."},
+   {"text":"Ngồi chờ, mong bạn bên cạnh gợi ý.","diem":0,"phanHoi":"Chờ phép màu không phải là một chiến lược."}],
+  "duKien":"Dữ kiện mới: em nhận ra đề lạ này thật ra hỏi về cùng một vấn đề mà em đã gặp ở một truyện ngắn học kì trước.",
+  "dieuChinh":[
+   {"text":"Nối vấn đề với tác phẩm cũ, dùng làm dẫn chứng chính.","diem":3,"phanHoi":"Kết nối điều đã học sang tình huống mới: đúng tinh thần “Nối”."},
+   {"text":"Vẫn viết theo bài mẫu cho an toàn.","diem":0,"phanHoi":"Có căn cứ mới mà không đổi cách thì bỏ lỡ cơ hội."},
+   {"text":"Lập dàn ý nhanh có cả ý kiến ngược lại để bài sâu hơn.","diem":2,"phanHoi":"Có phản đề giúp bài nghị luận đa chiều hơn."}],
+  "phanTu":"Lần gần nhất gặp một bài lạ, em đã nối nó với điều gì em từng biết?"},
+ {"mat":"Linh hoạt con người","tieuDe":"Nhóm bất đồng",
+  "tinhHuong":"Làm dự án nhóm, bạn Mai đề xuất cách trình bày khác hẳn ý em. Cả nhóm đang nhìn em.","luaChon":[
+   {"text":"Gạt đi: “Cách của tớ đã được thầy cô khen rồi.”","diem":0,"phanHoi":"Ý kiến khác không phải đối thủ, mà là thêm một góc nhìn."},
+   {"text":"Hỏi lại: “Vì sao cậu nghĩ vậy? Kể thêm cho tớ nghe với!”","diem":3,"phanHoi":"Nghe hết rồi mới nói: biểu hiện của linh hoạt con người."},
+   {"text":"Im lặng, để Mai quyết cho nhanh.","diem":1,"phanHoi":"Tránh va chạm thì yên, nhưng nhóm mất một góc nhìn của em."}],
+  "duKien":"Dữ kiện mới: Mai giải thích rằng khán giả là học sinh lớp 10, và cách của Mai dễ hiểu hơn với các em.",
+  "dieuChinh":[
+   {"text":"Ghép hai cách: dùng khung của Mai, thêm ví dụ của em.","diem":3,"phanHoi":"Tận dụng nhiều góc nhìn để giải quyết vấn đề. Tuyệt!"},
+   {"text":"Đổi hẳn sang cách của Mai và ghi lại lí do mình đổi ý.","diem":2,"phanHoi":"Đổi ý có lí do là năng lực, không phải thua."},
+   {"text":"Giữ nguyên ý mình vì đã chuẩn bị rồi.","diem":0,"phanHoi":"Có căn cứ mới mà vẫn giữ chỉ vì đã quen thì là lối mòn."}],
+  "phanTu":"Có lần nào em đổi ý nhờ nghe bạn? Lí do nào khiến em đổi?"},
+ {"mat":"Linh hoạt thay đổi","tieuDe":"Lớp học có máy tính bảng",
+  "tinhHuong":"Cô giáo chuyển sang cho cả lớp học bằng trạm có máy tính bảng. Em chưa dùng bao giờ và hơi ngại.",
+  "luaChon":[
+   {"text":"Xin được làm bài trên giấy như cũ.","diem":1,"phanHoi":"Có thể hiểu được, nhưng em bỏ qua một cơ hội học hỏi."},
+   {"text":"Tự nhủ: thử năm phút đầu đã, khó quá thì hỏi bạn.","diem":3,"phanHoi":"Không cần giỏi ngay, chỉ cần bắt đầu."},
+   {"text":"Ngồi xem bạn làm, không chạm vào máy.","diem":0,"phanHoi":"Quan sát là tốt, nhưng chưa phải là thử."}],
+  "duKien":"Dữ kiện mới: sau năm phút, em làm sai một bước và bài bị mất.",
+  "dieuChinh":[
+   {"text":"Hỏi bạn bên cạnh cách lưu bài, rồi làm lại.","diem":3,"phanHoi":"Thất bại lần đầu là dữ liệu học tập. Hỏi là đang học."},
+   {"text":"Kết luận: “Mình không hợp với công nghệ”.","diem":0,"phanHoi":"Một lần sai chưa đủ để kết luận về bản thân."},
+   {"text":"Ghi lại bước bị sai vào sổ “lỗi đáng giá”.","diem":2,"phanHoi":"Lỗi được ghi lại sẽ thành bài học."}],
+  "phanTu":"Điều gì giúp em dám thử một cách học mới?"},
+ {"mat":"Linh hoạt kết quả","tieuDe":"Sản phẩm bản 1 chưa như ý",
+  "tinhHuong":"Bài thơ bốn câu của em ở tuần 2 nhận phản hồi: “ý hay nhưng chưa rõ thông điệp”. Tuần 4 là lúc sửa bản 2.",
+  "luaChon":[
+   {"text":"Giữ nguyên, vì bạn bè đã khen.","diem":0,"phanHoi":"Lời khen quý, nhưng phản hồi góp ý mới giúp mình tiến bộ."},
+   {"text":"Đọc kĩ phản hồi, gạch chân chỗ cần sửa trước khi viết lại.","diem":3,"phanHoi":"Lời phê là tấm bản đồ cho lần sau."},
+   {"text":"Viết một bài hoàn toàn mới cho xong.","diem":1,"phanHoi":"Viết mới cũng được, nhưng em không học được từ bản 1."}],
+  "duKien":"Dữ kiện mới: còn 10 phút trước giờ trưng bày, và em chỉ sửa được một câu.",
+  "dieuChinh":[
+   {"text":"Sửa câu cuối để thông điệp rõ hơn, ghi chú điều đã đổi và vì sao.","diem":3,"phanHoi":"Tập trung vào phần nằm trong tay mình. Bản 2 tốt hơn bản 1 là tiến bộ."},
+   {"text":"Bỏ không trưng bày vì chưa hoàn hảo.","diem":0,"phanHoi":"Triển lãm là để thấy quá trình, không chỉ để khoe sản phẩm hoàn hảo."},
+   {"text":"Viết câu “Lần sau mình sẽ…” và trưng bày cả bản 1, bản 2.","diem":2,"phanHoi":"So sánh bản 1 và bản 2 giúp người xem thấy em đã tiến bộ."}],
+  "phanTu":"Viết một câu bắt đầu bằng “Lần sau mình sẽ...” cho sản phẩm gần nhất của em."}
+];

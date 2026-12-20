@@ -1,10 +1,10 @@
-/* TRANG QUẢN TRỊ – trình sửa nội dung dạng biểu mẫu */
+﻿/* TRANG QUẢN TRỊ – trình sửa nội dung dạng biểu mẫu */
 (function () {
   var XC = window.XC, esc = XC.esc, $ = XC.$;
   var SETS = {
     config: { name: "Cấu hình chung", global: "XC_CONFIG", file: "config.js" },
     content: { name: "Nội dung website", global: "XC_CONTENT", file: "content.js" },
-    challenge: { name: "Xoay Chiều Challenge", global: "XC_CHALLENGE", file: "challenge.js" },
+    challenge: { name: "Xoay Chiều Challenge", global: "XC_CHALLENGE", file: "challenge-cu.js" },
     survey: { name: "Phiếu khảo sát", global: "XC_SURVEY", file: "survey.js" },
     results: { name: "Kết quả nghiên cứu", global: "XC_RESULTS", file: "results.js" }
   };
@@ -216,7 +216,7 @@
     return "/* " + SETS[k].name.toUpperCase() + " – tạo từ trang quản trị Xoay Chiều ngày " + new Date().toLocaleString("vi-VN") + " */\nwindow." + SETS[k].global + " = " + JSON.stringify(data[k], null, 2) + ";\n";
   }
   $("#save").onclick = function () { XC.store.set("draft_" + cur, data[cur]); $("#status").textContent = "Đã lưu nháp “" + SETS[cur].name + "” trên máy này."; nav(); };
-  $("#preview").onclick = function () { XC.store.set("draft_" + cur, data[cur]); XC.store.set("preview", 1); localStorage.setItem("xc_preview", "1"); window.open("index.html", "_blank"); nav(); };
+  $("#preview").onclick = function () { XC.store.set("draft_" + cur, data[cur]); XC.store.set("preview", 1); localStorage.setItem("xc_preview", "1"); window.open("app.html", "_blank"); nav(); };
   $("#dl").onclick = function () { XC.download(SETS[cur].file, fileText(cur), "text/javascript;charset=utf-8"); $("#status").innerHTML = "Đã tải <b>" + SETS[cur].file + "</b>. Thay tệp này vào thư mục <code>data/</code> rồi đăng lại website."; };
   $("#admCsv").onclick = function () {
     var S = window.XC_SURVEY || {};
