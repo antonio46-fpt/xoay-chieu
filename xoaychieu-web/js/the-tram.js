@@ -2,6 +2,7 @@
 var m=document.getElementById('noi-dung');
 var st={the:null,lat:false,phe:null,doi:0,giay:120,con:120,chay:null};
 m.innerHTML='<div class="dau-trang"><div class="wrap">'+U.tieuDePH('debate')+'<p>Luyện tư duy đa chiều, phản biện và thay đổi lập trường có lí do. Bộ thẻ lấy từ bộ kiến nghị cuộc thi tranh biện đổi phe và 20 trạm tranh nghị luận xã hội của dự án.</p>'+
+ '<div class="hang-nut" style="margin-bottom:14px"><a class="nut chinh nho" href="ngu-lieu-tia-sang.html">📰 20 ngữ liệu nghị luận xã hội từ Tia Sáng</a></div>'+
  '<div class="tab" role="tablist"><button class="dang" data-tab="doi-phe">🃏 Tranh biện đổi phe ('+TT.kienNghi.length+' kiến nghị)</button><button data-tab="tranh">🖼️ Trạm tranh ('+TT.tranh.length+' trạm)</button><button data-tab="cuoc-thi">🏆 Cuộc thi tranh biện đổi phe</button></div></div></div>'+
 '<section class="khoi" id="doi-phe" style="padding-top:28px"><div class="wrap">'+
  '<div class="the" style="margin-bottom:18px"><div class="hang-nut" style="align-items:center"><label>Bộ thẻ: <select class="o-nhap" id="vong" style="width:auto;display:inline-block;padding:8px">'+

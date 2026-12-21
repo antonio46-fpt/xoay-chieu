@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngữ liệu nghị luận xã hội từ Tia Sáng · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Trang học liệu tiếng Việt gồm 20 ngữ liệu nghị luận xã hội chọn từ Tia Sáng, chia sáu cụm chủ đề. Người đọc lọc theo cụm hoặc tìm theo cặp phạm trù, mở từng ngữ liệu để đọc đoạn trích, nguồn bài gốc, gợi ý đề và gửi ý kiến. Nền kem, chữ xanh đậm, màu nhấn xanh ngọc và cam theo website Xoay Chiều.">
+<meta name="description" content="20 ngữ liệu nghị luận xã hội chọn từ Tia Sáng, chia theo sáu cụm chủ đề, có đoạn trích, nguồn bài gốc, cặp phạm trù, gợi ý đề và ô để học sinh gửi ý kiến.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · ngu-lieu-tia-sang.html
+   Trang tự chứa: toàn bộ kiểu dáng nằm trong thẻ <style> này, lấy theo css/mo-rong.css.
+   Không cần sửa css/style.css hay css/mo-rong.css. */
+/* Xoay Chiều – Agility Lab · mo-rong.css
+   File bổ sung cho 3 trang mới (ly-thuyet.html, nghien-cuu.html, du-an.html).
+   Đặt SAU css/style.css. Phần đầu lặp lại biến và lớp cơ bản của style.css
+   để trang vẫn hiển thị đúng khi xem riêng; khi đặt vào website, style.css
+   đã có sẵn nên phần lặp không đổi gì. KHÔNG chép đè lên css/style.css. */
+
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--xanh:#2f6db5;--cham:#2b3a6b;
+  --tim:#6b48a3;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  --bong2:0 2px 6px rgba(60,40,10,.08),0 20px 50px rgba(60,40,10,.14);
+  --bo:18px;--max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Đầu trang */
+.dau{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc);flex:none}
+.thuonghieu svg{width:40px;height:40px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;font-size:1.08rem;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muc);font-weight:600;font-size:.86rem;white-space:nowrap}
+.menu a:hover{background:var(--kem2)}
+.menu a.dang{background:var(--teal);color:#fff}
+.nut-menu{display:none;margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.bang-menu{display:none}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (max-width:1240px){
+  .menu{display:none}.nut-menu{display:block}
+  .bang-menu.mo{display:block;position:fixed;inset:66px 0 0 0;background:var(--kem);z-index:60;overflow:auto;padding:16px 20px 40px}
+  .bang-menu a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;text-decoration:none;color:var(--muc);font-weight:700;background:var(--giay);border:1px solid var(--vien);margin-bottom:8px}
+  .bang-menu a.dang{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .bang-menu .nhom-ten{font-size:.78rem;font-weight:800;color:var(--cam);margin:14px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+
+/* Nút */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;font-size:.98rem;line-height:1.2;min-height:44px}
+.nut.chinh{background:var(--teal);color:#fff}.nut.chinh:hover{background:var(--teal2)}
+.nut.cam{background:var(--cam);color:#fff}
+.nut.nhe{background:var(--giay);border-color:var(--vien);color:var(--muc)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Khung trang */
+.dau-trang{padding:44px 0 34px;background:linear-gradient(180deg,#f0e7d4 0%,var(--kem) 100%);position:relative;overflow:hidden}
+.dau-trang .mu{font-weight:800;color:var(--cam);font-size:.82rem;letter-spacing:.08em}
+.dau-trang p{color:var(--nhat);max-width:46em;font-size:1.05rem}
+section.khoi{padding:56px 0}
+section.khoi.nen2{background:var(--kem2)}
+section.khoi.toi{background:var(--cham);color:#eef1f8}
+section.khoi.toi p{color:#cfd6e6}
+.tieu-de-khoi{max-width:780px;margin-bottom:26px}
+.tieu-de-khoi .mu{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--cam)}
+.tieu-de-khoi p{color:var(--nhat)}
+.luoi{display:grid;gap:18px}
+.luoi.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.luoi.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.luoi.c4,.luoi.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.luoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.luoi.c2,.luoi.c3,.luoi.c4,.luoi.c5{grid-template-columns:1fr}section.khoi{padding:42px 0}}
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong);position:relative}
+.the p{color:var(--nhat);font-size:.95rem}
+.the p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kem2);color:var(--muc);margin:0 4px 4px 0}
+.tag.t1{background:#e0f1ef;color:#0d6463}.tag.t2{background:#fdf0d0;color:#7a5600}.tag.t3{background:#fde3d4;color:#9a3f0f}.tag.t4{background:#dde8f7;color:#1f4f8b}.tag.t5{background:#ebe3f5;color:#57348a}
+.hop-luu-y{background:#fff7e3;border:1px solid #f0d491;border-radius:14px;padding:14px 16px;font-size:.93rem}
+.hop-luu-y.xanh{background:#e8f4f2;border-color:#a9d6cf}
+.hop-luu-y.do{background:#fdeceb;border-color:#efb3ad}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--vien);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--kem2);font-weight:700}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Chỗ cô cần điền: luôn hiện rõ để không lọt lên mạng khi chưa sửa */
+.cho-dien{background:repeating-linear-gradient(45deg,#fff1c7 0 8px,#ffe7a3 8px 16px);border:1px dashed #b98500;color:#6b4b00;font-weight:700;font-size:.85em;padding:1px 7px;border-radius:6px;white-space:normal}
+
+/* Chân trang */
+.chan{background:var(--cham);color:#e9ecf5;padding:40px 0 24px;margin-top:0}
+.chan a{color:#ffd77a}
+.chan .luoi{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.chan .luoi{grid-template-columns:1fr}}
+.chan small{color:#aab3cc}
+.chan ul{list-style:none;padding:0;margin:0}
+.chan li{margin:4px 0}
+
+/* Thanh mục lục trong trang */
+.muc-luc{position:sticky;top:66px;z-index:40;background:rgba(251,246,236,.95);border-bottom:1px solid var(--vien)}
+.muc-luc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.muc-luc a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--giay);text-decoration:none;color:var(--muc);font-weight:700;font-size:.85rem}
+.muc-luc a:hover{border-color:var(--teal)}
+@media (max-width:900px){.muc-luc{position:static}}
+
+
+/* Thẻ dự án */
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.loc button{border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.loc button.dang{background:var(--muc);color:#fff;border-color:var(--muc)}
+
+
+/* Riêng trang ngữ liệu */
+.tag.t6{background:#e4efdc;color:#3b6420}
+.cong-cu{display:grid;gap:12px;margin-bottom:18px}
+.tim{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tim input{flex:1 1 260px;min-height:44px;border:1px solid var(--vien);border-radius:14px;padding:10px 14px;background:var(--giay)}
+.tim .nut{padding:10px 16px}
+.dang-loc{font-size:.9rem;color:var(--nhat)}
+.dang-loc b{color:var(--muc)}
+.ds-nl{display:grid;gap:14px}
+.nl{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);overflow:hidden}
+.nl-dau{width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer}
+.nl-dau:hover{background:#fffaf0}
+.nl-so{width:3.2em;height:3.2em;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--cham);color:#fff;font-size:.95rem}
+.nl-dau h3{margin:2px 0 4px;font-size:1.12rem}
+.nl-dau .meta{font-size:.86rem;color:var(--nhat);margin:0 0 6px}
+.nl-dau .tom{font-size:.95rem;color:var(--nhat);margin:0}
+.nl-mo{font-size:1.4rem;font-weight:800;color:var(--teal);transition:transform .2s}
+.nl[data-mo="1"] .nl-mo{transform:rotate(45deg)}
+.nl-than{padding:0 20px 22px;border-top:1px dashed var(--vien)}
+.nl-than h4{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:18px 0 8px}
+.trich{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:14px 18px;margin:0}
+.trich p{font-style:italic;margin:0 0 .7em}
+.trich p:last-child{margin:0}
+.nguon{font-size:.88rem;color:var(--nhat);margin:8px 0 0}
+.nguon a{word-break:break-all}
+.pt{display:flex;flex-wrap:wrap;gap:6px}
+.pt button{border:1px solid var(--vien);background:var(--kem);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:36px}
+.pt button:hover{border-color:var(--teal);color:var(--teal2)}
+.goi-y{background:var(--kem2);border-radius:14px;padding:14px 16px;border-left:4px solid var(--cam)}
+.goi-y p{margin:0}
+.ghi-chu{font-size:.9rem;color:var(--nhat);font-style:italic;margin:10px 0 0}
+.y-kien{margin-top:18px;background:#eef6f4;border:1px solid #bfdcd6;border-radius:16px;padding:16px 18px}
+.y-kien h4{color:var(--teal2);margin-top:0}
+.y-kien label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+.y-kien textarea,.y-kien input,.y-kien select{width:100%;border:1px solid #bfdcd6;border-radius:12px;padding:10px 12px;background:#fff;min-height:44px}
+.y-kien textarea{min-height:120px;resize:vertical}
+.y-kien .nho{font-size:.82rem;color:var(--nhat);margin:4px 0 0}
+.y-kien .hang-nut{margin-top:12px;align-items:center}
+.y-kien .ket-qua{font-size:.9rem;margin:10px 0 0}
+.y-kien .ket-qua.tot{color:#1d6b3a;font-weight:700}
+.y-kien .ket-qua.loi{color:#9a2c1f;font-weight:700}
+.an-chu{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cum-dau{margin:28px 0 10px}
+.cum-dau:first-child{margin-top:0}
+.cum-dau p{color:var(--nhat);margin:4px 0 0;font-size:.95rem;max-width:52em}
+@media (max-width:560px){.nl-dau{grid-template-columns:2.6em minmax(0,1fr) 1.4em;gap:10px;padding:16px}.nl-so{width:2.6em;height:2.6em;font-size:.85rem}.nl-than{padding:0 16px 18px}}
+@media print{.dau,.muc-luc,.cong-cu,.y-kien,.chan,.nl-mo{display:none!important}.nl-than{display:block!important}.nl{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+<a class="thuonghieu" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></a>
+<nav class="menu" aria-label="9 phân hệ"><a href="khao-sat.html">Test</a><a href="nhat-ky.html">Journal</a><a href="challenge.html">Challenge</a><a href="truyen-tranh.html">Comics</a><a href="rap-phim.html">Cinema</a><a href="the-tram.html">Debate</a><a href="an-pham.html">Everyday</a><a href="ket-qua.html">Research</a><a href="giao-vien.html">Teacher</a></nav>
+<button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
+</div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Học liệu</p><a href="ngu-lieu-tia-sang.html" class="dang">Ngữ liệu nghị luận xã hội</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
+
+<!-- Biểu mẫu ẩn để Netlify nhận ra ô ý kiến khi đưa trang lên. Không xoá, không đổi tên các ô. -->
+<form name="y-kien-ngu-lieu" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="y-kien-ngu-lieu">
+  <input name="ngu-lieu"><input name="cap-pham-tru"><textarea name="y-kien"></textarea><input name="ma-tu-dat"><input name="bot-field">
+</form>
+
+<main>
+<section class="dau-trang">
+  <div class="wrap">
+    <p class="mu">Học liệu · Nghị luận xã hội</p>
+    <h1>Hai mươi ngữ liệu để nghĩ cho sâu</h1>
+    <p>Đây là 20 đoạn trích chọn từ các bài viết trên Tia Sáng, chuyên trang tri thức của VnExpress. Mỗi đoạn mở ra một vấn đề của con người hôm nay: cách ta đọc và nghĩ, cách ta dùng tri thức và công nghệ, cách ta sống cùng nhau và với thiên nhiên.</p>
+    <p>Các em đọc kĩ đoạn trích, mở bài gốc khi muốn hiểu trọn ý tác giả, rồi thử tự đặt vấn đề trước khi xem gợi ý đề. Ở cuối mỗi ngữ liệu có một ô để các em gửi suy nghĩ của mình cho cô.</p>
+    <div class="hang-nut"><a class="nut chinh" href="#ngu-lieu">Xem ngữ liệu</a><a class="nut nhe" href="#cach-dung">Cách dùng trang này</a></div>
+  </div>
+</section>
+
+<section class="khoi" id="ngu-lieu">
+  <div class="wrap">
+    <div class="cong-cu">
+      <div class="loc" id="loc" role="group" aria-label="Lọc theo cụm chủ đề"></div>
+      <div class="tim">
+        <label class="an-chu" for="o-tim">Tìm theo cặp phạm trù hoặc từ khoá</label>
+        <input id="o-tim" type="search" placeholder="Tìm theo cặp phạm trù hoặc từ khoá, ví dụ: tự do, lắng nghe, tri thức">
+        <button class="nut nhe" type="button" id="xoa-loc">Bỏ lọc</button>
+        <button class="nut nhe" type="button" id="mo-het">Mở tất cả</button>
+      </div>
+      <p class="dang-loc" id="dang-loc" aria-live="polite"></p>
+    </div>
+    <div id="ds" class="ds-nl"></div>
+    <p id="trong" class="hop-luu-y" hidden>Chưa có ngữ liệu nào khớp với từ em tìm. Em thử một từ ngắn hơn, hoặc bấm “Bỏ lọc”.</p>
+  </div>
+</section>
+
+<section class="khoi nen2" id="cach-dung">
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">Cách dùng</p><h2>Đọc chậm, nghĩ hai chiều, rồi mới viết</h2></div>
+    <div class="luoi c3">
+      <div class="the"><span class="tag t1">Đọc</span><p>Đọc đoạn trích ít nhất hai lần. Khi một câu làm em dừng lại, hãy mở bài gốc để xem câu ấy nằm trong mạch suy nghĩ nào của tác giả.</p></div>
+      <div class="the"><span class="tag t2">Nghĩ</span><p>Mỗi ngữ liệu có vài cặp phạm trù. Em hãy tự hỏi hai vế ấy đối lập, bổ sung hay chuyển hoá vào nhau, và trong đời sống của em chúng gặp nhau ở đâu.</p></div>
+      <div class="the"><span class="tag t4">Chia sẻ</span><p>Viết vài câu ý kiến của em vào ô cuối ngữ liệu. Em không cần ghi họ tên thật; nếu muốn, em có thể đặt một mã riêng để cô nhận ra bài của mình.</p></div>
+    </div>
+    <p class="hop-luu-y" style="margin-top:20px">Đoạn trích được giữ nguyên chữ của bài gốc và chỉ dài vừa đủ để làm ngữ liệu, vì các bài viết thuộc bản quyền của tác giả và toà soạn. Dấu […] đánh dấu chỗ lược bớt. Phần vấn đề nghị luận, cặp phạm trù và gợi ý đề là gợi ý của cô, không phải ý của tác giả bài báo.</p>
+  </div>
+</section>
+</main>
+
+<footer class="chan"><div class="wrap"><div class="luoi">
+<div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
+<div><small>Học liệu</small><ul><li><a href="ngu-lieu-tia-sang.html">Ngữ liệu nghị luận xã hội</a></li><li><a href="an-pham.html">Ấn phẩm và sổ tay</a></li><li><a href="truyen-tranh.html">Thư viện truyện tranh</a></li></ul></div>
+<div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="an-pham.html">Agility Everyday</a></li><li><a href="giao-vien.html">Agility Teacher</a></li><li><a href="index.html#lan-toa">Lan toả, cuộc thi</a></li></ul></div>
+</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Ý kiến gửi từ trang này không kèm họ tên; các em chỉ ghi mã tự đặt nếu muốn.</small></p></div></footer>
+
+<script>
+/* ===== CÀI ĐẶT Ô Ý KIẾN (người quản trị sửa ở đây) =====
+   CACH_GUI = "netlify"     : ý kiến gửi về mục Forms của Netlify (mặc định, vì website đưa lên Netlify).
+   CACH_GUI = "google-form" : thay ô ý kiến bằng nút mở Google Form; dán đường link vào LINK_GOOGLE_FORM.
+   CACH_GUI = "tat"         : ẩn ô ý kiến.                                                        */
+const CACH_GUI = "netlify";
+const LINK_GOOGLE_FORM = "";
+/* Muốn ẩn một ngữ liệu: tìm dòng "so": <số> trong dữ liệu bên dưới và đổi "an": false thành "an": true. */
+</script>
+<script>
+window.XC_NGU_LIEU = {
+ "cum": [
+  {
+   "ten": "Đọc, nghĩ và học",
+   "gioiThieu": "Bốn ngữ liệu đầu xoay quanh con đường làm nên trí tuệ của một người: đọc, nghĩ, viết, đặt câu hỏi và đối thoại. Đây là cụm gần gũi nhất với đời sống học tập của các em.",
+   "tag": "t1"
+  },
+  {
+   "ten": "Khoa học, chân lý và đạo đức",
+   "gioiThieu": "Ba ngữ liệu này đặt tri thức khoa học bên cạnh câu hỏi về đạo đức, sự trung thực và lòng khiêm nhường. Chúng hợp với những đề yêu cầu học sinh suy nghĩ về giới hạn của hiểu biết.",
+   "tag": "t2"
+  },
+  {
+   "ten": "Công nghệ và phẩm tính người",
+   "gioiThieu": "Cụm này gồm hai bài bàn về trí tuệ nhân tạo và hai văn bản về sự kết nối, cô đơn trong thời đại số. Ngữ liệu số 10 và số 11 có thể đặt cạnh nhau để học sinh so sánh một bài phỏng vấn với một truyện ngắn khoa học viễn tưởng.",
+   "tag": "t3"
+  },
+  {
+   "ten": "Tự do, ý chí và trách nhiệm",
+   "gioiThieu": "Hai ngữ liệu giàu tính biện chứng, rất hợp với lối ra đề đặt hai phạm trù cạnh nhau: tự do đi cùng khuôn khổ, nhiệt huyết đi cùng tỉnh táo.",
+   "tag": "t4"
+  },
+  {
+   "ten": "Đối thoại, phán xét và sống cùng nhau",
+   "gioiThieu": "Ba ngữ liệu về cách con người nhìn nhau, nói với nhau và sống cạnh nhau. Cụm này liên thông với các đề về lắng nghe, cộng đồng và sự thấu hiểu.",
+   "tag": "t5"
+  },
+  {
+   "ten": "Tự nhiên, ký ức và di sản",
+   "gioiThieu": "Bốn ngữ liệu cuối nối với các đề về quan hệ giữa con người và tự nhiên, giữa quá khứ và hiện tại. Ngữ liệu số 17 và số 18 hợp với các cặp phạm trù “tự nhiên và xây dựng”, “lắng nghe và thinh lặng” mà đề quốc gia gần đây đã chạm tới.",
+   "tag": "t6"
+  }
+ ],
+ "ds": [
+  {
+   "so": 1,
+   "an": false,
+   "cum": 0,
+   "ten": "Thế hệ cuối cùng",
+   "tacGia": "Trần Kiên",
+   "ngay": "Thứ sáu, 17/4/2026",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/the-he-cuoi-cung-5063415.html",
+   "trich": [
+    "Tuy nhiên, sự tiện lợi này mang theo một cái giá phải trả quá đắt về mặt nhận thức. Đọc, nghĩ và viết chưa bao giờ là ba hành động rời rạc; chúng là một chuỗi nhận thức gắn kết chặt chẽ, bồi đắp và định hình nên trí tuệ của một con người. […]",
+    "Viết không bao giờ chỉ đơn thuần là hành động chép lại những gì đã nghĩ trong đầu. Viết chính là cách chúng ta tư duy. Rất nhiều lần, chỉ khi bắt tay vào cấu trúc một câu văn, cố gắng diễn đạt một ý tưởng, ta mới giật mình nhận ra tư duy của mình còn đầy những lỗ hổng, lỏng lẻo và khiếm khuyết."
+   ],
+   "vanDe": "Khi trí tuệ nhân tạo có thể đọc, tóm tắt và viết thay, người học có trong tay những sản phẩm đẹp hơn, nhưng lại dễ đánh mất chính quá trình vất vả đã làm nên trí tuệ của mình. Bài viết khiến ta tự hỏi: điều gì làm nên một người thực sự hiểu biết, sản phẩm hay quá trình?",
+   "phamTru": [
+    "tiện lợi – nhọc nhằn",
+    "thông tin – tri thức",
+    "sản phẩm – quá trình",
+    "viết – tư duy"
+   ],
+   "goiYDe": "Có người cho rằng: “Viết chính là cách chúng ta tư duy.” Từ ngữ liệu trên, anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa sự tiện lợi mà công nghệ mang lại và những nhọc nhằn cần thiết để một con người thực sự trưởng thành trong suy nghĩ.",
+   "ghiChu": ""
+  },
+  {
+   "so": 2,
+   "an": false,
+   "cum": 0,
+   "ten": "Đọc và nghe nhìn",
+   "tacGia": "Nguyên Ngọc",
+   "ngay": "Chủ nhật, 23/4/2006",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/doc-va-nghe-nhin-4983745.html",
+   "trich": [
+    "Sách đem lại tri thức, tất nhiên rồi, nhưng sách còn đem lại một cái khác nữa, có khi còn quan trọng hơn: đọc sách cũng là rèn luyện sự suy nghĩ. Đọc sách là tập nghiền ngẫm. Thao tác đọc sách chính là thao tác tư duy, nó tập cho ta không chỉ phương pháp tư duy, mà cả ý thức về tự do tư duy, điều thiết yếu hàng đầu của một xã hội tự do. […]",
+    "Nghe nhìn là cho đám đông, sách là cho từng con người trong đám đông, cái đám đông mà nếu từng con người không có cái riêng, không có lúc tự mình suy nghĩ riêng, với mình, cũng tức là trầm ngâm suy nghĩ cùng nhân loại, là một cá nhân có ý thức, thì sẽ là một đám đông mù quáng. […]",
+    "Trong khi, theo một cách nào đó có thể nói, bản chất của văn hóa là \"khó\". Văn hóa là làm người, mà làm người thì có bao giờ là dễ đâu."
+   ],
+   "vanDe": "Đọc sách không chỉ để lấy thêm hiểu biết mà còn để tập suy nghĩ một mình, chậm rãi và độc lập. Khi những thứ dễ dàng, nhanh chóng lấn át những thứ đòi hỏi nghiền ngẫm, con người có nguy cơ hòa tan vào đám đông mà không hay biết.",
+   "phamTru": [
+    "cá nhân – đám đông",
+    "dễ – khó",
+    "nghiền ngẫm – tiêu thụ nhanh",
+    "đọc – nghe nhìn"
+   ],
+   "goiYDe": "Nhà văn Nguyên Ngọc viết: “Văn hóa là làm người, mà làm người thì có bao giờ là dễ đâu.” Anh/chị suy nghĩ thế nào về mối quan hệ giữa cái dễ và cái khó trong hành trình làm người, nhất là khi con người hôm nay được bao quanh bởi rất nhiều thứ dễ dàng?",
+   "ghiChu": "Bài đăng năm 2006. Khi đọc, các em nên chú ý phần bàn về bản chất của việc đọc hơn là những dữ kiện về sách và thói quen đọc trong bài."
+  },
+  {
+   "so": 3,
+   "an": false,
+   "cum": 0,
+   "ten": "Tinh thần khai phóng",
+   "tacGia": "Trang Tia Sáng không ghi tên tác giả",
+   "ngay": "Thứ năm, 10/1/2013",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/tinh-than-khai-phong-4979544.html",
+   "trich": [
+    "Tinh thần này thể hiện trong mệnh đề nổi tiếng của Freire: \"Không ai giáo dục người khác, không ai tự giáo dục chính mình, mọi người cùng giáo dục lẫn nhau, thông qua trung gian của thế giới\". Một đường lối giáo dục như vậy không cho phép tồn tại phương pháp truyền thụ - tiếp nhận, nó có phương pháp riêng của nó: đối thoại. Đối thoại chính là phương thức để thực hiện sự giải phóng con người. Hoạt động dạy học trở thành hoạt động đối thoại. Chỉ với đối thoại học sinh mới có thể ngừng là đối tượng để trở thành chủ thể, trở thành trung tâm của quá trình giáo dục. […]",
+    "Muốn đạt tới việc tự giải phóng cho bản thân mình và giải phóng cho người khác, trước hết con người phải được khai minh. Và khai minh ở đây được hiểu theo nghĩa của Kant: có khả năng sử dụng trí tuệ của mình một cách độc lập. Và muốn có thể độc lập sử dụng trí tuệ của mình thì phải có hai điều: tri thức và sự dũng cảm."
+   ],
+   "vanDe": "Một nền giáo dục khai phóng không dựa trên việc thầy truyền, trò nhận, mà dựa trên đối thoại, nơi người học trở thành chủ thể. Để thực sự tự đứng trên đôi chân trí tuệ của mình, con người cần cả hiểu biết lẫn lòng can đảm.",
+   "phamTru": [
+    "truyền thụ – đối thoại",
+    "đối tượng – chủ thể",
+    "tri thức – dũng cảm",
+    "dạy – học"
+   ],
+   "goiYDe": "“Muốn có thể độc lập sử dụng trí tuệ của mình thì phải có hai điều: tri thức và sự dũng cảm.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa tri thức và lòng dũng cảm trong hành trình trưởng thành về tinh thần của người trẻ hôm nay.",
+   "ghiChu": "Đoạn trích chỉ lấy phần bài viết bàn về giáo dục."
+  },
+  {
+   "so": 4,
+   "an": false,
+   "cum": 0,
+   "ten": "Hoài nghi và Chân lý",
+   "tacGia": "Trang Tia Sáng không ghi tên tác giả",
+   "ngay": "Thứ ba, 14/6/2011",
+   "chuyenMuc": "Khoa học - Công nghệ",
+   "link": "https://tiasang.com.vn/hoai-nghi-va-chan-ly-4981283.html",
+   "trich": [
+    "Chân lý là đích đến của việc tìm kiếm tri thức. Nhưng chân lý không bất biến, vĩnh cửu. Chân lý luôn được cập nhật cùng sự phát triển của nhận thức. Và một trong những cách thức chủ yếu để cập nhật chân lý là hoài nghi chân lý đó. Hiểu như thế thì hoài nghi là bổ trợ của chân lý chứ không phải là chống đối chân lý.",
+    "Thực tế trong khoa học và triết học cho thấy, biết đặt câu hỏi thậm chí còn quan trọng hơn biết câu trả lời. Vì biết đặt câu hỏi là biết xúc tiến một hành trình đi tìm chân lý, còn biết câu trả lời là tạm thời chấm dứt hành trình đó."
+   ],
+   "vanDe": "Hoài nghi lành mạnh không phá vỡ chân lý mà giữ cho chân lý sống động, không xơ cứng thành giáo điều. Bài viết cũng gợi ra rằng khả năng tự đặt câu hỏi là thước đo sự trưởng thành của một con người và của cả một xã hội.",
+   "phamTru": [
+    "hoài nghi – chân lý",
+    "câu hỏi – câu trả lời",
+    "giáo điều – nhận thức",
+    "trưởng thành – ấu trĩ"
+   ],
+   "goiYDe": "“Biết đặt câu hỏi là biết xúc tiến một hành trình đi tìm chân lý, còn biết câu trả lời là tạm thời chấm dứt hành trình đó.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa hoài nghi và niềm tin trong đời sống tinh thần của mỗi người.",
+   "ghiChu": ""
+  },
+  {
+   "so": 5,
+   "an": false,
+   "cum": 1,
+   "ten": "Giá trị của Khoa học",
+   "tacGia": "Lê Quốc Chơn lược thuật từ bài phát biểu “The Value of Science” của Richard P. Feynman (tháng 11/1955); Phạm Xuân Yêm hiệu đính",
+   "ngay": "Thứ hai, 10/4/2017",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/gia-tri-cua-khoa-hoc-4975438.html",
+   "trich": [
+    "Giá trị thứ nhất của khoa học là nó giúp chúng ta làm nhiều việc và tạo ra nhiều thứ. Tất nhiên nếu điều chúng ta làm là tốt đẹp thì không chỉ nhờ vào khoa học mà còn nhờ vào đạo đức của chúng ta. Kiến thức khoa học, như một con dao hai lưỡi, nó cho phép làm điều tốt và cả điều xấu nữa – bản thân kiến thức khoa học không mang theo nó một hướng dẫn nào về cách dùng kiến thức đó. Điều này làm tôi liên tưởng đến một câu nói trong Phật giáo: Mọi người sống trên đời đều được nhận một chiếc chìa khóa để mở cánh cửa vào thiên đàng, nhưng cũng chính chìa khóa đó mở cánh cửa vào địa ngục. […]",
+    "Và sự thật là khi chúng ta thừa nhận sự vô minh và chừa chỗ cho sự nghi ngờ, là đã giúp chúng ta phát triển."
+   ],
+   "vanDe": "Hiểu biết cho con người sức mạnh, nhưng tự nó không chỉ đường cho sức mạnh ấy. Việc dùng tri thức vào điều tốt hay điều xấu tùy thuộc vào đạo đức của người cầm chìa khóa. Bài viết còn cho thấy sự khiêm tốn thừa nhận mình chưa biết chính là điều giúp con người tiến lên.",
+   "phamTru": [
+    "tri thức – đạo đức",
+    "năng lực – trách nhiệm",
+    "chắc chắn – nghi ngờ",
+    "thiên đàng – địa ngục (biểu tượng)"
+   ],
+   "goiYDe": "Từ hình ảnh chiếc chìa khóa mở được cả cánh cửa thiên đàng lẫn cánh cửa địa ngục trong ngữ liệu, anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa năng lực và đạo đức của con người trong thời đại khoa học công nghệ phát triển mạnh mẽ.",
+   "ghiChu": "Đây là bài lược thuật lại bài nói của Richard Feynman, không phải bản dịch nguyên văn. Khi dẫn, các em ghi theo người lược thuật."
+  },
+  {
+   "so": 6,
+   "an": false,
+   "cum": 1,
+   "ten": "Tính trung thực của người nghiên cứu",
+   "tacGia": "Vũ Cao Đàm",
+   "ngay": "Thứ năm, 4/9/2008",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/tinh-trung-thuc-cua-nguoi-nghien-cuu-4982922.html",
+   "trich": [
+    "Gian lận liên quan đến thái độ trung thực của nhà khoa học. Nó liên quan đến việc ngụy tạo số liệu, bóp méo dữ kiện, không nghiêm túc trong phương pháp nghiên cứu và công bố kết quả nghiên cứu; còn ăn cắp liên quan đến thái độ trung thực trong quyền sở hữu trí tuệ. Gian lận thì không ăn cắp của ai, nhưng làm biến dạng thực thể tri thức khoa học; Còn ăn cắp thì không làm biến dạng thực thể tri thức khoa học, mà chỉ vi phạm quyền sở hữu trí tuệ.",
+    "Trên quan điểm của xã hội học khoa học, Zuckerman cho rằng, \"gian lận và ăn cắp đã huỷ hoại niềm tin vào cộng đồng khoa học. Đó là niềm tin vốn rất chính đáng rằng, những gì mà các nhà khoa học nói, là chân lý tin cậy nhất\"."
+   ],
+   "vanDe": "Sự thiếu trung thực trong nghiên cứu không chỉ là lỗi của một cá nhân. Nó làm sai lệch chính tri thức và làm lung lay niềm tin mà xã hội đặt vào những người làm khoa học.",
+   "phamTru": [
+    "trung thực – thành tích",
+    "cá nhân – cộng đồng",
+    "tri thức – niềm tin",
+    "gian lận – ăn cắp"
+   ],
+   "goiYDe": "Zuckerman cho rằng gian lận và ăn cắp “đã huỷ hoại niềm tin vào cộng đồng khoa học”. Từ ý kiến trên, anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa sự trung thực của mỗi cá nhân và niềm tin của cả cộng đồng, trong học tập cũng như trong đời sống.",
+   "ghiChu": ""
+  },
+  {
+   "so": 7,
+   "an": false,
+   "cum": 1,
+   "ten": "Tri thức và cái bí ẩn",
+   "tacGia": "Pierre Darriulat (Hải Ngọc - Ngọc Điệp dịch, Thanh Xuân hiệu đính)",
+   "ngay": "Chủ nhật, 20/5/2018",
+   "chuyenMuc": "Khoa học - Công nghệ",
+   "link": "https://tiasang.com.vn/tri-thuc-va-cai-bi-an-4974653.html",
+   "trich": [
+    "Và sự tuân theo luật lệ của tự nhiên không làm cho bản ngã trở nên vô trách nhiệm. Trái lại, chúng ta càng có trách nhiệm về hành động của mình hơn khi định kiến về một chiều kích siêu nhiên của bản ngã bị xóa bỏ, bởi kẻ chịu trách nhiệm ở đây không ai khác ngoài chính chúng ta, bao gồm tất cả những gì kiến tạo nên ta. Khoa học không hàm ý một luật tắc đạo đức cho sự vô trách nhiệm, nó đơn giản đòi hỏi chúng ta hãy nhún mình, khiêm nhường hơn một chút, thay vì tin vào một thứ đặc quyền siêu phàm. […]",
+    "Khoa học luôn sẵn sàng sửa đổi những nền tảng cơ sở mà nó được xây dựng nên nếu cơ sở mới cho phép nó tổng quát hơn hoặc chính xác hơn. Như là một hệ quả đương nhiên, nó từ bỏ tham vọng đạt đến bất kỳ chân lý tuyệt đối nào."
+   ],
+   "vanDe": "Càng hiểu sâu về thế giới và về chính bộ não của mình, con người càng phải khiêm nhường hơn và có trách nhiệm hơn với hành động của mình. Khoa học trưởng thành chính ở chỗ biết từ bỏ tham vọng nắm giữ chân lý tuyệt đối.",
+   "phamTru": [
+    "tri thức – bí ẩn",
+    "tất định – tự do",
+    "khiêm nhường – tự phụ",
+    "khoa học – nhân văn"
+   ],
+   "goiYDe": "Pierre Darriulat cho rằng khoa học “đơn giản đòi hỏi chúng ta hãy nhún mình, khiêm nhường hơn một chút, thay vì tin vào một thứ đặc quyền siêu phàm”. Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa hiểu biết và sự khiêm nhường.",
+   "ghiChu": ""
+  },
+  {
+   "so": 8,
+   "an": false,
+   "cum": 2,
+   "ten": "Trí tuệ nhân tạo đối diện phẩm tính người",
+   "tacGia": "Nguyễn Thị Từ Huy",
+   "ngay": "Thứ tư, 10/5/2023",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/tri-tue-nhan-tao-doi-dien-pham-tinh-nguoi-4969625.html",
+   "trich": [
+    "Trong sáng tạo nghệ thuật, việc tìm tòi những cái nhìn mới, ý tưởng mới và hệ kỹ thuật mới để biểu đạt ý tưởng này là vô cùng khó khăn, đòi hỏi rất nhiều công sức, nỗ lực, và đòi hỏi nghệ sĩ phải sống chính mình với tất cả các cung bậc tinh thần và xúc cảm, phải sống cho nghề của mình với tất cả mọi cực nhọc và thăng hoa của sáng tạo. Tất cả những điều này AI không có. AI sẽ thực hiện rất nhanh việc copy hay kết hợp những gì copy được. Nhưng AI không trải nghiệm, không sống những gì mà một nghệ sĩ thực sự sống trong quá trình sáng tạo. […]",
+    "Bị kẹp giữa động vật tính và các cỗ máy vô hồn nhưng thông minh siêu việt với khả năng tạo ra đủ thứ, nhân tính lúc này thành ra mong manh hơn bao giờ hết."
+   ],
+   "vanDe": "Máy có thể tạo ra sản phẩm rất nhanh, nhưng sáng tạo nghệ thuật đích thực gắn với việc sống, trải nghiệm và chịu đựng của con người. Khi nhân tính trở nên mong manh, nghệ thuật của cảm xúc và suy tư lại càng cần thiết.",
+   "phamTru": [
+    "tạo ra – sáng tạo",
+    "mô phỏng – trải nghiệm",
+    "kỹ thuật – tâm hồn",
+    "đồng phục – cá tính"
+   ],
+   "goiYDe": "“AI không trải nghiệm, không sống những gì mà một nghệ sĩ thực sự sống trong quá trình sáng tạo.” Từ nhận định trên, anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa trải nghiệm và sáng tạo trong đời sống của con người.",
+   "ghiChu": ""
+  },
+  {
+   "so": 9,
+   "an": false,
+   "cum": 2,
+   "ten": "Con người thua khi để AI viết hộ câu chuyện của mình",
+   "tacGia": "Trần Hữu Nhân",
+   "ngay": "Thứ năm, 12/3/2026",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/con-nguoi-thua-khi-de-ai-viet-ho-cau-chuyen-cua-minh-5048931.html",
+   "trich": [
+    "Có lẽ đây chính là điều khiến loài người - chúng ta, những thuật toán sinh học - trở nên đặc biệt. Không phải vì chúng ta thông minh nhất, mà vì chúng ta là sinh vật duy nhất biết mình đang tồn tại. […]",
+    "Trong một thế giới nơi trí thông minh có thể được tự động hóa, năng lực tự nhận thức và hiểu chính mình có thể trở thành lợi thế hiếm hoi của con người. Bởi nếu AI đang ngày càng giỏi hơn trong việc đọc hiểu con người, thì điều quan trọng nhất chúng ta có thể làm là hiểu chính mình. […]",
+    "Vì trong cuộc đua giữa trí thông minh nhân tạo và ý thức con người, bên nào thua sẽ mất quyền viết câu chuyện của chính mình."
+   ],
+   "vanDe": "Khi máy móc ngày càng giỏi đoán biết và định hướng hành vi con người, điều đáng giữ nhất của chúng ta không phải là trí thông minh mà là ý thức về chính mình. Ai không hiểu mình sẽ dễ để người khác, hay máy móc, viết hộ câu chuyện đời mình.",
+   "phamTru": [
+    "thông minh – ý thức",
+    "hiểu người – hiểu mình",
+    "dữ liệu – trải nghiệm",
+    "tự viết – bị viết hộ"
+   ],
+   "goiYDe": "“Nếu AI đang ngày càng giỏi hơn trong việc đọc hiểu con người, thì điều quan trọng nhất chúng ta có thể làm là hiểu chính mình.” Anh/chị suy nghĩ thế nào về mối quan hệ giữa hiểu người khác và hiểu chính mình?",
+   "ghiChu": ""
+  },
+  {
+   "so": 10,
+   "an": false,
+   "cum": 2,
+   "ten": "Công nghệ có làm con người cô đơn hơn?",
+   "tacGia": "Phỏng vấn Sherry Turkle (Meredith Melnick thực hiện, tạp chí Time; Trần Lê dịch)",
+   "ngay": "Thứ hai, 24/1/2011",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/cong-nghe-co-lam-con-nguoi-co-don-hon-4981593.html",
+   "trich": [
+    "Con người sẽ thích nhắn tin hơn là nói chuyện, vì người ta có thể làm chủ lượng thời gian được sử dụng đến. […] Những mối quan hệ trong vòng kiểm soát là tinh thần cơ bản của việc liên lạc qua công nghệ số. Và chính điều này khiến có lúc con người cảm thấy cùng nhau cô độc – vì những mối quan hệ trong vòng kiểm soát không nhất thiết là những mối quan hệ khiến người ta cảm thấy gần gũi. […]",
+    "Điều chắc chắn bạn không có là thời gian để chiêm nghiệm sự cô đơn. Một trong những điều quan trọng mà chúng ta đang mất là khả năng cảm thấy sự cô đơn theo cách được hồi sinh. Nếu bạn không biết cách cô đơn, bạn sẽ mãi cô đơn. Nếu bạn không dạy con mình cách cô đơn, chúng sẽ mãi cô đơn."
+   ],
+   "vanDe": "Liên lạc qua công nghệ cho ta quyền kiểm soát các mối quan hệ, nhưng chính sự kiểm soát ấy lại làm ta khó gần gũi thật sự. Nghịch lý là người không biết ở một mình một cách trọn vẹn lại là người dễ cô đơn nhất.",
+   "phamTru": [
+    "kết nối – gần gũi",
+    "kiểm soát – thân mật",
+    "bên nhau – một mình",
+    "cô đơn – cô độc"
+   ],
+   "goiYDe": "“Nếu bạn không biết cách cô đơn, bạn sẽ mãi cô đơn.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa khả năng ở một mình và khả năng thực sự gắn bó với người khác.",
+   "ghiChu": "Đây là lời của Sherry Turkle trong một cuộc phỏng vấn, không phải lời của người dịch."
+  },
+  {
+   "so": 11,
+   "an": false,
+   "cum": 2,
+   "ten": "Khi nỗi cô đơn ngày một bị bức tử trên hành tinh Trái đất",
+   "tacGia": "Jo Miles (Thái Hà dịch; nguồn: Nature, 27/11/2019)",
+   "ngay": "Thứ sáu, 14/2/2020",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/khi-noi-co-don-ngay-mot-bi-buc-tu-tren-hanh-tinh-trai-dat-4973028.html",
+   "trich": [
+    "Người ta nói rằng một khi tư duy và ý tưởng không đến, đó sẽ là lúc khủng khiếp nhất. Họ bảo bạn rằng sự cạn kiệt ấy sẽ đẩy bạn vào cô độc, bởi chỉ trong sự kết nối không ngừng với những ý tưởng bên ngoài, chúng ta mới thực sự có được giá trị của chính mình. Nhưng giữa cái nóng dữ dội và sự trống trải mênh mang của sa mạc, tâm trí bị bó chặt bấy lâu nay của tôi mới tìm được không gian để rộng mở hơn. […] Trong cái lặng yên sâu thẳm và nguyên khởi ấy, lần đầu tiên trong đời, tôi cảm thấy mình thực sự tồn tại."
+   ],
+   "vanDe": "Trong một thế giới tưởng tượng nơi mọi người buộc phải kết nối liên tục, nhân vật tìm mọi cách để có được vài giờ một mình. Câu chuyện gợi ra câu hỏi: con người có quyền và có cần một khoảng lặng của riêng mình không?",
+   "phamTru": [
+    "kết nối – riêng tư",
+    "ồn ào – lặng yên",
+    "nghĩa vụ – quyền được một mình",
+    "bên ngoài – bên trong"
+   ],
+   "goiYDe": "Nhân vật trong truyện kể rằng chỉ trong “cái lặng yên sâu thẳm và nguyên khởi ấy”, lần đầu tiên trong đời, mình mới cảm thấy mình thực sự tồn tại. Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa kết nối và thinh lặng trong đời sống của người trẻ hôm nay.",
+   "ghiChu": "Đây là một truyện ngắn khoa học viễn tưởng. Lời kể là của nhân vật, không phải ý kiến trực tiếp của tác giả."
+  },
+  {
+   "so": 12,
+   "an": false,
+   "cum": 3,
+   "ten": "Cái giá của tự do",
+   "tacGia": "Dương Quốc Việt",
+   "ngay": "Thứ hai, 23/7/2018",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/cai-gia-cua-tu-do-4974493.html",
+   "trich": [
+    "Ý thức về phẩm giá cũng như trách nhiệm với bản thân và đồng loại cùng với những mạo hiểm và sự hi sinh có thể gắn với các lựa chọn, một cách tự nhiên những yếu tố đó chính là khuôn khổ đằng sau quyền tự do của con người. Và con người chỉ tự do thực sự khi chấp nhận khuôn khổ ấy một cách tự nguyện. […]",
+    "Mỗi con người sinh ra đã có tự do, nhưng để làm người tự do là kết quả của nỗ lực phấn đấu không ngừng từ bản thân mỗi cá nhân cũng như toàn xã hội, mà trước hết đó là sản phẩm của nền giáo dục."
+   ],
+   "vanDe": "Tự do không có nghĩa là thoát khỏi mọi ràng buộc. Người tự do thực sự là người dám lựa chọn, dám chịu trách nhiệm và tự nguyện sống trong khuôn khổ của phẩm giá. Vì thế, tự do là điều phải học và phải rèn, chứ không chỉ là điều có sẵn từ khi sinh ra.",
+   "phamTru": [
+    "tự do – khuôn khổ",
+    "tự do – trách nhiệm",
+    "sinh ra – trở thành",
+    "mạo hiểm – an toàn"
+   ],
+   "goiYDe": "“Mỗi con người sinh ra đã có tự do, nhưng để làm người tự do là kết quả của nỗ lực phấn đấu không ngừng.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa tự do và khuôn khổ trong hành trình trưởng thành của người trẻ.",
+   "ghiChu": ""
+  },
+  {
+   "so": 13,
+   "an": false,
+   "cum": 3,
+   "ten": "Câu chuyện ý chí",
+   "tacGia": "Trang Tia Sáng không ghi tên tác giả",
+   "ngay": "Thứ ba, 29/1/2013",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/cau-chuyen-y-chi-4979489.html",
+   "trich": [
+    "Ý chí xúc cảm hoạt động \"bằng mọi giá\", dựa trên tờ thanh toán đã được kí khống. Ý chí trí tuệ hoạt động bằng hiệu năng, với \"cái giá thấp nhất có thể\", dựa trên sự kiểm tra, đo đạc, xét đoán về môi trường.",
+    "Ý chí xúc cảm cố gắng tổng huy động các cơn bão xúc cảm. Ý chí trí tuệ nhắm lấy sự tỉnh táo làm cột buồm thống lĩnh. […]",
+    "Xúc cảm và lý trí là hai lĩnh vực luôn giằng xé nhau. Cuối cùng thì chúng ta sẽ có một thứ ý chí tổng thể, ý chí này phải tìm cách đứng chân như thế nào trên cùng cả hai miền đất đang luôn luôn trôi dịch này. Và cách thức mà ý chí tổng thể xử lý mối tương quan giữa xúc cảm và trí tuệ sẽ làm nên câu chuyện đạo hạnh."
+   ],
+   "vanDe": "Có thứ ý chí sục sôi, “bằng mọi giá”, rất cần trong nghịch cảnh nhưng dễ trở nên mù quáng. Có thứ ý chí tỉnh táo, biết tính toán và điều chỉnh. Ý chí trọn vẹn là ý chí biết đứng vững trên cả hai.",
+   "phamTru": [
+    "xúc cảm – lý trí",
+    "bằng mọi giá – có lộ trình",
+    "nhiệt huyết – tỉnh táo",
+    "nghịch cảnh – kiến thiết"
+   ],
+   "goiYDe": "Tác giả bài viết phân biệt “ý chí xúc cảm” hoạt động “bằng mọi giá” và “ý chí trí tuệ” lấy “sự tỉnh táo làm cột buồm thống lĩnh”. Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa nhiệt huyết và sự tỉnh táo trong việc theo đuổi mục tiêu của người trẻ hôm nay.",
+   "ghiChu": "Đoạn trích chỉ lấy phần bài viết phân biệt hai loại ý chí."
+  },
+  {
+   "so": 14,
+   "an": false,
+   "cum": 4,
+   "ten": "Thói tật và vượt qua thói tật trong tranh luận",
+   "tacGia": "Trang Tia Sáng không ghi tên tác giả",
+   "ngay": "Chủ nhật, 26/4/2015",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/thoi-tat-va-vuot-qua-thoi-tat-trong-tranh-luan-4977216.html",
+   "trich": [
+    "Câu hỏi đặt ra: làm thế nào các bên tham gia tranh luận có thể có cuộc đối thoại và, tương thoại? Trả lời: thái độ sẵn sàng đến với nhau. Đòi hỏi trước tiên với bạn và tôi là: cần học biết từ bỏ. […] Tôi chớ đến với bạn với cái khuôn đúc sẵn mang theo, và đòi hỏi bạn chui qua cái khuôn ấy. Đòi hỏi người khác chấp nhận \"cái có sẵn\", như vậy là mình yêu ý kiến của mình, chứ không phải yêu sự thật. Kết quả: rất khó đối thoại. […]",
+    "Cuối rốt, yêu cầu cốt yếu của tinh thần đối thoại là: biết lắng nghe. Khi bạn không học biết lắng nghe, mọi thiện chí đều đổ sông đổ biển."
+   ],
+   "vanDe": "Một cuộc tranh luận chỉ trở thành đối thoại khi mỗi bên dám buông bớt định kiến và cái khuôn có sẵn của mình. Người chỉ muốn thắng thường yêu ý kiến của mình hơn yêu sự thật.",
+   "phamTru": [
+    "ý kiến của mình – sự thật",
+    "nói – lắng nghe",
+    "tranh thắng – đối thoại",
+    "giữ lại – từ bỏ"
+   ],
+   "goiYDe": "“Đòi hỏi người khác chấp nhận \"cái có sẵn\", như vậy là mình yêu ý kiến của mình, chứ không phải yêu sự thật.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa việc bảo vệ chính kiến và tinh thần lắng nghe trong đối thoại.",
+   "ghiChu": ""
+  },
+  {
+   "so": 15,
+   "an": false,
+   "cum": 4,
+   "ten": "Phán xét",
+   "tacGia": "Dương Quốc Việt",
+   "ngay": "Thứ hai, 9/3/2020",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/phan-xet-4972974.html",
+   "trich": [
+    "Bởi ưa phán xét là một trong những căn bệnh góp phần hủy hoại sức sống của mỗi cá nhân và cộng đồng nên trong mọi nền văn hóa, văn minh, người ta đều đã gắng răn dạy con người, nhằm hạn chế sự phát tác của nó. Và nếu coi phán xét như một thứ quyền năng tự nhiên của mỗi con người, thì cũng chính thông qua việc tự do được sử dụng cái quyền này, mà con người tự bộc lộ nhiều phẩm chất, cũng như nhân cách và độ trưởng thành của mình. […]",
+    "Albert Camus nhận xét rằng: \"Người ta vội vã phán xét người khác để tránh chính mình bị phán xét\". Như vậy, từ nỗi sợ hãi hay hèn nhát mà người ta cũng có thể trở thành kẻ phán xét."
+   ],
+   "vanDe": "Ai cũng có quyền nhận xét, đánh giá người khác, nhưng cách ta dùng quyền ấy lại phơi bày chính nhân cách và độ trưởng thành của ta. Nhiều khi người ta vội phán xét chỉ vì sợ chính mình bị soi xét.",
+   "phamTru": [
+    "phán xét – thấu hiểu",
+    "xét người – xét mình",
+    "quyền – trách nhiệm",
+    "sợ hãi – can đảm"
+   ],
+   "goiYDe": "Hemingway, được dẫn lại trong bài, cho rằng: “Là người viết, bạn không nên phán xét, mà nên thấu hiểu.” Từ ngữ liệu trên, anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa phán xét và thấu hiểu trong cách con người nhìn nhau.",
+   "ghiChu": "Câu của Hemingway trong gợi ý đề nằm ở cuối bài gốc, ngoài đoạn trích."
+  },
+  {
+   "so": 16,
+   "an": false,
+   "cum": 4,
+   "ten": "Sống với xóm giềng",
+   "tacGia": "Trang Tia Sáng không ghi tên tác giả",
+   "ngay": "Thứ hai, 10/1/2011",
+   "chuyenMuc": "Diễn đàn",
+   "link": "https://tiasang.com.vn/song-voi-xom-gieng-4981620.html",
+   "trich": [
+    "Người thèm có hàng xóm nhất trên đời trong một thời gian rất dài, đó là chàng Robinson một thân một mình lưu lạc trên hòn đảo hoang. Nhưng số người mệt vì hàng xóm thì đông hơn rất nhiều. Đơn giản vì họ, và vì cả ta nữa, quên rằng chính mình là một vị hàng xóm như ai. Ta mua được nhà, chắc gì mua được hàng xóm. […]",
+    "Trở lại, ta phải gắng học làm một người hàng xóm tự trọng, biết chung sống ngăn nắp, biết chia sẻ, học hỏi cùng bạn bè xóm giềng, người thì ở sát nách nhà mình, và người thì ở nơi góc bể chân trời."
+   ],
+   "vanDe": "Ta thường mệt mỏi vì người khác mà quên rằng chính mình cũng là “người khác” trong mắt họ. Sống cùng nhau là điều phải học, từ người ở sát vách đến những dân tộc ở tận góc bể chân trời.",
+   "phamTru": [
+    "tôi – người khác",
+    "mua được – học được",
+    "gần – xa",
+    "tự trọng – chia sẻ"
+   ],
+   "goiYDe": "“Ta mua được nhà, chắc gì mua được hàng xóm.” Từ câu văn trên, anh/chị hãy viết bài văn nghị luận bàn về nghệ thuật sống cùng người khác: điều gì có thể có được bằng tiền, và điều gì chỉ có được khi ta học làm người.",
+   "ghiChu": ""
+  },
+  {
+   "so": 17,
+   "an": false,
+   "cum": 5,
+   "ten": "Giải hoặc “một phương Đông hài hòa với tự nhiên”",
+   "tacGia": "Đặng Hà",
+   "ngay": "Chủ nhật, 28/7/2019",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/giai-hoac-mot-phuong-dong-hai-hoa-voi-tu-nhien-5022662.html",
+   "trich": [
+    "\"Chúng tôi đốn đi những cái cây trong tình yêu với thiên nhiên\" – đó là lời tuyên bố của Suzuki Takehiro, Giám đốc Trung tâm du lịch này vào tháng 8/2008. […]",
+    "Những đòi hỏi chặt phá cây rừng ngay từ đầu đã không xuất phát từ một ý thức bảo vệ mà chỉ để phục vụ cho việc ngắm nhìn cảnh quan; các đoàn khách du lịch muốn những cái cây phải bị triệt hạ không phải vì muốn bảo vệ những vách đá, mà chỉ là để họ có thể thỏa thích chụp hình. Nhãn quan vị kỉ, như thế, ẩn đằng sau mỗi phát ngôn về tình yêu thiên nhiên. […]",
+    "Tình yêu hay sự tôn trọng đối với thiên nhiên không hề đảm bảo cho một cái nhìn phi-công cụ hóa với thiên nhiên."
+   ],
+   "vanDe": "Lời yêu thiên nhiên chưa chắc đã đi cùng hành động bảo vệ thiên nhiên. Ngay cả khi tưởng mình đang yêu, con người vẫn có thể đang coi thiên nhiên như một công cụ phục vụ ý muốn của mình.",
+   "phamTru": [
+    "yêu – chiếm hữu",
+    "lời nói – hành động",
+    "lý tưởng – thực trạng",
+    "tự nhiên – kiến tạo"
+   ],
+   "goiYDe": "“Chúng tôi đốn đi những cái cây trong tình yêu với thiên nhiên.” Câu nói nghịch lý ấy gợi cho anh/chị suy nghĩ gì về mối quan hệ giữa tình yêu thiên nhiên và hành động của con người đối với thiên nhiên? Hãy viết bài văn nghị luận trình bày suy nghĩ của mình.",
+   "ghiChu": "Câu nói của Suzuki Takehiro được tác giả dẫn lại qua công trình của nhà nghiên cứu Karen Thornber."
+  },
+  {
+   "so": 18,
+   "an": false,
+   "cum": 5,
+   "ten": "Lắng nghe Thiên nhiên: Một góc nhìn từ hiện tượng học và khoa học sinh thái âm học",
+   "tacGia": "Nguyễn Nhật Nguyên",
+   "ngay": "Thứ năm, 10/7/2025",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/lang-nghe-thien-nhien-mot-goc-nhin-tu-hien-tuong-hoc-va-khoa-hoc-sinh-thai-am-hoc-4966377.html",
+   "trich": [
+    "Theo Jean-Luc Nancy (2002), có hai loại cộng hưởng thính giác: nghe và lắng nghe. Nếu việc nghe là sự nắm bắt rung động của thanh âm, thì lắng nghe là một hoạt động thể chất và tinh thần thông qua đó con người phân loại và chuyển hóa thanh âm mà mình cảm nhận được. Nghe là một hành động mang tính thụ động, lắng nghe là hành động mang tính chủ động và có mục đích. Nghe là bản năng, lắng nghe là thực tập. Con người hiện đại cần phải thực tập để chấp nhận sự đa âm của Thiên nhiên (dù là tiếng động hay sự tĩnh lặng) - một loại ngôn ngữ mà con người không thể thấu hiểu và kiểm soát hoàn toàn - và tìm thấy vẻ đẹp trong sự đa âm ấy."
+   ],
+   "vanDe": "Con người hiện đại quen nhìn, đo đếm và kiểm soát thiên nhiên mà quên lắng nghe nó. Lắng nghe, kể cả lắng nghe sự tĩnh lặng, là một năng lực phải tập luyện, và nó giúp con người trở lại vị trí là một phần của tự nhiên.",
+   "phamTru": [
+    "nhìn – lắng nghe",
+    "nghe – lắng nghe",
+    "kiểm soát – hòa nhập",
+    "tiếng động – tĩnh lặng"
+   ],
+   "goiYDe": "“Nghe là bản năng, lắng nghe là thực tập.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa lắng nghe và thinh lặng trong cách con người kết nối với thế giới quanh mình.",
+   "ghiChu": ""
+  },
+  {
+   "so": 19,
+   "an": false,
+   "cum": 5,
+   "ten": "Di sản kiến trúc XHCN: Dao động giữa quên và nhớ",
+   "tacGia": "Vũ Hiệp",
+   "ngay": "Thứ sáu, 22/11/2024",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/di-san-kien-truc-xhcn-dao-dong-giua-quen-va-nho-4966901.html",
+   "trich": [
+    "Các nhà nghiên cứu di sản ngày càng nhìn nhận di sản là một quá trình tạo dựng giá trị hơn là một đối tượng mặc nhiên được công nhận chỉ vì được lưu truyền từ thế hệ trước. Di sản không chỉ bao gồm việc chuyển giao văn hóa mà còn bao gồm cả sự chấp nhận các đối tượng cụ thể. Việc chấp nhận này là có chủ đích để một số giá trị được lựa chọn sẽ được bảo tồn, đem lại lợi ích cho hiện tại và hướng tới tương lai. Do vậy, vấn đề của di sản nằm ở hiện tại nhiều hơn là quá khứ, mặc dù nếu không có quá khứ thì sẽ không có di sản."
+   ],
+   "vanDe": "Di sản không tự nhiên mà có giá trị chỉ vì nó cũ. Mỗi thế hệ phải tự lựa chọn điều gì cần giữ, điều gì cần hiểu lại, và chính sự lựa chọn ấy làm nên di sản.",
+   "phamTru": [
+    "quá khứ – hiện tại",
+    "nhớ – quên",
+    "thừa hưởng – lựa chọn",
+    "giữ gìn – kiến tạo"
+   ],
+   "goiYDe": "“Vấn đề của di sản nằm ở hiện tại nhiều hơn là quá khứ, mặc dù nếu không có quá khứ thì sẽ không có di sản.” Anh/chị hãy viết bài văn nghị luận bàn về trách nhiệm của thế hệ hôm nay đối với những gì được thừa hưởng từ quá khứ.",
+   "ghiChu": ""
+  },
+  {
+   "so": 20,
+   "an": false,
+   "cum": 5,
+   "ten": "Kí ức và người sáng tạo trẻ",
+   "tacGia": "Nhã Thuyên",
+   "ngay": "Thứ năm, 22/9/2011",
+   "chuyenMuc": "Văn hóa - Xã hội",
+   "link": "https://tiasang.com.vn/ki-uc-va-nguoi-sang-tao-tre-4981029.html",
+   "trich": [
+    "Những cơn mưa xóa dấu chân đi, nhưng những giọt nước đọng, sự giãn nở và xô đẩy vô tận, sự biến dạng im lìm của cát hình thành những vết chân mới. […]",
+    "Rút cục, không phải phủ nhận kí ức và cắt đứt truyền thống mới mong ngóc đầu sáng tạo, mà là nối tiếp cái gốc truyền thống nào và kí ức nào? […]",
+    "Tôi nghĩ với người sáng tạo trẻ, kí ức không thể là con số không, cả kí ức đời sống và kí ức nghệ thuật của dân tộc đã mỗi lúc một dầy lên – nhưng quan trọng hơn là đào xới lại để tìm cái thật. Tôi muốn hiểu kí ức, nhưng không thành nô lệ của nó. Tôi muốn thấy rõ những chỗ mục ruỗng, nhưng không để nó ăn loang cả những vùng cơ múi khoẻ khoắn."
+   ],
+   "vanDe": "Người trẻ muốn sáng tạo không thể bắt đầu từ con số không, cũng không thể chỉ lặp lại cái cũ. Điều quan trọng là hiểu kí ức một cách trung thực để chọn cái gốc nào mà nối tiếp.",
+   "phamTru": [
+    "kí ức – sáng tạo",
+    "truyền thống – cách tân",
+    "kế thừa – nổi loạn",
+    "cũ – mới"
+   ],
+   "goiYDe": "“Tôi muốn hiểu kí ức, nhưng không thành nô lệ của nó.” Anh/chị hãy viết bài văn nghị luận bàn về mối quan hệ giữa kế thừa và sáng tạo của người trẻ.",
+   "ghiChu": "Câu đầu đoạn trích là lời dẫn (sa-pô) của bài."
+  }
+ ]
+};
+</script>
+<script>
+{
+  /* Menu trên điện thoại (giống js/mo-rong.js) */
+  const nut = document.querySelector('.nut-menu'), bang = document.querySelector('.bang-menu');
+  if (nut && bang) nut.addEventListener('click', () => { const mo = bang.classList.toggle('mo'); nut.setAttribute('aria-expanded', mo ? 'true' : 'false'); nut.textContent = mo ? '✕ Đóng' : '☰ Menu'; });
+
+  const D = window.XC_NGU_LIEU || {cum:[], ds:[]};
+  const DS = D.ds.filter(x => !x.an);
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bo = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const so2 = n => String(n).padStart(2,'0');
+  const XEM_TRUOC = location.protocol === "file:" || /claude/.test(location.hostname);
+  let cum = -1, tu = "";
+
+  $("loc").innerHTML = [`<button type="button" data-c="-1">Tất cả</button>`, ...D.cum.map((c,i)=>`<button type="button" data-c="${i}">${e(c.ten)}</button>`)].join('');
+
+  function oYKien(x){
+    if (CACH_GUI === "tat") return "";
+    if (CACH_GUI === "google-form") {
+      return LINK_GOOGLE_FORM ? `<div class="y-kien"><h4>Ý kiến của em</h4><p class="nho" style="margin:0 0 10px">Khi mở phiếu, em chọn ngữ liệu số ${so2(x.so)} rồi viết suy nghĩ của mình. Em không cần ghi họ tên thật.</p><a class="nut chinh" href="${e(LINK_GOOGLE_FORM)}" target="_blank" rel="noopener">Mở phiếu ý kiến</a></div>` : "";
+    }
+    const id = "yk-" + x.so;
+    return `<form class="y-kien" data-so="${x.so}" novalidate>
+      <h4>Ý kiến của em</h4>
+      <p class="nho" style="margin:0">Em viết vài câu về vấn đề trong ngữ liệu này: em đồng ý ở đâu, còn băn khoăn ở đâu, và vì sao. Ý kiến chỉ gửi về cho cô, không hiện công khai trên trang.</p>
+      <label for="${id}-pt">Em muốn bàn về</label>
+      <select id="${id}-pt" name="cap-pham-tru">${x.phamTru.map(p=>`<option>${e(p)}</option>`).join('')}<option>Một điều khác trong ngữ liệu</option></select>
+      <label for="${id}-yk">Suy nghĩ của em</label>
+      <textarea id="${id}-yk" name="y-kien" maxlength="1500" required></textarea>
+      <p class="nho"><span data-dem>0</span>/1500 kí tự. Bài nháp được giữ trên máy em cho đến khi gửi.</p>
+      <label for="${id}-ma">Mã tự đặt (không bắt buộc)</label>
+      <input id="${id}-ma" name="ma-tu-dat" maxlength="30" autocomplete="off" placeholder="Ví dụ: hoa-sen-12. Em đừng ghi họ tên, lớp hay số điện thoại.">
+      <p class="an-chu"><label>Bỏ trống ô này <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="hang-nut"><button class="nut chinh" type="submit">Gửi ý kiến</button></div>
+      <p class="ket-qua" aria-live="polite"></p>
+    </form>`;
+  }
+
+  function the(x){
+    const c = D.cum[x.cum];
+    return `<article class="nl" id="nl-${so2(x.so)}" data-so="${x.so}">
+      <button class="nl-dau" type="button" aria-expanded="false" aria-controls="than-${x.so}">
+        <span class="nl-so">${so2(x.so)}</span>
+        <span>
+          <span class="tag ${c.tag}">${e(c.ten)}</span>
+          <h3>${e(x.ten)}</h3>
+          <p class="meta">${e(x.tacGia)} · ${e(x.ngay)}</p>
+          <p class="tom">${e(x.vanDe)}</p>
+        </span>
+        <span class="nl-mo" aria-hidden="true">+</span>
+      </button>
+      <div class="nl-than" id="than-${x.so}" hidden>
+        <h4>Đoạn trích</h4>
+        <blockquote class="trich">${x.trich.map(p=>`<p>${e(p)}</p>`).join('')}</blockquote>
+        <p class="nguon">Nguồn: ${e(x.tacGia)}, “${e(x.ten)}”, Tia Sáng, chuyên mục ${e(x.chuyenMuc)}, ${e(x.ngay)}. <a href="${e(x.link)}" target="_blank" rel="noopener">Đọc bài gốc trên Tia Sáng</a></p>
+        ${x.ghiChu ? `<p class="ghi-chu">${e(x.ghiChu)}</p>` : ''}
+        <h4>Cặp phạm trù có thể khai thác</h4>
+        <div class="pt">${x.phamTru.map(p=>`<button type="button" data-tim="${e(p)}" title="Tìm các ngữ liệu khác có cặp phạm trù này">${e(p)}</button>`).join('')}</div>
+        <h4>Gợi ý đề</h4>
+        <div class="goi-y"><p>${e(x.goiYDe)}</p></div>
+        ${oYKien(x)}
+      </div>
+    </article>`;
+  }
+
+  function khop(x){
+    if (cum >= 0 && x.cum !== cum) return false;
+    if (!tu) return true;
+    const t = bo(tu);
+    // Khi tìm theo một cặp phạm trù "a – b", tìm từng vế
+    const ve = t.split(/\s+[–-]\s+/).map(s=>s.trim()).filter(Boolean);
+    const kho = bo([x.ten, x.tacGia, x.vanDe, x.goiYDe, ...x.phamTru, ...x.trich].join(' '));
+    const khoPT = bo(x.phamTru.join(' '));
+    return ve.length > 1 ? ve.every(v => khoPT.includes(v) || kho.includes(v)) : kho.includes(t);
+  }
+
+  function hien(){
+    for (const b of $("loc").children){ const on = +b.dataset.c === cum; b.classList.toggle("dang", on); b.setAttribute("aria-pressed", on); }
+    const ds = DS.filter(khop);
+    let html = "", cu = null;
+    for (const x of ds){
+      if (x.cum !== cu && !tu){ const c = D.cum[x.cum]; html += `<div class="cum-dau"><span class="tag ${c.tag}">Cụm ${x.cum+1}</span><h2 style="font-size:1.35rem;margin:6px 0 0">${e(c.ten)}</h2><p>${e(c.gioiThieu)}</p></div>`; cu = x.cum; }
+      html += the(x);
+    }
+    $("ds").innerHTML = html;
+    $("trong").hidden = ds.length > 0;
+    const phan = [];
+    if (cum >= 0) phan.push(`cụm <b>${e(D.cum[cum].ten)}</b>`);
+    if (tu) phan.push(`từ khoá <b>${e(tu)}</b>`);
+    $("dang-loc").innerHTML = `Đang hiện ${ds.length} trên ${DS.length} ngữ liệu` + (phan.length ? `, lọc theo ${phan.join(' và ')}.` : '.');
+    ganYKien();
+  }
+
+  function moThe(a, mo){
+    const b = a.querySelector('.nl-dau'), t = a.querySelector('.nl-than');
+    t.hidden = !mo; b.setAttribute('aria-expanded', mo); a.dataset.mo = mo ? "1" : "";
+  }
+
+  function ganYKien(){
+    for (const f of document.querySelectorAll('form.y-kien')){
+      const ta = f.querySelector('textarea'), dem = f.querySelector('[data-dem]'), kq = f.querySelector('.ket-qua');
+      const khoa = 'xc-nl-nhap-' + f.dataset.so;
+      try { ta.value = localStorage.getItem(khoa) || ""; } catch(_) {}
+      dem.textContent = ta.value.length;
+      ta.addEventListener('input', () => { dem.textContent = ta.value.length; try { localStorage.setItem(khoa, ta.value); } catch(_) {} });
+      f.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const x = DS.find(d => d.so === +f.dataset.so);
+        const noi = ta.value.trim();
+        if (noi.length < 20){ kq.className = "ket-qua loi"; kq.textContent = "Em viết thêm một chút nữa nhé, ít nhất vài câu để cô hiểu ý em."; ta.focus(); return; }
+        if (XEM_TRUOC){ kq.className = "ket-qua loi"; kq.textContent = "Đây là bản xem trước nên chưa gửi được. Khi trang đưa lên website Xoay Chiều, nút này sẽ gửi ý kiến về cho cô. Bài nháp của em vẫn còn trong ô."; return; }
+        const nut = f.querySelector('button[type=submit]'); nut.disabled = true; kq.className = "ket-qua"; kq.textContent = "Đang gửi…";
+        const du = new URLSearchParams({"form-name":"y-kien-ngu-lieu","ngu-lieu":`${so2(x.so)}. ${x.ten}`,"cap-pham-tru":f.querySelector('select').value,"y-kien":noi,"ma-tu-dat":f.querySelector('input[name=ma-tu-dat]').value.trim(),"bot-field":f.querySelector('input[name=bot-field]').value});
+        try {
+          const r = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:du.toString()});
+          if (!r.ok) throw new Error(r.status);
+          kq.className = "ket-qua tot"; kq.textContent = "Cô đã nhận được ý kiến của em. Cảm ơn em đã chia sẻ.";
+          ta.value = ""; dem.textContent = 0; try { localStorage.removeItem(khoa); } catch(_) {}
+        } catch(_) {
+          kq.className = "ket-qua loi"; kq.textContent = "Chưa gửi được, có thể do mạng chập chờn. Bài viết của em vẫn còn trong ô, em thử gửi lại sau ít phút nhé.";
+        } finally { nut.disabled = false; }
+      });
+    }
+  }
+
+  $("loc").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b){ cum = +b.dataset.c; hien(); } });
+  $("o-tim").addEventListener("input", ev => { tu = ev.target.value.trim(); hien(); });
+  $("xoa-loc").addEventListener("click", () => { cum = -1; tu = ""; $("o-tim").value = ""; hien(); });
+  $("mo-het").addEventListener("click", ev => { const cac = [...document.querySelectorAll('.nl')]; const mo = cac.some(a => !a.dataset.mo); cac.forEach(a => moThe(a, mo)); ev.target.textContent = mo ? "Thu gọn tất cả" : "Mở tất cả"; });
+  $("ds").addEventListener("click", ev => {
+    const p = ev.target.closest('[data-tim]');
+    if (p){ tu = p.dataset.tim; cum = -1; $("o-tim").value = tu; hien(); $("ngu-lieu").scrollIntoView(); return; }
+    const b = ev.target.closest('.nl-dau'); if (b){ const a = b.closest('.nl'); moThe(a, !a.dataset.mo); }
+  });
+  hien();
+  // Mở sẵn ngữ liệu khi đường dẫn có #nl-05
+  const h = location.hash.match(/^#nl-(\d+)$/); if (h){ const a = document.getElementById('nl-' + so2(+h[1])); if (a){ moThe(a, true); a.scrollIntoView(); } }
+}
+</script>
+</body>
+</html>
