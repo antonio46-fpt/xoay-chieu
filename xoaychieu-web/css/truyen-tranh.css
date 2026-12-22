@@ -1,0 +1,12 @@
+/* Trang Truyện tranh: thẻ bộ truyện tương tác */
+.the.tt-the{display:flex;flex-direction:column}
+.the.tt-the .anh-dau.doc img{object-position:center}
+.the.tt-the h3{margin:8px 0 6px;line-height:1.3}
+.the.tt-the h3 a{text-decoration:none;color:inherit}
+.the.tt-the h3 a:hover{color:var(--teal2)}
+.the.tt-the p{font-size:.93rem}
+.the.tt-the .tt-meta{font-size:.85rem;margin:0 0 10px;line-height:1.5}
+.the.tt-the .tt-tags{margin-bottom:4px}
+.the.tt-the .hang-nut{margin-top:auto;padding-top:12px;flex-direction:column;align-items:stretch}
+.the.tt-the .hang-nut .nut{width:100%}
+.tt-cua-so{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}

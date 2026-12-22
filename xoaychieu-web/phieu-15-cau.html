@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu năng lực linh hoạt trong học tập · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Phiếu khảo sát trực tuyến 15 câu về năng lực linh hoạt trong học tập cho học sinh THPT. Học sinh chọn lớp, lần làm phiếu, ghi mã tự đặt rồi chọn mức 1 đến 5 cho từng câu và gửi phiếu. Nền kem, chữ xanh đậm, nút cam, biểu tượng chong chóng của Xoay Chiều.">
+<meta name="description" content="Phiếu khảo sát 15 câu về năng lực linh hoạt trong học tập, dùng cho lần đo trước và sau thực nghiệm. Học sinh ghi mã tự đặt, không ghi họ tên.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · phieu-15-cau.html
+   Trang tự chứa: kiểu dáng và mã nằm hết trong file này, không cần sửa css/style.css.
+   Phần cô cần điền nằm trong khối CAU_HINH ở cuối file (tìm chữ CAU_HINH). */
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--do:#b8452a;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.dau{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc)}
+.thuonghieu svg{width:36px;height:36px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+.tien-do{margin-left:auto;font-size:.85rem;color:var(--nhat);text-align:right}
+.thanh{height:4px;background:var(--kem2)}
+.thanh i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.25;margin:28px 0 12px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:0 0 10px;font-weight:800}
+p{margin:0 0 .9em}
+.mu{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cam);font-weight:700;margin:24px 0 0}
+.hop{background:var(--giay);border:1px solid var(--vien);border-radius:18px;padding:20px;box-shadow:var(--bong);margin:18px 0}
+.hop-thu{background:#fff4e6;border:1px solid #f1c896;border-radius:14px;padding:14px 16px;margin:16px 0;font-size:.93rem}
+.hop-thu b{color:var(--do)}
+label.nhan{display:block;font-weight:700;margin:14px 0 6px}
+.goi-y{font-size:.88rem;color:var(--nhat);margin:4px 0 0}
+input[type=text],select{width:100%;padding:12px 14px;border:1.5px solid var(--vien);border-radius:12px;background:#fff;min-height:48px}
+input[type=text]:focus,select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(19,128,127,.15)}
+select:disabled{background:var(--kem2);color:var(--muc);opacity:1}
+.hai-cot{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:560px){.hai-cot{grid-template-columns:1fr}}
+.loi-o{color:var(--do);font-size:.88rem;margin:6px 0 0;min-height:0}
+.thang{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--nhat);margin:6px 0 0;flex-wrap:wrap}
+.cau{background:var(--giay);border:1.5px solid var(--vien);border-radius:16px;padding:16px 16px 14px;margin:12px 0;transition:border-color .2s}
+.cau.thieu{border-color:var(--do);box-shadow:0 0 0 3px rgba(184,69,42,.12)}
+.cau.xong{border-color:#bcd9d6}
+.cau-so{display:inline-block;min-width:30px;font-weight:800;color:var(--teal)}
+.cau-chu{font-weight:600;margin:0 0 12px}
+.cau-chu.cho{color:var(--nhat);font-weight:400;font-style:italic}
+.muc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.muc label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--vien);border-radius:12px;padding:8px 4px;min-height:52px;cursor:pointer;background:#fff;text-align:center;font-size:.78rem;line-height:1.25;color:var(--nhat)}
+.muc label b{font-size:1.05rem;color:var(--muc)}
+.muc input{position:absolute;opacity:0;pointer-events:none}
+.muc label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.muc label:has(input:checked) b{color:#fff}
+.muc label:has(input:focus-visible){outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:800;cursor:pointer;min-height:52px;text-decoration:none}
+.nut.chinh{background:var(--cam);color:#fff;width:100%;font-size:1.05rem}
+.nut.chinh:disabled{opacity:.6;cursor:wait}
+.nut.nhe{background:var(--kem2);color:var(--muc)}
+.ket-qua{margin:12px 0 0;font-weight:600}
+.ket-qua.loi{color:var(--do)}
+.cam-on{text-align:center;padding:30px 20px}
+.cam-on .to{font-size:3rem;line-height:1}
+.bang-xem{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.bang-xem td{border-top:1px solid var(--vien);padding:5px 6px;vertical-align:top}
+.bang-xem td:first-child{color:var(--nhat);white-space:nowrap}
+.an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin:40px 0 0;padding:24px 0 36px;border-top:1px solid var(--vien);color:var(--nhat);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="dau">
+  <div class="wrap">
+    <span class="thuonghieu"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></span>
+    <span class="tien-do" id="tien-do" aria-live="polite">0 / 0 câu</span>
+  </div>
+  <div class="thanh"><i id="thanh"></i></div>
+</header>
+
+<main class="wrap">
+  <div id="vung-phieu">
+    <p class="mu">Phiếu khảo sát</p>
+    <h1>Em học và thích ứng như thế nào?</h1>
+    <p>Phiếu này giúp nhóm nghiên cứu hiểu cách các em học, cách các em đón nhận điều mới và vượt qua khó khăn trong học tập. Câu trả lời không có đúng hay sai, cũng không dùng để chấm điểm hay xếp loại. Em chỉ cần đọc từng câu và chọn mức gần đúng nhất với bản thân mình trong thời gian gần đây.</p>
+    <p>Em làm phiếu trong khoảng mười phút. Em không ghi họ tên mà chỉ ghi một mã do em tự đặt, để lần sau cô ghép được hai phiếu của em với nhau. Sau khi bấm hoàn thành, kết quả của em sẽ hiện ngay bên dưới và được lưu trên chính máy này, không gửi đi đâu.</p>
+
+    <div class="hop-thu" id="bao-xem-truoc" hidden></div>
+
+    <form id="phieu" novalidate>
+      <div class="hop">
+        <h2>Thông tin của em</h2>
+        <div class="hai-cot">
+          <div>
+            <label class="nhan" for="lop">Lớp của em</label>
+            <select id="lop" required><option value="">Chọn lớp</option></select>
+          </div>
+          <div>
+            <label class="nhan" for="lan">Lần làm phiếu</label>
+            <select id="lan" required>
+              <option value="">Chọn lần làm phiếu</option>
+              <option value="truoc">Lần 1, trước khi bắt đầu</option>
+              <option value="sau">Lần 2, sau bốn tuần</option>
+            </select>
+          </div>
+        </div>
+        <p class="goi-y" id="goi-y-khoa" hidden>Lớp và lần làm phiếu đã được cô chọn sẵn theo đường link, em không cần đổi.</p>
+
+        <label class="nhan" for="ma">Mã tự đặt của em</label>
+        <input type="text" id="ma" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+        <p class="goi-y" id="huong-dan-ma"></p>
+        <label class="nhan" for="ma2">Em gõ lại mã một lần nữa</label>
+        <input type="text" id="ma2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+        <p class="loi-o" id="loi-ma" aria-live="polite"></p>
+      </div>
+
+      <div class="hop">
+        <h2>Các câu hỏi</h2>
+        <p>Với mỗi câu, em chọn một mức từ 1 đến 5.</p>
+        <div class="thang" id="chu-thich-thang"></div>
+      </div>
+      <div id="ds-cau"></div>
+
+      <div class="hop">
+        <p>Trước khi hoàn thành, em xem lại một lượt để chắc rằng mình đã chọn đủ các câu và ghi đúng mã nhé.</p>
+        <button class="nut chinh" type="submit" id="nut-gui">Hoàn thành &amp; xem kết quả</button>
+        <p class="ket-qua" id="ket-qua" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+
+  <div id="vung-cam-on" class="hop cam-on" hidden>
+    <div class="to" aria-hidden="true">🌱</div>
+    <h2>Em đã hoàn thành phiếu</h2>
+    <p>Cảm ơn em đã dành thời gian trả lời thật lòng. Phiếu của em (mã <b id="ma-cam-on"></b>) đã được lưu trên trình duyệt của máy này. Em nhớ giữ kĩ mã nhé, vì lần làm phiếu sau em sẽ ghi lại đúng mã này.</p>
+    <div id="tom-tat-xem-truoc"></div>
+  </div>
+
+  <footer>Phiếu không hỏi họ tên và không gửi dữ liệu đi đâu. Kết quả chỉ lưu trên trình duyệt của máy đang dùng; muốn tổng hợp nhiều máy, giáo viên tải CSV ở mục dành cho giáo viên rồi mở trang ghép phiếu. Em có quyền không làm phiếu hoặc dừng lại bất cứ lúc nào.</footer>
+</main>
+
+<script>
+/* ================================================================
+   CAU_HINH: NỘI DUNG PHIẾU 15 CÂU
+   - cau: nguyên văn 15 câu của thang, theo đúng thứ tự giai đoạn 1.
+   - kiemTra: câu kiểm tra chú ý (sau câu 8 của thang, đáp án đúng là mức 2).
+   - Phiếu lưu kết quả ngay trên trình duyệt của máy đang dùng (localStorage),
+     không gửi dữ liệu ra ngoài, không phụ thuộc Netlify hay máy chủ nào.
+   ================================================================ */
+const CAU_HINH = {
+  daCoNguyenVan: true,
+  phienBan: "GD2-2026-12",
+  lop: ["NT1", "NT2"],
+  nhanMuc: ["Không bao giờ", "Hiếm khi", "Thỉnh thoảng", "Thường xuyên", "Luôn luôn"],
+  huongDanMa: "Em đặt một mã riêng mà em nhớ được lâu, chỉ gồm chữ không dấu và số, viết liền. Lần làm phiếu sau em ghi lại đúng mã này.",
+  cau: [
+    { ma: "c01", mat: "Tự nhận thức",        noiDung: "Tôi thích được tham gia những trải nghiệm giúp tôi phát triển bản thân." },
+    { ma: "c02", mat: "Tự nhận thức",        noiDung: "Tôi xem những trải nghiệm mới là cơ hội để học hỏi." },
+    { ma: "c03", mat: "Tự nhận thức",        noiDung: "Tôi hào hứng với việc học những điều mới." },
+    { ma: "c04", mat: "Linh hoạt tư duy",    noiDung: "Tôi nhận ra điểm chung giữa những tình huống khác nhau." },
+    { ma: "c05", mat: "Linh hoạt tư duy",    noiDung: "Tôi liên hệ được các sự việc với nhau." },
+    { ma: "c06", mat: "Linh hoạt tư duy",    noiDung: "Tôi khám phá ra điều mới bằng cách liên kết những điều khác nhau." },
+    { ma: "c07", mat: "Linh hoạt con người", noiDung: "Tôi cân nhắc những quan điểm và suy nghĩ khác nhau." },
+    { ma: "c08", mat: "Linh hoạt con người", noiDung: "Tôi hòa hợp được với những người có suy nghĩ và góc nhìn khác mình." },
+    { ma: "c09", mat: "Linh hoạt con người", noiDung: "Tôi tận dụng những góc nhìn khác nhau để giải quyết vấn đề." },
+    { ma: "c10", mat: "Linh hoạt thay đổi",  noiDung: "Tôi cố gắng nâng cao kiến thức và kỹ năng của mình." },
+    { ma: "c11", mat: "Linh hoạt thay đổi",  noiDung: "Tôi cố gắng làm cho những việc mình làm ngày càng tốt hơn." },
+    { ma: "c12", mat: "Linh hoạt thay đổi",  noiDung: "Ngay cả khi thấy mọi việc đã ổn, tôi vẫn cố gắng làm cho tốt hơn nữa." },
+    { ma: "c13", mat: "Linh hoạt kết quả",   noiDung: "Ngay cả khi điều kiện còn hạn chế, tôi vẫn tìm ra cách để hoàn thành công việc." },
+    { ma: "c14", mat: "Linh hoạt kết quả",   noiDung: "Những trở ngại nảy sinh không thể ngăn tôi đạt được kết quả mình mong muốn." },
+    { ma: "c15", mat: "Linh hoạt kết quả",   noiDung: "Ngay cả trong tình huống mới hoặc khó khăn, tôi vẫn đạt được kết quả mình mong muốn." }
+  ],
+  kiemTra: [
+    { ma: "kt1", sauCau: 8,  noiDung: "Ở câu này, bạn hãy chọn mức 2 (Hiếm khi).", dapAnDung: 2 },
+    { ma: "kt2", sauCau: null, noiDung: "", dapAnDung: null }
+  ]
+};
+/* ===================== HẾT PHẦN CÔ ĐIỀN ===================== */
+
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const tham = new URLSearchParams(location.search);
+  const coCauTrong = CAU_HINH.cau.some(c => !c.noiDung.trim());
+  const ktDung = CAU_HINH.kiemTra.filter(k => k.noiDung.trim());
+  const KHOA_NHAP = "xc-phieu15-nhap";
+  const KHOA_KQ = "xc-phieu15-kq";
+  const batDau = new Date();
+
+  /* Lớp và lần đo: chọn sẵn được qua đường link ?lop=...&lan=truoc|sau */
+  const oLop = $("lop"), oLan = $("lan");
+  for (const l of CAU_HINH.lop){ const o = document.createElement("option"); o.value = l; o.textContent = l; oLop.append(o); }
+  const lopLink = tham.get("lop"), lanLink = tham.get("lan");
+  if (lopLink && CAU_HINH.lop.includes(lopLink)){ oLop.value = lopLink; oLop.disabled = true; }
+  if (lanLink && ["truoc","sau"].includes(lanLink)){ oLan.value = lanLink; oLan.disabled = true; }
+  if (oLop.disabled || oLan.disabled) $("goi-y-khoa").hidden = false;
+  $("huong-dan-ma").textContent = CAU_HINH.huongDanMa;
+
+  /* Chú thích thang */
+  const nhan = CAU_HINH.nhanMuc.map(s => s.trim());
+  if (nhan[0] || nhan[4]){
+    $("chu-thich-thang").innerHTML = `<span>1 = ${esc(nhan[0])}</span><span>5 = ${esc(nhan[4])}</span>`;
+  }
+
+  /* Dựng danh sách câu, chèn câu kiểm tra chú ý vào sau câu đã định */
+  const thuTu = [];
+  CAU_HINH.cau.forEach((c, i) => {
+    thuTu.push({ ma: c.ma, noiDung: c.noiDung.trim(), choSo: i + 1 });
+    for (const k of ktDung) if (k.sauCau === i + 1) thuTu.push({ ma: k.ma, noiDung: k.noiDung.trim(), kt: true });
+  });
+  if (coCauTrong && !ktDung.length){
+    for (const k of [...CAU_HINH.kiemTra].sort((a,b) => b.sauCau - a.sauCau)){
+      const vt = thuTu.findIndex(x => x.choSo === k.sauCau);
+      if (vt >= 0) thuTu.splice(vt + 1, 0, { ma: k.ma, noiDung: "", kt: true });
+    }
+  }
+  const ds = $("ds-cau");
+  thuTu.forEach((x, i) => {
+    const d = document.createElement("fieldset");
+    d.className = "cau"; d.id = "o-" + x.ma; d.dataset.ma = x.ma;
+    const chu = x.noiDung
+      ? esc(x.noiDung)
+      : (x.kt ? "Chỗ của câu kiểm tra chú ý." : `Chỗ của câu ${x.choSo} trong thang 15 câu.`);
+    let muc = "";
+    for (let m = 1; m <= 5; m++){
+      muc += `<label><input type="radio" name="${x.ma}" value="${m}" required><b>${m}</b>${nhan[m-1] ? `<span>${esc(nhan[m-1])}</span>` : ""}</label>`;
+    }
+    d.innerHTML = `<legend class="an-chu">Câu ${i + 1}</legend><p class="cau-chu${x.noiDung ? "" : " cho"}"><span class="cau-so">${i + 1}.</span> ${chu}</p><div class="muc" role="radiogroup" aria-label="Câu ${i + 1}">${muc}</div>`;
+    ds.append(d);
+  });
+
+  /* Lưu nháp trên máy để lỡ tải lại trang không mất câu trả lời */
+  function luuNhap(){
+    const tl = {}; for (const x of thuTu){ const r = document.querySelector(`input[name="${x.ma}"]:checked`); if (r) tl[x.ma] = r.value; }
+    try { localStorage.setItem(KHOA_NHAP, JSON.stringify({ tl, ma: $("ma").value, lop: oLop.value, lan: oLan.value })); } catch(_) {}
+  }
+  try {
+    const n = JSON.parse(localStorage.getItem(KHOA_NHAP) || "null");
+    if (n){
+      for (const [k, v] of Object.entries(n.tl || {})){ const r = document.querySelector(`input[name="${k}"][value="${v}"]`); if (r) r.checked = true; }
+      if (n.ma){ $("ma").value = n.ma; $("ma2").value = n.ma; }
+      if (!oLop.disabled && n.lop) oLop.value = n.lop;
+      if (!oLan.disabled && n.lan) oLan.value = n.lan;
+    }
+  } catch(_) {}
+
+  function capNhatTienDo(){
+    let xong = 0;
+    for (const x of thuTu){
+      const co = !!document.querySelector(`input[name="${x.ma}"]:checked`);
+      const o = $("o-" + x.ma); o.classList.toggle("xong", co); if (co) o.classList.remove("thieu");
+      if (co) xong++;
+    }
+    $("tien-do").textContent = `${xong} / ${thuTu.length} câu`;
+    $("thanh").style.width = (100 * xong / thuTu.length) + "%";
+  }
+  $("phieu").addEventListener("change", () => { capNhatTienDo(); luuNhap(); });
+  $("ma").addEventListener("input", luuNhap);
+  $("ma2").addEventListener("input", luuNhap);
+  capNhatTienDo();
+
+  const chuanMa = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "D").replace(/[^0-9a-z]/gi, "").toUpperCase();
+
+  /* Lưu kết quả trên trình duyệt của máy này */
+  function docKQ(){
+    try { const a = JSON.parse(localStorage.getItem(KHOA_KQ) || "[]"); return Array.isArray(a) ? a : []; } catch(_) { return []; }
+  }
+  function ghiKQ(dsPhieu){
+    try { localStorage.setItem(KHOA_KQ, JSON.stringify(dsPhieu)); return true; } catch(_) { return false; }
+  }
+  function tb(arr){ const v = arr.filter(x => !isNaN(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN; }
+  function diemMat(rec){
+    const gom = {};
+    for (const c of CAU_HINH.cau) (gom[c.mat] = gom[c.mat] || []).push(+rec[c.ma]);
+    const out = {}; for (const [k, v] of Object.entries(gom)) out[k] = tb(v);
+    return out;
+  }
+  function f2(x){ return isNaN(x) ? "" : x.toFixed(2); }
+
+  $("phieu").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const kq = $("ket-qua"); kq.className = "ket-qua"; kq.textContent = "";
+    $("loi-ma").textContent = "";
+    if (!oLop.value){ kq.className = "ket-qua loi"; kq.textContent = "Em chọn lớp của mình giúp cô nhé."; oLop.focus(); return; }
+    if (!oLan.value){ kq.className = "ket-qua loi"; kq.textContent = "Em chọn đây là lần làm phiếu thứ mấy giúp cô nhé."; oLan.focus(); return; }
+    const ma = chuanMa($("ma").value), ma2 = chuanMa($("ma2").value);
+    if (ma.length < 4){ $("loi-ma").textContent = "Mã của em cần có ít nhất bốn kí tự, gồm chữ hoặc số."; $("ma").focus(); return; }
+    if (ma !== ma2){ $("loi-ma").textContent = "Hai lần gõ mã chưa giống nhau. Em xem lại giúp cô nhé."; $("ma2").focus(); return; }
+    const thieu = thuTu.filter(x => !document.querySelector(`input[name="${x.ma}"]:checked`));
+    if (thieu.length){
+      thieu.forEach(x => $("o-" + x.ma).classList.add("thieu"));
+      kq.className = "ket-qua loi";
+      kq.textContent = `Em còn ${thieu.length} câu chưa chọn. Cô đã đánh dấu viền đỏ những câu ấy, em kéo lên xem lại nhé.`;
+      $("o-" + thieu[0].ma).scrollIntoView({ block: "center" });
+      return;
+    }
+    const gia = m => { const r = document.querySelector(`input[name="${m}"]:checked`); return r ? r.value : ""; };
+    const diem = CAU_HINH.cau.map(c => +gia(c.ma));
+    const quaKT = ktDung.length && ktDung.every(k => k.dapAnDung != null)
+      ? (ktDung.every(k => +gia(k.ma) === +k.dapAnDung) ? "co" : "khong") : "chua-dat-dap-an";
+    const nop = new Date();
+    const rec = {
+      "ma-tu-dat": ma, "lop": oLop.value, "lan-do": oLan.value,
+      "kt1": gia("kt1"), "kt2": gia("kt2"), "qua-kiem-tra": quaKT,
+      "diem-trung-binh": (diem.reduce((a, b) => a + b, 0) / diem.length).toFixed(2),
+      "bat-dau": batDau.toISOString(), "nop-luc": nop.toISOString(),
+      "so-giay": String(Math.round((nop - batDau) / 1000)),
+      "phien-ban": CAU_HINH.phienBan
+    };
+    for (const c of CAU_HINH.cau) rec[c.ma] = gia(c.ma);
+
+    const dsPhieu = docKQ().filter(p => !(p["ma-tu-dat"] === ma && p["lop"] === oLop.value && p["lan-do"] === oLan.value));
+    dsPhieu.push(rec);
+    const daLuu = ghiKQ(dsPhieu);
+    if (!daLuu){
+      kq.className = "ket-qua loi";
+      kq.textContent = "Trình duyệt của em đang chặn lưu dữ liệu (có thể do chế độ ẩn danh). Em hãy chụp lại kết quả bên dưới hoặc mở lại bằng cửa sổ thường.";
+    }
+    try { localStorage.removeItem(KHOA_NHAP); } catch(_) {}
+    xongPhieu(ma, rec, dsPhieu.length, daLuu);
+  });
+
+  function xongPhieu(ma, rec, tongPhieu, daLuu){
+    $("vung-phieu").hidden = true; $("vung-cam-on").hidden = false;
+    $("ma-cam-on").textContent = ma;
+    const dm = diemMat(rec);
+    const bars = Object.entries(dm).map(([ten, v]) => {
+      const pct = Math.max(0, Math.min(100, (v / 5) * 100));
+      return `<tr><td style="white-space:nowrap"><b>${esc(ten)}</b></td><td style="width:100%;min-width:120px"><div style="background:var(--kem2);border-radius:999px;height:10px;overflow:hidden"><i style="display:block;height:100%;width:${pct.toFixed(1)}%;background:var(--teal)"></i></div></td><td style="white-space:nowrap"><b>${f2(v)}</b></td></tr>`;
+    }).join("");
+    const ktText = rec["qua-kiem-tra"] === "co" ? "Đạt" : rec["qua-kiem-tra"] === "khong" ? "Chưa đạt" : "Chưa đặt đáp án";
+    $("tom-tat-xem-truoc").innerHTML =
+      `<div class="hop" style="text-align:left;margin:16px 0 0">` +
+        `<h2>Kết quả của em</h2>` +
+        `<p style="margin:0 0 8px">Điểm trung bình 15 câu: <b style="font-size:1.35rem;color:var(--teal2)">${esc(rec["diem-trung-binh"])} / 5</b></p>` +
+        `<table class="bang-xem" style="width:100%">${bars}</table>` +
+        `<p style="font-size:.85rem;color:var(--nhat);margin:10px 0 0">Điểm mỗi thành tố là mức trung bình các câu của thành tố đó (1 thấp nhất – 5 cao nhất), không dùng để chấm điểm hay xếp loại. Câu kiểm tra chú ý: <b>${ktText}</b>.</p>` +
+      `</div>` +
+      `<div class="hop" style="text-align:left;margin:12px 0 0">` +
+        `<b>Dành cho giáo viên trên máy này</b>` +
+        `<p style="font-size:.88rem;color:var(--nhat);margin:4px 0 10px">${daLuu ? `Đã lưu <b>${tongPhieu}</b> phiếu trên trình duyệt này.` : "Phiếu chưa lưu được trên trình duyệt này."}</p>` +
+        `<div class="hang-nut" style="display:flex;gap:8px;flex-wrap:wrap">` +
+          `<button class="nut nhe" type="button" id="tai-csv">⬇ Tải CSV tất cả phiếu trên máy</button>` +
+          `<a class="nut nhe" href="ghep-phieu-truoc-sau.html">Ghép phiếu trước – sau →</a>` +
+          `<button class="nut nhe" type="button" id="lam-moi-phieu">Làm phiếu mới</button>` +
+        `</div>` +
+      `</div>`;
+    const csvBtn = $("tai-csv");
+    if (csvBtn) csvBtn.onclick = () => xuatCSV(docKQ());
+    const lamBtn = $("lam-moi-phieu");
+    if (lamBtn) lamBtn.onclick = () => location.reload();
+    window.scrollTo(0, 0);
+  }
+
+  function csvCell(v){
+    v = v == null ? "" : String(v);
+    return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function xuatCSV(dsPhieu){
+    if (!dsPhieu.length) return;
+    const cols = ["ma-tu-dat","lop","lan-do", ...CAU_HINH.cau.map(c => c.ma), "kt1","kt2","qua-kiem-tra","diem-trung-binh","bat-dau","nop-luc","so-giay","phien-ban"];
+    const rows = [cols].concat(dsPhieu.map(p => cols.map(k => p[k] == null ? "" : p[k])));
+    const text = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n");
+    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "phieu-15-cau_tren-may.csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+})();
+</script>
+</body>
+</html>

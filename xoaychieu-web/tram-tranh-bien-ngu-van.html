@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trạm tranh biện Ngữ văn · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Trang học liệu tương tác tiếng Việt gồm 13 trạm tranh biện Ngữ văn dựa trên thơ, truyện, thần thoại trong đề ôn tập. Học sinh đọc văn bản, chọn phe, viết lí lẽ, xem gợi ý, đổi phe, liên hệ đời sống và gửi bài cho cô. Nền kem, chữ xanh đậm, màu nhấn xanh ngọc và cam theo website Xoay Chiều.">
+<meta name="description" content="Trạm tranh biện Ngữ văn của Xoay Chiều: đọc một đoạn thơ, đoạn truyện, chọn phe, viết lí lẽ, đổi phe và gửi suy nghĩ của em cho cô.">
+<meta name="theme-color" content="#13807f">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · tram-tranh-bien-ngu-van.html
+   Trang tự chứa: toàn bộ kiểu dáng nằm trong thẻ <style> này, lấy theo css/mo-rong.css.
+   Không cần sửa css/style.css hay css/mo-rong.css. */
+/* Xoay Chiều – Agility Lab · mo-rong.css
+   File bổ sung cho 3 trang mới (ly-thuyet.html, nghien-cuu.html, du-an.html).
+   Đặt SAU css/style.css. Phần đầu lặp lại biến và lớp cơ bản của style.css
+   để trang vẫn hiển thị đúng khi xem riêng; khi đặt vào website, style.css
+   đã có sẵn nên phần lặp không đổi gì. KHÔNG chép đè lên css/style.css. */
+
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--xanh:#2f6db5;--cham:#2b3a6b;
+  --tim:#6b48a3;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  --bong2:0 2px 6px rgba(60,40,10,.08),0 20px 50px rgba(60,40,10,.14);
+  --bo:18px;--max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Đầu trang */
+.dau{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc);flex:none}
+.thuonghieu svg{width:40px;height:40px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;font-size:1.08rem;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muc);font-weight:600;font-size:.86rem;white-space:nowrap}
+.menu a:hover{background:var(--kem2)}
+.menu a.dang{background:var(--teal);color:#fff}
+.nut-menu{display:none;margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.bang-menu{display:none}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (max-width:1240px){
+  .menu{display:none}.nut-menu{display:block}
+  .bang-menu.mo{display:block;position:fixed;inset:66px 0 0 0;background:var(--kem);z-index:60;overflow:auto;padding:16px 20px 40px}
+  .bang-menu a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;text-decoration:none;color:var(--muc);font-weight:700;background:var(--giay);border:1px solid var(--vien);margin-bottom:8px}
+  .bang-menu a.dang{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .bang-menu .nhom-ten{font-size:.78rem;font-weight:800;color:var(--cam);margin:14px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+
+/* Nút */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;font-size:.98rem;line-height:1.2;min-height:44px}
+.nut.chinh{background:var(--teal);color:#fff}.nut.chinh:hover{background:var(--teal2)}
+.nut.cam{background:var(--cam);color:#fff}
+.nut.nhe{background:var(--giay);border-color:var(--vien);color:var(--muc)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Khung trang */
+.dau-trang{padding:44px 0 34px;background:linear-gradient(180deg,#f0e7d4 0%,var(--kem) 100%);position:relative;overflow:hidden}
+.dau-trang .mu{font-weight:800;color:var(--cam);font-size:.82rem;letter-spacing:.08em}
+.dau-trang p{color:var(--nhat);max-width:46em;font-size:1.05rem}
+section.khoi{padding:56px 0}
+section.khoi.nen2{background:var(--kem2)}
+section.khoi.toi{background:var(--cham);color:#eef1f8}
+section.khoi.toi p{color:#cfd6e6}
+.tieu-de-khoi{max-width:780px;margin-bottom:26px}
+.tieu-de-khoi .mu{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--cam)}
+.tieu-de-khoi p{color:var(--nhat)}
+.luoi{display:grid;gap:18px}
+.luoi.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.luoi.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.luoi.c4,.luoi.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.luoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.luoi.c2,.luoi.c3,.luoi.c4,.luoi.c5{grid-template-columns:1fr}section.khoi{padding:42px 0}}
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong);position:relative}
+.the p{color:var(--nhat);font-size:.95rem}
+.the p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kem2);color:var(--muc);margin:0 4px 4px 0}
+.tag.t1{background:#e0f1ef;color:#0d6463}.tag.t2{background:#fdf0d0;color:#7a5600}.tag.t3{background:#fde3d4;color:#9a3f0f}.tag.t4{background:#dde8f7;color:#1f4f8b}.tag.t5{background:#ebe3f5;color:#57348a}
+.hop-luu-y{background:#fff7e3;border:1px solid #f0d491;border-radius:14px;padding:14px 16px;font-size:.93rem}
+.hop-luu-y.xanh{background:#e8f4f2;border-color:#a9d6cf}
+.hop-luu-y.do{background:#fdeceb;border-color:#efb3ad}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--vien);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--kem2);font-weight:700}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Chỗ cô cần điền: luôn hiện rõ để không lọt lên mạng khi chưa sửa */
+.cho-dien{background:repeating-linear-gradient(45deg,#fff1c7 0 8px,#ffe7a3 8px 16px);border:1px dashed #b98500;color:#6b4b00;font-weight:700;font-size:.85em;padding:1px 7px;border-radius:6px;white-space:normal}
+
+/* Chân trang */
+.chan{background:var(--cham);color:#e9ecf5;padding:40px 0 24px;margin-top:0}
+.chan a{color:#ffd77a}
+.chan .luoi{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.chan .luoi{grid-template-columns:1fr}}
+.chan small{color:#aab3cc}
+.chan ul{list-style:none;padding:0;margin:0}
+.chan li{margin:4px 0}
+
+/* Thanh mục lục trong trang */
+.muc-luc{position:sticky;top:66px;z-index:40;background:rgba(251,246,236,.95);border-bottom:1px solid var(--vien)}
+.muc-luc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.muc-luc a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--giay);text-decoration:none;color:var(--muc);font-weight:700;font-size:.85rem}
+.muc-luc a:hover{border-color:var(--teal)}
+@media (max-width:900px){.muc-luc{position:static}}
+
+
+/* Thẻ dự án */
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.loc button{border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.loc button.dang{background:var(--muc);color:#fff;border-color:var(--muc)}
+
+
+/* Riêng trang trạm tranh biện */
+.tag.t6{background:#f1e1e8;color:#7a3a5a}
+.dang-loc{font-size:.9rem;color:var(--nhat);margin:0 0 14px}
+.ds-tr{display:grid;gap:14px}
+.cum-dau{margin:28px 0 10px}
+.cum-dau:first-child{margin-top:0}
+.cum-dau p{color:var(--nhat);margin:4px 0 0;font-size:.95rem;max-width:52em}
+.tr{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);overflow:hidden}
+.tr-dau{width:100%;display:grid;grid-template-columns:3.4em minmax(0,1fr) 2em;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer}
+.tr-dau:hover{background:#fffaf0}
+.tr-so{width:3.4em;height:3.4em;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--cham);color:#fff;font-size:.9rem;text-align:center;line-height:1.1}
+.tr-dau h3{margin:2px 0 4px;font-size:1.14rem}
+.tr-dau .meta{font-size:.86rem;color:var(--nhat);margin:0 0 6px}
+.tr-dau .tom{font-size:.95rem;margin:0}
+.tr-dau .tien{font-size:.82rem;color:var(--teal2);font-weight:700;margin:6px 0 0}
+.tr-mo{font-size:1.4rem;font-weight:800;color:var(--teal);transition:transform .2s}
+.tr[data-mo="1"] .tr-mo{transform:rotate(45deg)}
+.tr-than{padding:0 20px 22px;border-top:1px dashed var(--vien)}
+.buoc-thanh{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:18px 0 6px}
+.buoc-thanh button{border:1px solid var(--vien);background:var(--kem);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.84rem;cursor:pointer;min-height:38px;color:var(--muc)}
+.buoc-thanh button[disabled]{opacity:.45;cursor:not-allowed}
+.buoc-thanh button.dang{background:var(--teal);border-color:var(--teal);color:#fff}
+.buoc-thanh button.xong::before{content:"✓ ";}
+.buoc h4{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);margin:20px 0 8px}
+.buoc .loi-dan{color:var(--nhat);margin:12px 0 0}
+.trich{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:14px 18px;margin:0}
+.trich p{font-style:italic;margin:0 0 .7em}
+.trich p:last-child{margin:0}
+.nguon{font-size:.88rem;color:var(--nhat);margin:8px 0 0}
+.ghi-chu{font-size:.9rem;color:var(--nhat);font-style:italic;margin:10px 0 0}
+.van-de{background:#fff3d6;border:1px solid #f0d491;border-radius:16px;padding:16px 18px;font-weight:700;font-size:1.06rem;margin:0}
+.hoi{display:grid;gap:10px}
+.hoi label{font-weight:600}
+.o-viet label,.chon legend{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+.o-viet textarea,.o-viet input{width:100%;border:1px solid var(--vien);border-radius:12px;padding:10px 12px;background:#fff;min-height:44px}
+.o-viet textarea{min-height:96px;resize:vertical}
+.o-viet textarea.ngan{min-height:64px}
+.nho{font-size:.82rem;color:var(--nhat);margin:4px 0 0}
+.chon{border:0;padding:0;margin:0}
+.chon .lua{display:flex;flex-wrap:wrap;gap:8px}
+.chon label.o{display:flex;align-items:center;gap:8px;border:1px solid var(--vien);background:var(--kem);border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;min-height:44px}
+.chon label.o:has(input:checked){border-color:var(--teal);background:#e8f4f2;color:var(--teal2)}
+.chon input{accent-color:var(--teal);width:18px;height:18px}
+.hai-phe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+@media (max-width:640px){.hai-phe{grid-template-columns:1fr}}
+.phe{border-radius:16px;padding:14px 16px}
+.phe.co{background:#e4eadf}.phe.khong{background:#fbe3df}
+.phe h5{margin:0 0 6px;font-size:.92rem}
+.phe.co h5{color:#4d6a46}.phe.khong h5{color:#9a3f2a}
+.phe ul{margin:0;padding-left:1.1em}
+.phe li{margin:0 0 6px}
+.phe .cua-em{display:inline-block;font-size:.72rem;font-weight:800;background:var(--muc);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.hop{border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop.nghi{background:#fdf0d0}.hop.doi{background:#dde8f7}.hop.noi{background:#e4efdc}.hop.truc{background:#ebe3f5}
+.hop b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.hop p{margin:0}
+.hang-nut{margin-top:16px;align-items:center}
+.bao{font-size:.9rem;margin:10px 0 0}
+.bao.tot{color:#1d6b3a;font-weight:700}
+.bao.loi{color:#9a2c1f;font-weight:700}
+.tom-tat{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:12px 16px;font-size:.92rem;margin-top:12px}
+.tom-tat p{margin:0 0 6px}
+.an-chu{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.khoa{max-width:46em}
+@media (max-width:560px){.tr-dau{grid-template-columns:2.8em minmax(0,1fr) 1.4em;gap:10px;padding:16px}.tr-so{width:2.8em;height:2.8em;font-size:.78rem}.tr-than{padding:0 16px 18px}}
+@media print{.dau,.loc,.o-viet,.buoc-thanh,.hang-nut,.chan,.tr-mo,.chon{display:none!important}.tr-than,.buoc{display:block!important}.tr{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+<a class="thuonghieu" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></a>
+<nav class="menu" aria-label="9 phân hệ"><a href="khao-sat.html">Test</a><a href="nhat-ky.html">Journal</a><a href="challenge.html">Challenge</a><a href="truyen-tranh.html">Comics</a><a href="rap-phim.html">Cinema</a><a href="the-tram.html" class="dang">Debate</a><a href="an-pham.html">Everyday</a><a href="ket-qua.html">Research</a><a href="giao-vien.html">Teacher</a></nav>
+<button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
+</div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Trạm tranh biện</p><a href="the-tram.html">Agility Debate – Thẻ trạm nghị luận</a><a href="tram-tranh-bien-ngu-van.html" class="dang">Trạm tranh biện Ngữ văn</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
+
+<main>
+<section class="dau-trang">
+  <div class="wrap">
+    <p class="mu">Agility Debate · Ngữ văn</p>
+    <h1>Trạm tranh biện Ngữ văn</h1>
+    <p>Mỗi trạm bắt đầu từ một đoạn thơ, đoạn truyện hay một câu chuyện thần thoại mà các em đã gặp trong đề ôn tập. Các em đọc kĩ văn bản, chọn cho mình một phe, viết lí lẽ của riêng mình, rồi thử đứng sang phía bên kia để nhìn vấn đề bằng con mắt của người khác.</p>
+    <p>Trang này giữ bài nháp ngay trên máy của em. Khi đi hết một trạm, em có thể lưu bài làm trên máy và tải về để gửi cô. Trạm tranh biện không chấm điểm và không xếp hạng ai đúng ai sai.</p>
+    <div class="hang-nut"><a class="nut chinh" href="#cac-tram">Vào các trạm</a><a class="nut nhe" href="#cach-choi">Cách chơi</a></div>
+  </div>
+</section>
+
+<section class="khoi" id="cac-tram">
+  <div class="wrap">
+    <div id="khoa" class="hop-luu-y khoa" hidden></div>
+    <div id="vung-tram">
+      <div class="loc" id="loc" role="group" aria-label="Lọc theo cụm trạm"></div>
+      <p class="dang-loc" id="dang-loc" aria-live="polite"></p>
+      <div id="ds" class="ds-tr"></div>
+    </div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="cach-choi">
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">Cách chơi</p><h2>Năm bước ở mỗi trạm</h2><p>Ở lớp, các em đi qua các bước này theo nhóm, mỗi phe trình bày khoảng hai phút. Khi tự học ở nhà, em đi lần lượt từng bước trên trang và viết vào các ô.</p></div>
+    <div class="luoi c5">
+      <div class="the"><span class="tag t3">Thử</span><p>Em đọc văn bản, trả lời câu hỏi đọc hiểu, đọc vấn đề tranh biện rồi tự chọn phe và viết lí lẽ đầu tiên. Gợi ý chỉ hiện ra sau khi em đã tự viết.</p></div>
+      <div class="the"><span class="tag t2">Nghĩ</span><p>Em đọc gợi ý của cả hai phe, so với lí lẽ của mình và tự hỏi: mình vấp ở đâu, vì sao, và lần sau sẽ làm gì?</p></div>
+      <div class="the"><span class="tag t4">Đổi phe</span><p>Em đứng sang phe bên kia và viết một lí lẽ cho phe ấy bằng lời của mình, như thể chính em đang tin vào điều đó.</p></div>
+      <div class="the"><span class="tag t1">Nối</span><p>Em liên hệ vấn đề vừa bàn với một tình huống trong cuộc sống. Em không cần kể chuyện gia đình mình, có thể dùng một tình huống tưởng tượng.</p></div>
+      <div class="the"><span class="tag t5">Chia sẻ</span><p>Em nói xem góc nhìn của phe bạn đã giúp mình hiểu thêm điều gì, rồi lưu bài làm của mình.</p></div>
+    </div>
+    <p class="hop-luu-y" style="margin-top:20px"><b>Giữ trục.</b> Khi đổi phe, các em thay đổi cách lập luận nhưng vẫn đọc cùng một văn bản. Vì vậy, lí lẽ nào cũng cần chỉ ra được một câu văn hay một chi tiết làm chỗ dựa. Các em được quyền đổi ý sau khi nghe phe bạn, miễn là nói được vì sao mình đổi.</p>
+    <p class="hop-luu-y xanh" style="margin-top:12px">Các đoạn văn, đoạn thơ trên trang được trích ngắn từ những đề ôn tập do giáo viên biên soạn, giữ nguyên chữ và nguồn như trong đề. Các em đọc toàn văn trong đề được phát. Câu hỏi tranh biện và các gợi ý là phần cô soạn thêm.</p>
+  </div>
+</section>
+</main>
+
+<footer class="chan"><div class="wrap"><div class="luoi">
+<div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
+<div><small>Trạm tranh biện</small><ul><li><a href="the-tram.html">Agility Debate – Thẻ trạm nghị luận</a></li><li><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a></li><li><a href="giao-vien.html">Tài liệu giáo viên</a></li></ul></div>
+<div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="an-pham.html">Agility Everyday</a></li><li><a href="giao-vien.html">Agility Teacher</a></li></ul></div>
+</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Bài làm được lưu trên trình duyệt của máy đang dùng, không kèm họ tên; các em chỉ ghi mã tự đặt nếu muốn.</small></p></div></footer>
+
+<script>
+/* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
+   CACH_GUI = "local"       : bài làm tự lưu trên trình duyệt của máy; học sinh có thể tải bài làm (.txt) để gửi cô.
+                              Không cần Netlify hay máy chủ, chạy được cả khi ngoại tuyến (mặc định).
+   CACH_GUI = "google-form" : thay nút lưu bằng nút mở Google Form; dán đường link vào LINK_GOOGLE_FORM.
+   CACH_GUI = "tat"         : chỉ tự lưu trên máy, không có nút tải bài.
+
+   MO_TU_NGAY : trước ngày này, trang chỉ hiện các trạm khi đường dẫn có thêm ?lop=b
+                (dùng cho lớp nhánh B trong giai đoạn 3). Sau ngày này, trang mở cho mọi người.
+                Muốn mở ngay cho tất cả, để MO_TU_NGAY = "".
+   Muốn ẩn một trạm: tìm dòng "so": "<số trạm>" trong dữ liệu bên dưới và đổi "an": false thành "an": true. */
+const CACH_GUI = "local";
+const LINK_GOOGLE_FORM = "";
+const MO_TU_NGAY = "2027-01-14";
+</script>
+<script>
+window.XC_TRAM = {
+ "cum": [
+  {
+   "ma": "0",
+   "nhan": "Khởi động",
+   "ten": "Làm quen cách chơi",
+   "tag": "t2",
+   "gioiThieu": "Một trạm ngắn để các em làm quen với việc chọn phe, viết lí lẽ và đổi phe."
+  },
+  {
+   "ma": "A",
+   "nhan": "Cụm A",
+   "ten": "Đặt mình vào chỗ người khác",
+   "tag": "t4",
+   "gioiThieu": "Ba truyện về gia đình và những người quanh ta. Ở các trạm này, các em tập hiểu một người trước khi nhận xét về họ."
+  },
+  {
+   "ma": "B",
+   "nhan": "Cụm B",
+   "ten": "Những lựa chọn khó",
+   "tag": "t3",
+   "gioiThieu": "Ba nhân vật đứng trước những lựa chọn không dễ dàng. Các em tập cân nhắc lí lẽ của cả hai phía mà vẫn giữ được điều mình cho là quan trọng."
+  },
+  {
+   "ma": "C",
+   "nhan": "Cụm C",
+   "ten": "Từ thơ, thần thoại đến chuyện hôm nay",
+   "tag": "t1",
+   "gioiThieu": "Một bài thơ mới, một bài thơ trào phúng xưa và một câu chuyện thần thoại. Các em tìm xem những trang văn ấy nói gì với cuộc sống của mình hôm nay."
+  },
+  {
+   "ma": "D",
+   "nhan": "Dự phòng",
+   "ten": "Dùng khi cần thêm trạm",
+   "tag": "t6",
+   "gioiThieu": "Ba trạm dự phòng, dùng khi lớp muốn đi thêm trạm hoặc thầy cô muốn thay một trạm khác."
+  }
+ ],
+ "ds": [
+  {
+   "so": "0",
+   "an": false,
+   "cum": "0",
+   "ten": "Học chữ sớm có làm trẻ bớt tưởng tượng?",
+   "meta": "Đoạn văn nghị luận về cô bé Edith, Thu Hà. Văn bản lấy từ đề 34A, lớp 11.",
+   "trich": [
+    "Bởi vì khi chưa biết chữ “O”, con gái bà có thể nói “O” là mặt trời, là quả táo, là quả trứng gà…",
+    "khi chúng ta bị cắt đi chiếc cánh tưởng tượng thì sẽ không bao giờ tìm được thiên đường của niềm vui sáng tạo nữa."
+   ],
+   "nguon": "Thu Hà, Con nghĩ đi, mẹ không biết, NXB Văn học, 2017, tr.67-68 (theo đề).",
+   "ghiChuHS": "Câu chuyện về Edith được kể lại trong một cuốn sách, và chúng ta chưa tìm được nguồn xác nhận đó là chuyện có thật. Vì thế, các em nên tự hỏi thêm: bằng chứng này đáng tin đến mức nào?",
+   "docHieu": [
+    "Văn bản trên bàn về vấn đề gì?",
+    "Câu chuyện về cô bé Edith và hai con thiên nga giúp tác giả thuyết phục người đọc như thế nào?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Cho trẻ biết chữ quá sớm có làm mất đi “chiếc cánh tưởng tượng” của trẻ không?",
+   "co": [
+    "Khi chưa biết chữ, Edith nhìn chữ “O” mà nghĩ đến mặt trời, quả táo, quả trứng. Học xong, em chỉ còn thấy một chữ cái.",
+    "Người mẹ ví con mình như con thiên nga bị cắt mất một bên cánh: cánh còn đó mà không bay được nữa."
+   ],
+   "khong": [
+    "Biết chữ thì trẻ đọc được sách, mà sách lại mở ra cho trẻ thêm biết bao điều để tưởng tượng.",
+    "Có lẽ điều làm trẻ bớt tưởng tượng là cách dạy chỉ chấp nhận một đáp án, chứ không phải bản thân con chữ."
+   ],
+   "doiPhe": "Sau khi đổi phe, các em thử nói xem phe bạn đúng ở điểm nào mà nhóm mình cần thừa nhận.",
+   "noi": "Nhiều bạn được cho đi học thêm, học trước chương trình từ rất sớm. Theo em, các bạn được gì và có thể mất đi điều gì?",
+   "giuTruc": "Các em tranh luận dựa trên những gì văn bản nói, không cần kể chuyện riêng của gia đình mình hay của bạn."
+  },
+  {
+   "so": "1",
+   "an": false,
+   "cum": "A",
+   "ten": "Khi quá mệt mỏi, ta có được gắt gỏng với người thân?",
+   "meta": "Nước mắt, Nam Cao. Văn bản lấy từ đề 10, lớp 11.",
+   "trich": [
+    "Người không phải là thánh. Sự khổ sở dễ khiến lòng chua chát.",
+    "Gắt gỏng thì chính mình khổ trước.",
+    "Con bé còn nhỏ tuổi nhưng đã rất hay khóc vụng; mỗi lần muốn khóc, nó lại tránh ra một chỗ, cố nén tiếng, không cho ai biết."
+   ],
+   "nguon": "Nam Cao, Nước mắt, in trong Tuyển tập Nam Cao, NXB Văn học, Hà Nội, 2016 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Thái độ của Điền với vợ con thay đổi như thế nào từ đầu đến cuối đoạn trích?",
+    "Đoạn văn “Hắn thấy vợ hắn không tệ…” được kể qua suy nghĩ của ai? Cách kể ấy giúp em hiểu gì về Điền?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Khi quá căng thẳng, mệt mỏi, con người có được phép gắt gỏng, quát tháo hay để cảm xúc của mình làm tổn thương người thân không?",
+   "co": [
+    "Chính Điền, khi đặt mình vào chỗ của vợ, đã hiểu rằng “Người không phải là thánh”; ai lam lũ quá cũng khó giữ được bình tĩnh.",
+    "Sau một ngày nhịn đói, mất tiền, đi bộ đường xa, việc Điền nổi nóng là điều có thể hiểu được, nhất là khi cả hai vợ chồng đều thương con."
+   ],
+   "khong": [
+    "Những lời nói lúc nóng giận đã khiến bé Hường phải lánh ra một chỗ để khóc vụng.",
+    "Hiểu cho người đang mệt không có nghĩa là coi những lời làm đau người khác là chuyện bình thường. Có những câu đã nói ra thì rất khó rút lại."
+   ],
+   "doiPhe": "Trong truyện, ai là người chưa được ai đặt mình vào vị trí của họ để hiểu cho họ?",
+   "noi": "Có tối nào em mệt vì học rồi lỡ nói nặng với bố mẹ hay em nhỏ không? Nếu có, sáng hôm sau em muốn làm gì?",
+   "giuTruc": "Mục đích của trạm này là hiểu vì sao Điền thay đổi, không phải để phân xử chuyện trong nhà của ai."
+  },
+  {
+   "so": "2",
+   "an": false,
+   "cum": "A",
+   "ten": "Cụ Nhiêu nên ở lại hay về quê?",
+   "meta": "Cơm con, Kim Lân. Văn bản lấy từ đề 11, lớp 11.",
+   "trich": [
+    "Cụ nghĩ bụng các con cũng như bụng mình.",
+    "(Lược đoạn trong đề) … cụ nghĩ thà ở lại nhà cả Anh, chịu khổ một mình, còn hơn là về quê làm khổ con thứ",
+    "Cha mẹ nuôi a con bằng a giời bằng bể, con nuôi a cha mẹ con kể từng ngày."
+   ],
+   "nguon": "Kim Lân, Cơm con, in trong Tuyển tập Kim Lân, NXB Văn học, Hà Nội, 2018, tr.137-142 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Những lời cả Anh nói với cha cho em thấy anh ta là người như thế nào?",
+    "Vì sao nhà văn lại kết thúc truyện bằng cảnh thằng Kề học bài luân lí về bổn phận với cha mẹ?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Cụ Nhiêu chọn ở lại nhà người con cả, chịu khổ một mình để khỏi làm phiền người con thứ. Lựa chọn ấy có đúng không?",
+   "co": [
+    "Người con thứ hiếu thuận nhưng nghèo, cụ không muốn mình trở thành gánh nặng cho con.",
+    "Cụ vẫn nghĩ “các con cũng như bụng mình”, nghĩa là cụ vẫn còn tin vào con."
+   ],
+   "khong": [
+    "Ở lại, cụ để sự bạc bẽo diễn ra hằng ngày ngay trước mắt đứa cháu đang học bài về bổn phận với cha mẹ.",
+    "Người con thứ có thể rất muốn được chăm sóc cha, nhưng cụ chưa hề hỏi ý con."
+   ],
+   "doiPhe": "Ngoài bài luân lí trong sách, thằng Kề đang học được điều gì từ những bữa cơm trong nhà mình?",
+   "noi": "Khi ông bà về già, nên sống cùng người con nào, và ai nên được hỏi ý kiến? Em có thể bàn qua một tình huống tưởng tượng.",
+   "giuTruc": "Mỗi ý kiến cần dựa vào một lời thoại hoặc một chi tiết trong truyện. Các em không đem gia đình có thật ra để phán xét."
+  },
+  {
+   "so": "3",
+   "an": false,
+   "cum": "A",
+   "ten": "Lễ giỗ nhỏ của bà cụ trên máy bay",
+   "meta": "Mây trắng còn bay, Bảo Ninh. Văn bản lấy từ đề 8, lớp 10. Với lớp 12, thầy cô có thể dùng đề 19 để các em đọc thêm truyện Gọi con.",
+   "trich": [
+    "Đây là hàng không hay là cái xó bếp? Là phi cơ hay là cái miếu thờ thế này, hả?",
+    "Chẳng là, bác ạ, bữa nay giỗ thằng cả nhà tôi. Non ba chục năm rồi, bác ơi, tôi mới lên được đến miền cháu khuất.",
+    "Cô dừng sững lại bên cạnh tôi. Không hề kêu lên, không thốt một lời, cô lặng nhìn."
+   ],
+   "nguon": "Bảo Ninh, Mây trắng còn bay, in trong Bảo Ninh - Những truyện ngắn, NXB Trẻ, tr.16-20.",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Em nghĩ gì về cách người đàn ông mặc complet đối xử với bà cụ?",
+    "Đoạn văn tả chiếc bàn thờ nhỏ kể ra những đồ vật nào? Cách kể ấy giúp em cảm nhận gì về bà cụ?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Trên máy bay, quy định chung có nên được đặt cao hơn nỗi lòng của bà cụ đang muốn làm giỗ cho con không?",
+   "co": [
+    "Thắp nhang trong khoang máy bay có thể gây nguy hiểm cho tất cả hành khách.",
+    "Quy định được đặt ra cho mọi người, nên khó có ngoại lệ cho riêng một ai."
+   ],
+   "khong": [
+    "Chính người lên tiếng quát bà cụ lại đang hút thuốc ngay dưới tấm biển “không hút thuốc”.",
+    "Cách anh ta nói “như tát vào mặt người ta”, trong khi cô tiếp viên chỉ lặng lẽ đứng nhìn, không hề quát."
+   ],
+   "doiPhe": "Có cách nào vừa giữ an toàn cho chuyến bay, vừa giữ được lễ giỗ của bà cụ không?",
+   "noi": "Ở trường, có lúc nội quy chung gặp hoàn cảnh riêng của một bạn, chẳng hạn bạn đi muộn vì phải đưa em đi học. Khi ấy, em sẽ cư xử thế nào?",
+   "giuTruc": "Tôn trọng quy định và cảm thông với người khác có thể đi cùng nhau. Điều đáng bàn là ta nói và làm như thế nào."
+  },
+  {
+   "so": "4",
+   "an": false,
+   "cum": "B",
+   "ten": "Điền chọn ở lại bên vợ con",
+   "meta": "Trăng sáng, Nam Cao. Văn bản lấy từ đề 12, lớp 11. Phần liên hệ dùng thêm truyện Chiếc lá cuối cùng ở đề 13, lớp 9.",
+   "trich": [
+    "Điền không thể sung sướng khi con Điền còn khổ.",
+    "Nghệ thuật không cần là ánh trăng lừa dối, không nên là ánh trăng lừa dối, nghệ thuật có thể chỉ là tiếng đau khổ kia, thoát ra từ những kiếp lầm than",
+    "Điền chẳng cần đi đâu cả. Điền chẳng cần trốn tránh, Điền cứ đứng trong lao khổ, mở hồn ra đón lấy tất cả những vang động của đời…"
+   ],
+   "nguon": "Nam Cao, Trăng sáng, in trong Nam Cao - Truyện ngắn tuyển chọn, NXB Văn học, Hà Nội, 2000, tr.215-216 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Suy nghĩ của Điền về văn chương đã thay đổi ra sao trong đêm trăng ấy?",
+    "Em hiểu thế nào về câu “Nghệ thuật không cần là ánh trăng lừa dối”?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Khi ước mơ của mình mâu thuẫn với hoàn cảnh gia đình, chúng ta có nên chọn ở lại như Điền không?",
+   "co": [
+    "Điền hiểu rằng mình “không thể sung sướng khi con Điền còn khổ”.",
+    "Ở lại, Điền vẫn viết, và viết về chính cuộc sống thật quanh mình: “Sáng hôm sau, Điền ngồi viết.”"
+   ],
+   "khong": [
+    "Có những ước mơ chỉ thành hiện thực khi con người dám đi xa.",
+    "Ở lại vì thương gia đình đôi khi cũng là tự bỏ dở ước mơ. Có lẽ điều cần nghĩ là đi bằng cách nào, chứ không chỉ là đi hay ở."
+   ],
+   "doiPhe": "Điền thay đổi suy nghĩ khi nghe tiếng con khóc. Điều gì có thể khiến nhóm em đổi ý?",
+   "noi": "Các em thử đặt truyện này cạnh Chiếc lá cuối cùng. Chiếc lá cụ Bơ-men vẽ (“đó chính là kiệt tác của cụ Bơ-men đấy, - cụ vẽ nó vào cái đêm mà chiếc lá cuối cùng đã rụng”) có phải là một thứ “ánh trăng lừa dối” không, khi nó đã cứu sống Giôn-xi? Còn trong cuộc sống, em sẽ chọn ngành học theo đam mê hay theo điều kiện của gia đình?",
+   "giuTruc": "Trước khi thay đổi lựa chọn, em hãy tự hỏi: mục tiêu của mình là gì, và cách mới có giúp mình đến gần mục tiêu ấy hơn không?"
+  },
+  {
+   "so": "5",
+   "an": false,
+   "cum": "B",
+   "ten": "Tư Bền diễn hài trong đêm cha hấp hối",
+   "meta": "Kép Tư Bền, Nguyễn Công Hoan. Văn bản lấy từ đề 22, lớp 9.",
+   "trich": [
+    "Nào họ có để ý và nhìn rõ đâu được cái vẻ lo âu của anh, nó hiện ra ở mắt.",
+    "Ông chủ thấy vậy, sợ quá. Anh mà bỏ dở vở kịch đương vui thì nguy. Ông cố khuyên giải, và cấm không ai được báo tin gì cho anh biết hết.",
+    "- Mau mà về. Anh Tư! Hỏng từ ban nãy mất rồi! Khốn nạn thân anh quá!"
+   ],
+   "nguon": "Nguyễn Công Hoan, Kép Tư Bền (1933), Truyện ngắn Nguyễn Công Hoan (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Những chi tiết nào cho thấy khán giả không hề nhận ra nỗi lo của Tư Bền?",
+    "Tiếng cười của khán giả và nước mắt của Tư Bền được đặt cạnh nhau. Cách viết ấy khiến em cảm thấy điều gì?"
+   ],
+   "ghiChuDocHieu": "Đề gốc là đề viết, nên hai câu hỏi này do người soạn đặt thêm.",
+   "vanDe": "Đêm ấy, Tư Bền có nên bỏ dở vở diễn để về bên cha trong những phút cuối không?",
+   "co": [
+    "Đó là lần cuối anh còn được nhìn mặt cha. Tiền bạc hay những tràng vỗ tay đều không bù lại được.",
+    "Ông chủ đã giấu tin về cha, nên anh không được tự mình quyết định."
+   ],
+   "khong": [
+    "Anh nhận vai vì cha ốm nặng và đang mắc nợ. Vở diễn cũng là cách anh lo cho cha.",
+    "Nếu anh bỏ dở, cả đoàn hát và khán giả trong rạp đều bị ảnh hưởng. Đó là trách nhiệm với nghề."
+   ],
+   "doiPhe": "Trong truyện, ai lẽ ra đã có thể làm khác đi để Tư Bền không phải đứng trước lựa chọn ấy?",
+   "noi": "Giả sử em đã nhận một việc chung cho lớp, đúng hôm đó nhà lại có việc gấp. Em sẽ báo với ai và nói như thế nào? Câu thơ trong đề có thể gợi ý cho em: “Thì nên dừng lại, rồi bước đi một con đường khác bằng niềm tin”.",
+   "giuTruc": "Cả hai phe đều thương cha của Tư Bền. Các em chỉ khác nhau ở cách nghĩ về việc giữ lời và việc lo cho cha."
+  },
+  {
+   "so": "6",
+   "an": false,
+   "cum": "B",
+   "ten": "Vì đâu Lộ trở thành người không biết nhục?",
+   "meta": "Tư cách mõ, Nam Cao. Văn bản lấy từ đề 5, lớp 11.",
+   "trich": [
+    "Hắn nhận thấy sự thay đổi ấy, và bắt đầu hối hận. Nhưng sự đã trót rồi, biết làm sao được nữa?",
+    "Hỡi ôi! Thì ra lòng khinh, trọng của chúng ta có ảnh hưởng đến cái nhân cách của người khác nhiều lắm; nhiều người không biết gì là tự trọng, chỉ vì không được ai trọng cả; làm nhục người là một cách rất diệu để khiến người sinh đê tiện…"
+   ],
+   "nguon": "Nam Cao, Tư cách mõ, theo Nam Cao, Truyện ngắn tuyển chọn, NXB Văn học, 2004 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Vì sao một người hiền lành, chăm chỉ như Lộ lại dần dần tha hoá?",
+    "Lộ đã thay đổi như thế nào từ đầu đến cuối đoạn trích?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Lộ dần trở nên không biết nhục. Có phải lỗi ấy thuộc về chính Lộ nhiều hơn là thuộc về dân làng không?",
+   "co": [
+    "Có lúc Lộ đã muốn “bỏ phắt việc, trả lại vườn”, nhưng rồi lại “nghĩ thì cũng tiếc”.",
+    "Mỗi lần Lộ tặc lưỡi cho qua là một lần anh tự chọn con đường của mình."
+   ],
+   "khong": [
+    "Chính người kể chuyện đã nhận xét rằng “làm nhục người là một cách rất diệu để khiến người sinh đê tiện”.",
+    "Cả làng “về hùa” với nhau để khinh Lộ. Một người khó mà đứng vững trước cả một làng."
+   ],
+   "doiPhe": "Trong làng, có ai lẽ ra đã có thể cư xử khác đi không? Nếu chỉ một người làm khác thì có đủ không?",
+   "noi": "Hãy nghĩ về một bạn bị đặt biệt danh, bị gạt ra khỏi nhóm, rồi dần trở nên bất cần. Theo em, lỗi ở đâu, và em có thể làm được gì?",
+   "giuTruc": "Khi lấy ví dụ, các em nói chung về “một bạn”, không nêu tên bạn nào trong lớp."
+  },
+  {
+   "so": "7",
+   "an": false,
+   "cum": "C",
+   "ten": "Cô gái đi tỉnh về và bộ áo mới",
+   "meta": "Chân quê, Nguyễn Bính. Văn bản lấy từ đề 34B, lớp 11.",
+   "trich": [
+    "Hôm qua em đi tỉnh về, / Đợi em ở mãi con đê đầu làng. / Khăn nhung, quần lĩnh rộn ràng. / Áo cài khuy bấm, em làm khổ tôi!",
+    "Thầy u mình với chúng mình chân quê. / Hôm qua em đi tỉnh về, / Hương đồng gió nội bay đi ít nhiều."
+   ],
+   "nguon": "Nguyễn Bính, Chân quê, in trong Nguyễn Bính - thơ và đời, NXB Văn học, 2003 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Bốn dòng thơ bắt đầu bằng “Nào đâu cái yếm lụa sồi?” lặp lại những từ ngữ nào? Sự lặp lại ấy cho em nghe thấy tâm trạng gì của chàng trai?",
+    "Theo chàng trai, thế nào là đẹp?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Cô gái đi tỉnh về thay áo mới. Đó có phải là chuyện tự nhiên, không có gì đáng trách không?",
+   "co": [
+    "Thay đổi cách ăn mặc là quyền của cô gái. Cái đẹp mới không nhất thiết làm mất đi cái đẹp cũ.",
+    "Lời trách là lời của chàng trai trong bài thơ, chưa hẳn đã là cách nhìn của chính nhà thơ."
+   ],
+   "khong": [
+    "Bộ áo mới là dấu hiệu cho thấy “hương đồng gió nội” đã bay đi ít nhiều.",
+    "Giữ nét mộc mạc của quê nhà cũng là giữ lấy cái gốc của chính mình."
+   ],
+   "doiPhe": "Chàng trai đang trách cô gái, hay đang sợ mất đi một điều thân thuộc? Các em đọc lại hai chữ “ít nhiều” trong câu cuối nhé.",
+   "noi": "Khi lên thành phố học, nhiều bạn thay đổi giọng nói, cách ăn mặc. Theo em, điều gì có thể thay đổi, điều gì nên giữ lại?",
+   "giuTruc": "Dù đứng ở phe nào, các em cũng cần chỉ ra được cái gốc mà mình muốn giữ là gì."
+  },
+  {
+   "so": "8",
+   "an": false,
+   "cum": "C",
+   "ten": "Ông tiến sĩ giấy và chuyện danh hiệu hôm nay",
+   "meta": "Vịnh tiến sĩ giấy (bài II), Nguyễn Khuyến. Văn bản lấy từ đề 38, lớp 8.",
+   "trich": [
+    "Cũng cờ, cũng biển, cũng cân đai, / Cũng gọi ông nghè có kém ai. / Mảnh giấy làm nên thân giáp bảng",
+    "Ghế tréo, lọng xanh ngồi bảnh chọe, / Nghĩ rằng đồ thật hóa đồ chơi!"
+   ],
+   "nguon": "Nguyễn Khuyến, theo Thơ văn Nguyễn Khuyến, NXB Giáo dục, 1984, tr.51-52 (theo đề). Tiến sĩ giấy: hình nộm ông nghè bằng giấy làm cho trẻ chơi dịp Trung thu (chú thích của đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Hai dòng thơ đầu lặp lại từ “cũng” nhiều lần. Cách lặp ấy có tác dụng gì?",
+    "Qua hai dòng thơ cuối, em hiểu gì về tâm sự của nhà thơ?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Danh hiệu và giấy khen có phản ánh đúng giá trị thật của người học không?",
+   "co": [
+    "Danh hiệu là sự ghi nhận cho công sức có thật mà người học đã bỏ ra.",
+    "Nếu không có một thước đo chung thì rất khó đánh giá cho công bằng."
+   ],
+   "khong": [
+    "Nguyễn Khuyến đã viết “Mảnh giấy làm nên thân giáp bảng” và “Cái giá khoa danh thế mới hời!”.",
+    "Theo chú thích của đề, chính ông, người đỗ đầu cả ba kì thi, vẫn tự thấy mình chưa giúp ích được gì cho đất nước."
+   ],
+   "doiPhe": "Nếu không thể bỏ danh hiệu, làm thế nào để danh hiệu phản ánh đúng hơn năng lực thật của người học?",
+   "noi": "Em hãy nhớ lại một tấm giấy khen mà em thấy mình thật sự xứng đáng, và một tấm em thấy chưa xứng. Hai lần ấy khác nhau ở đâu?",
+   "giuTruc": "Điều quan trọng nhất là học được thật. Danh hiệu chỉ là một cách để ghi nhận điều đó."
+  },
+  {
+   "so": "9",
+   "an": false,
+   "cum": "C",
+   "ten": "Bà cụ dạy nghề bằng một chiếc lá dứa",
+   "meta": "Nữ thần nghề mộc, Thần thoại Việt Nam. Văn bản lấy từ đề 18, lớp 10.",
+   "trich": [
+    "Không bao giờ bà nói thẳng cách thức làm mà chỉ hướng dẫn một cách gián tiếp.",
+    "Bà bứt lấy một chiếc lá và cứa vào chân của từng người. Ai tinh ý thì nghĩ ra cách làm chiếc cưa, tương tự như chiếc lá dứa.",
+    "Hai anh em tranh luận và mỗi người làm một kiểu, kiểu nhà nào trông cũng chắc chắn, vững chãi. Dân chung quanh từ hai kiểu mà biến chế được rất nhiều kiểu khác nữa."
+   ],
+   "nguon": "Nữ thần nghề mộc, theo Thần thoại Việt Nam chọn lọc, NXB Thanh niên, 2019, tr.132-133 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Câu chuyện cho em thấy người Việt cổ có những phẩm chất gì?",
+    "Từ cách bà cụ truyền nghề, em rút ra được hai bài học nào cho việc học của mình?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Gợi ý gián tiếp để người học tự tìm ra cách làm có tốt hơn việc chỉ thẳng cho họ cách làm không?",
+   "co": [
+    "Những gì người học tự nghĩ ra thường được nhớ lâu hơn.",
+    "Hai anh em Lỗ Ban, Lỗ Bốc hiểu lời gợi ý theo hai cách khác nhau, nên mới có hai kiểu nhà, rồi từ đó có thêm nhiều kiểu khác."
+   ],
+   "khong": [
+    "Trong truyện, chỉ những ai tinh ý mới nghĩ ra cách làm. Người chậm hơn rất dễ bị bỏ lại phía sau.",
+    "Có những việc cần được chỉ dẫn rõ ràng để bảo đảm an toàn và đỡ mất thời gian."
+   ],
+   "doiPhe": "Theo các em, lúc nào thì nên gợi ý, lúc nào thì nên chỉ dẫn thẳng?",
+   "noi": "Trong Xoay Chiều, các em luôn được tự làm trước rồi mới xem gợi ý. Cách học ấy giúp em hay khiến em thấy khó? Vì sao?",
+   "giuTruc": "Hai cách hiểu khác nhau vẫn có thể cùng hướng tới một mục đích: ngôi nhà phải vững chắc."
+  },
+  {
+   "so": "D1",
+   "an": false,
+   "cum": "D",
+   "ten": "Bị bắt đi xem bóng đá",
+   "meta": "Tinh thần thể dục, Nguyễn Công Hoan. Văn bản lấy từ đề 17, lớp 11.",
+   "trich": [
+    "Ai có mặt tại sân vận động cũng phải ăn mặc tử tế, đi đứng nghiêm chỉnh, và phải vỗ tay luôn luôn, vì hôm ấy có nhiều quan khách.",
+    "- Tôi đi thì tôi mất cả ngày, mà mất buổi làm thì tôi với cháu nhịn đói.",
+    "- Mẹ bố chúng nó, cho đi xem đá bóng chứ ai giết chết mà phải trốn như trốn giặc!"
+   ],
+   "nguon": "Nguyễn Công Hoan, Tinh thần thể dục (1938), theo Tuyển tập Nguyễn Công Hoan, tập I, NXB Văn học, Hà Nội, 1983 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Truyện được xây dựng quanh tình huống nào?",
+    "Đoạn cuối được nhìn qua con mắt của ông lí. Cách nhìn ấy làm cho câu chuyện buồn cười và chua chát ở chỗ nào?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Dân làng tìm mọi cách trốn đi xem bóng đá. Việc làm ấy có đáng được cảm thông không?",
+   "co": [
+    "Mất một buổi làm là cả nhà phải nhịn đói, như lời thằng Cò van xin.",
+    "Đi xem mà phải “vỗ tay luôn luôn” theo lệnh thì không còn là vui chơi, thể thao nữa."
+   ],
+   "khong": [
+    "Người này trốn thì người khác bị lôi đi thay, trong khi lệnh của quan vẫn còn nguyên.",
+    "Trốn chỉ tránh được một lần. Điều thật sự đáng phê phán là cái lệnh, chứ không phải trận bóng."
+   ],
+   "doiPhe": "Theo các em, ai mới thật sự là người có lỗi trong câu chuyện này?",
+   "noi": "Em đã bao giờ tham gia một hoạt động chỉ để cho đủ số người, cho đẹp báo cáo chưa? Khi đó, điều gì là thật, điều gì là giả?",
+   "giuTruc": "Các em tìm hiểu tiếng cười của nhà văn, chứ không chê cười những người dân nghèo trong truyện."
+  },
+  {
+   "so": "D2",
+   "an": false,
+   "cum": "D",
+   "ten": "Lời dặn của người cha trong căn bếp nhỏ",
+   "meta": "Ngôi nhà ba lá, Ngân Hằng. Văn bản lấy từ đề 28, lớp 10.",
+   "trich": [
+    "\"Phụ nữ là ngọn lửa giữ hạnh phúc, chính vì thế cả ba đứa con gái nhà này phải biết nấu ăn, mà nấu ăn phải giỏi, nhớ chưa?\".",
+    "Bố tôi, người đầu bếp có tiếng trong xóm"
+   ],
+   "nguon": "Ngân Hằng, Ngôi nhà ba lá, in trong Tuyển tập truyện và kí, NXB Quân đội Nhân dân, 2020, tr.21-22 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Qua cách người cha đối xử với các con và với hàng xóm, em thấy ông là người như thế nào?",
+    "Câu “Chỉ đôi ba con cá, dăm lạng thịt…” kể ra những thứ gì? Cách kể ấy cho em thấy điều gì ở người cha?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Người cha dặn ba cô con gái phải biết nấu ăn, mà phải nấu giỏi. Lời dặn ấy có hợp lí không?",
+   "co": [
+    "Nấu ăn là một kĩ năng sống cần thiết. Người cha muốn các con tự lo được cho mình khi nhà thiếu bóng mẹ.",
+    "Mâm cơm gia đình giúp mọi người gắn bó với nhau."
+   ],
+   "khong": [
+    "Chính người cha, một người đàn ông, lại là đầu bếp có tiếng trong xóm.",
+    "Biết nấu ăn cần cho tất cả mọi người, không riêng gì con gái. Đặt việc giữ hạnh phúc lên vai phụ nữ là chưa công bằng."
+   ],
+   "doiPhe": "Có cách nào giữ được ý tốt của người cha nhưng nói theo một cách khác không?",
+   "noi": "Việc nhà trong gia đình em được chia như thế nào? Có việc nào thường được xem là việc của con trai hay của con gái không?",
+   "giuTruc": "Các em bàn về câu nói, không bàn về con người. Ông là một người cha rất tận tụy với các con."
+  },
+  {
+   "so": "D3",
+   "an": false,
+   "cum": "D",
+   "ten": "Người cha và ước mơ ra khơi của con",
+   "meta": "Những cánh buồm, Hoàng Trung Thông. Văn bản lấy từ đề 35B, lớp 11.",
+   "trich": [
+    "Vẫn là đất nước của ta, / Ở nơi đó cha chưa hề đi đến.",
+    "Cha mượn cho con buồm trắng nhé,",
+    "Cha gặp lại mình trong tiếng ước mơ con."
+   ],
+   "nguon": "Hoàng Trung Thông, Những cánh buồm, tập Những cánh buồm, NXB Văn học, Hà Nội, 1964 (theo đề).",
+   "ghiChuHS": "",
+   "docHieu": [
+    "Em hiểu thế nào về câu thơ “Cha gặp lại mình trong tiếng ước mơ con”?",
+    "Hình ảnh những cánh buồm trong bài thơ có thể gợi ra những ý nghĩa nào?"
+   ],
+   "ghiChuDocHieu": "",
+   "vanDe": "Cha mẹ có nên “cho con mượn buồm trắng”, để con đi thật xa theo ước mơ của mình không?",
+   "co": [
+    "Ước mơ của con tiếp nối ước mơ còn dang dở của cha: “Ở nơi đó cha chưa hề đi đến.”",
+    "Đi xa đến đâu thì nơi ấy vẫn là “đất nước của ta”."
+   ],
+   "khong": [
+    "Đứa con còn nhỏ, “Bóng con tròn chắc nịch”. Đi xa cần đúng lúc và đủ sức.",
+    "Người trẻ còn có trách nhiệm với thế hệ đi trước, như câu hỏi số 6 trong đề đã gợi ra."
+   ],
+   "doiPhe": "Người cha trả lời con bằng một lời hứa, hay bằng sự trầm ngâm? Các em tìm câu thơ cho thấy điều đó.",
+   "noi": "Trước khi đi học xa nhà hay đi du học, cha mẹ và con nên nói với nhau những điều gì?",
+   "giuTruc": "Dù chọn đi xa hay ở gần, mỗi phe cần nói được mình muốn giữ lại điều gì của gia đình."
+  }
+ ]
+};
+</script>
+<script>
+{
+  const nut = document.querySelector('.nut-menu'), bang = document.querySelector('.bang-menu');
+  if (nut && bang) nut.addEventListener('click', () => { const mo = bang.classList.toggle('mo'); nut.setAttribute('aria-expanded', mo ? 'true' : 'false'); nut.textContent = mo ? '✕ Đóng' : '☰ Menu'; });
+
+  const D = window.XC_TRAM || {cum:[], ds:[]};
+  const DS = D.ds.filter(x => !x.an);
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const XEM_TRUOC = location.protocol === "file:" || /claude/.test(location.hostname);
+  const BUOC = ["Thử", "Nghĩ", "Đổi phe", "Nối", "Chia sẻ"];
+  const TEN_PHE = {co: "trả lời có", khong: "trả lời không"};
+  let cum = "tat-ca";
+
+  /* ---------- Khoá trang trước đợt đo sau ---------- */
+  const thamSo = new URLSearchParams(location.search);
+  const conKhoa = MO_TU_NGAY && Date.now() < Date.parse(MO_TU_NGAY + "T00:00:00+07:00") && thamSo.get("lop") !== "b";
+  if (conKhoa && !XEM_TRUOC) {
+    const [y, m, d] = MO_TU_NGAY.split("-");
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = `<p style="margin:0 0 8px"><b>Các trạm tranh biện đang được dùng thử ở một số lớp trước.</b></p><p style="margin:0">Trang sẽ mở cho tất cả các em từ ngày ${+d}/${+m}/${y}. Nếu thầy cô đã gửi cho em một đường dẫn riêng, em hãy mở trang bằng đường dẫn đó. Trong lúc chờ, em có thể đọc phần cách chơi ở bên dưới.</p>`;
+    $("vung-tram").hidden = true;
+  } else if (conKhoa && XEM_TRUOC) {
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = `<p style="margin:0">Đây là bản xem trước. Trên website, trước ngày mở trang, học sinh chỉ thấy các trạm khi mở bằng đường dẫn riêng có thêm <b>?lop=b</b>.</p>`;
+  }
+
+  /* ---------- Lưu nháp trên máy ---------- */
+  const khoa = (so, k) => `xc-tb-${so}-${k}`;
+  const doc = (so, k) => { try { return localStorage.getItem(khoa(so, k)) || ""; } catch(_) { return ""; } };
+  const ghi = (so, k, v) => { try { localStorage.setItem(khoa(so, k), v); } catch(_) {} };
+  const xoa = so => { try { Object.keys(localStorage).filter(k => k.startsWith(`xc-tb-${so}-`)).forEach(k => localStorage.removeItem(k)); } catch(_) {} };
+  const buocMo = so => Math.max(1, +doc(so, "buoc") || 1);
+
+  /* ---------- Bộ lọc ---------- */
+  $("loc").innerHTML = [`<button type="button" data-c="tat-ca">Tất cả</button>`, ...D.cum.map(c => `<button type="button" data-c="${c.ma}">${e(c.ten)}</button>`)].join('');
+
+  const ta = (so, k, nhan, goiY, ngan) => `<div class="o-viet"><label for="o-${so}-${k}">${nhan}</label><textarea id="o-${so}-${k}" data-k="${k}" maxlength="1500" class="${ngan ? 'ngan' : ''}">${e(doc(so, k))}</textarea>${goiY ? `<p class="nho">${goiY}</p>` : ''}</div>`;
+
+  function phe(x, loai, laCuaEm){
+    const ds = loai === "co" ? x.co : x.khong;
+    return `<div class="phe ${loai}"><h5>Phe ${TEN_PHE[loai]}${laCuaEm ? '<span class="cua-em">phe em chọn lúc đầu</span>' : ''}</h5><ul>${ds.map(t => `<li>${e(t)}</li>`).join('')}</ul></div>`;
+  }
+
+  function buoc1(x){
+    const p = doc(x.so, "phe");
+    return `<div class="buoc" data-b="1">
+      <h4>Văn bản</h4>
+      <blockquote class="trich">${x.trich.map(t => `<p>${e(t)}</p>`).join('')}</blockquote>
+      <p class="nguon">Nguồn: ${e(x.nguon)}</p>
+      ${x.ghiChuHS ? `<p class="ghi-chu">${e(x.ghiChuHS)}</p>` : ''}
+      <h4>Câu hỏi đọc hiểu</h4>
+      <div class="hoi">${x.docHieu.map((q, i) => ta(x.so, "dh" + (i + 1), `${i + 1}. ${e(q)}`, "", true)).join('')}</div>
+      ${x.ghiChuDocHieu ? `<p class="nho">${e(x.ghiChuDocHieu)}</p>` : ''}
+      <p class="nho">Câu trả lời đọc hiểu chỉ lưu trên máy của em, để em tự ôn.</p>
+      <h4>Vấn đề tranh biện</h4>
+      <p class="van-de">${e(x.vanDe)}</p>
+      <fieldset class="chon"><legend>Lúc này, em đứng về phe nào?</legend><div class="lua">
+        <label class="o"><input type="radio" name="phe-${x.so}" value="co" ${p === "co" ? "checked" : ""}> Em trả lời có</label>
+        <label class="o"><input type="radio" name="phe-${x.so}" value="khong" ${p === "khong" ? "checked" : ""}> Em trả lời không</label>
+      </div></fieldset>
+      ${ta(x.so, "lile", "Lí lẽ đầu tiên của em", "Em ghi kèm một câu văn hay một chi tiết trong văn bản mà em dựa vào. Em tự nghĩ trước, rồi mới xem gợi ý nhé.")}
+      <div class="hang-nut"><button class="nut chinh" type="button" data-di="2">Xem gợi ý cho hai phe</button></div>
+      <p class="bao" aria-live="polite"></p>
+    </div>`;
+  }
+  function buoc2(x){
+    const p = doc(x.so, "phe");
+    return `<div class="buoc" data-b="2">
+      <h4>Vòng 1: lắng nghe hai phe</h4>
+      <p class="loi-dan">Ở lớp, mỗi phe trình bày khoảng hai phút, sau đó có một phút để phản biện. Khi tự học, em đọc gợi ý của cả hai phe và so với lí lẽ em vừa viết.</p>
+      <div class="hai-phe">${phe(x, "co", p === "co")}${phe(x, "khong", p === "khong")}</div>
+      <div class="hop nghi"><b>Nghĩ</b><p>Sau vòng 1, em cùng các bạn nhìn lại: mình vấp ở đâu, vì sao, và lần sau sẽ làm gì?</p></div>
+      ${ta(x.so, "vap", "Em thấy mình vấp ở đâu, vì sao, và lần sau sẽ làm gì?")}
+      <div class="hang-nut"><button class="nut nhe" type="button" data-di="1">Quay lại</button><button class="nut chinh" type="button" data-di="3">Sang vòng 2: đổi phe</button></div>
+    </div>`;
+  }
+  function buoc3(x){
+    const p = doc(x.so, "phe"), kia = p === "co" ? "khong" : "co";
+    return `<div class="buoc" data-b="3">
+      <h4>Vòng 2: đổi phe</h4>
+      <p class="loi-dan">Bây giờ em đứng sang <b>phe ${TEN_PHE[kia]}</b>. Em hãy viết một lí lẽ cho phe này bằng lời của mình, như thể chính em đang tin vào điều đó.</p>
+      <div class="hai-phe">${phe(x, kia, false)}<div class="hop doi" style="margin:0"><b>Câu hỏi khi đổi phe</b><p>${e(x.doiPhe)}</p></div></div>
+      ${ta(x.so, "doiphe", `Lí lẽ của em cho phe ${TEN_PHE[kia]}`)}
+      <div class="hang-nut"><button class="nut nhe" type="button" data-di="2">Quay lại</button><button class="nut chinh" type="button" data-di="4">Tiếp tục</button></div>
+      <p class="bao" aria-live="polite"></p>
+    </div>`;
+  }
+  function buoc4(x){
+    return `<div class="buoc" data-b="4">
+      <h4>Nối với cuộc sống</h4>
+      <div class="hop noi" style="margin-top:0"><b>Nối</b><p>${e(x.noi)}</p></div>
+      ${ta(x.so, "noi", "Suy nghĩ của em", "Em không cần kể chuyện gia đình mình hay nêu tên bạn nào; em có thể dùng một tình huống tưởng tượng.")}
+      <div class="hop truc"><b>Giữ trục</b><p>${e(x.giuTruc)}</p></div>
+      <div class="hang-nut"><button class="nut nhe" type="button" data-di="3">Quay lại</button><button class="nut chinh" type="button" data-di="5">Tiếp tục</button></div>
+    </div>`;
+  }
+  function buoc5(x){
+    const kt = doc(x.so, "ketthuc");
+    const chon = ["Em vẫn giữ ý cũ", "Em đã đổi ý", "Em thấy cả hai phe đều có lí"];
+    return `<div class="buoc" data-b="5">
+      <h4>Chia sẻ</h4>
+      <fieldset class="chon"><legend>Kết thúc trạm, em thấy thế nào?</legend><div class="lua">
+        ${chon.map(c => `<label class="o"><input type="radio" name="kt-${x.so}" value="${e(c)}" ${kt === c ? "checked" : ""}> ${e(c)}</label>`).join('')}
+      </div></fieldset>
+      ${ta(x.so, "hieuthem", "Góc nhìn của phe bạn đã giúp em hiểu thêm điều gì?")}
+      ${ta(x.so, "caunho", "Một câu trong văn bản mà em muốn nhớ", "", true)}
+      ${guiPhan(x)}
+      <div class="hang-nut"><button class="nut nhe" type="button" data-di="4">Quay lại</button><button class="nut nhe" type="button" data-lam-lai>Làm lại trạm này</button></div>
+    </div>`;
+  }
+  function guiPhan(x){
+    if (CACH_GUI === "local" || CACH_GUI === "tat") return `<div class="o-viet"><label for="ma-${x.so}">Mã tự đặt (không bắt buộc)</label><input id="ma-${x.so}" data-k="ma" maxlength="30" autocomplete="off" value="${e(doc(x.so, "ma"))}" placeholder="Ví dụ: hoa-sen-12. Em đừng ghi họ tên, lớp hay số điện thoại."></div>
+      <p class="nho">Bài làm của em được lưu tự động trên trình duyệt của máy này. Khi đi hết trạm, bấm nút bên dưới để xác nhận hoàn tất và có thể tải bài làm về máy để gửi cô.</p>
+      ${CACH_GUI === "local" ? `<div class="hang-nut"><button class="nut chinh" type="button" data-luu-bai>${doc(x.so, "dagui") ? "Đã lưu bài làm" : "Hoàn tất và lưu bài"}</button><button class="nut nhe" type="button" data-tai-bai>⬇ Tải bài làm (.txt)</button></div>` : ""}
+      <p class="bao" data-bao-gui aria-live="polite"></p>`;
+    if (CACH_GUI === "google-form") return LINK_GOOGLE_FORM ? `<div class="hang-nut"><a class="nut chinh" href="${e(LINK_GOOGLE_FORM)}" target="_blank" rel="noopener">Mở phiếu gửi bài</a></div><p class="nho">Khi mở phiếu, em chọn trạm ${e(x.so)} rồi chép lại những gì em đã viết.</p>` : "";
+    return `<div class="o-viet"><label for="ma-${x.so}">Mã tự đặt (không bắt buộc)</label><input id="ma-${x.so}" data-k="ma" maxlength="30" autocomplete="off" value="${e(doc(x.so, "ma"))}" placeholder="Ví dụ: hoa-sen-12. Em đừng ghi họ tên, lớp hay số điện thoại."></div>
+      <p class="an-chu"><label>Bỏ trống ô này <input data-bot tabindex="-1" autocomplete="off"></label></p>
+      <p class="nho">Khi gửi, cô sẽ nhận được phe em chọn lúc đầu và những gì em đã viết ở các bước. Bài chỉ gửi về cho cô, không hiện công khai trên trang.</p>
+      <div class="hang-nut"><button class="nut chinh" type="button" data-gui>Gửi bài cho cô</button></div>
+      <p class="bao" data-bao-gui aria-live="polite"></p>`;
+  }
+
+  function baiTomTat(a){
+    const so = a.dataset.so, x = DS.find(d => d.so === so), phe = doc(so, "phe");
+    return [
+      "TRẠM TRANH BIỆN NGỮ VĂN – XOAY CHIỀU",
+      `Trạm ${x.so}: ${x.ten}`,
+      `Văn bản: ${x.meta}`,
+      `Vấn đề tranh biện: ${x.vanDe}`,
+      "",
+      `Phe ban đầu: ${phe ? "Phe " + TEN_PHE[phe] : "(chưa chọn)"}`,
+      `Lí lẽ đầu tiên: ${doc(so, "lile").trim()}`,
+      "",
+      `Trả lời đọc hiểu 1: ${doc(so, "dh1").trim()}`,
+      `Trả lời đọc hiểu 2: ${doc(so, "dh2").trim()}`,
+      `Em vấp ở đâu, vì sao, lần sau sẽ làm gì: ${doc(so, "vap").trim()}`,
+      `Lí lẽ cho phe đổi: ${doc(so, "doiphe").trim()}`,
+      `Nối với cuộc sống: ${doc(so, "noi").trim()}`,
+      `Kết thúc trạm: ${doc(so, "ketthuc") || "(chưa chọn)"}`,
+      `Góc nhìn phe bạn giúp em hiểu thêm: ${doc(so, "hieuthem").trim()}`,
+      `Một câu trong văn bản em muốn nhớ: ${doc(so, "caunho").trim()}`,
+      `Mã tự đặt: ${doc(so, "ma").trim() || "(không ghi)"}`,
+      `Thời điểm lưu: ${new Date().toLocaleString("vi-VN")}`
+    ].join("\n");
+  }
+  function luuBaiLocal(a){
+    const so = a.dataset.so, bao = a.querySelector('[data-bao-gui]'), lile = doc(so, "lile").trim();
+    if (!doc(so, "phe") || lile.length < 30){ bao.className = "bao loi"; bao.textContent = "Bài của em còn thiếu phe hoặc lí lẽ ở bước 1. Em quay lại bước 1 để viết thêm nhé."; return; }
+    ghi(so, "dagui", "1"); capNhatTien(a);
+    bao.className = "bao tot"; bao.textContent = "Đã lưu bài làm trên máy này. Em có thể bấm “Tải bài làm” để gửi cô hoặc chép vào nhật ký trạm.";
+    const nut = a.querySelector("[data-luu-bai]"); if (nut) nut.textContent = "Đã lưu bài làm";
+  }
+  function taiBai(a){
+    const so = a.dataset.so;
+    const blob = new Blob(["\uFEFF" + baiTomTat(a)], { type: "text/plain;charset=utf-8" });
+    const u = document.createElement("a");
+    u.href = URL.createObjectURL(blob); u.download = `tram-${so}_bai-lam.txt`;
+    document.body.appendChild(u); u.click();
+    setTimeout(() => { URL.revokeObjectURL(u.href); u.remove(); }, 500);
+  }
+
+  function the(x){
+    const c = D.cum.find(k => k.ma === x.cum);
+    return `<article class="tr" id="tram-${e(x.so)}" data-so="${e(x.so)}">
+      <button class="tr-dau" type="button" aria-expanded="false" aria-controls="than-${e(x.so)}">
+        <span class="tr-so">Trạm<br>${e(x.so)}</span>
+        <span>
+          <span class="tag ${c.tag}">${e(c.ten)}</span>
+          <h3>${e(x.ten)}</h3>
+          <p class="meta">${e(x.meta)}</p>
+          <p class="tom">${e(x.vanDe)}</p>
+          <p class="tien" data-tien></p>
+        </span>
+        <span class="tr-mo" aria-hidden="true">+</span>
+      </button>
+      <div class="tr-than" id="than-${e(x.so)}" hidden></div>
+    </article>`;
+  }
+
+  function veThan(a){
+    const x = DS.find(d => d.so === a.dataset.so), so = x.so;
+    const mo = buocMo(so), dang = +a.dataset.buoc || mo;
+    const t = a.querySelector('.tr-than');
+    t.innerHTML = `<ol class="buoc-thanh" aria-label="Các bước của trạm">${BUOC.map((b, i) => `<li><button type="button" data-di="${i + 1}" ${i + 1 > mo ? "disabled" : ""} class="${i + 1 === dang ? 'dang' : ''} ${i + 1 < mo ? 'xong' : ''}">${i + 1}. ${b}</button></li>`).join('')}</ol>`
+      + [buoc1, buoc2, buoc3, buoc4, buoc5][dang - 1](x);
+    capNhatTien(a);
+  }
+
+  function capNhatTien(a){
+    const so = a.dataset.so, mo = buocMo(so);
+    const p = doc(so, "phe");
+    a.querySelector('[data-tien]').textContent = doc(so, "dagui") ? "Em đã lưu bài ở trạm này." : (p ? `Em đang ở bước ${mo} trên 5.` : "");
+  }
+
+  function hien(){
+    for (const b of $("loc").children){ const on = b.dataset.c === cum; b.classList.toggle("dang", on); b.setAttribute("aria-pressed", on); }
+    const ds = DS.filter(x => cum === "tat-ca" || x.cum === cum);
+    let html = "", cu = null;
+    for (const x of ds){
+      if (x.cum !== cu){ const c = D.cum.find(k => k.ma === x.cum); html += `<div class="cum-dau"><span class="tag ${c.tag}">${e(c.nhan)}</span><h2 style="font-size:1.35rem;margin:6px 0 0">${e(c.ten)}</h2><p>${e(c.gioiThieu)}</p></div>`; cu = x.cum; }
+      html += the(x);
+    }
+    $("ds").innerHTML = html;
+    document.querySelectorAll('.tr').forEach(capNhatTien);
+    $("dang-loc").textContent = `Đang hiện ${ds.length} trên ${DS.length} trạm.`;
+  }
+
+  function moThe(a, mo){
+    const b = a.querySelector('.tr-dau'), t = a.querySelector('.tr-than');
+    if (mo && !t.innerHTML) veThan(a);
+    t.hidden = !mo; b.setAttribute('aria-expanded', mo); a.dataset.mo = mo ? "1" : "";
+  }
+
+  function diToi(a, n){
+    const so = a.dataset.so, bao = a.querySelector('.buoc .bao');
+    const hienBao = (s) => { if (bao){ bao.className = "bao loi"; bao.textContent = s; } };
+    if (n === 2 && buocMo(so) < 2){
+      if (!doc(so, "phe")) return hienBao("Em chọn một phe trước nhé. Chọn lúc này chưa phải là quyết định cuối cùng.");
+      if (doc(so, "lile").trim().length < 30) return hienBao("Em viết lí lẽ của mình dài thêm một chút, ít nhất một hai câu, rồi mới xem gợi ý nhé.");
+    }
+    if (n === 4 && buocMo(so) < 4 && doc(so, "doiphe").trim().length < 20) return hienBao("Em thử viết ít nhất một câu cho phe bên kia rồi hãy đi tiếp nhé.");
+    if (n > buocMo(so)) ghi(so, "buoc", n);
+    a.dataset.buoc = n;
+    veThan(a);
+    a.querySelector('.buoc-thanh').scrollIntoView({block: "nearest"});
+  }
+
+  async function guiBai(a){
+    const so = a.dataset.so, x = DS.find(d => d.so === so), bao = a.querySelector('[data-bao-gui]');
+    const lile = doc(so, "lile").trim();
+    if (!doc(so, "phe") || lile.length < 30){ bao.className = "bao loi"; bao.textContent = "Bài của em còn thiếu phe hoặc lí lẽ ở bước 1. Em quay lại bước 1 để viết thêm nhé."; return; }
+    if (XEM_TRUOC){ bao.className = "bao loi"; bao.textContent = "Đây là bản xem trước nên chưa gửi được. Khi trang đưa lên website Xoay Chiều, nút này sẽ gửi bài về cho cô. Những gì em viết vẫn còn trên máy."; return; }
+    const nutGui = a.querySelector('[data-gui]'); nutGui.disabled = true; bao.className = "bao"; bao.textContent = "Đang gửi…";
+    const du = new URLSearchParams({
+      "form-name": "tram-tranh-bien",
+      "tram": `Trạm ${x.so}. ${x.ten}`,
+      "phe-dau": "Phe " + TEN_PHE[doc(so, "phe")],
+      "li-le-dau": lile,
+      "tra-loi-doc-hieu": x.docHieu.map((q, i) => `${i + 1}. ${doc(so, "dh" + (i + 1)).trim()}`).join("\n"),
+      "vap": doc(so, "vap").trim(),
+      "li-le-doi-phe": doc(so, "doiphe").trim(),
+      "noi": doc(so, "noi").trim(),
+      "ket-thuc": doc(so, "ketthuc"),
+      "cau-muon-nho": doc(so, "caunho").trim(),
+      "hieu-them": doc(so, "hieuthem").trim(),
+      "ma-tu-dat": doc(so, "ma").trim(),
+      "bot-field": (a.querySelector('[data-bot]') || {}).value || ""
+    });
+    try {
+      const r = await fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: du.toString()});
+      if (!r.ok) throw new Error(r.status);
+      ghi(so, "dagui", "1"); capNhatTien(a);
+      bao.className = "bao tot"; bao.textContent = "Cô đã nhận được bài của em. Cảm ơn em đã đi hết trạm này.";
+    } catch(_) {
+      bao.className = "bao loi"; bao.textContent = "Chưa gửi được, có thể do mạng chập chờn. Những gì em viết vẫn còn trên máy, em thử gửi lại sau ít phút nhé.";
+    } finally { nutGui.disabled = false; }
+  }
+
+  $("loc").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b){ cum = b.dataset.c; hien(); } });
+  $("ds").addEventListener("click", ev => {
+    const a = ev.target.closest('.tr'); if (!a) return;
+    const di = ev.target.closest('[data-di]'); if (di && !di.disabled){ diToi(a, +di.dataset.di); return; }
+    if (ev.target.closest('[data-luu-bai]')){ luuBaiLocal(a); return; }
+    if (ev.target.closest('[data-tai-bai]')){ taiBai(a); return; }
+    if (ev.target.closest('[data-gui]')){ guiBai(a); return; }
+    if (ev.target.closest('[data-lam-lai]')){ if (confirm("Em muốn xoá những gì đã viết ở trạm này để làm lại từ đầu?")){ xoa(a.dataset.so); a.dataset.buoc = 1; veThan(a); } return; }
+    if (ev.target.closest('.tr-dau')) moThe(a, !a.dataset.mo);
+  });
+  $("ds").addEventListener("input", ev => {
+    const a = ev.target.closest('.tr'); if (!a) return;
+    const k = ev.target.dataset.k; if (k){ ghi(a.dataset.so, k, ev.target.value); return; }
+    if (ev.target.name === "phe-" + a.dataset.so){ ghi(a.dataset.so, "phe", ev.target.value); capNhatTien(a); }
+    if (ev.target.name === "kt-" + a.dataset.so) ghi(a.dataset.so, "ketthuc", ev.target.value);
+  });
+  $("ds").addEventListener("change", ev => {
+    const a = ev.target.closest('.tr'); if (!a) return;
+    if (ev.target.name === "phe-" + a.dataset.so){ ghi(a.dataset.so, "phe", ev.target.value); capNhatTien(a); }
+    if (ev.target.name === "kt-" + a.dataset.so) ghi(a.dataset.so, "ketthuc", ev.target.value);
+  });
+  hien();
+  const h = location.hash.match(/^#tram-(\w+)$/); if (h && !$("vung-tram").hidden){ const a = document.getElementById('tram-' + h[1]); if (a){ moThe(a, true); a.scrollIntoView(); } }
+}
+</script>
+</body>
+</html>

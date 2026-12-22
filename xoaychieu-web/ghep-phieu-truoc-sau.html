@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghép phiếu trước và sau · công cụ cho giáo viên · XOAY CHIỀU</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+:root{--kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;--teal:#13807f;--cam:#ea7333;--do:#b8452a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--kem);color:var(--muc);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:1.7rem;margin:8px 0 10px}
+h2{font-size:1.15rem;margin:0 0 8px}
+.hop{background:var(--giay);border:1px solid var(--vien);border-radius:16px;padding:18px;margin:16px 0}
+.nho{color:var(--nhat);font-size:.9rem}
+.nut{display:inline-flex;align-items:center;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;font:inherit;font-weight:700}
+.nut.nhe{background:var(--kem2);color:var(--muc)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+th,td{border-top:1px solid var(--vien);padding:6px 8px;text-align:left}
+th{color:var(--nhat);font-weight:600}
+.canh{color:var(--do)}
+label{display:block;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="nho">Công cụ cho giáo viên, chạy ngay trên máy của cô. File cô chọn không gửi lên mạng.</p>
+  <h1>Ghép phiếu trước và sau</h1>
+  <p>Cô tải file CSV của phiếu 15 câu từ Netlify về máy, rồi chọn file ấy ở đây. Công cụ sẽ ghép phiếu lần 1 và lần 2 của cùng một mã trong cùng một lớp thành một dòng, đánh dấu những phiếu cần xem lại, rồi cho cô tải về một bảng mới để mở bằng Excel, Google Sheets hoặc JASP.</p>
+
+  <div class="hop">
+    <h2>1. Chọn file CSV</h2>
+    <input type="file" id="file" accept=".csv,text/csv" multiple>
+    <p class="nho">Có thể chọn nhiều file cùng lúc, ví dụ file tải về sau lần đo trước và file tải về sau lần đo sau.</p>
+    <label><input type="checkbox" id="bo-kt" checked> Chỉ giữ phiếu qua được câu kiểm tra chú ý (như cách làm ở giai đoạn 1)</label>
+    <label><input type="checkbox" id="bo-giong"> Bỏ thêm phiếu chọn cùng một mức cho cả 15 câu</label>
+  </div>
+
+  <div class="hop" id="kq" hidden>
+    <h2>2. Tổng hợp</h2>
+    <div id="tong"></div>
+    <h2 style="margin-top:16px">3. Phiếu cần cô xem lại</h2>
+    <div id="xem-lai"></div>
+    <h2 style="margin-top:16px">4. Tải bảng đã ghép</h2>
+    <p class="nho">Mỗi dòng là một học sinh có đủ hai lần đo. Cột truoc_c01 đến truoc_c15 là câu 1 đến 15 của thang ở lần 1, tương tự với sau_. Cột truoc_tb và sau_tb là điểm trung bình 15 câu; các cột theo mặt tính theo cấu hình trong phiếu. Số thập phân dùng dấu chấm để JASP đọc được.</p>
+    <button class="nut" id="tai-ghep" type="button">Tải bảng ghép (CSV)</button>
+    <button class="nut nhe" id="tai-dai" type="button">Tải bảng dạng dài, mỗi phiếu một dòng</button>
+  </div>
+</div>
+<script>
+/* Ba mặt mỗi mặt ba câu, theo thứ tự thang 15 câu như trong phiếu (cần kiểm tra với bản thang gốc của nhóm) */
+const MAT = { tu_nhan_thuc:[1,2,3], lh_tu_duy:[4,5,6], lh_con_nguoi:[7,8,9], lh_thay_doi:[10,11,12], lh_ket_qua:[13,14,15] };
+const C = Array.from({length:15}, (_, i) => "c" + String(i + 1).padStart(2, "0"));
+let PHIEU = [], GHEP = [];
+
+function docCSV(t){
+  const hang = []; let o = "", h = [], q = false;
+  t = t.replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if (q){ if (ch === '"'){ if (t[i+1] === '"'){ o += '"'; i++; } else q = false; } else o += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ","){ h.push(o); o = ""; }
+    else if (ch === "\n" || ch === "\r"){ if (ch === "\r" && t[i+1] === "\n") i++; h.push(o); hang.push(h); h = []; o = ""; }
+    else o += ch;
+  }
+  if (o !== "" || h.length){ h.push(o); hang.push(h); }
+  const dau = (hang.shift() || []).map(s => s.trim());
+  return hang.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(dau.map((k, i) => [k, (r[i] || "").trim()])));
+}
+const tb = a => { const v = a.filter(x => !isNaN(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : NaN; };
+const f2 = x => isNaN(x) ? "" : x.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+document.getElementById("file").addEventListener("change", async ev => {
+  PHIEU = [];
+  for (const f of ev.target.files) PHIEU.push(...docCSV(await f.text()));
+  xuLy();
+});
+document.getElementById("bo-kt").addEventListener("change", xuLy);
+document.getElementById("bo-giong").addEventListener("change", xuLy);
+
+function xuLy(){
+  if (!PHIEU.length) return;
+  const boKT = document.getElementById("bo-kt").checked, boGiong = document.getElementById("bo-giong").checked;
+  const ds = PHIEU.map((p, i) => {
+    const d = C.map(c => parseFloat(p[c]));
+    const giong = d.every(x => x === d[0]);
+    return { ...p, _i: i, _d: d, _tb: tb(d), _giong: giong, _ma: (p["ma-tu-dat"] || "").toUpperCase(), _lop: p["lop"] || "", _lan: p["lan-do"] || "", _luc: p["nop-luc"] || p["created_at"] || "" };
+  });
+  const canh = [];
+  // Phiếu trùng mã trong cùng lớp, cùng lần: giữ phiếu nộp sau cùng, báo cô
+  const nhom = {};
+  for (const p of ds){ const k = p._lop + "|" + p._lan + "|" + p._ma; (nhom[k] = nhom[k] || []).push(p); }
+  for (const k in nhom){
+    const g = nhom[k].sort((a, b) => a._luc.localeCompare(b._luc));
+    if (g.length > 1){ g.slice(0, -1).forEach(p => p._trung = true); canh.push([g[0]._ma, g[0]._lop, g[0]._lan, `Mã này nộp ${g.length} lần; công cụ giữ phiếu nộp sau cùng.`]); }
+  }
+  for (const p of ds){
+    if (p["qua-kiem-tra"] === "khong") canh.push([p._ma, p._lop, p._lan, "Không qua câu kiểm tra chú ý."]);
+    if (p._giong) canh.push([p._ma, p._lop, p._lan, `Chọn cùng mức ${p._d[0]} cho cả 15 câu.`]);
+  }
+  const giu = ds.filter(p => !p._trung && !(boKT && p["qua-kiem-tra"] === "khong") && !(boGiong && p._giong));
+  const theoMa = {};
+  for (const p of giu){ const k = p._lop + "|" + p._ma; (theoMa[k] = theoMa[k] || {})[p._lan] = p; }
+  GHEP = []; const thieuCap = [];
+  for (const k in theoMa){
+    const { truoc, sau } = theoMa[k];
+    if (truoc && sau) GHEP.push({ truoc, sau });
+    else { const p = truoc || sau; thieuCap.push([p._ma, p._lop, p._lan, truoc ? "Chỉ có phiếu lần 1, chưa thấy phiếu lần 2 cùng mã." : "Chỉ có phiếu lần 2, chưa thấy phiếu lần 1 cùng mã."]); }
+  }
+  // Bảng tổng hợp theo lớp
+  const lops = [...new Set(ds.map(p => p._lop))].sort();
+  let h = "<table><tr><th>Lớp</th><th>Phiếu lần 1</th><th>Phiếu lần 2</th><th>Giữ lại sau sàng lọc (1 / 2)</th><th>Ghép đủ hai lần</th><th>TB lần 1</th><th>TB lần 2</th></tr>";
+  for (const l of lops){
+    const a = ds.filter(p => p._lop === l), g = giu.filter(p => p._lop === l), c = GHEP.filter(x => x.truoc._lop === l);
+    h += `<tr><td>${esc(l)}</td><td>${a.filter(p => p._lan === "truoc").length}</td><td>${a.filter(p => p._lan === "sau").length}</td><td>${g.filter(p => p._lan === "truoc").length} / ${g.filter(p => p._lan === "sau").length}</td><td>${c.length}</td><td>${f2(tb(c.map(x => x.truoc._tb))).replace(".", ",")}</td><td>${f2(tb(c.map(x => x.sau._tb))).replace(".", ",")}</td></tr>`;
+  }
+  h += "</table><p class='nho'>Trung bình ở đây chỉ tính trên những học sinh ghép đủ hai lần, để cô xem nhanh. Phân tích chính thức cô làm trên bảng tải về.</p>";
+  document.getElementById("tong").innerHTML = h;
+  const tatCa = canh.concat(thieuCap);
+  document.getElementById("xem-lai").innerHTML = tatCa.length
+    ? "<table><tr><th>Mã</th><th>Lớp</th><th>Lần</th><th>Ghi chú</th></tr>" + tatCa.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2] === "truoc" ? "1" : r[2] === "sau" ? "2" : esc(r[2])}</td><td class="canh">${esc(r[3])}</td></tr>`).join("") + "</table><p class='nho'>Mã gõ sai một chữ giữa hai lần là lí do thường gặp nhất khiến phiếu không ghép được. Nếu cô nhận ra hai mã gần giống nhau là của cùng một em, cô sửa lại trong file CSV rồi chọn file lại.</p>"
+    : "<p>Không có phiếu nào cần xem lại.</p>";
+  document.getElementById("kq").hidden = false;
+}
+
+function taiCSV(ten, dau, hang){
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  const t = "\uFEFF" + [dau, ...hang].map(r => r.map(q).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/csv;charset=utf-8" })); a.download = ten; a.click();
+}
+const diemMat = d => Object.values(MAT).map(ix => f2(tb(ix.map(i => d[i - 1]))));
+document.getElementById("tai-ghep").addEventListener("click", () => {
+  const m = Object.keys(MAT);
+  const dau = ["ma", "lop", ...C.map(c => "truoc_" + c), "truoc_tb", ...m.map(x => "truoc_" + x), ...C.map(c => "sau_" + c), "sau_tb", ...m.map(x => "sau_" + x)];
+  taiCSV("phieu-15-cau_ghep-truoc-sau.csv", dau, GHEP.map(({ truoc, sau }) => [truoc._ma, truoc._lop, ...truoc._d, f2(truoc._tb), ...diemMat(truoc._d), ...sau._d, f2(sau._tb), ...diemMat(sau._d)]));
+});
+document.getElementById("tai-dai").addEventListener("click", () => {
+  const m = Object.keys(MAT);
+  const ds = PHIEU.map(p => { const d = C.map(c => parseFloat(p[c])); return [ (p["ma-tu-dat"]||"").toUpperCase(), p["lop"], p["lan-do"], ...d, f2(tb(d)), ...diemMat(d), p["kt1"], p["kt2"], p["qua-kiem-tra"], d.every(x => x === d[0]) ? "co" : "khong", p["so-giay"], p["nop-luc"] || p["created_at"] || "" ]; });
+  taiCSV("phieu-15-cau_tat-ca-phieu.csv", ["ma", "lop", "lan_do", ...C, "tb", ...m, "kt1", "kt2", "qua_kiem_tra", "chon_cung_muc", "so_giay", "nop_luc"], ds);
+});
+</script>
+</body>
+</html>

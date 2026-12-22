@@ -23,6 +23,9 @@ Có thể mở trực tiếp `index.html` bằng trình duyệt; nên dùng serv
 
 ## Dữ liệu và các phần cần giữ nguyên
 
+- `truyen-tranh-tuong-tac/` — gói truyện tranh tương tác 4 bộ (đọc rẽ nhánh tại các Điểm Xoay Chiều, theo dõi tiến độ đèn lồng cục bộ). Trang `truyen-tranh.html` đọc danh mục từ `truyen-tranh-tuong-tac/data/catalog.js`; khi thêm bộ mới chỉ cần cập nhật catalog và các tệp trong thư mục này.
+- `tram-tranh-bien-ngu-van.html` — 13 trạm tranh biện Ngữ văn tương tác, vào từ Agility Debate › Trạm tranh. Trước 14/01/2027 trang mở bằng đường dẫn `?lop=b` cho lớp nhánh B; giữ nguyên `MO_TU_NGAY` trong tệp khi chưa hết đợt đo. Bài làm tự lưu trên trình duyệt (localStorage), học sinh có thể tải bài làm `.txt` để gửi cô; không cần Netlify.
+- `phieu-15-cau.html` — phiếu khảo sát 15 câu cho hai lần đo trước/sau. Kết quả hiện ngay sau khi hoàn thành và lưu trên trình duyệt của máy (khóa `xc-phieu15-kq`), không gửi đi đâu; trang Agility Test đọc lại dữ liệu này để hiện bảng kết quả và xuất CSV. `ghep-phieu-truoc-sau.html` là công cụ ghép CSV dành cho giáo viên.
 - `data/config.js` — `XC_CONFIG` (site, liên kết Google Form, endpoint Apps Script dự phòng).
 - `data/content.js`, `data/challenge.js`, `data/survey.js` — nội dung và **Survey Bản 5.1**.
 - `data/results.js` — số liệu thật (không chứa họ tên); `data/results-demo.js` — dữ liệu minh họa.

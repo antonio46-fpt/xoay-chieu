@@ -52,7 +52,7 @@ window.XC = {
    "trang": "truyen-tranh.html",
    "bieu": "📚",
    "mau": "#dde8f7",
-   "moTa": "Bộ truyện “Lật đổ ông vua Lối Mòn” và các truyện khác của dự án."
+   "moTa": "Truyện tranh tương tác rẽ nhánh 4 bộ, bộ “Lật đổ ông vua Lối Mòn” và album ảnh của dự án."
   },
   {
    "id": "cinema",
