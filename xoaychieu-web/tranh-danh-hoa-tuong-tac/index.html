@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Em nghĩ gì về tranh danh hoạ? · Phiếu tương tác</title>
+<meta name="description" content="Phiếu bày tỏ suy nghĩ về tranh danh hoạ, phiên bản tương tác dành cho học sinh THPT. Chạy ngoại tuyến.">
+<meta name="theme-color" content="#B9573B">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/" id="brand-link">
+      <span class="brand-name">Em nghĩ gì về tranh danh hoạ?</span>
+      <span class="brand-sub">Phiếu bày tỏ suy nghĩ về tranh danh hoạ · Phiên bản tương tác</span>
+    </a>
+    <nav class="top-actions" aria-label="Công cụ">
+      <span class="save-state" id="save-state" aria-live="polite"></span>
+      <button type="button" class="btn btn-soft" id="btn-download">Tải bài đã viết</button>
+      <button type="button" class="btn btn-soft" id="btn-print">In</button>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap">
+  <noscript><p class="noscript">Trang cần bật JavaScript để viết và lưu bài.</p></noscript>
+</main>
+<footer class="foot">
+  <div class="wrap">Em nghĩ gì về tranh danh hoạ? · Thử cách mới – Nghĩ khác đi – Học không giới hạn · Bài viết được lưu trên máy đang mở, không gửi đi đâu.</div>
+</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Xem tranh phóng to">
+  <div class="viewer-bar">
+    <span class="viewer-title" id="viewer-title"></span>
+    <div class="viewer-tools">
+      <button type="button" class="vbtn" id="v-out" aria-label="Thu nhỏ">−</button>
+      <span class="viewer-zoom" id="v-level">100%</span>
+      <button type="button" class="vbtn" id="v-in" aria-label="Phóng to">+</button>
+      <button type="button" class="vbtn" id="v-reset">Vừa khung</button>
+      <button type="button" class="vbtn" id="v-close">Đóng</button>
+    </div>
+  </div>
+  <div class="viewer-stage" id="viewer-stage">
+    <img id="viewer-img" alt="" draggable="false">
+  </div>
+  <p class="viewer-hint">Kéo để di chuyển tranh · Lăn chuột hoặc chụm hai ngón tay để phóng to, thu nhỏ · Bấm đúp để phóng to nhanh</p>
+</div>
+
+<script src="data/content.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/favicon.png">
+<title>Đọc đề Cao khảo · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Trang học liệu tương tác tiếng Việt về đề thi Ngữ văn Cao khảo của Trung Quốc cho học sinh lớp 10 thực nghiệm Xoay Chiều. Sáu phần học, mỗi phần khoảng 20 phút theo chu trình Thử, Nghĩ, Nối, Chia sẻ và GIỮ TRỤC; kho 44 đề Viết 2000–2026 có lọc theo chủ đề; tám đề thử sức lập dàn ý. Tiến độ lưu trên máy. Nền kem, chữ xanh đậm, màu nhấn xanh ngọc và cam theo website Xoay Chiều.">
+<meta name="description" content="Học liệu tương tác: đọc đề Ngữ văn Cao khảo của Trung Quốc trong sáu buổi ngắn, kho đề Viết 2000–2026 và tám đề thử sức lập dàn ý.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · hoc-lieu-cao-khao.html
+   Trang tự chứa: toàn bộ kiểu dáng nằm trong thẻ <style> này, lấy theo css/mo-rong.css.
+   Không cần sửa css/style.css hay css/mo-rong.css. */
+/* Xoay Chiều – Agility Lab · mo-rong.css
+   File bổ sung cho 3 trang mới (ly-thuyet.html, nghien-cuu.html, du-an.html).
+   Đặt SAU css/style.css. Phần đầu lặp lại biến và lớp cơ bản của style.css
+   để trang vẫn hiển thị đúng khi xem riêng; khi đặt vào website, style.css
+   đã có sẵn nên phần lặp không đổi gì. KHÔNG chép đè lên css/style.css. */
+
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--xanh:#2f6db5;--cham:#2b3a6b;
+  --tim:#6b48a3;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  --bong2:0 2px 6px rgba(60,40,10,.08),0 20px 50px rgba(60,40,10,.14);
+  --bo:18px;--max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Đầu trang */
+.dau{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc);flex:none}
+.thuonghieu svg{width:40px;height:40px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;font-size:1.08rem;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muc);font-weight:600;font-size:.86rem;white-space:nowrap}
+.menu a:hover{background:var(--kem2)}
+.menu a.dang{background:var(--teal);color:#fff}
+.nut-menu{display:none;margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.bang-menu{display:none}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (max-width:1240px){
+  .menu{display:none}.nut-menu{display:block}
+  .bang-menu.mo{display:block;position:fixed;inset:66px 0 0 0;background:var(--kem);z-index:60;overflow:auto;padding:16px 20px 40px}
+  .bang-menu a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;text-decoration:none;color:var(--muc);font-weight:700;background:var(--giay);border:1px solid var(--vien);margin-bottom:8px}
+  .bang-menu a.dang{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .bang-menu .nhom-ten{font-size:.78rem;font-weight:800;color:var(--cam);margin:14px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+
+/* Nút */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;font-size:.98rem;line-height:1.2;min-height:44px}
+.nut.chinh{background:var(--teal);color:#fff}.nut.chinh:hover{background:var(--teal2)}
+.nut.cam{background:var(--cam);color:#fff}
+.nut.nhe{background:var(--giay);border-color:var(--vien);color:var(--muc)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Khung trang */
+.dau-trang{padding:44px 0 34px;background:linear-gradient(180deg,#f0e7d4 0%,var(--kem) 100%);position:relative;overflow:hidden}
+.dau-trang .mu{font-weight:800;color:var(--cam);font-size:.82rem;letter-spacing:.08em}
+.dau-trang p{color:var(--nhat);max-width:46em;font-size:1.05rem}
+section.khoi{padding:56px 0}
+section.khoi.nen2{background:var(--kem2)}
+section.khoi.toi{background:var(--cham);color:#eef1f8}
+section.khoi.toi p{color:#cfd6e6}
+.tieu-de-khoi{max-width:780px;margin-bottom:26px}
+.tieu-de-khoi .mu{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--cam)}
+.tieu-de-khoi p{color:var(--nhat)}
+.luoi{display:grid;gap:18px}
+.luoi.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.luoi.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.luoi.c4,.luoi.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.luoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.luoi.c2,.luoi.c3,.luoi.c4,.luoi.c5{grid-template-columns:1fr}section.khoi{padding:42px 0}}
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong);position:relative}
+.the p{color:var(--nhat);font-size:.95rem}
+.the p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kem2);color:var(--muc);margin:0 4px 4px 0}
+.tag.t1{background:#e0f1ef;color:#0d6463}.tag.t2{background:#fdf0d0;color:#7a5600}.tag.t3{background:#fde3d4;color:#9a3f0f}.tag.t4{background:#dde8f7;color:#1f4f8b}.tag.t5{background:#ebe3f5;color:#57348a}
+.hop-luu-y{background:#fff7e3;border:1px solid #f0d491;border-radius:14px;padding:14px 16px;font-size:.93rem}
+.hop-luu-y.xanh{background:#e8f4f2;border-color:#a9d6cf}
+.hop-luu-y.do{background:#fdeceb;border-color:#efb3ad}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--vien);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--kem2);font-weight:700}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Chỗ cô cần điền: luôn hiện rõ để không lọt lên mạng khi chưa sửa */
+.cho-dien{background:repeating-linear-gradient(45deg,#fff1c7 0 8px,#ffe7a3 8px 16px);border:1px dashed #b98500;color:#6b4b00;font-weight:700;font-size:.85em;padding:1px 7px;border-radius:6px;white-space:normal}
+
+/* Chân trang */
+.chan{background:var(--cham);color:#e9ecf5;padding:40px 0 24px;margin-top:0}
+.chan a{color:#ffd77a}
+.chan .luoi{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.chan .luoi{grid-template-columns:1fr}}
+.chan small{color:#aab3cc}
+.chan ul{list-style:none;padding:0;margin:0}
+.chan li{margin:4px 0}
+
+/* Thanh mục lục trong trang */
+.muc-luc{position:sticky;top:66px;z-index:40;background:rgba(251,246,236,.95);border-bottom:1px solid var(--vien)}
+.muc-luc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.muc-luc a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--giay);text-decoration:none;color:var(--muc);font-weight:700;font-size:.85rem}
+.muc-luc a:hover{border-color:var(--teal)}
+@media (max-width:900px){.muc-luc{position:static}}
+
+
+/* Thẻ dự án */
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.loc button{border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.loc button.dang{background:var(--muc);color:#fff;border-color:var(--muc)}
+
+
+/* Riêng trang học liệu Cao khảo */
+.tag.t6{background:#e4efdc;color:#3b6420}
+.tien-do{display:grid;gap:12px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong)}
+.tien-do .thanh{height:14px;border-radius:999px;background:var(--kem2);overflow:hidden}
+.tien-do .thanh i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--vang));transition:width .4s}
+.tien-do .chip{display:flex;flex-wrap:wrap;gap:8px}
+.tien-do .chip a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--kem);text-decoration:none;color:var(--muc);font-weight:700;font-size:.86rem;min-height:40px}
+.tien-do .chip a.xong{background:#e0f1ef;border-color:#a9d6cf;color:var(--teal2)}
+.tien-do .chip a.xong::before{content:"✓"}
+.tien-do .nho{font-size:.85rem;color:var(--nhat);margin:0}
+.vong{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.vong{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.vong{grid-template-columns:1fr}}
+.vong .the h3{font-size:1.02rem;margin-bottom:6px}
+.phan{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);margin-bottom:16px;overflow:hidden}
+.phan-dau{width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer}
+.phan-dau:hover{background:#fffaf0}
+.phan-so{width:3.2em;height:3.2em;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--teal);color:#fff}
+.phan.xong .phan-so{background:var(--vang);color:var(--muc)}
+.phan-dau h3{margin:2px 0 4px;font-size:1.15rem}
+.phan-dau .tom{font-size:.95rem;color:var(--nhat);margin:0}
+.phan-mo{font-size:1.4rem;font-weight:800;color:var(--teal);transition:transform .2s}
+.phan[data-mo="1"] .phan-mo{transform:rotate(45deg)}
+.phan-than{padding:0 20px 22px;border-top:1px dashed var(--vien)}
+.buoc-nhan{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);font-weight:800;margin:22px 0 8px}
+.buoc-nhan small{text-transform:none;letter-spacing:0;color:var(--nhat);font-weight:600;font-size:.86rem}
+.doc h4{margin:16px 0 6px;font-size:1.02rem}
+.doc p{max-width:50em}
+.doc ul{padding-left:1.2em;max-width:50em}
+.doc li{margin:4px 0}
+.vidu{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:12px 0}
+.vidu b{display:block;margin-bottom:4px}
+.vidu ul{margin:0}
+.ghichu{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;border:1px solid var(--vien);background:var(--kem)}
+.ghichu b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.ghichu.nguon b{color:var(--teal2)}
+.ghichu.nhandinh{background:#f1ecf8;border-color:#d6c7ec}.ghichu.nhandinh b{color:#57348a}
+.ghichu.dasua{background:#e8f4f2;border-color:#a9d6cf}.ghichu.dasua b{color:var(--teal2)}
+.ghichu.chuaxm{background:#fff7e3;border-color:#f0d491}.ghichu.chuaxm b{color:#7a5600}
+.nv{background:#f7fbfa;border:1px solid #cfe5e1;border-radius:16px;padding:16px 18px;margin:14px 0}
+.nv .q{font-weight:700;margin:0 0 10px}
+.nv label.lc{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer;min-height:44px}
+.nv label.lc input{margin-top:5px;flex:none}
+.nv label.lc.dung{border-color:#7cc3a0;background:#ecf8f1}
+.nv label.lc.sai{border-color:#efb3ad;background:#fdeceb}
+.nv .hang-nut{margin-top:10px}
+.nv .nut{padding:10px 16px;font-size:.92rem}
+.phan-hoi{margin-top:10px;border-radius:12px;padding:10px 14px;background:#fff;border:1px solid var(--vien);font-size:.95rem}
+.phan-hoi.tot{border-color:#7cc3a0;background:#ecf8f1}
+.phan-hoi.chua{border-color:#f0d491;background:#fff7e3}
+.the-lat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.the-lat button{min-height:120px;border-radius:14px;border:1px solid var(--vien);background:var(--kem);padding:14px;text-align:left;cursor:pointer;font-weight:700;line-height:1.4}
+.the-lat button[aria-pressed="true"]{background:#e0f1ef;border-color:#a9d6cf;font-weight:500}
+.the-lat button small{display:block;color:var(--nhat);font-weight:600;font-size:.78rem;margin-top:6px}
+.xep{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.xep li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.xep li.dung{border-color:#7cc3a0;background:#ecf8f1}.xep li.sai{border-color:#efb3ad;background:#fdeceb}
+.xep .stt{font-weight:800;color:var(--teal2)}
+.xep .di{display:flex;gap:4px}
+.xep .di button{width:40px;height:40px;border-radius:10px;border:1px solid var(--vien);background:var(--kem);cursor:pointer;font-weight:800}
+.ghep{display:grid;gap:8px}
+.ghep .dong{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.ghep .dong.dung{border-color:#7cc3a0;background:#ecf8f1}.ghep .dong.sai{border-color:#efb3ad;background:#fdeceb}
+.ghep select{width:100%;min-height:44px;border:1px solid var(--vien);border-radius:10px;padding:6px 8px;background:var(--giay)}
+@media (max-width:620px){.ghep .dong{grid-template-columns:1fr}}
+.o-viet label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
+.o-viet textarea{width:100%;min-height:76px;border:1px solid #bfdcd6;border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}
+.o-viet textarea.dai{min-height:130px}
+.goi-y{background:var(--kem2);border-radius:14px;padding:12px 16px;border-left:4px solid var(--cam);margin-top:12px}
+.goi-y p{margin:0 0 6px}
+.tu-kiem{margin:8px 0 0;padding:0;list-style:none}
+.tu-kiem label{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;margin:4px 0;cursor:pointer}
+.tu-kiem input{margin-top:5px}
+.tra-loi{background:#fff;border:1px dashed var(--vien);border-radius:12px;padding:10px 14px;font-style:italic;margin:0 0 10px}
+.hop-buoc{border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop-buoc.chia-se{background:#fdf0d0}
+.hop-buoc.truc{background:var(--cham);color:#eef1f8}
+.hop-buoc b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hop-buoc.truc b{color:var(--vang)}
+.hop-buoc p{margin:0}
+.nut-xong{margin-top:16px}
+.loc-kho{display:grid;gap:10px;margin-bottom:16px}
+.loc-kho input{min-height:44px;border:1px solid var(--vien);border-radius:14px;padding:10px 14px;background:var(--giay);max-width:420px;width:100%}
+.dang-loc{font-size:.9rem;color:var(--nhat);margin:0}
+.kho{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.kho{grid-template-columns:1fr}}
+.de{background:var(--giay);border:1px solid var(--vien);border-radius:16px;padding:16px 18px;box-shadow:var(--bong)}
+.de .dau-de{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.de .nam{font-weight:800;font-size:1.25rem;color:var(--teal2)}
+.de .bo{font-weight:700;color:var(--nhat);font-size:.9rem}
+.de .zh{font-size:.95rem;color:var(--cham);font-weight:700}
+.de p{margin:6px 0;font-size:.95rem}
+.de .xm{font-size:.74rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:auto}
+.xm.ok{background:#e0f1ef;color:#0d6463}.xm.sua{background:#fde3d4;color:#9a3f0f}.xm.bc{background:#eee8dc;color:#5d6577}
+.de .gc{font-size:.86rem;color:var(--nhat);font-style:italic}
+.ts{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong);margin-bottom:14px}
+.ts .de-dich{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:8px 0 6px}
+details.them{background:var(--giay);border:1px solid var(--vien);border-radius:16px;margin-bottom:10px;padding:0 18px}
+details.them summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+details.them[open]{padding-bottom:16px}
+.khoa{max-width:46em;margin-bottom:18px}
+.an-chu{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.phan-dau{grid-template-columns:2.6em minmax(0,1fr) 1.4em;gap:10px;padding:16px}.phan-so{width:2.6em;height:2.6em}.phan-than{padding:0 14px 18px}}
+@media print{.dau,.muc-luc,.chan,.hang-nut,.tien-do,.loc-kho,.phan-mo,button.nut{display:none!important}.phan-than{display:block!important}.phan,.de,.ts{box-shadow:none;break-inside:avoid}details.them{display:block}}
+
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+<a class="thuonghieu" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></a>
+<nav class="menu" aria-label="9 phân hệ"><a href="khao-sat.html">Test</a><a href="nhat-ky.html">Journal</a><a href="challenge.html">Challenge</a><a href="truyen-tranh.html">Comics</a><a href="rap-phim.html">Cinema</a><a href="the-tram.html">Debate</a><a href="an-pham.html">Everyday</a><a href="ket-qua.html">Research</a><a href="giao-vien.html">Teacher</a></nav>
+<button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
+</div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Đề tài</p><a href="ly-thuyet.html">Nền tảng khoa học</a><a href="nghien-cuu.html">Kết quả nghiên cứu</a><a href="du-an.html">Dự án học sinh</a><p class="nhom-ten">Học liệu</p><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a><a href="hoc-lieu-cao-khao.html" class="dang">Đọc đề Cao khảo</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
+
+<main>
+<section class="dau-trang">
+  <div class="wrap">
+    <p class="mu">HỌC LIỆU NGỮ VĂN · LỚP THỰC NGHIỆM</p>
+    <h1>Đọc đề Cao khảo</h1>
+    <p>Cao khảo là kì thi vào đại học của Trung Quốc, và đề Ngữ văn của kì thi ấy được cả nước chờ đợi mỗi năm. Trang này mời các em đọc đề văn của một nước láng giềng trong sáu buổi ngắn, mỗi buổi khoảng 20 phút, để thấy người ta hỏi gì, chấm thế nào, và thử viết như một thí sinh.</p>
+    <p>Mỗi phần đi qua bốn bước Thử, Nghĩ, Nối, Chia sẻ của Xoay Chiều. Trang không chấm điểm, không xếp hạng và không hỏi họ tên. Những gì em viết chỉ lưu trên chiếc máy em đang dùng.</p>
+    <div class="hang-nut"><a class="nut chinh" href="#phan-1" data-sang="1">Bắt đầu phần 1</a><a class="nut nhe" href="#kho-de">Kho đề Viết</a><a class="nut nhe" href="#thu-suc">Thử sức</a></div>
+  </div>
+</section>
+
+<section class="khoi" id="hoc">
+  <div class="wrap">
+    <div id="khoa" class="hop-luu-y khoa" hidden></div>
+    <div class="tien-do" data-khoa>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>Hành trình của em</b><span>Đã xong <b id="so-xong">0/6</b> phần</span></div>
+      <div class="thanh" role="presentation"><i id="thanh"></i></div>
+      <div class="chip" id="chip-phan"></div>
+      <p class="nho">Tiến độ và bài viết lưu trên trình duyệt của máy này. Nếu em dùng máy chung, bạn khác dùng máy sẽ thấy bài của em. <button type="button" id="nut-xoa" class="nut nhe" style="min-height:36px;padding:6px 12px;font-size:.85rem">Xoá tiến độ trên máy này</button></p>
+    </div>
+
+    <div class="tieu-de-khoi" style="margin-top:34px"><p class="mu">CÁCH HỌC TRÊN TRANG</p><h2>Mỗi phần là một vòng xoay</h2><p>Em đi lần lượt các bước trong mỗi phần. Gợi ý chỉ hiện ra sau khi em đã tự viết.</p></div>
+    <div class="vong">
+      <div class="the"><span class="tag t3">1</span><h3>Thử</h3><p>Làm trước, gợi ý sau. Em đoán hoặc viết thử trước khi đọc.</p></div>
+      <div class="the"><span class="tag t2">2</span><h3>Nghĩ</h3><p>Vấp ở đâu, vì sao, lần sau làm gì?</p></div>
+      <div class="the"><span class="tag t4">3</span><h3>Nối</h3><p>Điều đã học có thể vận dụng sang bài mới như thế nào?</p></div>
+      <div class="the"><span class="tag t1">4</span><h3>Chia sẻ</h3><p>Góc nhìn của người khác giúp mình học thêm điều gì?</p></div>
+      <div class="the" style="background:var(--cham);color:#eef1f8"><span class="tag t2">Trục</span><h3>GIỮ TRỤC</h3><p style="color:#cfd6e6">Chủ động điều chỉnh cách làm khi có căn cứ, đồng thời giữ vững mục tiêu học tập.</p></div>
+    </div>
+
+    <div class="tieu-de-khoi" style="margin-top:40px" data-khoa><p class="mu">SÁU PHẦN HỌC</p><h2>Mỗi phần vừa một buổi tự học</h2><p>Bấm vào tên phần để mở. Làm xong, em bấm “Em đã xong phần này” để đánh dấu trên thanh hành trình.</p></div>
+    <div id="ds-phan" data-khoa></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="kho-de" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">KHO ĐỀ VIẾT</p><h2>Bốn mươi bốn đề Viết, 2000–2026</h2><p>Đây là những đề được nhắc đến nhiều, không phải toàn bộ đề các năm. Phần tóm tắt là lời diễn đạt lại bằng tiếng Việt. Nhãn màu cho biết đề đã được đối chiếu với báo chí Trung Quốc, đã được sửa so với báo cáo gốc, hay đang giữ theo báo cáo.</p></div>
+    <div class="loc-kho">
+      <div class="loc" id="loc-nhom" role="group" aria-label="Lọc theo nhóm chủ đề"></div>
+      <label class="an-chu" for="tim-de">Tìm đề</label><input id="tim-de" type="search" placeholder="Tìm theo năm hoặc từ khoá, ví dụ 2024, cờ vây, thời gian">
+      <p class="dang-loc" id="dang-loc" aria-live="polite"></p>
+    </div>
+    <div class="kho" id="kho"></div>
+  </div>
+</section>
+
+<section class="khoi" id="thu-suc" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">THỬ SỨC</p><h2>Tám đề Viết, dịch sang tiếng Việt</h2><p>Em chọn một đề, lập dàn ý ngắn trong khoảng 15 phút, rồi mới xem một hướng triển khai. Lời dịch do học liệu thực hiện, giữ ý chính của đề gốc. Em không cần làm hết tám đề.</p></div>
+    <div id="ds-thu-suc"></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="doc-them-khoi">
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">ĐỌC THÊM</p><h2>Dành cho em muốn tìm hiểu sâu hơn</h2><p>Những mục dưới đây không bắt buộc. Chúng nói thêm về cách Trung Quốc đánh giá, các bộ đề qua từng năm, xu hướng mới và so sánh với đề thi của Việt Nam, kèm danh sách những chỗ học liệu đã sửa so với báo cáo gốc.</p></div>
+    <div id="doc-them"></div>
+    <p class="hop-luu-y xanh" style="margin-top:16px">Học liệu soạn lại từ một bộ báo cáo nghiên cứu về đề Cao khảo do giáo viên cung cấp, có đối chiếu thêm với báo chí Trung Quốc. Đề thi được trích ngắn và dịch ý. Những nhận định về chính trị, tư tưởng trong đề thi được trình bày như một điều để hiểu cách người khác ra đề, không nhằm tán thành hay phê phán.</p>
+  </div>
+</section>
+</main>
+
+<footer class="chan"><div class="wrap"><div class="luoi">
+<div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
+<div><small>Học liệu</small><ul><li><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a></li><li><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a></li><li><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a></li><li><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a></li></ul></div>
+<div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="nhat-ky.html">Agility Journal</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="giao-vien.html">Agility Teacher</a></li></ul></div>
+</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Trang này không hỏi họ tên, không cần tài khoản và không gửi bài đi đâu. Những gì em viết chỉ lưu trên trình duyệt của chiếc máy em đang dùng.</small></p></div></footer>
+
+<script>
+
+/* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
+   MO_TU_NGAY : trước ngày này, trang chỉ hiện các phần học khi đường dẫn có thêm ?lop=tn
+                (dành cho lớp thực nghiệm). Sau ngày này, trang mở cho mọi người.
+                Muốn mở ngay cho tất cả, để MO_TU_NGAY = "".
+   Muốn ẩn một đề trong kho đề: tìm đề đó trong window.XC_CK (mục "khoDe") và thêm "an": true. */
+const MO_TU_NGAY = "2027-01-21";
+</script>
+<script>
+window.XC_CK = {
+ "nhan": {
+  "nguon": "Mức tin cậy nguồn",
+  "nhandinh": "Nhận định của người viết báo cáo",
+  "dasua": "Đã đính chính so với báo cáo gốc",
+  "chuaxm": "Chưa kiểm chứng được"
+ },
+ "nhom": [
+  {
+   "ma": "A",
+   "ten": "Ngụ ngôn, tình huống đạo đức",
+   "tag": "t3"
+  },
+  {
+   "ma": "B",
+   "ten": "Biện chứng, triết lí",
+   "tag": "t1"
+  },
+  {
+   "ma": "C",
+   "ten": "Văn hóa, văn học dân tộc",
+   "tag": "t4"
+  },
+  {
+   "ma": "D",
+   "ten": "Thời sự, lịch sử, chính trị",
+   "tag": "t5"
+  },
+  {
+   "ma": "E",
+   "ten": "Tuổi trẻ, trải nghiệm",
+   "tag": "t2"
+  },
+  {
+   "ma": "F",
+   "ten": "Khoa học, công nghệ, AI",
+   "tag": "t6"
+  },
+  {
+   "ma": "G",
+   "ten": "Viết theo tình huống giao tiếp",
+   "tag": "t2"
+  }
+ ],
+ "khoDe": [
+  {
+   "nam": 2000,
+   "de": "Toàn quốc",
+   "zh": "答案是丰富多彩的",
+   "tom": "Từ một câu hỏi có nhiều cách trả lời, thí sinh bàn về chuyện câu trả lời không bao giờ chỉ có một.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2001,
+   "de": "Toàn quốc",
+   "zh": "诚信",
+   "tom": "Một chàng trai mang bảy chiếc ba lô (sắc đẹp, sức khỏe, tiền bạc, danh vọng, tài năng, cơ hội, thành tín) qua sông. Thuyền gặp sóng, ông lái đò bảo phải bỏ một thứ, và chàng bỏ thành tín.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc tả đây là chuyện “người leo núi”; chuyện người leo núi là của đề 2002."
+  },
+  {
+   "nam": 2002,
+   "de": "Toàn quốc",
+   "zh": "心灵的选择",
+   "tom": "Một người leo núi gặp bão tuyết, trên đường gặp một người sắp chết cóng và phải chọn cứu người hay đi tiếp.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2003,
+   "de": "Toàn quốc",
+   "zh": "感情亲疏和对事物的认知",
+   "tom": "Từ chuyện ngụ ngôn trong Hàn Phi Tử về người nghi oan hàng xóm, bàn về việc tình cảm thân hay sơ chi phối cách ta nhận định sự việc.",
+   "nhom": [
+    "A",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2005,
+   "de": "Toàn quốc I",
+   "zh": "出乎意料与情理之中",
+   "tom": "Bàn về quan hệ giữa điều bất ngờ và điều hợp lẽ.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2005,
+   "de": "Toàn quốc III",
+   "zh": "忘记与铭记",
+   "tom": "Bàn về điều nên quên và điều cần khắc ghi.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghép đề này với một đề về hình học quy tắc và không quy tắc, ghi chung là “Toàn quốc”."
+  },
+  {
+   "nam": 2006,
+   "de": "Toàn quốc I",
+   "zh": "模仿",
+   "tom": "Chuyện con quạ bắt chước đại bàng bắt cừu, bàn về bắt chước và sáng tạo.",
+   "nhom": [
+    "A",
+    "B"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi đề Toàn quốc 2006 là “chọn một trong ba: Gia Cát Lượng mượn tên, Godot đã đến, để lại một khoảng trống”; học liệu không tìm thấy đề này trong các bản tổng hợp đề toàn quốc."
+  },
+  {
+   "nam": 2006,
+   "de": "Quảng Đông",
+   "zh": "雕刻心中的天使",
+   "tom": "Từ câu chuyện người thợ điêu khắc, bàn về việc mỗi người tự “khắc” phần tốt đẹp nhất trong chính mình.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2007,
+   "de": "Hồ Nam",
+   "zh": "诗意地生活",
+   "tom": "Sống một cách có chất thơ giữa đời sống hiện đại.",
+   "nhom": [
+    "E"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2008,
+   "de": "Toàn quốc I",
+   "zh": "汶川地震",
+   "tom": "Viết từ tư liệu về trận động đất Tứ Xuyên và công cuộc cứu nạn năm 2008.",
+   "nhom": [
+    "D"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2008,
+   "de": "Tứ Xuyên",
+   "zh": "坚强",
+   "tom": "Đề “Kiên cường”, ra ngay sau động đất, cho chính thí sinh vùng tâm chấn.",
+   "nhom": [
+    "D",
+    "E"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2009,
+   "de": "Toàn quốc I",
+   "zh": "兔子学游泳",
+   "tom": "Ngụ ngôn chú thỏ chạy giỏi bị bắt học bơi, bàn về sở trường và sở đoản trong giáo dục.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2010,
+   "de": "Toàn quốc I",
+   "zh": "有鱼吃还捉老鼠",
+   "tom": "Tranh biếm họa: đàn mèo có cá ăn, chỉ một con vẫn đi bắt chuột và bị cười là lỗi thời.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2011,
+   "de": "Toàn quốc I",
+   "zh": "期待长大",
+   "tom": "Viết về niềm mong được lớn lên của tuổi học trò.",
+   "nhom": [
+    "E"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2012,
+   "de": "Tân khóa tiêu",
+   "zh": "船主与油漆工",
+   "tom": "Người thợ sơn thuyền phát hiện lỗ thủng nhỏ và lặng lẽ vá, sau đó chủ thuyền tìm đến cảm ơn.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi là đề Toàn quốc I; theo bản tổng hợp, đây là đề Tân khóa tiêu."
+  },
+  {
+   "nam": 2013,
+   "de": "Tân khóa tiêu II",
+   "zh": "同学关系",
+   "tom": "Bàn về quan hệ bạn bè cùng lớp, va chạm rồi hòa giải.",
+   "nhom": [
+    "E"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi là đề Đại cương; bản tổng hợp ghi là Tân khóa tiêu II."
+  },
+  {
+   "nam": 2014,
+   "de": "Đại cương",
+   "zh": "老王生病",
+   "tom": "Chuyện bác Lão Vương được nhiều người giúp chữa bệnh, khỏi bệnh lại đi giúp người khác.",
+   "nhom": [
+    "A"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2015,
+   "de": "Tân khóa tiêu I",
+   "zh": "女儿举报老爸",
+   "tom": "Cô con gái báo cảnh sát việc bố vừa lái xe trên cao tốc vừa dùng điện thoại. Thí sinh viết thư gửi cô con gái, người bố hoặc một bên liên quan.",
+   "nhom": [
+    "G",
+    "A"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi là “thư gửi cơ quan công an”; đề cho thí sinh chọn người nhận thư."
+  },
+  {
+   "nam": 2015,
+   "de": "Tân khóa tiêu II",
+   "zh": "谁最有风采",
+   "tom": "Chọn ai là người có phong thái nhất giữa ba ứng viên làm những công việc rất khác nhau.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2016,
+   "de": "Toàn quốc I",
+   "zh": "奖惩之后",
+   "tom": "Tranh biếm họa: bạn từ 100 điểm xuống 98 bị đánh, bạn từ 55 lên 61 được hôn.",
+   "nhom": [
+    "A",
+    "E"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2017,
+   "de": "Toàn quốc I",
+   "zh": "中国关键词",
+   "tom": "Chọn hai, ba trong mười hai từ khóa (Vành đai và Con đường, gấu trúc, nhảy ở quảng trường, ẩm thực, Vạn Lý Trường Thành, xe đạp công cộng, Kinh kịch, ô nhiễm không khí…) để giúp thanh niên nước ngoài hiểu Trung Quốc.",
+   "nhom": [
+    "C",
+    "D"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2017,
+   "de": "Toàn quốc III",
+   "zh": "我与高考 / 我看高考",
+   "tom": "“Tôi và Cao khảo” hoặc “Tôi nhìn Cao khảo”, nhân 40 năm khôi phục kì thi.",
+   "nhom": [
+    "D",
+    "E"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2018,
+   "de": "Toàn quốc I",
+   "zh": "世纪宝宝",
+   "tom": "Thế hệ sinh năm 2000 viết cho người tròn 18 tuổi vào năm 2035, đặt trong dòng thời gian phát triển đất nước.",
+   "nhom": [
+    "D",
+    "G"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2018,
+   "de": "Toàn quốc II",
+   "zh": "战机防护",
+   "tom": "Chuyện gia cố máy bay chiến đấu: nên gia cố chỗ ít vết đạn, vì những máy bay trúng đạn ở đó đã không trở về.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2019,
+   "de": "Toàn quốc I",
+   "zh": "热爱劳动，从我做起",
+   "tom": "Viết bài phát biểu “Yêu lao động, bắt đầu từ tôi”.",
+   "nhom": [
+    "G",
+    "D"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2019,
+   "de": "Toàn quốc II",
+   "zh": "青春接力",
+   "tom": "Năm mốc thời gian (1919, 1949, 1979, 2019, 2049), mỗi mốc một nhiệm vụ viết như diễn văn, thư, cảm nghĩ; thí sinh chọn một.",
+   "nhom": [
+    "D",
+    "G"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi sáu mốc; đề có năm mốc."
+  },
+  {
+   "nam": 2019,
+   "de": "Toàn quốc III",
+   "zh": "毕业前的最后一课",
+   "tom": "Tranh biếm họa về buổi học cuối cùng trước khi tốt nghiệp.",
+   "nhom": [
+    "E"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2020,
+   "de": "Toàn quốc I",
+   "zh": "齐桓公、管仲、鲍叔",
+   "tom": "Viết bài phát biểu cho buổi đọc sách của lớp, nói về nhân vật em ấn tượng nhất trong chuyện Tề Hoàn công, Quản Trọng, Bào Thúc.",
+   "nhom": [
+    "C",
+    "G"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2020,
+   "de": "Tân Cao khảo I",
+   "zh": "疫情中的距离与联系",
+   "tom": "“Khoảng cách và kết nối trong dịch bệnh”.",
+   "nhom": [
+    "D"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi là đề “Toàn quốc”, viết bài phát biểu; đây là đề Tân Cao khảo I."
+  },
+  {
+   "nam": 2021,
+   "de": "Toàn quốc Giáp",
+   "zh": "可为与有为",
+   "tom": "“Có thể làm và nên làm”, gắn với 100 năm thành lập Đảng Cộng sản Trung Quốc.",
+   "nhom": [
+    "D"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2021,
+   "de": "Tân Cao khảo I",
+   "zh": "体育之研究",
+   "tom": "Trích “Thể dục chi nghiên cứu” (1917) của Mao Trạch Đông: yếu có thể thành mạnh, mạnh cũng có thể thành yếu.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2022,
+   "de": "Toàn quốc Giáp",
+   "zh": "大观园试才题对额",
+   "tom": "Đoạn Hồng lâu mộng thử tài đề biển trong Đại Quan viên: dùng lại nguyên văn, mượn ý sửa đổi, hay sáng tạo theo hoàn cảnh.",
+   "nhom": [
+    "C",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2022,
+   "de": "Tân Cao khảo I",
+   "zh": "本手、妙手、俗手",
+   "tom": "Ba thuật ngữ cờ vây: nước đi cơ bản, nước đi tài tình, nước đi tầm thường. Bàn về nền tảng và sáng tạo.",
+   "nhom": [
+    "B"
+   ],
+   "xm": "bc"
+  },
+  {
+   "nam": 2023,
+   "de": "Toàn quốc Giáp",
+   "zh": "时间的仆人",
+   "tom": "Nhờ công nghệ, con người làm chủ thời gian tốt hơn, nhưng cũng có người vì thế mà thành đầy tớ của thời gian.",
+   "nhom": [
+    "F",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2023,
+   "de": "Toàn quốc Ất",
+   "zh": "一花独放不是春",
+   "tom": "Hai câu trích phát biểu của Tập Cận Bình: “thổi tắt đèn người khác không làm mình sáng hơn” và “một bông hoa chưa làm nên mùa xuân”.",
+   "nhom": [
+    "D",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2023,
+   "de": "Tân khóa tiêu I",
+   "zh": "好的故事",
+   "tom": "“Câu chuyện hay có sức mạnh”: chạm đến tâm hồn, thay đổi số phận, thể hiện hình ảnh một dân tộc.",
+   "nhom": [
+    "C"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2023,
+   "de": "Tân khóa tiêu II",
+   "zh": "自己的空间",
+   "tom": "Tuổi thiếu niên đôi khi mong có một không gian riêng để thư giãn, lắng lại và lớn lên.",
+   "nhom": [
+    "E"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2024,
+   "de": "Toàn quốc Giáp",
+   "zh": "真正的相遇",
+   "tom": "Né tránh xung đột bằng cách không nói thật ý mình là chuyện thường gặp, nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến cuộc gặp gỡ thật sự.",
+   "nhom": [
+    "E",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2024,
+   "de": "Tân khóa tiêu I",
+   "zh": "答案与问题",
+   "tom": "Internet và trí tuệ nhân tạo giúp nhiều câu hỏi được trả lời nhanh; vậy câu hỏi của chúng ta có ít đi không?",
+   "nhom": [
+    "F",
+    "B"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2024,
+   "de": "Tân khóa tiêu II",
+   "zh": "抵达未知之境",
+   "tom": "Từ các sứ mệnh Hằng Nga 4 và Thiên Vấn 1, bàn về việc mỗi người cũng đang không ngừng đi tới những vùng chưa biết.",
+   "nhom": [
+    "F",
+    "E"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2025,
+   "de": "Toàn quốc nhất quyển",
+   "zh": "民族魂",
+   "tom": "Ba trích đoạn từ Lão Xá (《鼓书艺人》), Ngải Thanh (《我爱这土地》) và Mục Đán (《赞美》), gắn với dịp 80 năm thắng lợi kháng chiến chống Nhật.",
+   "nhom": [
+    "C",
+    "D"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2025,
+   "de": "Toàn quốc nhị quyển",
+   "zh": "梦的赠予",
+   "tom": "Giấc mơ thể hiện cảm xúc và mong ước của ta; nếu một ngày ta có thể tặng giấc mơ của mình cho người khác thì sao?",
+   "nhom": [
+    "E"
+   ],
+   "xm": "sua",
+   "ghiChu": "Báo cáo gốc ghi đề đi từ “các câu thơ cổ về mộng”; tư liệu đề là một đoạn văn về giấc mơ."
+  },
+  {
+   "nam": 2026,
+   "de": "Toàn quốc I",
+   "zh": "青年新语",
+   "tom": "Từ ngữ chứa đựng suy nghĩ và phản chiếu đời sống xã hội. Trong quá trình lớn lên, em hiểu khác đi về từ ngữ nào?",
+   "nhom": [
+    "E",
+    "C"
+   ],
+   "xm": "ok"
+  },
+  {
+   "nam": 2026,
+   "de": "Toàn quốc II",
+   "zh": "日月之体，江汉之源",
+   "tom": "Câu trong 《风俗通义》 của Ứng Thiệu: mặt trời mặt trăng không mất bản thể nên bị che rồi lại sáng; sông Trường Giang, sông Hán không mất nguồn nên gặp trở ngại rồi lại thông.",
+   "nhom": [
+    "B",
+    "C"
+   ],
+   "xm": "ok"
+  }
+ ],
+ "thuSuc": [
+  {
+   "id": "ts1",
+   "nam": 2024,
+   "de": "Tân khóa tiêu I",
+   "dich": "Khi Internet được phổ cập và trí tuệ nhân tạo được ứng dụng, ngày càng nhiều câu hỏi được trả lời rất nhanh. Vậy câu hỏi của chúng ta có vì thế mà ngày càng ít đi không? Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Câu trả lời càng dễ có thì câu hỏi tốt càng quý; câu hỏi không ít đi mà đổi chất.",
+    "luanDiem": [
+     "Máy trả lời nhanh những điều đã biết, nên những câu hỏi dễ đúng là sẽ ít đi.",
+     "Nhưng mỗi câu trả lời lại mở ra câu hỏi mới, khó hơn, sâu hơn: vì sao, có đúng không, nên làm gì.",
+     "Đặt câu hỏi hay là năng lực của con người: nhìn ra điều chưa biết, nghi ngờ điều tưởng như hiển nhiên."
+    ],
+    "canTranh": "Có người nói lệ thuộc vào máy sẽ làm con người lười hỏi. Bài viết nên thừa nhận nguy cơ này rồi nói về trách nhiệm tự giữ thói quen hỏi."
+   }
+  },
+  {
+   "id": "ts2",
+   "nam": 2024,
+   "de": "Toàn quốc Giáp",
+   "dich": "Con người phải học cách sống chung với người khác. Để tránh xung đột, nhiều người chọn cách không nói ra suy nghĩ thật của mình. Nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến một cuộc gặp gỡ thật sự. Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Im lặng giữ được hòa khí bề ngoài, còn thẳng thắn có thiện ý mới giữ được quan hệ thật.",
+    "luanDiem": [
+     "Vì sao người ta né tránh: sợ mất lòng, sợ va chạm, sợ bị đánh giá.",
+     "Cái giá của sự im lặng: hiểu lầm tích tụ, quan hệ chỉ còn lớp vỏ.",
+     "Thẳng thắn không phải nói cho sướng miệng: cần thiện ý, đúng lúc, biết lắng nghe."
+    ],
+    "canTranh": "Không phải lúc nào cũng nên nói hết; tế nhị và thẳng thắn có thể đi cùng nhau."
+   }
+  },
+  {
+   "id": "ts3",
+   "nam": 2022,
+   "de": "Tân Cao khảo I",
+   "dich": "Trong cờ vây có ba khái niệm: bản thủ là nước đi hợp với nguyên tắc cơ bản; diệu thủ là nước đi tài tình bất ngờ; tục thủ là nước đi trông như hợp lí nhưng xét toàn cục thì thường bị thiệt. Người mới học nếu chưa nắm chắc bản thủ mà chỉ chăm chăm tìm diệu thủ thì dễ thành tục thủ. Hãy viết một bài văn về suy nghĩ của em.",
+   "goiY": {
+    "luanDe": "Sáng tạo thật sự mọc lên từ nền tảng vững; vội đi tắt thì dễ thành tầm thường.",
+    "luanDiem": [
+     "Nền tảng là điều kiện của sáng tạo, như cách học nghề bắt đầu từ thao tác cơ bản.",
+     "Ham cái lạ khi chưa vững gốc dễ dẫn đến kết quả tệ hơn cả cách làm thông thường.",
+     "Nhưng cũng không dừng ở nền tảng: luyện bản thủ là để có ngày đi được diệu thủ."
+    ],
+    "canTranh": "Có những sáng tạo đến từ người ngoài ngành, không qua lối mòn. Bài viết có thể bàn xem họ có thật sự thiếu nền tảng không."
+   }
+  },
+  {
+   "id": "ts4",
+   "nam": 2023,
+   "de": "Toàn quốc Giáp",
+   "dich": "Nhờ sự phát triển của công nghệ, con người có thể làm chủ thời gian tốt hơn, nhưng cũng có người vì thế mà trở thành đầy tớ của thời gian. Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Công nghệ chỉ là công cụ; làm chủ hay làm đầy tớ của thời gian tùy vào việc ta biết mình sống vì điều gì.",
+    "luanDiem": [
+     "Công nghệ tiết kiệm thời gian thật: đi lại, liên lạc, học tập nhanh hơn.",
+     "Nhưng thời gian dư ra lại bị lấp kín bằng thông báo, hạn chót, nỗi sợ bỏ lỡ.",
+     "Làm chủ thời gian bắt đầu từ chỗ biết điều gì đáng để dành thời gian, và dám chậm lại."
+    ],
+    "canTranh": "Không nên đổ hết lỗi cho công nghệ; nhịp sống và áp lực xã hội cũng là một phần nguyên nhân."
+   }
+  },
+  {
+   "id": "ts5",
+   "nam": 2018,
+   "de": "Toàn quốc II",
+   "dich": "Trong chiến tranh, người ta thống kê vết đạn trên những chiếc máy bay trở về và định gia cố những chỗ trúng nhiều đạn. Một nhà thống kê lại cho rằng nên gia cố chỗ ít vết đạn, vì những máy bay trúng đạn ở đó đã không trở về. Hãy viết một bài văn từ câu chuyện này.",
+   "goiY": {
+    "luanDe": "Điều ta không nhìn thấy đôi khi quan trọng hơn điều hiện ra trước mắt; tư duy tốt là biết hỏi dữ liệu bị thiếu ở đâu.",
+    "luanDiem": [
+     "Ta dễ kết luận từ những gì còn lại, quên mất những gì đã mất đi.",
+     "Ví dụ trong học tập: chỉ nghe chuyện người thành công mà không nghe chuyện người đã bỏ cuộc.",
+     "Rèn thói quen hỏi: còn ai, còn điều gì không có mặt trong bức tranh này?"
+    ],
+    "canTranh": "Cũng không thể vì vậy mà nghi ngờ mọi dữ liệu; cần phân biệt hoài nghi có căn cứ với hoài nghi tràn lan."
+   }
+  },
+  {
+   "id": "ts6",
+   "nam": 2026,
+   "de": "Toàn quốc II",
+   "dich": "“Mặt trời, mặt trăng không mất bản thể, nên bị che rồi lại sáng; sông Trường Giang, sông Hán không mất nguồn, nên gặp chỗ cùng rồi lại thông.” (Ứng Thiệu, Phong tục thông nghĩa). Trong sự trưởng thành của con người, sự phát triển của xã hội và cả tiến trình văn minh, luôn có lúc khốn khó, vấp ngã. Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Giữ được cái gốc của mình thì nghịch cảnh chỉ là lúc bị che khuất, không phải lúc lụi tắt.",
+    "luanDiem": [
+     "“Bản thể” và “nguồn” với một con người là gì: giá trị mình tin, năng lực thật, các mối quan hệ nuôi dưỡng mình.",
+     "Nghịch cảnh thử thách xem cái gốc ấy có vững không.",
+     "Giữ gốc không có nghĩa là đứng yên: dòng sông vẫn chảy, vẫn đổi hướng, chỉ là không cạn nguồn."
+    ],
+    "canTranh": "Đề lưu ý không chỉ nhắc lại ý trong tư liệu hay xếp dẫn chứng; nên chọn một lĩnh vực mình hiểu rõ để phân tích “bản thể” và “nguồn” cụ thể."
+   }
+  },
+  {
+   "id": "ts7",
+   "nam": 2026,
+   "de": "Toàn quốc I",
+   "dich": "Từ ngữ là phương tiện biểu đạt tư tưởng, tình cảm, cũng là cửa sổ cho thấy sự đổi thay của đời sống xã hội. Thanh niên luôn mới mẻ. Trong quá trình lớn lên, em hiểu khác đi về từ ngữ nào? Sự thay đổi ấy mang dấu ấn trưởng thành của em và có ý nghĩa đặc biệt với em. Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Chọn một từ cụ thể (ví dụ “thành công”, “quê hương”, “cô đơn”) và kể lại hành trình hiểu từ ấy, từ nghĩa cũ đến nghĩa mới.",
+    "luanDiem": [
+     "Ngày trước em hiểu từ ấy thế nào, vì sao.",
+     "Trải nghiệm nào làm em hiểu khác đi.",
+     "Nghĩa mới của từ ấy nói gì về em và về thời đại em đang sống."
+    ],
+    "canTranh": "Tránh kể chung chung; đề cần một từ thật, một trải nghiệm thật, và cách hiểu mới phải sâu hơn chứ không chỉ khác đi."
+   }
+  },
+  {
+   "id": "ts8",
+   "nam": 2025,
+   "de": "Toàn quốc nhị quyển",
+   "dich": "Giấc mơ thường thể hiện cảm xúc và mong ước của chúng ta theo một cách riêng. Nếu một ngày chúng ta có thể tặng giấc mơ của mình cho người khác… Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.",
+   "goiY": {
+    "luanDe": "Tặng giấc mơ là chia sẻ hi vọng; một giấc mơ được trao đi có thể lớn lên trong người khác.",
+    "luanDiem": [
+     "Em muốn tặng giấc mơ nào, cho ai, vì sao.",
+     "Người nhận sẽ làm gì với giấc mơ ấy, và nó có còn là giấc mơ của em không.",
+     "Giấc mơ chung của một cộng đồng được nối từ những giấc mơ riêng như thế."
+    ],
+    "canTranh": "Có những giấc mơ không thể tặng, vì người khác phải tự mơ lấy; bài viết có thể bàn về ranh giới ấy."
+   }
+  }
+ ],
+ "dinhChinh": [
+  {
+   "cho": "Mục 1.3, khung “bốn lớp”",
+   "bc": "Ghi lớp nền là “kiến thức nền tảng cốt lõi (核心价值)”, khung áp dụng từ 2019.",
+   "sua": "四层 = 核心价值 (giá trị cốt lõi, lớp trên cùng), 学科素养, 关键能力, 必备知识 (kiến thức thiết yếu, lớp nền). Khung được công bố đầu năm 2020.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 2.3, số bộ đề năm 2024",
+   "bc": "Ghi năm 2024 vẫn có 4 bộ đề, gồm cả Toàn quốc Ất.",
+   "sua": "Năm 2024 chỉ có 3 bộ: Toàn quốc Giáp, Tân khóa tiêu I, Tân khóa tiêu II. Chính tài liệu tham khảo của báo cáo cũng có bài “全国乙卷没了”.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 2.3, cách ghép đề 2025",
+   "bc": "Toàn quốc nhất quyển “thay thế Giáp và một phần Tân khóa tiêu II”.",
+   "sua": "Không tìm được nguồn xác nhận cách ghép này; học liệu không đưa vào.",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Mục 2.2, thời gian đề Viết",
+   "bc": "“60 điểm/60 phút”, trong khi bảng 2.1 ghi 50–55 phút.",
+   "sua": "Thời gian cho từng phần không có quy định chính thức; học liệu chỉ ghi 60 điểm.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 3.4, câu hỏi “恢复疲劳”",
+   "bc": "Dẫn “Phần 3.1.b nêu trên”, nhưng 3.1.b không nhắc câu này.",
+   "sua": "Không tìm thấy câu hỏi trong các bài phân tích đề 2024; học liệu không dùng.",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Phần 4, đề 2001",
+   "bc": "Tả là chuyện “người leo núi ném bỏ hành lí thành tín”.",
+   "sua": "Chàng trai mang bảy ba lô qua sông, bỏ ba lô thành tín. Người leo núi là đề 2002.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2005",
+   "bc": "Ghép “ký ức và quên lãng” với “hình học quy tắc, không quy tắc”, ghi “Toàn quốc”.",
+   "sua": "2005 Toàn quốc I: 出乎意料与情理之中; Toàn quốc III: 忘记与铭记.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2006 Toàn quốc",
+   "bc": "“Chọn 1 trong 3: Gia Cát Lượng mượn tên, Godot đã đến, để lại khoảng trống”.",
+   "sua": "Đề Toàn quốc I năm 2006 là 模仿 (quạ bắt chước đại bàng). Đề “chọn 1 trong 3” không xác minh được.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2004 Phúc Kiến",
+   "bc": "Chọn một trong 10 nhân vật văn hóa để luận.",
+   "sua": "Chưa xác minh được; học liệu không đưa vào kho đề.",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Phần 4, nhãn một số đề",
+   "bc": "2012 ghi Toàn quốc I; 2013 ghi Đại cương; 2020 “khoảng cách và kết nối” ghi Toàn quốc.",
+   "sua": "2012 Tân khóa tiêu; 2013 Tân khóa tiêu II; 2020 Tân Cao khảo I.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2015 Tân khóa tiêu I",
+   "bc": "“Thư gửi cơ quan công an”.",
+   "sua": "Thư gửi cô con gái, người bố hoặc một bên liên quan, do thí sinh chọn.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2019 Toàn quốc II",
+   "bc": "Sáu mốc lịch sử.",
+   "sua": "Năm mốc: 1919, 1949, 1979, 2019, 2049.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Phần 4, đề 2025 Toàn quốc nhị quyển",
+   "bc": "Đi từ “các câu thơ cổ về mộng”.",
+   "sua": "Tư liệu là một đoạn văn về giấc mơ và ý “tặng giấc mơ cho người khác”.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 5.4 và 9.7, cụm “trả ngòi bút lại cho con người”",
+   "bc": "Coi là mô tả chính thức của đề 2025.",
+   "sua": "Không thấy cụm này trong bài phân tích chính thức; chỉ thấy yêu cầu “biểu đạt chân thực” (真实表达).",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Mục 9.1, dòng “AI ẩn dụ 2022”",
+   "bc": "Xếp đề cờ vây 2022 vào mạch trí tuệ nhân tạo.",
+   "sua": "Đề cờ vây không nhắc công nghệ. Đề công nghệ sớm hơn 2024 là đề Toàn quốc Giáp 2023 (时间的仆人).",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 9.1, đề 2025 và 2026",
+   "bc": "2025: câu đặt câu hỏi “có hiệu quả” ở phần Đọc thông tin; 2026: “truy vấn liên tục”.",
+   "sua": "2025: câu 22 (Vận dụng ngôn ngữ) tóm lược đoạn văn thành chuỗi câu hỏi; 2026: câu 5 Đọc I, viết thêm hai câu hỏi phỏng vấn. Ý chính của báo cáo đúng, chi tiết vị trí câu được chỉnh.",
+   "loai": "dasua"
+  },
+  {
+   "cho": "Mục 9.6, “Luận về chiến tranh trường kỳ” trong đề 2024",
+   "bc": "Đề Tân khóa tiêu I năm 2024 phần Đọc thông tin trích 论持久战.",
+   "sua": "Chưa tìm thấy trong các bài phân tích đề 2024 đã đọc.",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Mục 6.2, 6.4, 6.5",
+   "bc": "Sáu loại bài viết với khung điểm cụ thể, 40 giây/bài, các mức trừ điểm, AI chấm ở Cam Túc 2022.",
+   "sua": "Chưa đối chiếu được với văn bản chính thức; học liệu ghi là thông tin tham khảo.",
+   "loai": "chuaxm"
+  },
+  {
+   "cho": "Mục 1.4 (bảng)",
+   "bc": "Không nêu việc Toàn quốc Ất dừng năm 2024; mốc 2025 “gộp phần đọc”.",
+   "sua": "Bài phân tích đề 2025–2026 gọi các phần đọc là 阅读 I–IV; học liệu mô tả theo cách gọi này.",
+   "loai": "dasua"
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Báo cáo nghiên cứu “Đề thi Gaokao Ngữ văn Trung Quốc”, 11 phần (bản cô Vi Minh Hiền gửi, 2026)",
+   "tin": "Tài liệu tổng hợp thứ cấp; mỗi phần có ghi chú tin cậy riêng"
+  },
+  {
+   "ten": "The Paper (澎湃新闻), “一文读懂《中国高考评价体系》”, 8/1/2020",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Tân Hoa xã (新华网), “2024年高考语文全国卷作文试题解析”, 7/6/2024",
+   "tin": "Cao"
+  },
+  {
+   "ten": "The Paper, “今年高考全国卷语文作文试题及解析来了”, 2023",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Tân Hoa xã, “2025全国高考作文题汇总” và “2025年高考语文全国卷作文试题解析”, 7/6/2025",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Nhân dân nhật báo (人民日报), “2025年高考语文试题评析”, 2025",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Trung Quốc tân văn xã (中国新闻网), “2026年普通高考语文作文命题思路”, 7/6/2026",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Nhân dân nhật báo, “2026年高考语文试题评析”, 7/6/2026",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Tân Hoa xã, “2026高考作文‘上新’，折射语文教育哪些新趋势”, 7/6/2026",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Hoàn Cầu (环球网), bài phân tích đề Ngữ văn 2025",
+   "tin": "Trung bình đến cao"
+  },
+  {
+   "ten": "Jiemian (界面新闻), bản tổng hợp đề Viết toàn quốc qua các năm; Sina (新浪), tin đề 2001",
+   "tin": "Trung bình đến cao về tên đề"
+  },
+  {
+   "ten": "Trung Quốc tân văn xã, tin về đề 2019 Toàn quốc II, 7/6/2019",
+   "tin": "Cao"
+  }
+ ],
+ "buoc": {
+  "thu": {
+   "ten": "Thử",
+   "cau": "Làm trước, gợi ý sau."
+  },
+  "nghi": {
+   "ten": "Nghĩ",
+   "cau": "Vấp ở đâu, vì sao, lần sau làm gì?"
+  },
+  "noi": {
+   "ten": "Nối",
+   "cau": "Điều đã học có thể vận dụng sang bài mới như thế nào?"
+  },
+  "chiase": {
+   "ten": "Chia sẻ",
+   "cau": "Góc nhìn của người khác giúp mình học thêm điều gì?"
+  },
+  "truc": {
+   "ten": "GIỮ TRỤC",
+   "cau": "Chủ động điều chỉnh cách làm khi có căn cứ, đồng thời giữ vững mục tiêu học tập."
+  }
+ },
+ "phan": [
+  {
+   "id": "p1",
+   "so": 1,
+   "ten": "Một kì thi cả nước cùng chờ",
+   "mat": "Tự nhận thức",
+   "tom": "Cao khảo là gì, vì sao đề Ngữ văn được cả xã hội Trung Quốc chú ý.",
+   "thoiGian": "Khoảng 20 phút: 3 phút thử, 8 phút đọc, 7 phút làm nhiệm vụ, 2 phút chia sẻ.",
+   "thu": {
+    "loai": "tn",
+    "id": "p1-thu",
+    "q": "Trước khi đọc, em thử đoán: mỗi năm có khoảng bao nhiêu học sinh Trung Quốc dự thi Cao khảo?",
+    "opts": [
+     "Khoảng một triệu",
+     "Khoảng ba triệu",
+     "Hơn mười triệu",
+     "Khoảng năm mươi triệu"
+    ],
+    "dung": 2,
+    "giai": "Mỗi năm có hơn mười triệu thí sinh. Nếu em đoán sai cũng không sao: đoán trước giúp em nhớ con số lâu hơn. Em thử so với kì thi tốt nghiệp THPT ở nước mình, mỗi năm khoảng hơn một triệu thí sinh."
+   },
+   "doan": [
+    {
+     "t": "p",
+     "x": "Cao khảo (高考) là kì thi vào đại học của Trung Quốc. Chữ “cao” ở đây là “cao đẳng, đại học”, chữ “khảo” là “thi”, nên có thể hiểu nôm na là “kì thi lên đại học”. Mỗi năm có hơn mười triệu học sinh cùng thi vào đầu tháng Sáu."
+    },
+    {
+     "t": "p",
+     "x": "Môn Ngữ văn luôn được thi đầu tiên, vào sáng ngày thứ nhất. Bài thi có 150 điểm, làm trong 150 phút, trong đó riêng bài Viết chiếm 60 điểm. Ngay khi môn Ngữ văn vừa thi xong, báo chí khắp Trung Quốc đã đăng đề Viết, người lớn bàn tán, thầy cô viết bài mẫu. Có thể nói đề Viết Cao khảo là “đề văn của cả nước”."
+    },
+    {
+     "t": "h",
+     "x": "Một vài mốc đáng nhớ"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Năm 1952, Trung Quốc bắt đầu tổ chức kì thi vào đại học chung cho cả nước.",
+      "Từ 1966 đến 1976, kì thi bị dừng hẳn.",
+      "Cuối năm 1977, kì thi được tổ chức lại. Với nhiều người Trung Quốc, đó là lúc việc học lại trở thành con đường để vào đại học.",
+      "Từ năm 2004, nhiều tỉnh được tự ra đề riêng, nên có rất nhiều đề Viết khác nhau và nhiều đề nổi tiếng ra đời ở giai đoạn này.",
+      "Từ năm 2014, Trung Quốc cải cách lớn và dần dùng chung các bộ đề do Bộ Giáo dục ra.",
+      "Từ năm 2025, cả nước chỉ còn hai bộ đề Ngữ văn chung, gọi là Đề toàn quốc I và Đề toàn quốc II."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Người Trung Quốc hay ví đề thi Cao khảo như “cây gậy chỉ huy” (指挥棒): đề thi thay đổi thì cách dạy và cách học ở trường cũng thay đổi theo. Vì vậy, đọc đề Cao khảo cũng là một cách để hiểu người ta muốn học sinh của họ giỏi những gì."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Các mốc lịch sử lấy từ báo chí giáo dục Trung Quốc có dẫn lời cơ quan khảo thí (tin cậy trung bình đến cao). Hai bộ đề từ năm 2025 đã đối chiếu với tin của Tân Hoa xã và Nhân dân nhật báo (tin cậy cao)."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "xep",
+     "id": "p1-xep",
+     "buoc": "nghi",
+     "q": "Em hãy sắp xếp các mốc theo thứ tự thời gian, từ sớm nhất đến muộn nhất. Làm xong mới bấm Kiểm tra.",
+     "items": [
+      "Bắt đầu thi vào đại học chung cả nước",
+      "Kì thi bị dừng trong mười năm",
+      "Kì thi được tổ chức lại",
+      "Nhiều tỉnh tự ra đề riêng",
+      "Chỉ còn hai bộ đề Ngữ văn chung"
+     ],
+     "giai": "Thứ tự đúng: 1952, 1966–1976, 1977, 2004, 2025. Nếu em đặt sai một mốc, em thử nhớ lại xem mình đã dựa vào điều gì để đoán. Đó chính là câu hỏi “vấp ở đâu, vì sao” của bước Nghĩ."
+    },
+    {
+     "loai": "lat",
+     "id": "p1-lat",
+     "buoc": "nghi",
+     "q": "Lật thẻ để ôn lại. Em tự nói nghĩa trước rồi mới lật.",
+     "cards": [
+      {
+       "mat": "高考 · Cao khảo",
+       "sau": "Kì thi vào đại học của Trung Quốc. “Cao” là đại học, “khảo” là thi."
+      },
+      {
+       "mat": "语文 · Ngữ văn",
+       "sau": "Tên môn học, giống môn Ngữ văn của mình. Chữ “ngữ” là lời nói, chữ “văn” là chữ viết, văn chương."
+      },
+      {
+       "mat": "写作 · Viết",
+       "sau": "Phần làm bài viết trong đề Ngữ văn, chiếm 60 trên 150 điểm."
+      },
+      {
+       "mat": "指挥棒 · Cây gậy chỉ huy",
+       "sau": "Cách ví đề thi như cây gậy của người chỉ huy dàn nhạc: đề đổi thì cách dạy, cách học cũng đổi theo."
+      }
+     ]
+    },
+    {
+     "loai": "viet",
+     "id": "p1-noi",
+     "buoc": "noi",
+     "q": "Em đã từng làm bài kiểm tra Ngữ văn nào mà em nhớ nhất? Đề bài ấy hỏi gì, và em nghĩ người ra đề muốn em giỏi điều gì?",
+     "fields": [
+      {
+       "nhan": "Đề bài em nhớ nhất"
+      },
+      {
+       "nhan": "Người ra đề muốn em giỏi điều gì"
+      }
+     ],
+     "goiY": "Không có đáp án đúng sai. Em chỉ cần nhìn lại một đề đã làm và đoán “mục đích” của nó, ví dụ đề muốn em biết cảm nhận một bài thơ, biết nêu ý kiến riêng, hay biết dùng dẫn chứng. Ở các phần sau, em sẽ làm việc này với đề của Trung Quốc."
+    }
+   ],
+   "chiaSe": "Em kể cho bạn ngồi cạnh một điều em thấy lạ nhất về kì thi Cao khảo, rồi nghe bạn kể điều bạn thấy lạ. Hai điều ấy có giống nhau không?",
+   "truc": "Mục tiêu của buổi hôm nay là hiểu kì thi ấy là gì. Em không cần nhớ hết các năm, chỉ cần nhớ ba điều: hơn mười triệu thí sinh, 150 điểm trong 150 phút, bài Viết chiếm 60 điểm."
+  },
+  {
+   "id": "p2",
+   "so": 2,
+   "ten": "Bên trong một đề thi",
+   "mat": "Tự nhận thức",
+   "tom": "Đề Ngữ văn Cao khảo có những phần nào, và những cái bẫy thường gặp trong câu trắc nghiệm.",
+   "thoiGian": "Khoảng 20 phút: 3 phút thử, 7 phút đọc, 8 phút nhiệm vụ, 2 phút chia sẻ.",
+   "thu": {
+    "loai": "tn",
+    "id": "p2-thu",
+    "q": "Em đoán trước: trong đề Ngữ văn Cao khảo, phần nào chiếm nhiều điểm nhất?",
+    "opts": [
+     "Đọc thơ cổ",
+     "Viết thuộc lòng câu thơ, câu văn",
+     "Bài Viết",
+     "Sửa câu sai"
+    ],
+    "dung": 2,
+    "giai": "Bài Viết chiếm 60 trên 150 điểm. Nhưng nếu cộng tất cả các phần đọc và phần vận dụng ngôn ngữ lại thì được khoảng 90 điểm, nghĩa là đề của Trung Quốc dành cho việc đọc nhiều hơn mình tưởng."
+   },
+   "doan": [
+    {
+     "t": "p",
+     "x": "Một đề Ngữ văn Cao khảo có ba khối lớn: Đọc, Vận dụng ngôn ngữ và Viết. Bảng dưới đây ghi số điểm thường gặp. Mỗi năm, số điểm từng phần có thể lệch một vài điểm."
+    },
+    {
+     "t": "bang",
+     "head": [
+      "Phần",
+      "Em sẽ đọc hoặc làm gì",
+      "Điểm (thường gặp)"
+     ],
+     "rows": [
+      [
+       "Đọc văn bản thông tin",
+       "Một vài bài viết về khoa học, xã hội, có khi kèm số liệu",
+       "Khoảng 19"
+      ],
+      [
+       "Đọc văn bản văn học",
+       "Một truyện ngắn hoặc tản văn",
+       "Khoảng 16"
+      ],
+      [
+       "Đọc văn ngôn",
+       "Một đoạn văn cổ viết bằng chữ Hán xưa, phải dịch ra lời hiện đại",
+       "Khoảng 20"
+      ],
+      [
+       "Đọc thơ cổ",
+       "Một bài thơ Đường, thơ Tống…",
+       "Khoảng 9"
+      ],
+      [
+       "Viết thuộc lòng",
+       "Điền câu thơ, câu văn nổi tiếng đã học",
+       "6"
+      ],
+      [
+       "Vận dụng ngôn ngữ",
+       "Sửa câu, chọn từ, viết câu, nối mạch đoạn văn",
+       "Khoảng 20"
+      ],
+      [
+       "Viết",
+       "Một bài văn từ 800 chữ Hán trở lên, tự đặt nhan đề",
+       "60"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "“Văn ngôn” (文言) là lối văn viết cổ của người Trung Quốc, giống như khi mình đọc một đoạn văn bia hay chiếu, hịch xưa. Học sinh Trung Quốc phải đọc hiểu và dịch lối văn này ra tiếng nói ngày nay."
+    },
+    {
+     "t": "h",
+     "x": "Những cái bẫy trong câu trắc nghiệm"
+    },
+    {
+     "t": "p",
+     "x": "Ở phần đọc, có những câu cho bốn phương án và hỏi phương án nào đúng với văn bản. Các phương án sai thường được làm theo vài kiểu quen thuộc. Ví dụ văn bản viết: “Một số nghiên cứu cho thấy đọc sách giấy có thể giúp học sinh nhớ bài tốt hơn đọc trên màn hình.”"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Đổi “có thể” thành “chắc chắn”: “Đọc sách giấy chắc chắn giúp nhớ bài tốt hơn.”",
+      "Nói quá lên: “Mọi nghiên cứu đều cho thấy sách giấy tốt hơn.” Văn bản chỉ nói “một số”.",
+      "Tự thêm ý: “Vì vậy nhà trường nên cấm điện thoại.” Văn bản không hề nói đến việc cấm.",
+      "Đảo nguyên nhân và kết quả: “Học sinh nhớ bài tốt nên mới chọn đọc sách giấy.”"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Mẹo của học sinh Trung Quốc rất giản dị: đặt từng phương án cạnh câu gốc trong văn bản, rồi tìm xem chữ nào đã bị đổi."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Cấu trúc đề tổng hợp từ đề thi các năm 2021–2026 (tin cậy cao về số phần, số điểm làm tròn). Các kiểu bẫy là kinh nghiệm luyện thi phổ biến ở Trung Quốc (tin cậy trung bình), không phải quy định chính thức."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "ghep",
+     "id": "p2-ghep",
+     "buoc": "nghi",
+     "q": "Ghép mỗi phần thi với số điểm thường gặp của nó.",
+     "pairs": [
+      {
+       "trai": "Viết",
+       "phai": "60 điểm"
+      },
+      {
+       "trai": "Đọc văn ngôn",
+       "phai": "Khoảng 20 điểm"
+      },
+      {
+       "trai": "Đọc thơ cổ",
+       "phai": "Khoảng 9 điểm"
+      },
+      {
+       "trai": "Viết thuộc lòng",
+       "phai": "6 điểm"
+      }
+     ],
+     "giai": "Bài Viết lớn nhất, nhưng các phần đọc cộng lại còn lớn hơn. Học sinh Trung Quốc được dặn dành ít nhất 40 đến 55 phút cho bài Viết và không để dồn đến cuối giờ."
+    },
+    {
+     "loai": "ghep",
+     "id": "p2-bay",
+     "buoc": "nghi",
+     "q": "Bắt bẫy: văn bản viết “Ngủ đủ giấc có thể giúp một số học sinh tập trung tốt hơn trong giờ học.” Mỗi câu dưới đây mắc kiểu bẫy nào?",
+     "pairs": [
+      {
+       "trai": "“Ngủ đủ giấc chắc chắn giúp học sinh tập trung.”",
+       "phai": "Đổi “có thể” thành “chắc chắn”"
+      },
+      {
+       "trai": "“Tất cả học sinh ngủ đủ giấc đều học giỏi.”",
+       "phai": "Nói quá lên"
+      },
+      {
+       "trai": "“Vì vậy nên bỏ giờ tự học buổi tối.”",
+       "phai": "Tự thêm ý"
+      },
+      {
+       "trai": "“Học sinh tập trung tốt nên mới ngủ được nhiều.”",
+       "phai": "Đảo nguyên nhân và kết quả"
+      }
+     ],
+     "cungLuaChon": true,
+     "giai": "Câu thứ ba là bẫy khó nhất, vì nghe có vẻ hợp lí. Nhưng văn bản chỉ nói về giấc ngủ và sự tập trung, không hề bàn chuyện giờ tự học."
+    },
+    {
+     "loai": "viet",
+     "id": "p2-noi",
+     "buoc": "noi",
+     "q": "Đề Ngữ văn em đang làm ở lớp 10 cũng có phần đọc hiểu và phần viết. Em thấy đề của mình giống và khác đề Cao khảo ở chỗ nào?",
+     "fields": [
+      {
+       "nhan": "Một điểm giống"
+      },
+      {
+       "nhan": "Một điểm khác"
+      }
+     ],
+     "goiY": "Gợi ý: cả hai đều có đọc hiểu và viết. Một điểm khác dễ thấy là đề của Trung Quốc có phần văn cổ, thơ cổ và phần vận dụng ngôn ngữ riêng, còn đề của mình dành nhiều điểm hơn cho phần viết. Đề tốt nghiệp THPT của Việt Nam từ năm 2025 có phần đọc hiểu 4 điểm và phần viết 6 điểm."
+    }
+   ],
+   "chiaSe": "Em đố bạn một câu “bắt bẫy” do em tự nghĩ ra: viết một câu gốc và một phương án sai, xem bạn có tìm ra chữ bị đổi không.",
+   "truc": "Khi làm câu trắc nghiệm, mục tiêu là chọn đúng điều văn bản nói, không phải điều mình nghĩ là đúng. Đổi cách đọc thì được, còn mục tiêu ấy em giữ."
+  },
+  {
+   "id": "p3",
+   "noiThem": "Khi làm bài kiểm tra Ngữ văn sắp tới, em thử đọc đề theo hai lượt như hôm nay: lượt đầu để hiểu đề hỏi chung về điều gì, lượt sau để gạch chân những từ khóa. Em xem cách nào giúp em ít lạc đề hơn.",
+   "so": 3,
+   "ten": "Dạo một vòng kho đề Viết",
+   "mat": "Linh hoạt thay đổi",
+   "tom": "Đọc các đề Viết từ năm 2000 đến 2026 theo hai cách: theo năm và theo nhóm chủ đề.",
+   "thoiGian": "Khoảng 20 phút: 2 phút thử, 10 phút dạo kho đề, 6 phút nhiệm vụ, 2 phút chia sẻ.",
+   "thu": {
+    "loai": "tn",
+    "id": "p3-thu",
+    "q": "Em đoán trước: đề Viết Cao khảo năm 2024 (một trong các bộ đề) hỏi về điều gì?",
+    "opts": [
+     "Tình mẹ",
+     "Trí tuệ nhân tạo và câu hỏi của con người",
+     "Một bài thơ Đường",
+     "Môi trường biển"
+    ],
+    "dung": 1,
+    "giai": "Đề Viết năm 2024 của một bộ đề hỏi: khi Internet và trí tuệ nhân tạo trả lời mọi thứ rất nhanh, câu hỏi của chúng ta có ít đi không? Đề Viết Cao khảo thường không hỏi kiến thức, mà đưa ra một tình huống để em tự suy nghĩ."
+   },
+   "doan": [
+    {
+     "t": "p",
+     "x": "Kho đề ở phần “Kho đề Viết” bên dưới có khoảng bốn mươi đề được nhắc đến nhiều nhất từ năm 2000 đến năm 2026. Những cái tên như “Toàn quốc I”, “Tân khóa tiêu II”, “Toàn quốc Giáp” là tên các bộ đề dùng cho những nhóm tỉnh khác nhau, các em có thể hiểu như “đề số 1, đề số 2”."
+    },
+    {
+     "t": "p",
+     "x": "Hôm nay, em thử đọc kho đề theo hai cách. Cách thứ nhất là đọc theo năm, từ cũ đến mới, để thấy đề thay đổi ra sao. Cách thứ hai là bấm vào từng nhóm chủ đề, để thấy những đề cùng loại đặt cạnh nhau. Đọc xong, em tự hỏi: cách nào giúp mình nhìn ra nhiều điều hơn?"
+    },
+    {
+     "t": "vidu",
+     "ten": "Ba đề để em bắt đầu",
+     "items": [
+      "2001, “Thành tín”: một chàng trai mang bảy chiếc ba lô qua sông. Thuyền gặp sóng, phải bỏ bớt một chiếc, và chàng bỏ chiếc ba lô “thành tín”.",
+      "2010, tranh biếm họa: đàn mèo được cho cá ăn, chỉ có một con vẫn đi bắt chuột và bị cả đàn cười là lạc hậu.",
+      "2022, “Bản thủ, diệu thủ, tục thủ”: ba kiểu nước đi trong cờ vây, gồm nước đi cơ bản, nước đi tài tình và nước đi trông thì hay mà thật ra kém."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Ba đề trên đều kể một câu chuyện nhỏ, rồi để học sinh tự rút ra điều mình nghĩ. Đó là kiểu đề rất hay gặp ở Cao khảo."
+    },
+    {
+     "t": "note",
+     "k": "nhandinh",
+     "x": "Báo cáo gốc chia các đề thành bốn “làn sóng”: đạo đức cá nhân qua ngụ ngôn (2000–2009), câu chuyện quốc gia (2010–2019), thời sự trực tiếp (2020–2021), tri thức và công nghệ (2022–2026). Đây là cách nhìn của người viết báo cáo, các em có thể thấy khác khi tự đọc."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "xep",
+     "id": "p3-xep",
+     "buoc": "nghi",
+     "q": "Sau khi dạo kho đề, em sắp xếp các đề sau theo thứ tự năm ra đề.",
+     "items": [
+      "Thành tín: bỏ lại chiếc ba lô khi qua sông",
+      "Đàn mèo có cá ăn mà vẫn có con đi bắt chuột",
+      "Mười hai từ khóa giúp người nước ngoài hiểu Trung Quốc",
+      "Ba nước đi trong cờ vây",
+      "Trí tuệ nhân tạo: câu hỏi của chúng ta có ít đi không?",
+      "Một từ ngữ mà em hiểu khác đi khi lớn lên"
+     ],
+     "giai": "Thứ tự đúng: 2001, 2010, 2017, 2022, 2024, 2026. Nếu em xếp sai, em thử bấm lại vào nhóm chủ đề của đề ấy trong kho đề để xem nó đứng cạnh những đề nào."
+    },
+    {
+     "loai": "viet",
+     "id": "p3-chon",
+     "buoc": "nghi",
+     "q": "Thử đổi cách: Em đã đọc kho đề theo năm và theo nhóm chủ đề. Em chọn một đề em thích nhất và trả lời hai câu.",
+     "fields": [
+      {
+       "nhan": "Đề em chọn (ghi năm và tên đề)"
+      },
+      {
+       "nhan": "Vì sao em chọn đề này"
+      },
+      {
+       "nhan": "Cách đọc nào (theo năm hay theo nhóm) giúp em hiểu đề này hơn? Vì sao?"
+      }
+     ],
+     "goiY": "Không có đáp án duy nhất. Nhiều bạn thấy đọc theo năm giúp nhìn ra đề thay đổi theo thời gian, còn đọc theo nhóm giúp so sánh những đề giống nhau. Điều quan trọng là em nói được vì sao, vì đó là lúc em đổi cách học có căn cứ."
+    }
+   ],
+   "chiaSe": "Em và bạn đọc cho nhau nghe đề mỗi người đã chọn. Nghe xong, em thử nói xem bạn thích đề ấy vì điều gì mà mình chưa nghĩ tới.",
+   "truc": "Cách đọc có thể đổi, theo năm hay theo nhóm, nhưng mục tiêu vẫn là hiểu một đề Viết đang hỏi điều gì."
+  },
+  {
+   "id": "p4",
+   "noiThem": "Lần tới, khi em và bạn không cùng ý kiến về một việc ở lớp hay ở phòng nội trú, em thử nói lại lí lẽ của bạn trước, rồi mới nói ý của mình. Em để ý xem cuộc trò chuyện có khác đi không.",
+   "so": 4,
+   "ten": "Một đề, hai phía",
+   "mat": "Linh hoạt con người, Linh hoạt tư duy",
+   "tom": "Nhìn một đề Viết từ hai phía khác nhau, rồi tự chọn điều mình tin và nói vì sao.",
+   "thoiGian": "Khoảng 20 phút: 3 phút đọc đề, 10 phút viết hai phía, 5 phút xem gợi ý, 2 phút chia sẻ.",
+   "thu": {
+    "loai": "tn",
+    "id": "p4-thu",
+    "q": "Đề Viết Cao khảo năm 2023 (Toàn quốc Giáp): “Nhờ công nghệ, con người làm chủ thời gian tốt hơn, nhưng cũng có người vì thế mà thành đầy tớ của thời gian.” Trước khi đọc tiếp, em nghiêng về ý nào?",
+    "opts": [
+     "Công nghệ giúp mình làm chủ thời gian",
+     "Công nghệ khiến mình bị thời gian điều khiển",
+     "Cả hai đều đúng, tùy cách mình dùng"
+    ],
+    "mo": true,
+    "giai": "Câu này không có đáp án đúng. Em vừa chọn một phía. Ở nhiệm vụ dưới đây, em sẽ viết cho phía mình chọn, rồi thử đứng sang phía bên kia."
+   },
+   "doan": [
+    {
+     "t": "p",
+     "x": "Đề Viết Cao khảo ít khi có một đáp án đúng duy nhất. Người chấm muốn thấy em nhìn vấn đề từ nhiều phía, rồi mới nói rõ điều em tin. Trong đề năm 2023 ở trên, có hai cách nhìn:"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Một phía cho rằng công nghệ giúp ta tiết kiệm thời gian: liên lạc nhanh, học nhanh, đi lại nhanh.",
+      "Phía kia cho rằng chính công nghệ lại lấp kín thời gian của ta: thông báo liên tục, lướt mạng không dừng, lúc nào cũng thấy mình thiếu giờ."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Một bài viết tốt không chỉ chọn một phía rồi nói thật to. Bài viết ấy hiểu được phía bên kia nghĩ gì, rồi mới chỉ ra vì sao mình vẫn giữ ý của mình, hoặc vì sao mình đổi ý."
+    },
+    {
+     "t": "vidu",
+     "ten": "Hai câu văn cùng bàn về một đề",
+     "items": [
+      "Câu chưa tốt: “Công nghệ rất có hại, chúng ta không nên dùng điện thoại.” Câu này chỉ có một phía và nói quá lên.",
+      "Câu tốt hơn: “Chiếc điện thoại có thể giúp em tra một từ khó trong một giây, nhưng cũng có thể lấy mất của em cả buổi tối nếu em không tự đặt giới hạn.” Câu này thấy được cả hai phía."
+     ]
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Đề năm 2023 đã đối chiếu với bản tổng hợp đề của The Paper (tin cậy cao). Lời dịch là của học liệu."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "viet",
+     "id": "p4-hai-phia",
+     "buoc": "nghi",
+     "q": "Một đề, hai phía. Đề Viết năm 2024 (Toàn quốc Giáp): “Để tránh va chạm, nhiều người chọn cách không nói ra suy nghĩ thật của mình. Nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến một cuộc gặp gỡ thật sự.” Em viết hai câu cho mỗi phía, rồi bấm Xem gợi ý.",
+     "fields": [
+      {
+       "nhan": "Phía 1: giữ im lặng để tránh va chạm cũng có lí, vì…"
+      },
+      {
+       "nhan": "Phía 2: nên nói thẳng thắn, vì…"
+      }
+     ],
+     "goiY": "Gợi ý phía 1: “Có những lúc người kia đang buồn, nói thẳng ngay sẽ làm họ tổn thương thêm. Im lặng một lúc là để chờ đúng thời điểm.” Gợi ý phía 2: “Nếu cứ im lặng mãi, hiểu lầm sẽ chồng lên nhau. Bạn bè chỉ thật sự hiểu nhau khi dám nói điều mình nghĩ bằng lời lẽ tử tế.”",
+     "sau": [
+      {
+       "nhan": "Sau khi viết cả hai phía, em tin điều gì? Em giữ ý ban đầu hay đổi ý, và vì sao?"
+      }
+     ]
+    },
+    {
+     "loai": "tn",
+     "id": "p4-tn",
+     "buoc": "nghi",
+     "q": "Câu nào thể hiện rõ nhất việc nhìn vấn đề từ hai phía?",
+     "opts": [
+      "Nói thẳng lúc nào cũng tốt.",
+      "Im lặng là vàng, nói nhiều thì dễ mất lòng.",
+      "Nói thẳng giúp người khác hiểu mình, nhưng cần chọn lúc và chọn lời để không làm tổn thương nhau.",
+      "Mỗi người một ý, không cần bàn."
+     ],
+     "dung": 2,
+     "giai": "Câu thứ ba thừa nhận điều tốt của việc nói thẳng và cũng thấy được điều cần cẩn thận. Câu thứ tư nghe có vẻ công bằng, nhưng thật ra là bỏ cuộc giữa chừng, không đi đến kết luận nào."
+    }
+   ],
+   "chiaSe": "Em đọc cho bạn nghe phía mà em thấy khó viết hơn. Bạn có nghĩ ra thêm một lí lẽ cho phía ấy không? Góc nhìn của bạn giúp em hiểu thêm điều gì?",
+   "truc": "Đổi phía là đổi lí lẽ, không đổi đề. Dù đứng ở phía nào, em vẫn phải bám vào đúng điều đề bài nói, không kéo sang chuyện khác."
+  },
+  {
+   "id": "p5",
+   "so": 5,
+   "ten": "Hỏi tiếp, hỏi sâu",
+   "mat": "Linh hoạt tư duy",
+   "tom": "Dạng đề mới của Cao khảo 2025–2026: tự đặt câu hỏi, và đặt câu hỏi nối tiếp nhau.",
+   "thoiGian": "Khoảng 20 phút: 3 phút thử, 6 phút đọc, 9 phút luyện hỏi, 2 phút chia sẻ.",
+   "thu": {
+    "loai": "viet",
+    "id": "p5-thu",
+    "q": "Em hãy tưởng tượng em được gặp một người làm nghề em chưa biết nhiều (ví dụ một người thợ dệt thổ cẩm, một kĩ sư cầu đường). Em sẽ hỏi họ câu đầu tiên là gì?",
+    "fields": [
+     {
+      "nhan": "Câu hỏi đầu tiên của em"
+     }
+    ],
+    "goiY": "Em giữ câu hỏi này lại. Đọc xong phần dưới, em sẽ xem câu hỏi của mình đã mở ra được câu chuyện chưa, và có thể hỏi tiếp điều gì."
+   },
+   "doan": [
+    {
+     "t": "p",
+     "x": "Năm 2024, đề Viết của một bộ đề Cao khảo hỏi: khi trí tuệ nhân tạo trả lời mọi thứ rất nhanh, câu hỏi của chúng ta có ít đi không? Từ đó, việc đặt câu hỏi trở thành một năng lực được chú ý trong đề thi."
+    },
+    {
+     "t": "p",
+     "x": "Năm 2025, đề Toàn quốc I có câu yêu cầu tóm lại một đoạn văn bằng một chuỗi câu hỏi. Năm 2026, đề Toàn quốc I đặt học sinh vào vai một tình nguyện viên ở bảo tàng khoa học, phỏng vấn một nhóm nhà nghiên cứu biển sâu. Đề cho sẵn câu hỏi đầu tiên, học sinh phải đặt thêm hai câu hỏi, câu sau nối được với câu trước và với tài liệu đã đọc, rồi giải thích vì sao mình hỏi như vậy."
+    },
+    {
+     "t": "h",
+     "x": "Thế nào là một câu hỏi tiếp tốt"
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Không hỏi lại điều người kia vừa trả lời.",
+      "Không chỉ cần trả lời “có” hoặc “không”.",
+      "Đi sâu thêm một bước: từ “là gì” sang “vì sao”, từ “vì sao” sang “rồi sẽ thế nào”."
+     ]
+    },
+    {
+     "t": "vidu",
+     "ten": "Ví dụ một chuỗi câu hỏi",
+     "items": [
+      "Câu 1: “Vì sao bác chọn nghề dệt thổ cẩm?”",
+      "Câu 2 (đi sâu): “Lúc mới học, việc gì khó nhất với bác?”",
+      "Câu 3 (mở ra): “Theo bác, người trẻ bây giờ có thể làm gì để nghề này không bị mất đi?”"
+     ]
+    },
+    {
+     "t": "note",
+     "k": "nhandinh",
+     "x": "Báo cáo gốc nhận định rằng Trung Quốc không dùng đề thi để hỏi kiến thức về trí tuệ nhân tạo, mà dùng chủ đề ấy để làm nổi bật một năng lực của con người là biết đặt câu hỏi. Đây là cách đọc của người viết báo cáo, khớp với các đề 2024–2026 mà học liệu đã đối chiếu."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Dạng câu phỏng vấn năm 2026 lấy từ bài phân tích đề trên Nhân dân nhật báo ngày 7/6/2026 (tin cậy cao). Ví dụ về nghề dệt thổ cẩm là của học liệu, không phải đề thi."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "ghep",
+     "id": "p5-loc",
+     "buoc": "nghi",
+     "q": "Câu hỏi đầu là “Vì sao cô chọn dạy ở một trường nội trú?” Câu nào dưới đây là câu hỏi tiếp tốt, câu nào chưa tốt?",
+     "pairs": [
+      {
+       "trai": "“Cô có thích dạy học không?”",
+       "phai": "Chưa tốt"
+      },
+      {
+       "trai": "“Học sinh nội trú có điều gì khác học sinh ở nhà mà cô chỉ nhận ra sau khi dạy?”",
+       "phai": "Hỏi tiếp tốt"
+      },
+      {
+       "trai": "“Vì sao cô chọn dạy ở trường nội trú ạ?” (hỏi lại lần nữa)",
+       "phai": "Chưa tốt"
+      },
+      {
+       "trai": "“Nếu được đổi một điều ở trường, cô sẽ đổi điều gì?”",
+       "phai": "Hỏi tiếp tốt"
+      }
+     ],
+     "cungLuaChon": true,
+     "giai": "Câu thứ nhất chỉ cần trả lời “có” hoặc “không”. Câu thứ ba hỏi lại điều đã hỏi. Hai câu còn lại đi sâu thêm hoặc mở ra một hướng mới mà vẫn cùng câu chuyện."
+    },
+    {
+     "loai": "viet",
+     "id": "p5-hoi",
+     "buoc": "noi",
+     "q": "Luyện hỏi tiếp. Em là phóng viên báo tường, phỏng vấn một anh chị khóa trên vừa đỗ đại học. Câu hỏi đầu tiên là: “Năm lớp 10, anh chị học theo cách nào?” Em đặt thêm hai câu hỏi, và ghi ngắn vì sao em hỏi như vậy.",
+     "fields": [
+      {
+       "nhan": "Câu hỏi 2"
+      },
+      {
+       "nhan": "Câu hỏi 3"
+      },
+      {
+       "nhan": "Vì sao em hỏi như vậy"
+      }
+     ],
+     "goiY": "Gợi ý: Câu 2 có thể hỏi về lúc vấp: “Có lúc nào cách học ấy không còn hiệu quả không, và anh chị đã đổi sang cách nào?” Câu 3 có thể nối sang em: “Nếu được nói một điều với học sinh lớp 10 bây giờ, anh chị sẽ nói gì?” Chuỗi này đi từ “học thế nào” sang “đổi cách khi vấp” rồi đến “điều em có thể dùng”.",
+     "tuKiem": [
+      "Câu 2 nối được với câu trả lời của câu 1.",
+      "Câu 3 mở ra một hướng mới nhưng vẫn cùng câu chuyện.",
+      "Không có câu nào chỉ cần trả lời “có” hoặc “không”.",
+      "Em giải thích được vì sao mình hỏi."
+     ],
+     "sau": [
+      {
+       "nhan": "Nhìn lại câu hỏi đầu tiên em viết ở phần Thử. Bây giờ em muốn sửa nó thế nào?"
+      }
+     ]
+    }
+   ],
+   "chiaSe": "Em hỏi bạn câu hỏi 3 của mình và nghe bạn trả lời thật. Câu trả lời của bạn gợi cho em câu hỏi thứ tư nào?",
+   "truc": "Mục tiêu của chuỗi câu hỏi là hiểu sâu hơn một vấn đề. Em có thể đổi câu hỏi nhiều lần, miễn là câu hỏi vẫn quay quanh vấn đề ấy."
+  },
+  {
+   "id": "p6",
+   "so": 6,
+   "ten": "Bản 1, bản 2",
+   "mat": "Linh hoạt kết quả",
+   "tom": "Người ta chấm bài thế nào, rồi viết thử một đoạn mở bài và tự sửa thành bản 2.",
+   "thoiGian": "Khoảng 20 phút: 5 phút đọc, 6 phút viết bản 1, 3 phút xem gợi ý, 5 phút viết bản 2, 1 phút ghi điều đã sửa.",
+   "thu": {
+    "loai": "tn",
+    "id": "p6-thu",
+    "q": "Em đoán trước: ở Trung Quốc, mỗi bài làm tự luận được bao nhiêu giám khảo chấm?",
+    "opts": [
+     "Một người",
+     "Ít nhất hai người, chấm riêng rẽ",
+     "Cả hội đồng cùng đọc",
+     "Máy chấm hoàn toàn"
+    ],
+    "dung": 1,
+    "giai": "Mỗi bài tự luận do hai giám khảo chấm riêng. Nếu hai điểm chênh nhau quá nhiều, bài được chuyển cho người thứ ba. Bài thi được cắt theo từng câu và mã hóa, giám khảo không biết mình đang chấm bài của ai."
+   },
+   "doan": [
+    {
+     "t": "h",
+     "x": "Câu hỏi ngắn: chấm theo ý"
+    },
+    {
+     "t": "p",
+     "x": "Với câu hỏi đọc hiểu ngắn, đáp án là một danh sách các ý, thường mỗi ý một điểm. Giám khảo thấy ý nào thì cho điểm ý đó. Vì vậy học sinh Trung Quốc được dặn viết tách từng ý, có thể đánh số 1, 2, 3, và tránh những câu chung chung như “chi tiết này làm câu văn sinh động”, vì câu ấy đúng với mọi bài nên không trúng ý nào."
+    },
+    {
+     "t": "h",
+     "x": "Bài Viết: mở bài rất quan trọng"
+    },
+    {
+     "t": "p",
+     "x": "Giám khảo đọc đoạn mở bài để biết ngay bài có trúng đề không. Học sinh Trung Quốc được dặn “điểm đề” (点题), nghĩa là nói rõ ý chính bám vào đề ngay từ đầu, và nhắc lại ở cuối bài. Giám khảo cũng được dặn hạ điểm những bài học thuộc lòng từ văn mẫu."
+    },
+    {
+     "t": "note",
+     "k": "chuaxm",
+     "x": "Trên mạng luyện thi Trung Quốc có lời đồn rằng giám khảo chỉ có khoảng 40 giây cho một bài Viết. Học liệu chưa tìm được nguồn chính thức xác nhận con số này, nên các em coi đó là lời đồn, không phải sự thật."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Cách chấm hai vòng và cắt bài, mã hóa dựa trên tin của Bộ Giáo dục Trung Quốc và hãng tin nhà nước (tin cậy cao). Lời khuyên về mở bài là kinh nghiệm luyện thi (tin cậy trung bình)."
+    }
+   ],
+   "nhiemvu": [
+    {
+     "loai": "diemroi",
+     "id": "p6-dr",
+     "buoc": "nghi",
+     "q": "Thử làm giám khảo. Câu hỏi 3 điểm: “Vì sao người bà trong truyện chiều nào cũng ra đầu ngõ đứng chờ?” Đáp án có ba ý. Em đánh dấu những ý mà bài làm dưới đây đã có, rồi bấm Chấm.",
+     "traLoi": "Bà ra đầu ngõ vì nhớ người con đi xa, mong một ngày con trở về. Việc đứng chờ đã thành thói quen của bà suốt nhiều năm. Chi tiết này làm người đọc thấy thương bà.",
+     "y": [
+      {
+       "x": "Ý 1: bà nhớ và mong người con đi xa",
+       "co": true
+      },
+      {
+       "x": "Ý 2: việc chờ đã thành thói quen, thành một phần cuộc sống của bà",
+       "co": true
+      },
+      {
+       "x": "Ý 3: bà chưa chấp nhận rằng người con có thể không về nữa",
+       "co": false
+      }
+     ],
+     "giai": "Bài này được 2 trên 3 điểm. Câu cuối “làm người đọc thấy thương bà” là cảm nhận chung, không trùng ý nào của đáp án. Muốn đủ điểm, bài cần nhìn sâu thêm một bước: điều bà chưa dám đối diện."
+    },
+    {
+     "loai": "viet",
+     "id": "p6-mobai",
+     "buoc": "noi",
+     "q": "Bản 1, bản 2. Đề Viết năm 2024 (Tân khóa tiêu I): “Khi Internet và trí tuệ nhân tạo ngày càng phổ biến, nhiều câu hỏi được trả lời rất nhanh. Vậy câu hỏi của chúng ta có vì thế mà ít đi không?” Em viết đoạn mở bài bản 1, khoảng ba đến năm câu, rồi bấm Xem gợi ý.",
+     "fields": [
+      {
+       "nhan": "Bản 1: đoạn mở bài của em",
+       "dai": true
+      }
+     ],
+     "goiY": "Một cách mở bài: “Mỗi lần gõ một câu hỏi lên mạng, ta nhận về câu trả lời chỉ sau vài giây. Thoạt nhìn, có vẻ con người sắp hết điều để hỏi. Nhưng tôi nghĩ điều ngược lại mới đúng: khi câu trả lời trở nên dễ dàng, một câu hỏi hay lại càng quý. Máy có thể trả lời rất nhanh những điều đã biết, còn việc nhìn ra điều chưa biết và dám hỏi về nó vẫn là việc của con người.” Đây chỉ là một cách, em không cần viết giống.",
+     "tuKiem": [
+      "Đoạn của em nhắc đến cả hai ý của đề: câu trả lời đến nhanh hơn, và câu hỏi có ít đi không.",
+      "Em nói rõ ý kiến của mình, người đọc không phải đoán.",
+      "Câu đầu đi thẳng vào vấn đề, không mở bằng câu sáo như “Từ xưa đến nay…”.",
+      "Đoạn văn cho người đọc biết thân bài sẽ bàn tiếp điều gì."
+     ],
+     "sau": [
+      {
+       "nhan": "Bản 2: em sửa lại đoạn mở bài",
+       "dai": true
+      },
+      {
+       "nhan": "Em đã sửa gì, và vì sao?"
+      }
+     ]
+    }
+   ],
+   "chiaSe": "Em đổi bản 2 với bạn và góp ý theo mẫu: một điều đã tốt, một chỗ có thể rõ hơn. Góc nhìn của bạn giúp em thấy điều gì mình chưa thấy?",
+   "truc": "Mục tiêu là một đoạn mở bài trúng đề và có ý kiến riêng. Bản 2 có thể đổi câu chữ, đổi cách mở, nhưng vẫn giữ ý chính em muốn nói."
+  }
+ ],
+ "docThem": [
+  {
+   "id": "dt1",
+   "ten": "Khung đánh giá “một lõi, bốn lớp, bốn cánh”",
+   "doan": [
+    {
+     "t": "p",
+     "x": "Đầu năm 2020, Trung tâm Khảo thí của Bộ Giáo dục Trung Quốc công bố “Hệ thống đánh giá Cao khảo” (中国高考评价体系), tóm lại trong cụm “một lõi, bốn lớp, bốn cánh” (一核、四层、四翼)."
+    },
+    {
+     "t": "ul",
+     "items": [
+      "Một lõi trả lời câu hỏi thi để làm gì: bồi dưỡng đạo đức và nhân cách (立德树人, đọc là “lập đức thụ nhân”), tuyển chọn người học và định hướng việc dạy học.",
+      "Bốn lớp trả lời câu hỏi thi cái gì, xếp từ trên xuống: giá trị cốt lõi (核心价值), tố chất của môn học (学科素养), năng lực then chốt (关键能力), kiến thức thiết yếu (必备知识).",
+      "Bốn cánh trả lời câu hỏi đề phải ra sao: cơ bản, tổng hợp, gắn với thực tế và sáng tạo."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Điều đáng chú ý là khung này đặt “giá trị” ngay cạnh “năng lực”. Người ra đề kì vọng một câu hỏi vừa đo được khả năng đọc, viết, suy luận, vừa gợi một định hướng giá trị."
+    },
+    {
+     "t": "note",
+     "k": "dasua",
+     "x": "Báo cáo gốc ghi lớp nền là “kiến thức nền tảng cốt lõi (核心价值)” và ghi khung áp dụng từ năm 2019. Thật ra 核心价值 là giá trị cốt lõi, lớp trên cùng; lớp nền là kiến thức thiết yếu (必备知识). Tin chính thức về việc công bố khung là ngày 8/1/2020."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "The Paper (澎湃新闻), bài ngày 8/1/2020 thuật lại việc công bố khung (tin cậy cao)."
+    }
+   ]
+  },
+  {
+   "id": "dt2",
+   "ten": "Các bộ đề toàn quốc qua từng năm và thay đổi từ 2025",
+   "doan": [
+    {
+     "t": "bang",
+     "head": [
+      "Năm",
+      "Các bộ đề toàn quốc do Bộ Giáo dục ra"
+     ],
+     "rows": [
+      [
+       "2021–2022",
+       "Toàn quốc Giáp, Toàn quốc Ất, Tân Cao khảo I, Tân Cao khảo II (4 bộ)"
+      ],
+      [
+       "2023",
+       "Toàn quốc Giáp, Toàn quốc Ất, Tân khóa tiêu I, Tân khóa tiêu II (4 bộ)"
+      ],
+      [
+       "2024",
+       "Toàn quốc Giáp, Tân khóa tiêu I, Tân khóa tiêu II (3 bộ, không còn Toàn quốc Ất)"
+      ],
+      [
+       "Từ 2025",
+       "Toàn quốc I, Toàn quốc II (2 bộ)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "“Tân Cao khảo” (新高考) nghĩa là “Cao khảo mới”; “Tân khóa tiêu” (新课标) nghĩa là “chương trình mới”. Trong các bài phân tích đề năm 2025 và 2026, phần đọc được gọi chung là Đọc I, II, III, IV, không còn tách thành hai phần lớn “đọc văn hiện đại” và “đọc thơ văn cổ”. Năm 2026, phần viết thuộc lòng câu thơ được lồng vào câu hỏi đọc thơ."
+    },
+    {
+     "t": "note",
+     "k": "dasua",
+     "x": "Báo cáo gốc ghi năm 2024 vẫn còn 4 bộ đề. Các bản tổng hợp đề 2024 của Tân Hoa xã chỉ có ba bộ đề toàn quốc."
+    },
+    {
+     "t": "note",
+     "k": "chuaxm",
+     "x": "Báo cáo gốc dẫn lời cơ quan khảo thí rằng việc điều chỉnh năm 2025 nhằm “để dư địa cho cải cách trong tương lai”. Học liệu chưa tìm thấy nguyên văn câu này trong bài phân tích đề chính thức."
+    }
+   ]
+  },
+  {
+   "id": "dt3",
+   "ten": "Người ra đề muốn thấy gì ở thí sinh",
+   "doan": [
+    {
+     "t": "p",
+     "x": "Báo cáo gốc đọc ngược từ các đề và thấy người ra đề hay tìm bảy phẩm chất: tư duy biện chứng và phản biện; tu dưỡng đạo đức; văn hóa và bản sắc dân tộc; trách nhiệm công dân và ý thức lịch sử; đọc sâu nhiều văn bản; liên hệ thực tiễn; sáng tạo trong cách viết theo tình huống (thư, bài phát biểu)."
+    },
+    {
+     "t": "p",
+     "x": "Đề Viết Cao khảo thường đi đôi giữa năng lực và giá trị: vừa đo khả năng lập luận, vừa gắn với lòng yêu nước, niềm tự hào văn hóa hay tinh thần cống hiến. Đây là lựa chọn có chủ đích của giáo dục Trung Quốc. Chính các chuyên gia Trung Quốc cũng thừa nhận đề gắn với cột mốc chính trị dễ làm bài viết trôi vào khẩu hiệu, và các bài phân tích đề năm 2025 nhấn mạnh yêu cầu “biểu đạt chân thực” (真实表达)."
+    },
+    {
+     "t": "note",
+     "k": "nhandinh",
+     "x": "Cách chia bảy phẩm chất và nhận xét về “triết lí kép” là của người viết báo cáo. Phần chính trị, tư tưởng được trình bày như một điều để hiểu cách người khác ra đề, không nhằm tán thành hay phê phán."
+    },
+    {
+     "t": "note",
+     "k": "chuaxm",
+     "x": "Báo cáo gốc dẫn cụm “trả ngòi bút lại cho con người” như lời mô tả chính thức của đề 2025. Học liệu chưa tìm thấy cụm này trong bài phân tích chính thức."
+    }
+   ]
+  },
+  {
+   "id": "dt4",
+   "ten": "Xu hướng mới 2023–2026",
+   "doan": [
+    {
+     "t": "ul",
+     "items": [
+      "Công nghệ và trí tuệ nhân tạo xuất hiện trong đề Viết từ năm 2023 (đề về thời gian) và 2024 (đề về câu hỏi), rồi lan sang phần đọc với dạng câu đặt câu hỏi.",
+      "Hình ảnh và dữ liệu được lồng vào câu hỏi. Năm 2025 có dạng câu chọn câu thơ cổ hợp với một bức tranh, và câu giải nghĩa hình cắt giấy qua lối chơi chữ đồng âm.",
+      "Đọc nhiều văn bản cùng lúc: phần đọc thường ghép hai, ba tư liệu đồng tình hoặc trái ngược nhau.",
+      "Gắn đề với sách giáo khoa (教考衔接, “gắn dạy với thi”): ví dụ năm 2026 có câu giải nghĩa từ mới “出片”, gắn với bài học về từ ngữ trong sách lớp 10."
+     ]
+    },
+    {
+     "t": "note",
+     "k": "dasua",
+     "x": "Báo cáo gốc xếp đề cờ vây năm 2022 vào mạch “trí tuệ nhân tạo ở dạng ẩn dụ”. Đề ấy không nhắc đến công nghệ, nên học liệu không xếp như vậy."
+    },
+    {
+     "t": "note",
+     "k": "chuaxm",
+     "x": "Báo cáo gốc nêu đề năm 2024 có phần đọc trích “Bàn về trường kì kháng chiến” của Mao Trạch Đông, và một câu hỏi về cụm “恢复疲劳”. Học liệu chưa tìm thấy hai thông tin này trong các bài phân tích đề 2024 đã đọc."
+    }
+   ]
+  },
+  {
+   "id": "dt5",
+   "ten": "Đặt cạnh đề thi Ngữ văn Việt Nam",
+   "doan": [
+    {
+     "t": "bang",
+     "head": [
+      "",
+      "Cao khảo Ngữ văn",
+      "Tốt nghiệp THPT (từ 2025)"
+     ],
+     "rows": [
+      [
+       "Thời gian, điểm",
+       "150 phút, 150 điểm",
+       "120 phút, 10 điểm"
+      ],
+      [
+       "Cấu trúc",
+       "Đọc, Vận dụng ngôn ngữ, Viết",
+       "Đọc hiểu 4 điểm, Viết 6 điểm (một đoạn văn và một bài văn)"
+      ],
+      [
+       "Ngữ liệu",
+       "Có xu hướng gắn với sách giáo khoa",
+       "Lấy ngoài các bộ sách giáo khoa đang dùng"
+      ],
+      [
+       "Đề Viết",
+       "Nhiều đề gắn với dịp kỉ niệm, cột mốc của đất nước",
+       "Thường bàn về giá trị sống gần gũi"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Hai nước chọn ngữ liệu theo hai hướng ngược nhau, và đều có lí do. Trung Quốc dùng một bộ sách giáo khoa chung cho cả nước, nên gắn đề với sách để khuyến khích học kĩ sách. Việt Nam có nhiều bộ sách, nên đề tốt nghiệp lấy ngữ liệu ngoài sách để công bằng cho mọi học sinh và chống học tủ. Cả hai nước cùng gặp một nỗi lo: học sinh học thuộc văn mẫu."
+    },
+    {
+     "t": "note",
+     "k": "nguon",
+     "x": "Thông tin đề Việt Nam lấy từ báo chí giáo dục trích quy định của Bộ Giáo dục và Đào tạo (tin cậy cao)."
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script>
+{
+  const nut = document.querySelector('.nut-menu'), bang = document.querySelector('.bang-menu');
+  if (nut && bang) nut.addEventListener('click', () => { const mo = bang.classList.toggle('mo'); nut.setAttribute('aria-expanded', mo ? 'true' : 'false'); nut.textContent = mo ? '✕ Đóng' : '☰ Menu'; });
+
+  const D = window.XC_CK;
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const XEM_TRUOC = location.protocol === "file:" || /claude/.test(location.hostname);
+
+  /* ---------- Lưu trên máy ---------- */
+  const TIEN_TO = "xc-ck-";
+  const doc = k => { try { return JSON.parse(localStorage.getItem(TIEN_TO + k) || "null"); } catch(_) { return null; } };
+  const ghi = (k, v) => { try { localStorage.setItem(TIEN_TO + k, JSON.stringify(v)); } catch(_) {} };
+
+  /* ---------- Khoá trang ---------- */
+  const thamSo = new URLSearchParams(location.search);
+  const conKhoa = MO_TU_NGAY && Date.now() < Date.parse(MO_TU_NGAY + "T00:00:00+07:00") && thamSo.get("lop") !== "tn";
+  if (conKhoa && !XEM_TRUOC) {
+    const [y, m, d] = MO_TU_NGAY.split("-");
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0 0 8px"><b>Học liệu này đang được dùng ở một lớp trước.</b></p><p style="margin:0">Trang sẽ mở cho tất cả các em từ ngày ' + (+d) + '/' + (+m) + '/' + y + '. Nếu thầy cô đã gửi cho em một đường dẫn riêng, em hãy mở trang bằng đường dẫn đó.</p>';
+    document.querySelectorAll('[data-khoa]').forEach(x => x.hidden = true);
+  } else if (conKhoa && XEM_TRUOC) {
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0">Đây là bản xem trước. Trên website, trước ngày mở trang, học sinh chỉ thấy các phần học khi mở bằng đường dẫn riêng có thêm <b>?lop=tn</b>.</p>';
+  }
+
+  /* ---------- Khối nội dung ---------- */
+  const khoi = b => {
+    if (b.t === "p") return '<p>' + e(b.x) + '</p>';
+    if (b.t === "h") return '<h4>' + e(b.x) + '</h4>';
+    if (b.t === "ul") return '<ul>' + b.items.map(x => '<li>' + e(x) + '</li>').join('') + '</ul>';
+    if (b.t === "vidu") return '<div class="vidu"><b>' + e(b.ten) + '</b><ul>' + b.items.map(x => '<li>' + e(x) + '</li>').join('') + '</ul></div>';
+    if (b.t === "note") return '<div class="ghichu ' + b.k + '"><b>' + e(D.nhan[b.k]) + '</b>' + e(b.x) + '</div>';
+    if (b.t === "bang") return '<div class="cuon-ngang"><table><thead><tr>' + b.head.map(h => '<th>' + e(h) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr>' + r.map(c => '<td>' + e(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    return '';
+  };
+
+  /* ---------- Trộn có định (cùng thứ tự mỗi lần mở) ---------- */
+  const tron = (arr, hat) => { const a = arr.slice(); let s = 0; for (const ch of hat) s = (s * 31 + ch.charCodeAt(0)) >>> 0; for (let i = a.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } if (a.every((x, i) => x === arr[i]) && a.length > 1) a.push(a.shift()); return a; };
+
+  /* ---------- Nhiệm vụ ---------- */
+  const nvHtml = n => {
+    const id = e(n.id);
+    let h = '<div class="nv" data-nv="' + id + '" data-loai="' + n.loai + '"><p class="q">' + e(n.q) + '</p>';
+    if (n.loai === "tn") {
+      h += n.opts.map((o, i) => '<label class="lc"><input type="radio" name="' + id + '" value="' + i + '"><span>' + e(o) + '</span></label>').join('');
+      h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-tn">' + (n.mo ? 'Xem lời nhắn' : 'Kiểm tra') + '</button></div><div class="phan-hoi" hidden></div>';
+    } else if (n.loai === "lat") {
+      h += '<div class="the-lat">' + n.cards.map((c, i) => '<button type="button" aria-pressed="false" data-hanh="lat" data-mat="' + e(c.mat) + '" data-sau="' + e(c.sau) + '">' + e(c.mat) + '<small>Bấm để lật</small></button>').join('') + '</div>';
+    } else if (n.loai === "xep") {
+      const th = tron(n.items.map((x, i) => i), n.id);
+      h += '<ol class="xep">' + th.map(i => '<li data-i="' + i + '"><span class="stt"></span><span>' + e(n.items[i]) + '</span><span class="di"><button type="button" data-hanh="len" aria-label="Đưa lên">↑</button><button type="button" data-hanh="xuong" aria-label="Đưa xuống">↓</button></span></li>').join('') + '</ol>';
+      h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-xep">Kiểm tra</button></div><div class="phan-hoi" hidden></div>';
+    } else if (n.loai === "ghep") {
+      const lc = tron([...new Set(n.pairs.map(p => p.phai))], n.id + "x");
+      h += '<div class="ghep">' + n.pairs.map((p, i) => '<div class="dong" data-i="' + i + '"><span>' + e(p.trai) + '</span><select aria-label="Chọn cho dòng ' + (i + 1) + '"><option value="">Chọn…</option>' + lc.map(o => '<option>' + e(o) + '</option>').join('') + '</select></div>').join('') + '</div>';
+      h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-ghep">Kiểm tra</button></div><div class="phan-hoi" hidden></div>';
+    } else if (n.loai === "viet") {
+      h += '<div class="o-viet">' + n.fields.map((f, i) => '<label for="' + id + '-' + i + '">' + e(f.nhan) + '</label><textarea id="' + id + '-' + i + '" data-luu="' + id + '-' + i + '"' + (f.dai ? ' class="dai"' : '') + '></textarea>').join('') + '</div>';
+      h += '<div class="hang-nut"><button class="nut nhe" type="button" data-hanh="goi-y">Xem gợi ý</button></div><p class="phan-hoi chua" data-nhac hidden>Em viết vài dòng trước đã nhé. Làm trước, gợi ý sau.</p>';
+      h += '<div data-mo-sau hidden><div class="goi-y"><p><b>Gợi ý</b></p><p>' + e(n.goiY) + '</p>';
+      if (n.tuKiem) h += '<p style="margin-top:8px"><b>Em tự kiểm tra</b></p><ul class="tu-kiem">' + n.tuKiem.map((t, i) => '<li><label><input type="checkbox" data-luu="' + id + '-k' + i + '"><span>' + e(t) + '</span></label></li>').join('') + '</ul>';
+      h += '</div>';
+      if (n.sau) h += '<div class="o-viet">' + n.sau.map((f, i) => '<label for="' + id + '-s' + i + '">' + e(f.nhan) + '</label><textarea id="' + id + '-s' + i + '" data-luu="' + id + '-s' + i + '"' + (f.dai ? ' class="dai"' : '') + '></textarea>').join('') + '</div>';
+      h += '</div>';
+    } else if (n.loai === "diemroi") {
+      h += '<p class="tra-loi">“' + e(n.traLoi) + '”</p><div>' + n.y.map((y, i) => '<label class="lc"><input type="checkbox" value="' + i + '"><span>' + e(y.x) + '</span></label>').join('') + '</div>';
+      h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-dr">Chấm</button></div><div class="phan-hoi" hidden></div>';
+    }
+    return h + '</div>';
+  };
+  const N = {};
+  D.phan.forEach(p => { N[p.thu.id] = p.thu; p.nhiemvu.forEach(n => N[n.id] = n); });
+
+  /* ---------- Vẽ sáu phần ---------- */
+  const buocNhan = (k, them) => '<p class="buoc-nhan">' + e(D.buoc[k].ten) + (them ? ' <small>' + e(them) + '</small>' : ' <small>' + e(D.buoc[k].cau) + '</small>') + '</p>';
+  $("ds-phan").innerHTML = D.phan.map(p => {
+    let truoc = "";
+    const nvPhan = p.nhiemvu.map(n => { const nh = n.buoc !== truoc ? buocNhan(n.buoc) : ""; truoc = n.buoc; return nh + nvHtml(n); }).join('') +
+      (p.noiThem ? buocNhan("noi") + '<div class="nv"><p style="margin:0">' + e(p.noiThem) + '</p></div>' : '');
+    return '<article class="phan" id="phan-' + p.so + '" data-phan="' + p.id + '"><button class="phan-dau" type="button" aria-expanded="false"><span class="phan-so">' + p.so + '</span><span><span class="tag t1">' + e(p.mat) + '</span><h3>Phần ' + p.so + '. ' + e(p.ten) + '</h3><p class="tom">' + e(p.tom) + '</p></span><span class="phan-mo" aria-hidden="true">+</span></button>' +
+      '<div class="phan-than" hidden><p class="ghichu" style="background:var(--kem2)"><b>Thời gian</b>' + e(p.thoiGian) + '</p>' +
+      buocNhan("thu") + nvHtml(p.thu) +
+      '<p class="buoc-nhan">Đọc <small>Đọc chậm, gặp chữ khó thì đọc lại câu trước và câu sau.</small></p><div class="doc">' + p.doan.map(khoi).join('') + '</div>' +
+      nvPhan +
+      '<div class="hop-buoc chia-se"><b>Chia sẻ · ' + e(D.buoc.chiase.cau) + '</b><p>' + e(p.chiaSe) + '</p></div>' +
+      '<div class="hop-buoc truc"><b>GIỮ TRỤC</b><p>' + e(p.truc) + '</p></div>' +
+      '<div class="hang-nut nut-xong"><button class="nut cam" type="button" data-hanh="xong">Em đã xong phần này</button>' + (p.so < D.phan.length ? '<a class="nut nhe" href="#phan-' + (p.so + 1) + '" data-sang="' + (p.so + 1) + '">Sang phần ' + (p.so + 1) + '</a>' : '<a class="nut nhe" href="#thu-suc">Sang phần Thử sức</a>') + '</div></div></article>';
+  }).join('');
+
+  /* ---------- Kho đề ---------- */
+  const NHOM = Object.fromEntries(D.nhom.map(n => [n.ma, n]));
+  const XM = {ok:"Đã đối chiếu", sua:"Đã sửa", bc:"Theo báo cáo"};
+  let nhomChon = "tat-ca";
+  $("loc-nhom").innerHTML = '<button type="button" class="dang" data-nhom="tat-ca">Tất cả</button>' + D.nhom.map(n => '<button type="button" data-nhom="' + n.ma + '">' + e(n.ten) + '</button>').join('');
+  const veKho = () => {
+    const tu = ($("tim-de").value || "").trim().toLowerCase();
+    const ds = D.khoDe.filter(d => !d.an && (nhomChon === "tat-ca" || d.nhom.includes(nhomChon)) && (!tu || (d.nam + " " + d.de + " " + d.zh + " " + d.tom).toLowerCase().includes(tu)));
+    $("kho").innerHTML = ds.map(d => '<article class="de"><div class="dau-de"><span class="nam">' + d.nam + '</span><span class="bo">' + e(d.de) + '</span><span class="xm ' + d.xm + '">' + XM[d.xm] + '</span></div><div class="zh" lang="zh">' + e(d.zh) + '</div><p>' + e(d.tom) + '</p><div>' + d.nhom.map(m => '<span class="tag ' + NHOM[m].tag + '">' + e(NHOM[m].ten) + '</span>').join('') + '</div>' + (d.ghiChu ? '<p class="gc">' + e(d.ghiChu) + '</p>' : '') + '</article>').join('') || '<p>Không có đề nào khớp. Em thử từ khác hoặc chọn “Tất cả”.</p>';
+    $("dang-loc").textContent = 'Đang hiện ' + ds.length + ' trên ' + D.khoDe.filter(d => !d.an).length + ' đề.';
+  };
+  $("loc-nhom").addEventListener("click", ev => { const b = ev.target.closest("button[data-nhom]"); if (!b) return; nhomChon = b.dataset.nhom; $("loc-nhom").querySelectorAll("button").forEach(x => x.classList.toggle("dang", x === b)); veKho(); });
+  $("tim-de").addEventListener("input", veKho);
+  veKho();
+
+  /* ---------- Thử sức ---------- */
+  const TS_O = ["Ý chính của bài (em muốn nói điều gì?)", "Ý 1", "Ý 2", "Ý 3", "Một ví dụ em sẽ dùng", "Một ý kiến khác em sẽ bàn tới"];
+  $("ds-thu-suc").innerHTML = D.thuSuc.map((t, k) => '<article class="ts" id="' + t.id + '"><span class="tag t2">Đề ' + (k + 1) + '</span><h3>' + t.nam + ' · ' + e(t.de) + '</h3><div class="de-dich">' + e(t.dich) + '</div>' +
+    '<div class="nv" data-nv="' + t.id + '" data-loai="viet"><p class="q">Em lập dàn ý ngắn, mỗi ô một hai câu, rồi bấm Xem gợi ý.</p><div class="o-viet">' + TS_O.map((o, i) => '<label for="' + t.id + '-' + i + '">' + e(o) + '</label><textarea id="' + t.id + '-' + i + '" data-luu="' + t.id + '-' + i + '"></textarea>').join('') + '</div>' +
+    '<div class="hang-nut"><button class="nut nhe" type="button" data-hanh="goi-y">Xem gợi ý</button></div><p class="phan-hoi chua" data-nhac hidden>Em viết vài dòng trước đã nhé. Làm trước, gợi ý sau.</p>' +
+    '<div data-mo-sau hidden><div class="goi-y"><p><b>Một hướng triển khai</b></p><p><b>Ý chính:</b> ' + e(t.goiY.luanDe) + '</p><ul>' + t.goiY.luanDiem.map(x => '<li>' + e(x) + '</li>').join('') + '</ul><p><b>Ý kiến khác nên bàn:</b> ' + e(t.goiY.canTranh) + '</p><p style="font-size:.9rem;color:var(--nhat)">Đây chỉ là một hướng. Dàn ý của em khác đi mà có lí lẽ rõ ràng vẫn là một dàn ý tốt.</p></div>' +
+    '<div class="o-viet"><label for="' + t.id + '-s0">Sau khi xem gợi ý, em muốn giữ, sửa hay thêm điều gì trong dàn ý của mình? Vì sao?</label><textarea id="' + t.id + '-s0" data-luu="' + t.id + '-s0"></textarea></div></div></div></article>').join('');
+
+  /* ---------- Đọc thêm và đính chính ---------- */
+  $("doc-them").innerHTML = D.docThem.map(d => '<details class="them"><summary>' + e(d.ten) + '</summary><div class="doc">' + d.doan.map(khoi).join('') + '</div></details>').join('') +
+    '<details class="them"><summary>Những chỗ học liệu đã sửa hoặc chưa kiểm chứng so với báo cáo gốc</summary><div class="cuon-ngang"><table><thead><tr><th>Chỗ</th><th>Báo cáo gốc ghi</th><th>Học liệu</th></tr></thead><tbody>' + D.dinhChinh.map(d => '<tr><td>' + e(d.cho) + '</td><td>' + e(d.bc) + '</td><td><span class="tag ' + (d.loai === "dasua" ? "t1" : "t2") + '">' + (d.loai === "dasua" ? "Đã sửa" : "Chưa kiểm chứng") + '</span> ' + e(d.sua) + '</td></tr>').join('') + '</tbody></table></div></details>' +
+    '<details class="them"><summary>Nguồn và mức tin cậy</summary><ul>' + D.nguon.map(n => '<li>' + e(n.ten) + ' <i>(tin cậy: ' + e(n.tin) + ')</i></li>').join('') + '</ul></details>';
+
+  /* ---------- Tiến độ ---------- */
+  const xong = () => doc("xong") || {};
+  const veTienDo = () => {
+    const x = xong(), so = D.phan.filter(p => x[p.id]).length;
+    $("thanh").style.width = Math.round(so / D.phan.length * 100) + "%";
+    $("so-xong").textContent = so + "/" + D.phan.length;
+    $("chip-phan").innerHTML = D.phan.map(p => '<a href="#phan-' + p.so + '" data-sang="' + p.so + '"' + (x[p.id] ? ' class="xong"' : '') + '>Phần ' + p.so + '</a>').join('') + '<a href="#kho-de">Kho đề</a><a href="#thu-suc">Thử sức</a>';
+    document.querySelectorAll(".phan").forEach(a => { const da = !!x[a.dataset.phan]; a.classList.toggle("xong", da); const b = a.querySelector('[data-hanh="xong"]'); if (b) b.textContent = da ? "✓ Đã xong. Bấm lần nữa nếu em muốn làm lại" : "Em đã xong phần này"; });
+  };
+
+  /* ---------- Mở, đóng phần ---------- */
+  const moPhan = (so, cuon) => {
+    document.querySelectorAll(".phan").forEach(a => { const mo = a.id === "phan-" + so; a.dataset.mo = mo ? "1" : "0"; a.querySelector(".phan-than").hidden = !mo; a.querySelector(".phan-dau").setAttribute("aria-expanded", mo ? "true" : "false"); });
+    const el = $("phan-" + so); if (cuon && el && el.scrollIntoView) el.scrollIntoView({behavior: "smooth", block: "start"});
+  };
+  document.addEventListener("click", ev => {
+    const s = ev.target.closest("[data-sang]");
+    if (s) { ev.preventDefault(); moPhan(+s.dataset.sang, true); history.replaceState(null, "", "#phan-" + s.dataset.sang); return; }
+    const dau = ev.target.closest(".phan-dau");
+    if (dau) { const a = dau.closest(".phan"); if (a.dataset.mo === "1") { a.dataset.mo = "0"; a.querySelector(".phan-than").hidden = true; dau.setAttribute("aria-expanded", "false"); } else moPhan(a.id.split("-")[1]); return; }
+    const b = ev.target.closest("[data-hanh]"); if (!b) return;
+    const box = b.closest(".nv"), n = box ? N[box.dataset.nv] : null, fb = box ? box.querySelector(".phan-hoi:not([data-nhac])") : null;
+    const hien = (tot, html) => { fb.hidden = false; fb.className = "phan-hoi " + (tot ? "tot" : "chua"); fb.innerHTML = html; };
+    switch (b.dataset.hanh) {
+      case "kiem-tn": {
+        const c = box.querySelector("input:checked");
+        if (!c) { hien(false, "Em chọn một phương án trước đã nhé."); break; }
+        ghi("nv-" + n.id, {chon: +c.value});
+        box.querySelectorAll("label.lc").forEach((l, i) => { l.classList.remove("dung", "sai"); if (!n.mo) { if (i === n.dung) l.classList.add("dung"); else if (i === +c.value) l.classList.add("sai"); } });
+        if (n.mo) hien(true, e(n.giai)); else hien(+c.value === n.dung, (+c.value === n.dung ? "<b>Đúng rồi.</b> " : "<b>Chưa đúng.</b> Phương án đúng được tô xanh. ") + e(n.giai));
+        break; }
+      case "lat": { const p = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", p ? "false" : "true"); b.innerHTML = p ? e(b.dataset.mat) + "<small>Bấm để lật</small>" : e(b.dataset.sau) + "<small>" + e(b.dataset.mat) + "</small>"; break; }
+      case "len": case "xuong": { const li = b.closest("li"), ol = li.parentNode; if (b.dataset.hanh === "len" && li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling); if (b.dataset.hanh === "xuong" && li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li); ol.querySelectorAll("li").forEach(x => x.classList.remove("dung", "sai")); luuXep(box); break; }
+      case "kiem-xep": { const lis = [...box.querySelectorAll(".xep li")]; let dung = 0; lis.forEach((li, i) => { const ok = +li.dataset.i === i; li.classList.toggle("dung", ok); li.classList.toggle("sai", !ok); if (ok) dung++; }); hien(dung === lis.length, (dung === lis.length ? "<b>Đúng hết rồi.</b> " : "<b>Em xếp đúng " + dung + "/" + lis.length + " vị trí.</b> Dòng tô đỏ là dòng chưa đúng chỗ, em thử đổi lại. ") + e(n.giai)); break; }
+      case "kiem-ghep": { const ds = [...box.querySelectorAll(".ghep .dong")]; let dung = 0, trong = 0; ds.forEach((d, i) => { const v = d.querySelector("select").value; if (!v) trong++; const ok = v === n.pairs[i].phai; d.classList.toggle("dung", ok); d.classList.toggle("sai", !!v && !ok); if (ok) dung++; }); ghi("nv-" + n.id, ds.map(d => d.querySelector("select").value)); if (trong) { hien(false, "Còn " + trong + " dòng em chưa chọn."); break; } hien(dung === ds.length, (dung === ds.length ? "<b>Đúng hết rồi.</b> " : "<b>Em ghép đúng " + dung + "/" + ds.length + " dòng.</b> Em thử nghĩ lại những dòng tô đỏ. ") + e(n.giai)); break; }
+      case "kiem-dr": { const ch = [...box.querySelectorAll("input[type=checkbox]")]; const n2 = n; let khop = true; ch.forEach((c, i) => { const l = c.closest("label"); l.classList.remove("dung", "sai"); if (c.checked !== n2.y[i].co) { khop = false; l.classList.add("sai"); } else if (c.checked) l.classList.add("dung"); }); const diem = n2.y.filter(y => y.co).length; hien(khop, (khop ? "<b>Em chấm giống đáp án: bài được " + diem + "/" + n2.y.length + " điểm.</b> " : "<b>Em chấm chưa khớp đáp án ở dòng tô đỏ.</b> Em đọc lại bài làm xem ý ấy có thật sự xuất hiện không. ") + e(n2.giai)); break; }
+      case "goi-y": { const tas = [...box.querySelectorAll(".o-viet textarea")].filter(t => !t.closest("[data-mo-sau]")); const coViet = tas.some(t => t.value.trim().length >= 10); const nh = box.querySelector("[data-nhac]"); if (!coViet) { nh.hidden = false; break; } nh.hidden = true; box.querySelector("[data-mo-sau]").hidden = false; ghi("mo-" + box.dataset.nv, 1); b.hidden = true; break; }
+      case "xong": { const a = b.closest(".phan"), x = xong(); if (x[a.dataset.phan]) delete x[a.dataset.phan]; else x[a.dataset.phan] = new Date().toISOString().slice(0, 10); ghi("xong", x); veTienDo(); break; }
+    }
+  });
+  const luuXep = box => ghi("nv-" + box.dataset.nv, [...box.querySelectorAll(".xep li")].map(li => +li.dataset.i));
+
+  /* ---------- Khôi phục bài đã làm ---------- */
+  document.querySelectorAll("[data-luu]").forEach(el => {
+    const v = doc("o-" + el.dataset.luu);
+    if (el.type === "checkbox") { el.checked = !!v; el.addEventListener("change", () => ghi("o-" + el.dataset.luu, el.checked)); }
+    else { if (v) el.value = v; el.addEventListener("input", () => ghi("o-" + el.dataset.luu, el.value)); }
+  });
+  document.querySelectorAll(".nv").forEach(box => {
+    const id = box.dataset.nv, v = doc("nv-" + id);
+    if (doc("mo-" + id)) { const s = box.querySelector("[data-mo-sau]"); if (s) { s.hidden = false; const g = box.querySelector('[data-hanh="goi-y"]'); if (g) g.hidden = true; } }
+    if (!v) return;
+    if (box.dataset.loai === "tn" && v.chon != null) { const r = box.querySelectorAll("input")[v.chon]; if (r) r.checked = true; }
+    if (box.dataset.loai === "ghep" && Array.isArray(v)) box.querySelectorAll("select").forEach((s, i) => s.value = v[i] || "");
+    if (box.dataset.loai === "xep" && Array.isArray(v)) { const ol = box.querySelector(".xep"); v.forEach(i => { const li = ol.querySelector('li[data-i="' + i + '"]'); if (li) ol.appendChild(li); }); }
+  });
+
+  /* ---------- Xoá tiến độ ---------- */
+  let henXoa = 0;
+  $("nut-xoa").addEventListener("click", ev => {
+    const b = ev.currentTarget;
+    if (!henXoa) { b.textContent = "Bấm lần nữa để xoá hẳn (không lấy lại được)"; henXoa = setTimeout(() => { henXoa = 0; b.textContent = "Xoá tiến độ trên máy này"; }, 5000); return; }
+    clearTimeout(henXoa);
+    try { Object.keys(localStorage).filter(k => k.startsWith(TIEN_TO)).forEach(k => localStorage.removeItem(k)); } catch(_) {}
+    location.reload();
+  });
+
+  veTienDo();
+  const m = location.hash.match(/^#phan-(\d)/);
+  if (m) moPhan(+m[1], true);
+}
+
+</script>
+</body>
+</html>

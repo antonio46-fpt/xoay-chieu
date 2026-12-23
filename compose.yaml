@@ -107,6 +107,7 @@ services:
         COPY xoaychieu-web/media ./media
         COPY xoaychieu-web/games ./games
         COPY xoaychieu-web/truyen-tranh-tuong-tac ./truyen-tranh-tuong-tac
+        COPY xoaychieu-web/tranh-danh-hoa-tuong-tac ./tranh-danh-hoa-tuong-tac
         COPY xoaychieu-web/sw.js xoaychieu-web/manifest.webmanifest xoaychieu-web/robots.txt ./
         EXPOSE 80
     restart: unless-stopped

@@ -1536,6 +1536,7 @@ window.XC = {
    ],
    "pdf": "assets/pdf/tranh-danh-hoa-bay-to-suy-nghi.pdf",
    "ghiChuPdf": "Bản xem trên web (đã nén).",
+   "lienKet": "tranh-danh-hoa-tuong-tac/index.html",
    "qr": ""
   },
   {

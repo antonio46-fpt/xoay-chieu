@@ -10,7 +10,7 @@ m.innerHTML='<div class="dau-trang"><div class="wrap">'+U.tieuDePH('everyday')+'
 '<section class="khoi nen2"><div class="wrap"><h2>Các ấn phẩm khác</h2><div class="luoi c3">'+
  XC.anPham.filter(function(a){return a!==lich;}).map(function(a){var co=a.trang&&a.trang.length;
   return '<article class="the" id="'+esc(a.id)+'" style="scroll-margin-top:90px">'+(a.anh?'<div class="anh-dau"><img loading="lazy" src="'+esc(a.anh)+'" alt="'+esc(a.ten)+'"></div>':'<div class="anh-dau" style="display:grid;place-items:center;font-size:3rem">🔑</div>')+
-  '<span class="tag">'+esc(a.loai)+'</span><h3>'+esc(a.ten)+'</h3><p>'+esc(a.moTa)+'</p><div class="hang-nut">'+(co?'<button class="nut chinh nho" data-xem="'+esc(a.id)+'">🔍 Xem</button>':'')+
+  '<span class="tag">'+esc(a.loai)+'</span><h3>'+esc(a.ten)+'</h3><p>'+esc(a.moTa)+'</p><div class="hang-nut">'+(a.lienKet?'<a class="nut cam nho" href="'+esc(a.lienKet)+'">🖼 Mở phiếu tương tác</a>':'')+(co?'<button class="nut chinh nho" data-xem="'+esc(a.id)+'">🔍 Xem</button>':'')+
   (a.pdf?'<a class="nut nhe nho" href="'+esc(a.pdf)+'" download>⬇ PDF</a>':'')+(!co&&!a.pdf?'<span class="tag t3">Chờ bổ sung</span>':'')+'</div>'+qr(a)+'</article>';}).join('')+'</div></div></section>';
 U.$$('[data-xem]').forEach(function(b){b.onclick=function(){var a=XC.anPham.filter(function(x){return x.id===b.dataset.xem;})[0];U.trinhXem({tieuDe:a.ten,trang:a.trang,pdf:a.pdf,batDau:+(b.dataset.trang||0)});};});
 if(location.hash){var e=document.getElementById(location.hash.slice(1));if(e)setTimeout(function(){e.scrollIntoView();},150);}
