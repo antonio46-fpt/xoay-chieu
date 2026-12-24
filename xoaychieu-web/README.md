@@ -23,6 +23,7 @@ Có thể mở trực tiếp `index.html` bằng trình duyệt; nên dùng serv
 
 ## Dữ liệu và các phần cần giữ nguyên
 
+- Trang chủ `index.html` có mục **“Học liệu mở”** (6 thẻ học liệu tương tác). Menu “Phân hệ” và chân trang của các trang dùng `js/common.js` cũng có nhóm “Học liệu mở”; danh sách khai báo một lần trong `HOC_LIEU` ở `js/common.js`.
 - `hoc-lieu-cao-khao.html` — học liệu tương tác “Đọc đề Cao khảo”: sáu phần tự học về đề Ngữ văn Cao khảo Trung Quốc, kho 44 đề Viết 2000–2026 (lọc theo nhóm chủ đề, tìm kiếm) và tám đề thử sức lập dàn ý. Trước 21/01/2027 trang chỉ mở đầy đủ bằng đường dẫn `?lop=tn` (lớp thực nghiệm 10A4); giữ nguyên `MO_TU_NGAY` trong tệp khi chưa hết đợt đo. Bài viết và tiến độ lưu trên trình duyệt (localStorage), không gửi đi đâu; không cần Netlify.
 - `tranh-danh-hoa-tuong-tac/` — phiếu tương tác “Em nghĩ gì về tranh danh hoạ?” (18 kiệt tác hội hoạ, ô viết lưu trên máy, phóng to tranh, tải bài `.txt`, in). Mở từ nút “Mở phiếu tương tác” ở thẻ `tranh-danh-hoa` trong Agility Everyday (`data/noi-dung.js`, `js/an-pham.js`) và từ liên kết ở Agility Teacher. Gói chạy độc lập, không cần mạng.
 - `truyen-tranh-tuong-tac/` — gói truyện tranh tương tác 4 bộ (đọc rẽ nhánh tại các Điểm Xoay Chiều, theo dõi tiến độ đèn lồng cục bộ). Trang `truyen-tranh.html` đọc danh mục từ `truyen-tranh-tuong-tac/data/catalog.js`; khi thêm bộ mới chỉ cần cập nhật catalog và các tệp trong thư mục này.

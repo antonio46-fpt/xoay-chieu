@@ -49,6 +49,15 @@ function hoaHoi(size,style){var p='';for(var i=0;i<8;i++){p+='<g transform="rota
 // 4. Đầu trang & menu (9 phân hệ lấy từ XC.phanHe)
 var PH=XC.phanHe||[];
 var TRANG=[['index.html','Trang chủ','🏠','Home']].concat(PH.map(function(p){return [p.trang,p.vi,p.bieu,p.en];}));
+// Học liệu mở: các trang học liệu tương tác đặt trong thư mục website.
+var HOC_LIEU=[
+ ['ngu-lieu-tia-sang.html','📰','Ngữ liệu từ Tia Sáng','20 ngữ liệu nghị luận xã hội, lọc theo chủ đề, có gợi ý đề.'],
+ ['ngu-lieu-goc-nhin.html','📰','Ngữ liệu từ Góc nhìn','20 ngữ liệu nghị luận xã hội từ mục Góc nhìn VnExpress.'],
+ ['tram-tranh-bien-ngu-van.html','📖','Trạm tranh biện Ngữ văn','13 trạm tương tác: đọc ngữ liệu, chọn phe, viết lí lẽ, đổi phe.'],
+ ['hoc-lieu-cao-khao.html','📝','Đọc đề Cao khảo Trung Quốc','Sáu buổi tự học về đề Ngữ văn Cao khảo, kho 44 đề Viết 2000–2026, 8 đề thử sức.'],
+ ['doi-thoai-triet-gia.html','💬','Đối thoại với nhà tư tưởng','Bảy bàn tròn với ba nhà tư tưởng Đông – Tây – Việt Nam, gắn với đề Viết Cao khảo.'],
+ ['tranh-danh-hoa-tuong-tac/index.html','🖼️','Em nghĩ gì về tranh danh hoạ?','Phiếu tương tác với 18 kiệt tác hội hoạ thế giới: quan sát, viết cảm nhận, lưu bài.']
+];
 function dauTrang(){
   var ten=(location.pathname.split('/').pop()||'index.html');
   var lk=function(t){return '<a href="'+esc(t[0])+'" title="'+esc(t[1])+'"'+(!laNgoai(t[0])&&t[0]===ten?' class="dang" aria-current="page"':'')+thuocTinhNgoai(t[0])+'>'+esc(t[3].replace('Agility ',''))+'</a>';};
@@ -56,7 +65,8 @@ function dauTrang(){
    '<nav class="menu" aria-label="9 phân hệ">'+TRANG.slice(1).map(lk).join('')+'</nav>'+
    '<button class="nut-tour" type="button" data-tour-bat>▶ Trải nghiệm ngay</button>'+
    '<button class="nut-menu" aria-expanded="false" aria-controls="bang-menu">☰ Phân hệ</button></div></header>'+
-   '<nav class="bang-menu" id="bang-menu" aria-label="Mục lục">'+TRANG.map(function(t){return '<a href="'+esc(t[0])+'"'+(!laNgoai(t[0])&&t[0]===ten?' class="dang"':'')+thuocTinhNgoai(t[0])+'><span class="so">'+t[2]+'</span><span><b>'+esc(t[3])+'</b><small>'+esc(t[1])+'</small></span></a>';}).join('')+
+   '<nav class="bang-menu" id="bang-menu" aria-label="Mục lục"><p class="nhom-ten">Học liệu mở</p>'+HOC_LIEU.map(function(t){return '<a href="'+esc(t[0])+'"'+(!laNgoai(t[0])&&t[0]===ten?' class="dang"':'')+thuocTinhNgoai(t[0])+'><span class="so">'+t[1]+'</span><span><b>'+esc(t[2])+'</b><small>'+esc(t[3])+'</small></span></a>';}).join('')+
+   '<p class="nhom-ten">9 phân hệ</p>'+TRANG.map(function(t){return '<a href="'+esc(t[0])+'"'+(!laNgoai(t[0])&&t[0]===ten?' class="dang"':'')+thuocTinhNgoai(t[0])+'><span class="so">'+t[2]+'</span><span><b>'+esc(t[3])+'</b><small>'+esc(t[1])+'</small></span></a>';}).join('')+
    '<a href="#" data-tour-bat><span class="so">▶</span><span><b>Trải nghiệm ngay</b><small>Tham quan nhanh 9 phân hệ</small></span></a></nav>';
   document.body.insertAdjacentHTML('afterbegin',h);
   var nm=$('.nut-menu');nm.onclick=function(){var b=$('#bang-menu');b.classList.toggle('mo');nm.setAttribute('aria-expanded',b.classList.contains('mo'));nm.textContent=b.classList.contains('mo')?'✕ Đóng':'☰ Phân hệ';};
@@ -68,7 +78,8 @@ function dauTrang(){
 function chanTrang(){
   var h='<footer class="chan"><div class="wrap"><div class="luoi"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><img src="assets/img/logo.png" alt="" width="44" height="44" style="background:#fff;border-radius:12px;padding:3px"><b style="font-size:1.1rem">'+esc(CD.tenDayDu||'')+'</b></div>'+
    '<p style="color:#ffd77a;font-weight:700;margin-bottom:4px">'+esc(CD.dinhDanh||'')+'</p><p style="color:#c9d0e2">'+esc(CD.slogan||'')+'<br>'+esc(CD.thongDiep||'')+'</p><small>'+esc(CD.dongChanTrang||'')+'</small></div>'+
-   '<div><b>Học liệu</b><ul>'+TRANG.slice(1,6).map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[3])+'</a> <small>'+esc(t[1])+'</small></li>';}).join('')+'</ul></div>'+
+   '<div><b>Phân hệ</b><ul>'+TRANG.slice(1).map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[3])+'</a> <small>'+esc(t[1])+'</small></li>';}).join('')+'</ul></div>'+
+   '<div><b>Học liệu mở</b><ul>'+HOC_LIEU.map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[2])+'</a></li>';}).join('')+'</ul></div>'+
    '<div><b>Dự án</b><ul>'+TRANG.slice(6).map(function(t){return '<li><a href="'+esc(t[0])+'"'+thuocTinhNgoai(t[0])+'>'+esc(t[3])+'</a> <small>'+esc(t[1])+'</small></li>';}).join('')+
    '<li><a href="index.html#lan-toa">Lan toả, cuộc thi</a></li>'+(CD.fanpageUrl?'<li><a href="'+esc(CD.fanpageUrl)+'" target="_blank" rel="noopener">Fanpage Xoay Chiều ↗</a></li>':'')+'</ul></div></div>'+
    '<p class="mt"><small>Website không thu thập thông tin cá nhân. Câu trả lời phản tư trên website chỉ lưu trong trình duyệt của máy đang dùng.</small></p></div></footer>';
@@ -159,7 +170,7 @@ function oPhanTu(khoa,cauHoi){
 document.addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-khoa');if(k){try{localStorage.setItem(k,e.target.value);}catch(x){}}});
 
 function tieuDePH(id){var i=-1;PH.forEach(function(p,k){if(p.id===id)i=k;});var p=PH[i]||{en:'',vi:''};return '<span class="mu">Agility Lab · Phân hệ '+(i+1)+'/'+PH.length+'</span><h1 class="tieu-ph"><span class="ph-bieu">'+(p.bieu||'')+'</span>'+esc(p.en)+'<small>'+esc(p.vi)+'</small></h1>';}
-window.XCU={tieuDePH:tieuDePH,esc:esc,$:$,$$:$$,el:el,thongBao:thongBao,taiFile:taiFile,csv:csv,tagMat:tagMat,chongChong:chongChong,nui:nui,hoaHoi:hoaHoi,moNhatKy:moNhatKy,nutNhatKy:nutNhatKy,trinhXem:trinhXem,oPhanTu:oPhanTu,TRANG:TRANG,batTour:batTour,banNhap:!!banNhap};
+window.XCU={tieuDePH:tieuDePH,esc:esc,$:$,$$:$$,el:el,thongBao:thongBao,taiFile:taiFile,csv:csv,tagMat:tagMat,chongChong:chongChong,nui:nui,hoaHoi:hoaHoi,moNhatKy:moNhatKy,nutNhatKy:nutNhatKy,trinhXem:trinhXem,oPhanTu:oPhanTu,TRANG:TRANG,HOC_LIEU:HOC_LIEU,batTour:batTour,banNhap:!!banNhap};
 document.addEventListener('DOMContentLoaded',function(){dauTrang();chanTrang();setTimeout(tour,50);
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-nhung-nhat-ky]');if(a){e.preventDefault();moNhatKy(true);}var t=e.target.closest&&e.target.closest('[data-tour-bat]');if(t){e.preventDefault();batTour();}});
   var dt=$('.dau-trang');if(dt&&!$('.trang-tri',dt))dt.insertAdjacentHTML('beforeend','<div class="trang-tri xoay-nhe" aria-hidden="true">'+chongChong({nhan:false,xoay:false})+'</div>');
