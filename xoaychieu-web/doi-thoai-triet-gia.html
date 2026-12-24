@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối thoại với nhà tư tưởng · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Trang học liệu tương tác tiếng Việt: học sinh ngồi vào bảy bàn tròn, mỗi bàn một câu hỏi lấy từ đề Viết, đặt câu hỏi và phản biện ba nhà tư tưởng Đông Tây và Việt Nam. Mọi câu trích có nguồn và mức tin cậy; lời đáp là diễn giải, có ghi rõ.">
+<meta name="description" content="Đối thoại với triết gia và các nhà tư tưởng: bảy bàn tròn, mỗi bàn một câu hỏi từ đề Viết, ba nhà tư tưởng, lời gốc có nguồn và lời đáp diễn giải để học sinh hỏi, nghe và phản biện.">
+<meta name="theme-color" content="#13807f">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · hoc-lieu-cao-khao.html
+   Trang tự chứa: toàn bộ kiểu dáng nằm trong thẻ <style> này, lấy theo css/mo-rong.css.
+   Không cần sửa css/style.css hay css/mo-rong.css. */
+/* Xoay Chiều – Agility Lab · mo-rong.css
+   File bổ sung cho 3 trang mới (ly-thuyet.html, nghien-cuu.html, du-an.html).
+   Đặt SAU css/style.css. Phần đầu lặp lại biến và lớp cơ bản của style.css
+   để trang vẫn hiển thị đúng khi xem riêng; khi đặt vào website, style.css
+   đã có sẵn nên phần lặp không đổi gì. KHÔNG chép đè lên css/style.css. */
+
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--xanh:#2f6db5;--cham:#2b3a6b;
+  --tim:#6b48a3;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  --bong2:0 2px 6px rgba(60,40,10,.08),0 20px 50px rgba(60,40,10,.14);
+  --bo:18px;--max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Đầu trang */
+.dau{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc);flex:none}
+.thuonghieu svg{width:40px;height:40px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;font-size:1.08rem;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muc);font-weight:600;font-size:.86rem;white-space:nowrap}
+.menu a:hover{background:var(--kem2)}
+.menu a.dang{background:var(--teal);color:#fff}
+.nut-menu{display:none;margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.bang-menu{display:none}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (max-width:1240px){
+  .menu{display:none}.nut-menu{display:block}
+  .bang-menu.mo{display:block;position:fixed;inset:66px 0 0 0;background:var(--kem);z-index:60;overflow:auto;padding:16px 20px 40px}
+  .bang-menu a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;text-decoration:none;color:var(--muc);font-weight:700;background:var(--giay);border:1px solid var(--vien);margin-bottom:8px}
+  .bang-menu a.dang{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .bang-menu .nhom-ten{font-size:.78rem;font-weight:800;color:var(--cam);margin:14px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+
+/* Nút */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;font-size:.98rem;line-height:1.2;min-height:44px}
+.nut.chinh{background:var(--teal);color:#fff}.nut.chinh:hover{background:var(--teal2)}
+.nut.cam{background:var(--cam);color:#fff}
+.nut.nhe{background:var(--giay);border-color:var(--vien);color:var(--muc)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Khung trang */
+.dau-trang{padding:44px 0 34px;background:linear-gradient(180deg,#f0e7d4 0%,var(--kem) 100%);position:relative;overflow:hidden}
+.dau-trang .mu{font-weight:800;color:var(--cam);font-size:.82rem;letter-spacing:.08em}
+.dau-trang p{color:var(--nhat);max-width:46em;font-size:1.05rem}
+section.khoi{padding:56px 0}
+section.khoi.nen2{background:var(--kem2)}
+section.khoi.toi{background:var(--cham);color:#eef1f8}
+section.khoi.toi p{color:#cfd6e6}
+.tieu-de-khoi{max-width:780px;margin-bottom:26px}
+.tieu-de-khoi .mu{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--cam)}
+.tieu-de-khoi p{color:var(--nhat)}
+.luoi{display:grid;gap:18px}
+.luoi.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.luoi.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.luoi.c4,.luoi.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.luoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.luoi.c2,.luoi.c3,.luoi.c4,.luoi.c5{grid-template-columns:1fr}section.khoi{padding:42px 0}}
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong);position:relative}
+.the p{color:var(--nhat);font-size:.95rem}
+.the p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kem2);color:var(--muc);margin:0 4px 4px 0}
+.tag.t1{background:#e0f1ef;color:#0d6463}.tag.t2{background:#fdf0d0;color:#7a5600}.tag.t3{background:#fde3d4;color:#9a3f0f}.tag.t4{background:#dde8f7;color:#1f4f8b}.tag.t5{background:#ebe3f5;color:#57348a}
+.hop-luu-y{background:#fff7e3;border:1px solid #f0d491;border-radius:14px;padding:14px 16px;font-size:.93rem}
+.hop-luu-y.xanh{background:#e8f4f2;border-color:#a9d6cf}
+.hop-luu-y.do{background:#fdeceb;border-color:#efb3ad}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--vien);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--kem2);font-weight:700}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Chỗ cô cần điền: luôn hiện rõ để không lọt lên mạng khi chưa sửa */
+.cho-dien{background:repeating-linear-gradient(45deg,#fff1c7 0 8px,#ffe7a3 8px 16px);border:1px dashed #b98500;color:#6b4b00;font-weight:700;font-size:.85em;padding:1px 7px;border-radius:6px;white-space:normal}
+
+/* Chân trang */
+.chan{background:var(--cham);color:#e9ecf5;padding:40px 0 24px;margin-top:0}
+.chan a{color:#ffd77a}
+.chan .luoi{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.chan .luoi{grid-template-columns:1fr}}
+.chan small{color:#aab3cc}
+.chan ul{list-style:none;padding:0;margin:0}
+.chan li{margin:4px 0}
+
+/* Thanh mục lục trong trang */
+.muc-luc{position:sticky;top:66px;z-index:40;background:rgba(251,246,236,.95);border-bottom:1px solid var(--vien)}
+.muc-luc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.muc-luc a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--giay);text-decoration:none;color:var(--muc);font-weight:700;font-size:.85rem}
+.muc-luc a:hover{border-color:var(--teal)}
+@media (max-width:900px){.muc-luc{position:static}}
+
+
+/* Thẻ dự án */
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.loc button{border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.loc button.dang{background:var(--muc);color:#fff;border-color:var(--muc)}
+
+
+/* Riêng trang học liệu Cao khảo */
+.tag.t6{background:#e4efdc;color:#3b6420}
+.tien-do{display:grid;gap:12px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong)}
+.tien-do .thanh{height:14px;border-radius:999px;background:var(--kem2);overflow:hidden}
+.tien-do .thanh i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--vang));transition:width .4s}
+.tien-do .chip{display:flex;flex-wrap:wrap;gap:8px}
+.tien-do .chip a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--kem);text-decoration:none;color:var(--muc);font-weight:700;font-size:.86rem;min-height:40px}
+.tien-do .chip a.xong{background:#e0f1ef;border-color:#a9d6cf;color:var(--teal2)}
+.tien-do .chip a.xong::before{content:"✓"}
+.tien-do .nho{font-size:.85rem;color:var(--nhat);margin:0}
+.vong{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.vong{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.vong{grid-template-columns:1fr}}
+.vong .the h3{font-size:1.02rem;margin-bottom:6px}
+.phan{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);margin-bottom:16px;overflow:hidden}
+.phan-dau{width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer}
+.phan-dau:hover{background:#fffaf0}
+.phan-so{width:3.2em;height:3.2em;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--teal);color:#fff}
+.phan.xong .phan-so{background:var(--vang);color:var(--muc)}
+.phan-dau h3{margin:2px 0 4px;font-size:1.15rem}
+.phan-dau .tom{font-size:.95rem;color:var(--nhat);margin:0}
+.phan-mo{font-size:1.4rem;font-weight:800;color:var(--teal);transition:transform .2s}
+.phan[data-mo="1"] .phan-mo{transform:rotate(45deg)}
+.phan-than{padding:0 20px 22px;border-top:1px dashed var(--vien)}
+.buoc-nhan{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);font-weight:800;margin:22px 0 8px}
+.buoc-nhan small{text-transform:none;letter-spacing:0;color:var(--nhat);font-weight:600;font-size:.86rem}
+.doc h4{margin:16px 0 6px;font-size:1.02rem}
+.doc p{max-width:50em}
+.doc ul{padding-left:1.2em;max-width:50em}
+.doc li{margin:4px 0}
+.vidu{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:12px 0}
+.vidu b{display:block;margin-bottom:4px}
+.vidu ul{margin:0}
+.ghichu{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;border:1px solid var(--vien);background:var(--kem)}
+.ghichu b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.ghichu.nguon b{color:var(--teal2)}
+.ghichu.nhandinh{background:#f1ecf8;border-color:#d6c7ec}.ghichu.nhandinh b{color:#57348a}
+.ghichu.dasua{background:#e8f4f2;border-color:#a9d6cf}.ghichu.dasua b{color:var(--teal2)}
+.ghichu.chuaxm{background:#fff7e3;border-color:#f0d491}.ghichu.chuaxm b{color:#7a5600}
+.nv{background:#f7fbfa;border:1px solid #cfe5e1;border-radius:16px;padding:16px 18px;margin:14px 0}
+.nv .q{font-weight:700;margin:0 0 10px}
+.nv label.lc{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer;min-height:44px}
+.nv label.lc input{margin-top:5px;flex:none}
+.nv label.lc.dung{border-color:#7cc3a0;background:#ecf8f1}
+.nv label.lc.sai{border-color:#efb3ad;background:#fdeceb}
+.nv .hang-nut{margin-top:10px}
+.nv .nut{padding:10px 16px;font-size:.92rem}
+.phan-hoi{margin-top:10px;border-radius:12px;padding:10px 14px;background:#fff;border:1px solid var(--vien);font-size:.95rem}
+.phan-hoi.tot{border-color:#7cc3a0;background:#ecf8f1}
+.phan-hoi.chua{border-color:#f0d491;background:#fff7e3}
+.the-lat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.the-lat button{min-height:120px;border-radius:14px;border:1px solid var(--vien);background:var(--kem);padding:14px;text-align:left;cursor:pointer;font-weight:700;line-height:1.4}
+.the-lat button[aria-pressed="true"]{background:#e0f1ef;border-color:#a9d6cf;font-weight:500}
+.the-lat button small{display:block;color:var(--nhat);font-weight:600;font-size:.78rem;margin-top:6px}
+.xep{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.xep li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.xep li.dung{border-color:#7cc3a0;background:#ecf8f1}.xep li.sai{border-color:#efb3ad;background:#fdeceb}
+.xep .stt{font-weight:800;color:var(--teal2)}
+.xep .di{display:flex;gap:4px}
+.xep .di button{width:40px;height:40px;border-radius:10px;border:1px solid var(--vien);background:var(--kem);cursor:pointer;font-weight:800}
+.ghep{display:grid;gap:8px}
+.ghep .dong{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.ghep .dong.dung{border-color:#7cc3a0;background:#ecf8f1}.ghep .dong.sai{border-color:#efb3ad;background:#fdeceb}
+.ghep select{width:100%;min-height:44px;border:1px solid var(--vien);border-radius:10px;padding:6px 8px;background:var(--giay)}
+@media (max-width:620px){.ghep .dong{grid-template-columns:1fr}}
+.o-viet label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
+.o-viet textarea{width:100%;min-height:76px;border:1px solid #bfdcd6;border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}
+.o-viet textarea.dai{min-height:130px}
+.goi-y{background:var(--kem2);border-radius:14px;padding:12px 16px;border-left:4px solid var(--cam);margin-top:12px}
+.goi-y p{margin:0 0 6px}
+.tu-kiem{margin:8px 0 0;padding:0;list-style:none}
+.tu-kiem label{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;margin:4px 0;cursor:pointer}
+.tu-kiem input{margin-top:5px}
+.tra-loi{background:#fff;border:1px dashed var(--vien);border-radius:12px;padding:10px 14px;font-style:italic;margin:0 0 10px}
+.hop-buoc{border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop-buoc.chia-se{background:#fdf0d0}
+.hop-buoc.truc{background:var(--cham);color:#eef1f8}
+.hop-buoc b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hop-buoc.truc b{color:var(--vang)}
+.hop-buoc p{margin:0}
+.nut-xong{margin-top:16px}
+.loc-kho{display:grid;gap:10px;margin-bottom:16px}
+.loc-kho input{min-height:44px;border:1px solid var(--vien);border-radius:14px;padding:10px 14px;background:var(--giay);max-width:420px;width:100%}
+.dang-loc{font-size:.9rem;color:var(--nhat);margin:0}
+.kho{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.kho{grid-template-columns:1fr}}
+.de{background:var(--giay);border:1px solid var(--vien);border-radius:16px;padding:16px 18px;box-shadow:var(--bong)}
+.de .dau-de{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.de .nam{font-weight:800;font-size:1.25rem;color:var(--teal2)}
+.de .bo{font-weight:700;color:var(--nhat);font-size:.9rem}
+.de .zh{font-size:.95rem;color:var(--cham);font-weight:700}
+.de p{margin:6px 0;font-size:.95rem}
+.de .xm{font-size:.74rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:auto}
+.xm.ok{background:#e0f1ef;color:#0d6463}.xm.sua{background:#fde3d4;color:#9a3f0f}.xm.bc{background:#eee8dc;color:#5d6577}
+.de .gc{font-size:.86rem;color:var(--nhat);font-style:italic}
+.ts{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong);margin-bottom:14px}
+.ts .de-dich{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:8px 0 6px}
+details.them{background:var(--giay);border:1px solid var(--vien);border-radius:16px;margin-bottom:10px;padding:0 18px}
+details.them summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+details.them[open]{padding-bottom:16px}
+.khoa{max-width:46em;margin-bottom:18px}
+.an-chu{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.phan-dau{grid-template-columns:2.6em minmax(0,1fr) 1.4em;gap:10px;padding:16px}.phan-so{width:2.6em;height:2.6em}.phan-than{padding:0 14px 18px}}
+@media print{.dau,.muc-luc,.chan,.hang-nut,.tien-do,.loc-kho,.phan-mo,button.nut{display:none!important}.phan-than{display:block!important}.phan,.de,.ts{box-shadow:none;break-inside:avoid}details.them{display:block}}
+
+</style>
+
+<style>
+/* Riêng trang Đối thoại với nhà tư tưởng */
+.de-goc{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0}
+.de-goc b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cham);margin-bottom:4px}
+.de-goc p{margin:0}
+.tab-ng{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.tab-ng button{min-height:44px;border-radius:999px;border:1px solid var(--vien);background:var(--kem);padding:8px 14px;font-weight:700;cursor:pointer;color:var(--muc)}
+.tab-ng button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab-ng button.da-gap::after{content:" ✓"}
+.ng{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:16px 18px}
+.ng-dau h4{margin:0;font-size:1.15rem}
+.ng-dau .nam{font-size:.86rem;color:var(--nhat);margin:2px 0 8px}
+.ng-dau p{margin:0 0 8px}
+.loi-goc{border:1px solid #cfe5e1;background:#f7fbfa;border-radius:14px;padding:12px 16px;margin:12px 0}
+.loi-goc .nhan{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--teal2);margin-bottom:6px}
+.loi-goc .goc{font-size:1.02rem;margin:4px 0;font-style:italic}
+.loi-goc .goc.zh{font-style:normal;font-size:1.1rem;letter-spacing:.02em}
+.loi-goc .am{color:var(--nhat);font-style:italic;margin:2px 0 6px;font-size:.92rem}
+.loi-goc .dich{font-weight:700;margin:6px 0;white-space:pre-line}
+.loi-goc .ng-nguon{font-size:.86rem;color:var(--nhat);margin:6px 0 0}
+.loi-goc .ng-ghi{font-size:.86rem;margin:6px 0 0}
+.tin{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;letter-spacing:0;text-transform:none;font-weight:800}
+.tin.cao{background:#e0f1ef;color:#0d6463}.tin.kha{background:#fdf0d0;color:#7a5600}.tin.tb{background:#fde3d4;color:#9a3f0f}
+.cach-nghi{font-size:.92rem;color:var(--nhat);margin:8px 0}
+.cach-nghi b{color:var(--muc)}
+.hop-tram{background:#e4efdc;border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop-tram b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:#3b6420}
+.hop-tram p{margin:0}
+.hop-tram a{font-weight:700}
+.loi-dap{position:relative;background:#f1ecf8;border:1px solid #d6c7ec;border-radius:16px;padding:12px 16px;margin:12px 0}
+.loi-dap .nhan-dg{display:block;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#57348a;margin-bottom:6px}
+.loi-dap p{margin:0}
+.ban-em{background:#fff7e3;border:1px dashed #f0d491;border-radius:14px;padding:10px 14px;margin:10px 0;font-style:italic}
+.chon-gan label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer;min-height:44px}
+.nguyen-tac{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.nguyen-tac{grid-template-columns:1fr}}
+.nguyen-tac .the p{margin:0}
+.chu-giai-tin{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:12px}
+.trich .dong{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.trich .giai{grid-column:1/-1;font-size:.9rem;margin:4px 0 0}
+.vong5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.vong5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.vong5{grid-template-columns:1fr}}
+@media print{.tab-ng{display:none}.ng{display:block!important;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+<a class="thuonghieu" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></a>
+<nav class="menu" aria-label="9 phân hệ"><a href="khao-sat.html">Test</a><a href="nhat-ky.html">Journal</a><a href="challenge.html">Challenge</a><a href="truyen-tranh.html">Comics</a><a href="rap-phim.html">Cinema</a><a href="the-tram.html">Debate</a><a href="an-pham.html">Everyday</a><a href="ket-qua.html">Research</a><a href="giao-vien.html">Teacher</a></nav>
+<button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
+</div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Đề tài</p><a href="ly-thuyet.html">Nền tảng khoa học</a><a href="nghien-cuu.html">Kết quả nghiên cứu</a><a href="du-an.html">Dự án học sinh</a><p class="nhom-ten">Học liệu</p><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a><a href="doi-thoai-triet-gia.html" class="dang">Đối thoại với nhà tư tưởng</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
+
+<main>
+<section class="dau-trang">
+  <div class="wrap">
+    <p class="mu">HỌC LIỆU NGỮ VĂN · ĐỐI THOẠI</p>
+    <h1>Đối thoại với triết gia và các nhà tư tưởng</h1>
+    <p>Có những câu hỏi mà con người đã hỏi suốt hàng nghìn năm: sống thế nào với thời gian, có nên nói thật lòng, làm sao giữ được mình khi gặp khó khăn. Trang này mời các em ngồi vào bảy bàn tròn. Ở mỗi bàn có một câu hỏi lấy từ đề Viết của kì thi Cao khảo, và ba nhà tư tưởng đến từ phương Đông, phương Tây và Việt Nam.</p>
+    <p>Em đặt câu hỏi, nghe họ đáp, rồi phản biện lại. Lời đáp trên trang là <b>diễn giải</b> do người soạn viết theo tinh thần tư tưởng của từng người, không phải lời của họ. Còn những câu trong khung “Lời gốc” thì có nguồn và có ghi mức tin cậy. Trang không chấm điểm, không hỏi họ tên, và những gì em viết chỉ lưu trên chiếc máy em đang dùng.</p>
+    <div class="hang-nut"><a class="nut chinh" href="#ban-1" data-sang="1">Ngồi vào bàn 1</a><a class="nut nhe" href="#trich-dung">Trích cho đúng</a><a class="nut nhe" href="#tu-lap">Tự lập bàn tròn</a></div>
+  </div>
+</section>
+
+<section class="khoi" id="cach">
+  <div class="wrap">
+    <div id="khoa" class="hop-luu-y khoa" hidden></div>
+    <div class="tieu-de-khoi"><p class="mu">CÁCH NGỒI VÀO BÀN TRÒN</p><h2>Năm bước của một cuộc đối thoại</h2><p>Mỗi bàn tròn đi theo vòng xoay quen thuộc của Xoay Chiều. Một bàn vừa một buổi khoảng 25 phút.</p></div>
+    <div class="vong5">
+      <div class="the"><span class="tag t3">1</span><h3>Thử</h3><p>Em ghi lại suy nghĩ của mình trước khi gặp ai. Lời đáp của các nhà tư tưởng chỉ mở ra sau khi em đã viết.</p></div>
+      <div class="the"><span class="tag t2">2</span><h3>Hỏi</h3><p>Em chọn từng nhà tư tưởng, đọc lời gốc có nguồn, rồi đặt câu hỏi của bàn tròn và đọc lời đáp diễn giải.</p></div>
+      <div class="the"><span class="tag t1">3</span><h3>Nghĩ</h3><p>Em trả lời câu họ hỏi lại, rồi tự viết một lời phản biện. Mỗi người còn chờ một câu hỏi của riêng em.</p></div>
+      <div class="the"><span class="tag t4">4</span><h3>Nối</h3><p>Em đưa một ý vào bài viết: dẫn có nguồn, rồi nói rõ ý kiến của chính mình.</p></div>
+      <div class="the"><span class="tag t5">5</span><h3>Chia sẻ</h3><p>Em rủ hai bạn đóng vai ba nhà tư tưởng và tranh luận với nhau.</p></div>
+    </div>
+    <div class="tieu-de-khoi" style="margin-top:34px"><p class="mu">BA ĐIỀU KHI TRÍCH LỜI NGƯỜI KHÁC</p><h2>Trích cho trung thực</h2></div>
+    <div class="nguyen-tac">
+      <div class="the"><span class="tag t2">1</span><p>Ghi rõ ai nói và nói trong tác phẩm nào. Nếu em chỉ nhớ ý, em viết “đại ý là…” và không đặt trong ngoặc kép.</p></div>
+      <div class="the"><span class="tag t2">2</span><p>Câu càng nổi tiếng trên mạng thì càng cần kiểm tra. Rất nhiều câu được gắn tên người nổi tiếng mà không có nguồn.</p></div>
+      <div class="the"><span class="tag t2">3</span><p>Lời đáp của các nhà tư tưởng trên trang này là diễn giải do người soạn viết theo tinh thần tư tưởng của họ. Em không đặt những lời ấy trong ngoặc kép như thể họ đã nói.</p></div>
+    </div>
+    <div class="chu-giai-tin"><span><span class="tin cao">Tin cậy cao</span> Đã đối chiếu với văn bản gốc hoặc bản dịch có uy tín.</span><span><span class="tin kha">Tin cậy khá</span> Đối chiếu qua một nguồn thứ cấp đáng tin, chưa xem trực tiếp văn bản gốc.</span><span><span class="tin tb">Cần kiểm tra thêm</span> Lời truyền lại qua người khác, học liệu chưa đối chiếu được với văn bản gốc.</span></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="ban-tron">
+  <div class="wrap">
+    <div class="tien-do" data-khoa>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>Hành trình của em</b><span>Đã ngồi xong <b id="so-xong">0/7</b> bàn</span></div>
+      <div class="thanh" role="presentation"><i id="thanh"></i></div>
+      <div class="chip" id="chip-ban"></div>
+      <p class="nho">Tiến độ và bài viết lưu trên trình duyệt của máy này. Nếu em dùng máy chung, bạn khác dùng máy sẽ thấy bài của em. <button type="button" id="nut-xoa" class="nut nhe" style="min-height:36px;padding:6px 12px;font-size:.85rem">Xoá tiến độ trên máy này</button></p>
+    </div>
+    <div class="tieu-de-khoi" style="margin-top:34px" data-khoa><p class="mu">BẢY BÀN TRÒN</p><h2>Mỗi bàn một câu hỏi, ba nhà tư tưởng</h2><p>Em không cần ngồi hết bảy bàn. Em chọn bàn có câu hỏi em quan tâm, hoặc bàn mà thầy cô gợi ý cho buổi học. Nhiều bàn có đường dẫn sang một <a href="tram-tranh-bien-ngu-van.html">trạm tranh biện Ngữ văn</a> cùng chủ đề, để em mang lí lẽ vừa chuẩn bị ra đối đáp với bạn.</p></div>
+    <div id="ds-ban" data-khoa></div>
+  </div>
+</section>
+
+<section class="khoi" id="trich-dung" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">TRÍCH CHO ĐÚNG</p><h2>Câu nào thật sự là của họ?</h2><p>Trên mạng có rất nhiều “câu nói nổi tiếng” được gắn tên các nhà tư tưởng. Em đọc sáu câu dưới đây và xếp mỗi câu vào một loại, rồi bấm Kiểm tra.</p></div>
+    <div class="nv" id="trich"></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="tu-lap" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">TỰ LẬP BÀN TRÒN</p><h2>Bàn tròn của riêng em</h2><p>Em chọn một câu hỏi em đang trăn trở, hoặc một đề nghị luận xã hội em vừa gặp, rồi mời ba nhà tư tưởng. Với mỗi người, em cần tìm được một câu có nguồn rõ ràng trước khi đóng vai họ.</p></div>
+    <div class="nv">
+      <div class="o-viet"><label for="o-tl-cau">Câu hỏi của bàn tròn</label><textarea id="o-tl-cau" data-luu="tl-cau"></textarea></div>
+      <div class="o-viet"><label for="o-tl-ng1">Nhà tư tưởng 1: tên, câu trích và nguồn (tác phẩm, chương hoặc trang)</label><textarea id="o-tl-ng1" data-luu="tl-ng1"></textarea></div>
+      <div class="o-viet"><label for="o-tl-ng2">Nhà tư tưởng 2: tên, câu trích và nguồn (tác phẩm, chương hoặc trang)</label><textarea id="o-tl-ng2" data-luu="tl-ng2"></textarea></div>
+      <div class="o-viet"><label for="o-tl-ng3">Nhà tư tưởng 3: tên, câu trích và nguồn (tác phẩm, chương hoặc trang)</label><textarea id="o-tl-ng3" data-luu="tl-ng3"></textarea></div>
+      <div class="o-viet"><label for="o-tl-dap">Em đóng vai một người và trả lời câu hỏi của bàn tròn. Nhớ ghi rõ đây là lời diễn giải của em.</label><textarea id="o-tl-dap" data-luu="tl-dap" class="dai"></textarea></div>
+      <div class="goi-y"><p><b>Gợi ý tìm nguồn</b></p><p>Em ưu tiên sách giáo khoa, sách in có ghi người dịch, hoặc các thư viện số lưu văn bản gốc. Nếu chỉ thấy câu ấy trên các trang tổng hợp “câu nói hay” mà không ghi tác phẩm, em coi như chưa có nguồn và chọn một câu khác.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="khoi" id="nguon-khoi">
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">NGUỒN VÀ ĐỘ TIN CẬY</p><h2>Những câu trích trên trang được đối chiếu ở đâu</h2></div>
+    <details class="them"><summary>Nguồn đã đối chiếu và mức tin cậy</summary><ul id="ds-nguon"></ul></details>
+    <details class="them"><summary>Những chỗ chưa xác minh được</summary><ul id="ds-chua-xm"></ul></details>
+    <details class="them"><summary>Dành cho thầy cô</summary><div class="doc">
+      <p>Mỗi bàn tròn vừa một buổi tự học khoảng 25 phút: 3 phút Thử, 12 phút gặp ba nhà tư tưởng, 5 phút Nghĩ, 5 phút Nối. Phần Chia sẻ hợp với giờ học trên lớp, khi ba em có thể đóng vai ba nhà tư tưởng.</p>
+      <p>Lời đáp của các nhà tư tưởng do người soạn viết để học sinh dễ tiếp cận. Lời đáp bám vào câu trích có nguồn và những ý được biết đến rộng rãi của từng người, nhưng vẫn là một cách đọc. Thầy cô có thể dùng chính những lời đáp ấy làm đề cho học sinh phản biện: “Theo em, người soạn đã hiểu đúng Khổng Tử chưa?”.</p>
+      <p>Trang không gửi bài đi đâu. Nếu muốn thu sản phẩm, thầy cô có thể đề nghị học sinh chép phần Nối vào vở hoặc nhật ký học tập.</p>
+    </div></details>
+    <p class="hop-luu-y xanh" style="margin-top:16px">Lời dịch các câu trích là của học liệu, trừ bản dịch thơ Bình Ngô đại cáo. Câu hỏi của các bàn tròn được diễn đạt lại từ đề Viết của kì thi Cao khảo (Trung Quốc) các năm 2001, 2023, 2024 và 2026; xem thêm ở trang <a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="chan"><div class="wrap"><div class="luoi">
+<div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
+<div><small>Học liệu</small><ul><li><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a></li><li><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a></li><li><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a></li><li><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a></li><li><a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a></li></ul></div>
+<div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="nhat-ky.html">Agility Journal</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="giao-vien.html">Agility Teacher</a></li></ul></div>
+</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Trang này không hỏi họ tên, không cần tài khoản và không gửi bài đi đâu. Những gì em viết chỉ lưu trên trình duyệt của chiếc máy em đang dùng.</small></p></div></footer>
+
+<script>
+
+/* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
+   MO_TU_NGAY : trước ngày này, trang chỉ hiện các bàn tròn khi đường dẫn có thêm ?lop=tn
+                (dành cho lớp thực nghiệm). Từ ngày này, trang mở cho mọi người.
+                Muốn mở ngay cho tất cả, để MO_TU_NGAY = "". */
+const MO_TU_NGAY = "2027-01-21";
+</script>
+<script>
+window.XC_DT = {
+ "tin": {
+  "cao": {
+   "nhan": "Tin cậy cao",
+   "giai": "Đã đối chiếu với văn bản gốc hoặc bản dịch có uy tín."
+  },
+  "kha": {
+   "nhan": "Tin cậy khá",
+   "giai": "Đối chiếu qua một nguồn thứ cấp đáng tin, chưa xem trực tiếp văn bản gốc."
+  },
+  "tb": {
+   "nhan": "Cần kiểm tra thêm",
+   "giai": "Lời truyền lại qua người khác, học liệu chưa đối chiếu được với văn bản gốc."
+  }
+ },
+ "nguoi": {
+  "socrates": {
+   "ten": "Socrates",
+   "nam": "khoảng 470–399 TCN · Athens, Hi Lạp",
+   "mot": "Ông không viết sách. Những gì ta biết về ông phần lớn đến từ các đối thoại do học trò là Plato ghi lại. Ông có thói quen hỏi mãi người đối diện cho đến khi cả hai nhận ra mình hiểu chưa tới.",
+   "cachNghi": "Socrates hiếm khi trả lời thẳng. Ông hỏi ngược lại, đề nghị người kia giải thích từng chữ mình dùng, rồi chỉ ra chỗ chưa khớp để cả hai cùng nghĩ tiếp."
+  },
+  "khongtu": {
+   "ten": "Khổng Tử",
+   "nam": "551–479 TCN · nước Lỗ, Trung Quốc",
+   "mot": "Nhà giáo dục và nhà tư tưởng, người sáng lập Nho giáo. Lời của ông và học trò được ghi lại trong sách Luận ngữ.",
+   "cachNghi": "Khổng Tử nói ngắn, hay dùng câu cân đối hai vế, và thường kéo câu chuyện về việc học, việc tu dưỡng và cách cư xử giữa người với người."
+  },
+  "kant": {
+   "ten": "Immanuel Kant",
+   "nam": "1724–1804 · Königsberg, nước Phổ",
+   "mot": "Nhà triết học người Đức thời Khai sáng. Năm 1784, ông viết một bài báo ngắn để trả lời câu hỏi “Khai sáng là gì?”.",
+   "cachNghi": "Kant suy luận rất chặt, thích tách bạch hai thứ hay bị lẫn vào nhau, và luôn hỏi: điều gì phụ thuộc vào lí trí của chính con người?"
+  },
+  "buber": {
+   "ten": "Martin Buber",
+   "nam": "1878–1965 · sinh ở Áo, sống ở Đức rồi Israel",
+   "mot": "Nhà triết học người Do Thái, nổi tiếng với cuốn sách nhỏ “Tôi và Người” (Ich und Du, 1923). Sách bàn về hai cách con người đứng trước người khác: coi họ như một đồ vật, hay gặp họ như một con người trọn vẹn.",
+   "cachNghi": "Buber nói về quan hệ hơn là về luật lệ. Ông hay đặt câu hỏi: lúc này mình đang thật sự lắng nghe người kia, hay chỉ đang dùng họ cho mục đích của mình?"
+  },
+  "montaigne": {
+   "ten": "Michel de Montaigne",
+   "nam": "1533–1592 · Pháp",
+   "mot": "Nhà văn Pháp thời Phục hưng, tác giả bộ “Tiểu luận” (Essais). Ông ghi lại suy nghĩ của mình về đủ mọi chuyện, từ tình bạn, nỗi sợ cho đến cách trò chuyện.",
+   "cachNghi": "Montaigne hay tự quan sát mình, kể chuyện bản thân một cách thật thà, và không ngại thừa nhận mình có thể sai."
+  },
+  "trangtu": {
+   "ten": "Trang Tử",
+   "nam": "khoảng 369–286 TCN · nước Tống, Trung Quốc",
+   "mot": "Nhà tư tưởng thuộc Đạo gia. Sách Trang Tử được viết bằng những câu chuyện ngụ ngôn rất giàu tưởng tượng.",
+   "cachNghi": "Trang Tử thích kể chuyện, thích đổi chỗ đứng để nhìn một việc theo nhiều cách, và hay làm cho cuộc tranh luận trở nên nhẹ nhõm, vui vẻ."
+  },
+  "seneca": {
+   "ten": "Seneca",
+   "nam": "khoảng 4 TCN – năm 65 · La Mã",
+   "mot": "Nhà triết học khắc kỉ người La Mã, từng là thầy dạy của hoàng đế Nero. Ông viết nhiều thư và tiểu luận về cách sống bình tĩnh, tỉnh táo.",
+   "cachNghi": "Seneca viết như đang dặn dò một người bạn, rất thẳng, hay dùng hình ảnh đời thường và luôn nhắc người đọc tự xét lại mình."
+  },
+  "thoreau": {
+   "ten": "Henry David Thoreau",
+   "nam": "1817–1862 · Massachusetts, Mỹ",
+   "mot": "Nhà văn Mỹ, từng sống hơn hai năm trong một căn nhà gỗ tự dựng bên hồ Walden, rồi viết lại trải nghiệm ấy trong cuốn “Walden” (1854).",
+   "cachNghi": "Thoreau thích làm thử trên chính đời mình rồi mới kết luận. Ông hay hỏi: điều này mình thật sự cần, hay chỉ vì mọi người đều làm?"
+  },
+  "woolf": {
+   "ten": "Virginia Woolf",
+   "nam": "1882–1941 · Anh",
+   "mot": "Nhà văn Anh, tác giả những cuốn tiểu thuyết đổi mới cách kể chuyện. Năm 1928, bà nói chuyện với nữ sinh viên ở Cambridge, sau in thành cuốn “Căn phòng riêng” (1929).",
+   "cachNghi": "Woolf hay đi từ một chi tiết rất cụ thể của đời sống, như một bữa ăn hay một căn phòng, để nói về những điều lớn như tự do và sáng tạo."
+  },
+  "pascal": {
+   "ten": "Blaise Pascal",
+   "nam": "1623–1662 · Pháp",
+   "mot": "Nhà toán học, nhà vật lí và nhà tư tưởng người Pháp. Những ghi chép còn dang dở của ông được in sau khi ông mất, với tên “Suy tưởng” (Pensées).",
+   "cachNghi": "Pascal quan sát con người rất sắc, hay chỉ ra những điều ta làm mà không tự thấy, và viết thành những câu ngắn, gọn."
+  },
+  "wittgenstein": {
+   "ten": "Ludwig Wittgenstein",
+   "nam": "1889–1951 · sinh ở Áo, sống và dạy ở Anh",
+   "mot": "Nhà triết học dành cả đời suy nghĩ về ngôn ngữ: chúng ta nói được những gì, và từ ngữ có nghĩa như thế nào.",
+   "cachNghi": "Thời trẻ, Wittgenstein tìm giới hạn của những gì nói được. Về sau, ông thường khuyên người ta đừng vội định nghĩa một từ, mà hãy xem người ta dùng từ ấy trong đời sống ra sao."
+  },
+  "laotu": {
+   "ten": "Lão Tử",
+   "nam": "khoảng thế kỉ VI TCN · Trung Quốc",
+   "mot": "Nhà tư tưởng được coi là người sáng lập Đạo gia. Sách Đạo đức kinh, khoảng năm nghìn chữ, được gắn với tên ông, dù các nhà nghiên cứu vẫn còn bàn về tác giả và thời điểm ra đời của sách.",
+   "cachNghi": "Lão Tử nói rất ít, hay dùng nghịch lí, và luôn nhắc rằng cái mềm, cái trống, cái lặng lẽ thường mạnh hơn ta tưởng."
+  },
+  "heraclitus": {
+   "ten": "Heraclitus",
+   "nam": "khoảng 535–475 TCN · Ephesus, Hi Lạp cổ đại",
+   "mot": "Nhà triết học Hi Lạp cổ đại. Sách của ông đã mất, nay chỉ còn những đoạn ngắn được người đời sau dẫn lại.",
+   "cachNghi": "Heraclitus nhìn mọi thứ trong sự chuyển động, và tin rằng những mặt đối lập luôn đi cùng nhau."
+  },
+  "manhtu": {
+   "ten": "Mạnh Tử",
+   "nam": "khoảng 372–289 TCN · nước Trâu, Trung Quốc",
+   "mot": "Nhà tư tưởng Nho giáo, được coi là người kế thừa lớn nhất của Khổng Tử. Ông tin rằng trong mỗi con người đều có sẵn mầm thiện.",
+   "cachNghi": "Mạnh Tử tranh luận rất hăng, thích dùng ví dụ đời thường để thuyết phục, và luôn tin vào phần tốt đẹp có sẵn trong mỗi người."
+  },
+  "nguyentrai": {
+   "ten": "Nguyễn Trãi",
+   "nam": "1380–1442 · Đại Việt",
+   "mot": "Nhà tư tưởng, nhà văn lớn của dân tộc, người viết “Bình Ngô đại cáo” năm 1428 sau cuộc kháng chiến chống quân Minh.",
+   "cachNghi": "Nguyễn Trãi lập luận chặt chẽ, luôn đặt việc của một người hay một nước trong chiều dài lịch sử, và lấy nhân nghĩa làm gốc."
+  },
+  "epictetus": {
+   "ten": "Epictetus",
+   "nam": "khoảng 50–135 · sinh ở Hierapolis, sống ở La Mã và Hi Lạp",
+   "mot": "Nhà triết học khắc kỉ, từng là nô lệ. Ông không viết sách; học trò là Arrian đã ghi lại các bài giảng của ông.",
+   "cachNghi": "Epictetus nói thẳng, có khi gay gắt, và luôn chia vấn đề làm hai phần: phần mình làm được và phần mình phải chấp nhận."
+  },
+  "aristotle": {
+   "ten": "Aristotle",
+   "nam": "384–322 TCN · Hi Lạp",
+   "mot": "Nhà triết học Hi Lạp, học trò của Plato và là thầy dạy của Alexander Đại đế. Ông viết về hầu hết mọi lĩnh vực, từ sinh học đến đạo đức.",
+   "cachNghi": "Aristotle quan sát rất kĩ, phân loại cẩn thận, và thường tìm điểm cân bằng giữa hai thái cực."
+  }
+ },
+ "ban": [
+  {
+   "id": "b1",
+   "so": 1,
+   "ten": "Khi máy trả lời được mọi thứ, mình còn cần hỏi nữa không?",
+   "de": {
+    "nam": 2024,
+    "bo": "Đề Viết Cao khảo, Tân khóa tiêu I",
+    "x": "Khi Internet được phổ cập và trí tuệ nhân tạo được ứng dụng, ngày càng nhiều câu hỏi được trả lời rất nhanh. Vậy câu hỏi của chúng ta có vì thế mà ngày càng ít đi không?"
+   },
+   "thu": "Trước khi gặp các nhà tư tưởng, em ghi lại suy nghĩ của mình: từ khi có máy tìm kiếm và trợ lí trí tuệ nhân tạo, em hỏi nhiều hơn hay ít hơn? Em nghĩ vì sao?",
+   "the": [
+    {
+     "ai": "socrates",
+     "trich": {
+      "goc": "…the unexamined life is not worth living…",
+      "dich": "…một cuộc sống không được tự vấn thì không đáng để sống…",
+      "nguon": "Plato, Biện hộ (Apology), 38a, lời Socrates nói trước toà án Athens; đối chiếu bản tiếng Anh của H. N. Fowler trên thư viện Perseus (Đại học Tufts).",
+      "tin": "cao",
+      "ghi": "Đây là lời Socrates theo Plato ghi lại, không phải chính tay Socrates viết."
+     },
+     "dap": "Em hỏi ta rằng khi máy đã trả lời được mọi thứ thì con người còn cần hỏi nữa không. Ta xin hỏi lại em trước: cái máy đưa ra một “câu trả lời”, nhưng em đã chắc đó là điều em hiểu, hay chỉ là điều em được nghe? Ở Athens, ta gặp nhiều người nói rất trôi chảy về công lí, về lòng dũng cảm, nhưng chỉ cần ta hỏi thêm vài câu là họ lúng túng. Họ có câu trả lời mà chưa có sự hiểu. Ta nghĩ một câu trả lời đến nhanh chỉ khép lại được một câu hỏi nhỏ. Còn những câu hỏi về việc mình nên sống thế nào thì không ai trả lời thay em được. Nếu em thôi hỏi những câu ấy, em sẽ chỉ còn sống theo câu trả lời của người khác.",
+     "hoiLai": "Hôm nay, em đã chấp nhận câu trả lời nào mà chưa từng tự hỏi lại vì sao nó đúng?",
+     "pb": {
+      "em": "Nhưng hỏi mãi thì mệt lắm. Có những việc chỉ cần biết đáp án là đủ, ví dụ công thức tính diện tích hình tròn.",
+      "dap": "Em nói đúng, ta không bảo em phải hỏi lại mọi điều. Công thức ấy em có thể tin, vì người ta đã chứng minh nó rất nhiều lần, và em có thể tự kiểm lại nếu muốn. Điều ta lo là những câu hỏi về chính em: em muốn trở thành người thế nào, điều gì đáng để em cố gắng. Những câu ấy không có công thức, và nếu em để người khác hay cái máy trả lời thay, thì cuộc sống ấy không còn hoàn toàn là của em nữa."
+     }
+    },
+    {
+     "ai": "khongtu",
+     "trich": {
+      "goc": "學而不思則罔，思而不學則殆。",
+      "am": "Học nhi bất tư tắc võng, tư nhi bất học tắc đãi.",
+      "dich": "Học mà không nghĩ thì mờ mịt; nghĩ mà không học thì chông chênh, nguy hiểm.",
+      "nguon": "Luận ngữ, thiên Vi chính, chương 15; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "Chữ “võng” (罔) có thể hiểu là mờ mịt, không nắm được điều mình học; chữ “đãi” (殆) là nguy, chông chênh. Các bản dịch khác có thể chọn chữ khác."
+     },
+     "dap": "Thời của ta chưa có cỗ máy nào biết trả lời, nhưng đã có rất nhiều sách và rất nhiều thầy. Ta thấy có người học thuộc rất nhiều mà không tự nghĩ, nên gặp việc mới thì lúng túng. Lại có người nghĩ rất nhiều mà không chịu học, nên dễ tin vào điều mình tưởng tượng. Cỗ máy của các em giúp phần “học” nhanh hơn, nhưng phần “nghĩ” thì vẫn là của mỗi người. Ta mong em dùng câu trả lời nhanh như dùng một cuốn sách hay: đọc xong thì gấp lại và tự hỏi điều này đúng đến đâu, dùng vào việc của mình ra sao.",
+     "hoiLai": "Câu trả lời gần nhất em tra được trên mạng, em đã tự nghĩ thêm điều gì về nó chưa?",
+     "pb": {
+      "em": "Nếu máy nghĩ giỏi hơn con người thì việc em tự nghĩ có còn quan trọng không?",
+      "dap": "Một người bạn giỏi hơn ta vẫn không thể sống thay ta. Ta học để trở thành người tốt hơn, chứ không chỉ để biết nhiều hơn. Nếu em để người khác nghĩ thay mọi việc, sẽ có ngày em không còn biết mình muốn gì. Hãy học từ cái giỏi của cỗ máy, nhưng giữ lấy phần suy nghĩ của mình, như người học trò vẫn giữ câu hỏi của mình khi ngồi trước thầy."
+     }
+    },
+    {
+     "ai": "kant",
+     "trich": {
+      "goc": "Sapere aude! Habe Mut, dich deines eigenen Verstandes zu bedienen!",
+      "dich": "Hãy dám biết! Hãy can đảm sử dụng trí tuệ của chính mình!",
+      "nguon": "Kant, “Trả lời câu hỏi: Khai sáng là gì?”, đăng trên tạp chí Berlinische Monatsschrift năm 1784; đối chiếu bản tiếng Đức do dự án German History in Documents (Viện Sử học Đức, Washington) công bố.",
+      "tin": "cao",
+      "ghi": "“Sapere aude” là một câu tiếng Latin. Kant gọi đó là khẩu hiệu của thời Khai sáng."
+     },
+     "dap": "Ta từng viết rằng nhiều người sống trong tình trạng “chưa trưởng thành”, không phải vì họ thiếu trí tuệ, mà vì họ thiếu can đảm dùng trí tuệ ấy khi không có ai dẫn dắt. Ngày xưa, người ta để sách vở, người có chức quyền hay người có học nghĩ thay mình. Nay em kể có những cỗ máy trả lời được mọi điều. Ta e rằng sự tiện lợi ấy lại khiến việc để người khác nghĩ thay càng dễ dàng hơn. Vì vậy ta nghĩ câu hỏi không ít đi, nhưng câu hỏi quan trọng nhất đã đổi chỗ. Em không chỉ hỏi “đáp án là gì”, mà còn phải hỏi “mình có dám tự xem xét đáp án ấy không”.",
+     "hoiLai": "Có việc nào gần đây em để người khác hoặc một ứng dụng quyết định thay, dù em hoàn toàn có thể tự nghĩ?",
+     "pb": {
+      "em": "Học sinh lớp 10 như em còn ít hiểu biết, nghe theo người giỏi hơn chẳng phải an toàn hơn sao?",
+      "dap": "Nghe người giỏi hơn không có gì sai, chính ta cũng học từ sách của người khác. Điều ta muốn nói là em nghe để rồi tự xét, chứ không nghe để khỏi phải xét. Dùng trí tuệ của mình không có nghĩa là gạt bỏ mọi lời khuyên, mà là hiểu vì sao mình nhận một lời khuyên. Sự can đảm ấy cần được tập từ sớm, ngay ở tuổi của em."
+     }
+    }
+   ],
+   "noi": "Nếu gặp đề Viết năm 2024 (Tân khóa tiêu I), em sẽ dùng ý của nhà tư tưởng nào làm một luận điểm? Em viết một câu giới thiệu ý ấy, ghi rõ ai nói và nói trong tác phẩm nào, rồi viết tiếp một câu nêu ý kiến của riêng em.",
+   "truc": "Đối thoại với nhà tư tưởng là để soi rõ đề bài, không phải để thay ý của em. Câu hỏi của bàn tròn hôm nay vẫn là: câu hỏi của con người có ít đi không. Em có thể đổi góc nhìn sau mỗi cuộc gặp, nhưng câu trả lời cuối cùng phải là của em.",
+   "tram": [
+    {
+     "so": "8",
+     "ten": "Ông tiến sĩ giấy và chuyện danh hiệu hôm nay"
+    },
+    {
+     "so": "9",
+     "ten": "Bà cụ dạy nghề bằng một chiếc lá dứa"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "so": 2,
+   "ten": "Nói thật lòng có làm mất lòng nhau không?",
+   "de": {
+    "nam": 2024,
+    "bo": "Đề Viết Cao khảo, Toàn quốc Giáp",
+    "x": "Con người phải học cách sống chung với người khác. Để tránh xung đột, nhiều người chọn cách không nói ra suy nghĩ thật của mình. Nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến một cuộc gặp gỡ thật sự."
+   },
+   "thu": "Em nhớ lại một lần em đã im lặng để bạn khỏi buồn, hoặc một lần em nói thẳng điều mình nghĩ. Lần ấy mọi chuyện ra sao? Em ghi lại vài dòng.",
+   "the": [
+    {
+     "ai": "buber",
+     "trich": {
+      "goc": "Alles wirkliche Leben ist Begegnung.",
+      "dich": "Mọi sự sống thật đều là gặp gỡ.",
+      "nguon": "Martin Buber, Tôi và Người (Ich und Du), 1923, phần thứ nhất; học liệu đối chiếu qua trang tổng hợp trích dẫn Wikiquote (bản lưu trữ), chưa xem trực tiếp sách gốc.",
+      "tin": "kha",
+      "ghi": "Bản tiếng Anh thường dịch câu này là “All real living is meeting”."
+     },
+     "dap": "Em sợ nói thật sẽ làm mất lòng, ta hiểu nỗi sợ ấy. Nhưng em thử nghĩ xem: khi em giấu suy nghĩ thật để giữ hòa khí, người bạn ấy đang gặp ai? Họ gặp một phiên bản dễ chịu của em, chứ chưa gặp chính em. Ta gọi một cuộc gặp là thật khi hai người đứng trước nhau trọn vẹn, không ai dùng ai, không ai phải đóng vai. Nói thật không có nghĩa là nói cho hả giận. Nói thật là để người kia thấy được con người thật của em, và em cũng sẵn lòng thấy con người thật của họ, kể cả khi điều đó làm cả hai khó chịu một lúc.",
+     "hoiLai": "Với người bạn thân nhất, có điều gì em vẫn đang giữ lại chỉ vì sợ không khí giữa hai người sẽ khác đi?",
+     "pb": {
+      "em": "Có những sự thật nói ra chỉ làm người khác đau, ví dụ nhận xét về ngoại hình của bạn.",
+      "dap": "Gặp gỡ thật không đòi em phải nói ra mọi điều em nghĩ. Điều cần hỏi là lời em nói có mở ra một mối quan hệ thật hơn không. Một nhận xét về ngoại hình thường chỉ khiến người kia thu mình lại. Còn khi bạn hỏi em thật lòng, hoặc khi sự im lặng đang khiến hai người xa nhau dần, thì lúc ấy sự thẳng thắn là một món quà."
+     }
+    },
+    {
+     "ai": "montaigne",
+     "trich": {
+      "goc": "La contradiction ne me cause pas d'irritation, mais éveille mon attention ; je presse mon contradicteur et fais mon profit de ses arguments.",
+      "dich": "Bị phản bác không làm tôi bực bội, mà đánh thức sự chú ý của tôi; tôi hỏi tới người phản bác mình và tận dụng lí lẽ của họ.",
+      "nguon": "Montaigne, Tiểu luận, quyển III, chương 8 “Về nghệ thuật trò chuyện”; đối chiếu bản tiếng Pháp hiện đại hóa (ấn bản Michaud, 1907) trên Wikisource tiếng Pháp.",
+      "tin": "cao",
+      "ghi": "Montaigne viết bằng tiếng Pháp thế kỉ XVI; câu trên là lời đã được hiện đại hóa nên câu chữ có khác bản gốc đôi chút."
+     },
+     "dap": "Ta thú thật là ta thích được cãi lại. Một người bạn lúc nào cũng gật đầu thì dễ chịu, nhưng ta chẳng học được gì từ người ấy. Khi có ai phản bác, ta tỉnh hẳn ra, ta muốn biết họ thấy điều gì mà ta chưa thấy. Vì thế ta nghĩ nói thật không làm mất lòng. Cái làm mất lòng là cách nói muốn thắng bằng mọi giá. Nếu em nói thật với mong muốn cùng tìm ra điều đúng, và cũng sẵn lòng nghe lại người kia, thì cuộc trò chuyện sẽ khiến hai người gần nhau hơn.",
+     "hoiLai": "Lần gần nhất có người cãi lại em, em thấy bực hay thấy tò mò? Điều gì đã quyết định cảm giác ấy?",
+     "pb": {
+      "em": "Nhưng ở lớp, bạn nào hay phản bác thì dễ bị coi là thích thể hiện.",
+      "dap": "Có thể lắm, vì nhiều người phản bác chỉ để được thấy là mình giỏi. Em hãy để ý cái đích của mình. Nếu em hỏi để hiểu, em sẽ nói nhẹ nhàng hơn, em sẽ thừa nhận chỗ bạn nói đúng, và em sẽ vui khi chính mình được sửa. Người nghe thường cảm nhận được điều đó."
+     }
+    },
+    {
+     "ai": "trangtu",
+     "trich": {
+      "goc": "惠子曰：「子非魚，安知魚之樂？」莊子曰：「子非我，安知我不知魚之樂？」",
+      "am": "Huệ Tử viết: “Tử phi ngư, an tri ngư chi lạc?” Trang Tử viết: “Tử phi ngã, an tri ngã bất tri ngư chi lạc?”",
+      "dich": "Huệ Tử hỏi: “Ông không phải là cá, sao biết được niềm vui của cá?” Trang Tử đáp: “Ông không phải là tôi, sao biết được tôi không biết niềm vui của cá?”",
+      "nguon": "Trang Tử, thiên Thu thủy, đoạn Trang Tử và Huệ Tử dạo chơi trên cầu sông Hào; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": ""
+     },
+     "dap": "Có lần ta với người bạn là Huệ Tử đứng trên cầu ngắm cá. Ta bảo cá đang vui. Huệ Tử vặn lại: ông đâu phải cá, sao biết cá vui. Ta vặn lại: ông đâu phải ta, sao biết ta không biết. Hai người cãi nhau như thế mà vẫn là bạn của nhau. Ta kể chuyện ấy để em thấy rằng nói thẳng với nhau không đáng sợ, khi cả hai vẫn muốn cùng đứng ngắm một dòng sông. Còn chuyện hiểu nhau trọn vẹn thì khó lắm, vì không ai đứng được hoàn toàn vào chỗ của người khác. Chính vì vậy mà phải hỏi nhau, phải nói ra, chứ đừng đoán thay nhau.",
+     "hoiLai": "Em có đang đoán thay một người bạn rằng họ sẽ buồn, thay vì hỏi thẳng họ không?",
+     "pb": {
+      "em": "Nếu không ai hiểu được ai trọn vẹn thì nói thật để làm gì?",
+      "dap": "Không hiểu trọn vẹn không có nghĩa là không hiểu gì. Ta với Huệ Tử chẳng mấy khi nghĩ giống nhau, nhưng nhờ tranh luận mà ai cũng sắc sảo hơn. Nói thật là cách để hai người lại gần nhau thêm một bước, dù chẳng bao giờ trùng khít hoàn toàn."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2024 (Toàn quốc Giáp), em chọn ý của một nhà tư tưởng để mở rộng hoặc để phản biện. Em viết hai câu: câu đầu giới thiệu ý ấy có ghi nguồn, câu sau nói em đồng ý đến đâu và vì sao.",
+   "truc": "Các nhà tư tưởng giúp em thấy nhiều lí do để nói thật hay để im lặng. Em có thể đổi ý sau mỗi cuộc gặp, nhưng đừng quên đề bài hỏi về con đường dẫn đến một cuộc gặp gỡ thật sự giữa người với người.",
+   "tram": [
+    {
+     "so": "1",
+     "ten": "Khi quá mệt mỏi, ta có được gắt gỏng với người thân?"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "so": 3,
+   "ten": "Mình làm chủ thời gian, hay thời gian làm chủ mình?",
+   "de": {
+    "nam": 2023,
+    "bo": "Đề Viết Cao khảo, Toàn quốc Giáp",
+    "x": "Nhờ sự phát triển của công nghệ, con người có thể làm chủ thời gian tốt hơn, nhưng cũng có người vì thế mà trở thành đầy tớ của thời gian."
+   },
+   "thu": "Em nhìn lại ngày hôm qua của mình. Có khoảng thời gian nào trôi qua mà em không nhớ mình đã làm gì không? Em ghi lại và thử đoán vì sao.",
+   "the": [
+    {
+     "ai": "seneca",
+     "trich": {
+      "goc": "Non exiguum temporis habemus, sed multum perdidimus.",
+      "dich": "Không phải chúng ta có ít thời gian, mà là chúng ta đã để mất quá nhiều.",
+      "nguon": "Seneca, Về sự ngắn ngủi của đời người (De brevitate vitae), chương 1, đoạn 3; đối chiếu bản tiếng Latin trên trang học liệu Studentville (Ý).",
+      "tin": "cao",
+      "ghi": ""
+     },
+     "dap": "Người thời ta hay than đời ngắn quá, ta lại thấy đời đủ dài nếu biết dùng. Thời gian của họ bị lấy đi từng chút: đi hầu người quyền thế, chạy theo danh lợi, lo những việc không phải của mình. Em kể thời của em có những chiếc máy giúp làm việc nhanh hơn. Ta đoán rằng phần thời gian tiết kiệm được ấy lại nhanh chóng bị lấp đầy bởi những thứ khác. Vì vậy ta không hỏi em có bao nhiêu thời gian. Ta hỏi ai đang tiêu thời gian của em. Người làm chủ thời gian là người biết rõ mình dành nó cho điều gì.",
+     "hoiLai": "Nếu thời gian là tiền, hôm qua ai hoặc cái gì đã tiêu nhiều nhất trong ví của em?",
+     "pb": {
+      "em": "Nhưng nghỉ ngơi, lướt mạng một chút cũng cần chứ, đâu phải phút nào cũng phải làm việc có ích.",
+      "dap": "Ta không bảo em phải bận rộn cả ngày. Chính người lúc nào cũng bận rộn mới là người để mất thời gian nhiều nhất. Nghỉ ngơi mà em chủ động chọn là thời gian của em. Còn nỗi uể oải kéo dài vì không dừng lại được thì không còn là nghỉ ngơi nữa. Hai điều ấy khác nhau ở chỗ ai đang quyết định."
+     }
+    },
+    {
+     "ai": "khongtu",
+     "trich": {
+      "goc": "子在川上曰：「逝者如斯夫！不舍晝夜。」",
+      "am": "Tử tại xuyên thượng viết: “Thệ giả như tư phù! Bất xả trú dạ.”",
+      "dich": "Khổng Tử đứng bên bờ sông, nói: “Cái trôi đi cũng như thế này chăng! Ngày đêm không ngừng.”",
+      "nguon": "Luận ngữ, thiên Tử Hãn, chương 17; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "Câu này có nhiều cách hiểu. Có người đọc thấy nỗi tiếc thời gian trôi, có người đọc thấy lời khuyên phải học không ngừng như dòng nước."
+     },
+     "dap": "Ta đứng bên sông, thấy nước chảy mãi không dừng, ngày cũng như đêm. Thời gian của con người cũng vậy, không chờ ai cả. Nhưng dòng sông không vì chảy mãi mà rối loạn, nó vẫn có hướng của nó. Ta nghĩ người học cũng nên như thế: đều đặn mỗi ngày, không vội vàng, không bỏ dở. Công cụ của các em giúp mọi việc trôi nhanh hơn, nhưng nếu không biết mình đang chảy về đâu thì nhanh mấy cũng chỉ là xoay vòng.",
+     "hoiLai": "Dòng thời gian của em mỗi ngày đang chảy về đâu? Em có thể gọi tên điều đó trong một câu không?",
+     "pb": {
+      "em": "Nghe thì hay, nhưng ở trường nội trú em gần như không được tự sắp xếp thời gian, giờ nào việc nấy đã có lịch cả rồi.",
+      "dap": "Dòng sông cũng có bờ, và chính bờ giữ cho nước có hướng. Lịch của nhà trường là bờ sông. Trong lòng sông ấy, em vẫn chọn được cách mình học: chăm chú hay lơ đãng, hỏi thêm hay cho qua. Làm chủ thời gian bắt đầu từ những lựa chọn nhỏ như thế."
+     }
+    },
+    {
+     "ai": "thoreau",
+     "trich": {
+      "goc": "I went to the woods because I wished to live deliberately, to front only the essential facts of life…",
+      "dich": "Tôi vào rừng vì muốn sống một cách có chủ ý, chỉ đối diện với những điều cốt yếu của cuộc sống…",
+      "nguon": "Thoreau, Walden, chương 2 “Nơi tôi sống và tôi sống vì điều gì”; đối chiếu bản in năm 1854 trên Wikisource tiếng Anh.",
+      "tin": "cao",
+      "ghi": ""
+     },
+     "dap": "Ta vào rừng không phải để trốn đời. Ta muốn thử xem, nếu bỏ bớt những thứ không cần thiết, thì đời sống còn lại những gì. Ta nhận ra con người thường bận rộn với rất nhiều việc nhỏ mà quên mất mình sống để làm gì. Thời của ta đã có đường sắt, có điện báo, ai cũng vội. Ta tự hỏi: tin tức đến nhanh hơn, nhưng có mấy tin thật sự cần cho đời mình? Ta đoán thời của em còn nhanh hơn nhiều. Làm chủ thời gian, với ta, là sống có chủ ý, nghĩa là mỗi việc mình làm đều là việc mình đã chọn.",
+     "hoiLai": "Nếu phải bỏ bớt một việc em làm mỗi ngày mà cuộc sống vẫn không mất đi điều gì quan trọng, em sẽ bỏ việc nào?",
+     "pb": {
+      "em": "Không phải ai cũng vào rừng sống một mình được, em còn phải đi học, phải sống cùng bạn bè.",
+      "dap": "Ta cũng chỉ ở đó hơn hai năm rồi trở lại sống giữa mọi người. Căn nhà bên hồ chỉ là một cuộc thử. Em không cần vào rừng. Em có thể thử một buổi tối không mở điện thoại, hoặc một tuần chỉ tập trung vào ba việc quan trọng nhất, rồi xem điều gì thay đổi. Điều cốt yếu là em tự làm thí nghiệm trên chính đời mình."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2023 (Toàn quốc Giáp), em chọn một nhà tư tưởng làm “người đối thoại” trong bài viết. Em viết một câu giới thiệu ý của họ có ghi nguồn, và một câu nêu ví dụ từ chính cuộc sống nội trú của em.",
+   "truc": "Mỗi nhà tư tưởng nhìn thời gian theo một cách. Sau buổi này, em có thể đổi cách sắp xếp thời gian của mình, nhưng câu hỏi của đề vẫn là: làm chủ thời gian hay làm đầy tớ của nó."
+  },
+  {
+   "id": "b4",
+   "so": 4,
+   "ten": "Mình có cần một khoảng riêng cho mình không?",
+   "de": {
+    "nam": 2023,
+    "bo": "Đề Viết Cao khảo, Tân khóa tiêu II",
+    "x": "Tuổi thiếu niên đôi khi mong có một không gian riêng của mình để thư giãn, lắng lại và lớn lên."
+   },
+   "thu": "Ở trường nội trú, em có chỗ nào hoặc lúc nào em thấy là “của riêng mình” không? Em tả lại chỗ ấy hoặc lúc ấy trong vài câu.",
+   "the": [
+    {
+     "ai": "woolf",
+     "trich": {
+      "goc": "…a woman must have money and a room of her own if she is to write fiction…",
+      "dich": "…một người phụ nữ phải có tiền và một căn phòng của riêng mình, nếu muốn viết tiểu thuyết…",
+      "nguon": "Virginia Woolf, Căn phòng riêng (A Room of One’s Own), chương 1; đối chiếu bản in năm 1929 (nhà Hogarth) trên Wikisource tiếng Anh.",
+      "tin": "cao",
+      "ghi": "Woolf nói về phụ nữ thời bà, khi họ hiếm khi có thu nhập riêng và chỗ riêng để làm việc trí óc."
+     },
+     "dap": "Khi ta nói một người viết cần có tiền và một căn phòng riêng, ta không nói chuyện xa hoa. Ta nói đến những điều kiện rất bình thường để một người có thể nghĩ cho trọn một ý mà không bị ngắt quãng. Nhiều phụ nữ thời ta có tài, nhưng họ phải viết ở phòng khách chung, chốc chốc lại bị gọi đi. Em đang sống trong ký túc xá, có lẽ em hiểu cảm giác ấy. Ta nghĩ khoảng riêng không phải để tách khỏi mọi người, mà để em có chỗ nghe được giọng nói của chính mình, trước khi bước ra trò chuyện với người khác.",
+     "hoiLai": "Nếu không có một căn phòng, em có thể tạo ra một “khoảng riêng” nhỏ bằng cách nào trong một ngày ở trường?",
+     "pb": {
+      "em": "Ở trường nội trú ai cũng phải sống chung. Đòi có khoảng riêng có phải là ích kỉ không?",
+      "dap": "Mong có một khoảng riêng không giống với việc gạt người khác ra ngoài. Người có chỗ để lắng lại thường trở về với mọi người dịu dàng và rộng lượng hơn. Có khi khoảng riêng của em chỉ là mười phút đọc sách trước giờ ngủ mà bạn cùng phòng vẫn tôn trọng. Em cũng nên giữ cho bạn mình một khoảng như thế."
+     }
+    },
+    {
+     "ai": "pascal",
+     "trich": {
+      "goc": "…tout le malheur des hommes vient d’une seule chose, qui est de ne savoir pas demeurer en repos, dans une chambre.",
+      "dich": "…mọi nỗi bất hạnh của con người đến từ một điều duy nhất, ấy là không biết ngồi yên trong một căn phòng.",
+      "nguon": "Pascal, Suy tưởng (Pensées), ấn bản Brunschvicg, mục II, đoạn 139; đối chiếu bản tiếng Pháp trên Wikisource tiếng Pháp.",
+      "tin": "cao",
+      "ghi": "“Demeurer en repos” nghĩa sát là “ở yên, nghỉ yên”. Số thứ tự của đoạn khác nhau giữa các ấn bản."
+     },
+     "dap": "Ta để ý thấy con người rất sợ ngồi yên. Họ tìm đủ trò tiêu khiển, đủ việc bận rộn, chỉ để khỏi phải ở lại một mình với những câu hỏi về chính mình. Em kể bây giờ chỉ cần chạm vào màn hình là có ngay thứ để xem. Ta e rằng như vậy con người lại càng ít khi chịu ngồi yên. Khoảng riêng mà đề bài nói đến, với ta, không cần là một căn phòng đẹp. Đó là lúc em dám ngồi yên đủ lâu để nhìn vào lòng mình.",
+     "hoiLai": "Lần gần nhất em ngồi yên mười phút mà không cầm điện thoại, không trò chuyện, là khi nào? Lúc ấy em nghĩ đến điều gì?",
+     "pb": {
+      "em": "Ngồi yên một mình chỉ làm em nghĩ lung tung và thấy buồn hơn.",
+      "dap": "Đôi khi đúng là như vậy, nhất là những lúc em đang mệt. Ta không bảo em phải giữ nỗi buồn cho riêng mình. Nhưng nếu lần nào buồn em cũng tìm cách quên ngay, em sẽ khó hiểu được nỗi buồn ấy đang muốn nói gì. Ngồi yên một chút, rồi kể với một người em tin cậy, cũng là một cách tốt."
+     }
+    },
+    {
+     "ai": "montaigne",
+     "trich": {
+      "goc": "…il se faut réserver une arrière-boutique, toute nôtre, toute franche, en laquelle nous établissions notre vraie liberté…",
+      "dich": "…phải giữ cho mình một gian phòng phía sau, hoàn toàn của riêng ta, hoàn toàn tự do, nơi ta dựng nên sự tự do thật sự của mình…",
+      "nguon": "Montaigne, Tiểu luận, quyển I, chương “Về sự cô độc” (De la solitude); đối chiếu ấn bản Musart (1847) trên Wikisource tiếng Pháp.",
+      "tin": "cao",
+      "ghi": "“Arrière-boutique” là gian phòng phía sau cửa hàng, nơi chủ tiệm nghỉ ngơi khi khách đã về. Số chương là 38 hoặc 39, tùy ấn bản."
+     },
+     "dap": "Thời ta, nhà buôn nào cũng có một gian phòng phía sau cửa hàng. Ngoài kia là khách khứa, tiền nong, chuyện trò. Gian phía sau là chỗ người chủ được là chính mình. Ta khuyên mỗi người nên có một gian phòng như thế trong tâm hồn. Em có thể sống giữa bạn bè, thầy cô, gia đình, thương yêu họ hết lòng, mà vẫn giữ một góc nhỏ để tự trò chuyện với mình. Có gian phòng ấy, khi phải xa ai hay mất đi điều gì, em vẫn còn một chỗ để trở về.",
+     "hoiLai": "Trong “gian phòng phía sau” của em hiện đang có những gì: một sở thích, một ước mơ, hay một câu hỏi chưa ai biết?",
+     "pb": {
+      "em": "Nếu cứ giữ điều gì cho riêng mình thì bạn bè sẽ thấy em khó gần.",
+      "dap": "Gian phòng ấy không khóa cửa với những người thân thiết, chỉ là không ai bắt buộc em phải mở cửa. Em vẫn chia sẻ được rất nhiều điều. Ta nghĩ người có một chỗ riêng vững vàng lại thường dễ gần hơn, vì họ không cần lúc nào cũng có ai đó bên cạnh mới thấy yên lòng."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2023 (Tân khóa tiêu II), em thử viết một đoạn mở bài bắt đầu bằng hình ảnh “gian phòng phía sau” của Montaigne hoặc “căn phòng riêng” của Woolf. Nhớ ghi rõ ai nói, rồi nối ngay sang ý của em.",
+   "truc": "Em có thể thay đổi cách nhìn về “khoảng riêng” sau mỗi cuộc gặp. Nhưng đề bài vẫn hỏi về khoảng riêng giúp tuổi trẻ thư giãn, lắng lại và lớn lên, không phải về việc tách mình khỏi mọi người."
+  },
+  {
+   "id": "b5",
+   "so": 5,
+   "ten": "Một từ ngữ có thể đổi nghĩa khi mình lớn lên không?",
+   "de": {
+    "nam": 2026,
+    "bo": "Đề Viết Cao khảo, Toàn quốc I",
+    "x": "Từ ngữ là phương tiện biểu đạt tư tưởng, tình cảm, cũng là cửa sổ cho thấy sự đổi thay của đời sống xã hội. Trong quá trình lớn lên, em hiểu khác đi về từ ngữ nào?"
+   },
+   "thu": "Em chọn một từ mà em từng hiểu khác bây giờ, ví dụ “thành công”, “bạn thân”, “quê hương” hay “trưởng thành”. Hồi nhỏ em hiểu từ ấy thế nào, còn bây giờ thì sao?",
+   "the": [
+    {
+     "ai": "wittgenstein",
+     "trich": {
+      "goc": "Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.",
+      "dich": "Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi.",
+      "nguon": "Wittgenstein, Luận văn logic triết học (Tractatus Logico-Philosophicus), 1921, mệnh đề 5.6; đối chiếu bảng trích tiếng Đức của Đại học Ruhr Bochum.",
+      "tin": "cao",
+      "ghi": "Chữ “bedeuten” nghĩa sát là “có nghĩa là”."
+     },
+     "dap": "Khi em còn nhỏ, có lẽ “thành công” chỉ là được điểm mười. Rồi em lớn lên, em gặp những người không giỏi thi cử mà vẫn sống rất tốt, và em thấy từ ấy rộng ra. Ta nghĩ đó không chỉ là em hiểu thêm một định nghĩa. Thế giới của em cũng rộng ra theo. Có những điều em chưa có từ để gọi tên thì em cũng khó nghĩ cho rõ. Vì vậy, đọc nhiều, trò chuyện với nhiều người, học thêm một ngôn ngữ, đều là cách để thế giới của em lớn lên.",
+     "hoiLai": "Có cảm xúc nào em từng có mà chưa tìm được từ nào gọi đúng tên không?",
+     "pb": {
+      "em": "Từ ngữ chỉ là cái nhãn. Mình vẫn cảm được, dù không gọi được tên mà.",
+      "dap": "Em nói có phần đúng, cảm xúc có trước từ ngữ. Nhưng khi chưa gọi được tên, em khó kể với người khác, khó hiểu vì sao nó đến, và khó phân biệt nó với một cảm xúc gần giống. Khi có hai từ “ghen tị” và “ngưỡng mộ”, em mới thấy hai cảm giác ấy khác nhau. Tên gọi không tạo ra cảm xúc, nhưng giúp em sống với nó tỉnh táo hơn."
+     }
+    },
+    {
+     "ai": "laotu",
+     "trich": {
+      "goc": "道可道，非常道；名可名，非常名。",
+      "am": "Đạo khả đạo, phi thường Đạo; danh khả danh, phi thường danh.",
+      "dich": "Đạo mà nói ra được thì không phải là Đạo thường hằng; tên mà gọi ra được thì không phải là tên thường hằng.",
+      "nguon": "Đạo đức kinh, chương 1; đối chiếu qua nhiều văn bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "Câu này có rất nhiều cách hiểu, đây chỉ là một cách dịch."
+     },
+     "dap": "Em hỏi một từ ngữ có đổi nghĩa không. Ta nghĩ từ ngữ nào rồi cũng hẹp hơn điều nó muốn gọi. Khi em gọi một điều là “thành công”, em đã vẽ quanh nó một đường biên, và những gì nằm ngoài đường biên ấy dễ bị em bỏ quên. Lớn lên là lúc em thấy đường biên ấy không còn vừa nữa và vẽ lại. Đừng buồn khi nghĩa cũ không còn đúng. Hãy giữ cho từ ngữ của em mềm như nước, để nó còn chảy theo những gì em hiểu thêm.",
+     "hoiLai": "Có từ nào em đang dùng quá chắc chắn, như thể nó chỉ có một nghĩa duy nhất?",
+     "pb": {
+      "em": "Nếu từ ngữ nào cũng không nói hết được thì viết văn để làm gì?",
+      "dap": "Người đời kể rằng ta cũng để lại khoảng năm nghìn chữ đấy thôi. Nói không hết không có nghĩa là không nên nói. Người viết giỏi biết lời mình chưa nói hết, nên viết khiêm tốn, và để lại chỗ cho người đọc tự nghĩ tiếp."
+     }
+    },
+    {
+     "ai": "heraclitus",
+     "trich": {
+      "goc": "",
+      "dich": "Không thể bước hai lần xuống cùng một dòng sông.",
+      "nguon": "Heraclitus, đoạn B91 theo cách đánh số của Diels và Kranz, được Plutarch dẫn lại. Học liệu chưa đối chiếu được với văn bản gốc trong lúc soạn.",
+      "tin": "tb",
+      "ghi": "Đây là lời được người khác dẫn lại, nên chưa chắc đúng từng chữ của Heraclitus. Khi dùng trong bài, em nên viết “tương truyền Heraclitus nói”."
+     },
+     "dap": "Dòng sông hôm nay không còn là dòng nước hôm qua, và em hôm nay cũng không còn là em của năm lên mười. Vậy thì một từ ngữ, mỗi lần em gặp lại, đã là một cuộc gặp mới. Từ “mẹ” lúc em năm tuổi là vòng tay. Khi em xa nhà vào nội trú, nó có thêm nỗi nhớ. Mai kia, có lẽ nó còn có thêm sự thấu hiểu. Ta không ngạc nhiên khi nghĩa của từ thay đổi. Ta chỉ ngạc nhiên khi có người nghĩ rằng mình hiểu một từ một lần là xong.",
+     "hoiLai": "Nếu mười năm nữa em đọc lại chính bài viết hôm nay, em đoán mình sẽ hiểu khác ở chữ nào?",
+     "pb": {
+      "em": "Nếu cái gì cũng đổi thì còn điều gì để mình tin cậy được?",
+      "dap": "Dòng sông đổi nước từng giây mà vẫn là con sông ấy, vì nó giữ được dòng chảy của mình. Em cũng vậy, em thay đổi mà vẫn là em. Điều đáng tin không phải là cái đứng yên, mà là cái giữ được hướng đi trong lúc thay đổi."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2026 (Toàn quốc I), em chọn một câu của nhà tư tưởng làm điểm tựa cho đoạn kết. Em viết đoạn kết khoảng ba câu, có ghi nguồn câu trích, và nhớ rằng câu trích chỉ là điểm tựa, ý chính vẫn là hành trình hiểu từ ngữ của em.",
+   "truc": "Nghĩa của từ có thể đổi theo năm tháng, và em được phép đổi cách hiểu. Nhưng khi viết bài, em vẫn phải giữ đúng yêu cầu của đề: chọn một từ cụ thể và kể lại hành trình em hiểu từ ấy.",
+   "tram": [
+    {
+     "so": "0",
+     "ten": "Học chữ sớm có làm trẻ bớt tưởng tượng?"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "so": 6,
+   "ten": "Gặp lúc khó khăn, làm sao giữ được mình?",
+   "de": {
+    "nam": 2026,
+    "bo": "Đề Viết Cao khảo, Toàn quốc II",
+    "x": "“Mặt trời, mặt trăng không mất bản thể, nên bị che rồi lại sáng; sông Trường Giang, sông Hán không mất nguồn, nên gặp chỗ cùng rồi lại thông.” (Ứng Thiệu, Phong tục thông nghĩa). Trong sự trưởng thành của con người, sự phát triển của xã hội và cả tiến trình văn minh, luôn có lúc khốn khó, vấp ngã."
+   },
+   "thu": "Em nhớ lại một lúc khó khăn của mình, ví dụ một lần thi không như ý hay những ngày đầu xa nhà quá nhớ. Điều gì đã giúp em đứng vững, hoặc em ước lúc ấy mình có thêm điều gì?",
+   "the": [
+    {
+     "ai": "manhtu",
+     "trich": {
+      "goc": "富貴不能淫，貧賤不能移，威武不能屈，此之謂大丈夫。",
+      "am": "Phú quý bất năng dâm, bần tiện bất năng di, uy vũ bất năng khuất, thử chi vị đại trượng phu.",
+      "dich": "Giàu sang không làm cho mê muội, nghèo hèn không làm cho đổi lòng, uy lực không làm cho khuất phục, như thế mới gọi là bậc đại trượng phu.",
+      "nguon": "Mạnh Tử, thiên Đằng Văn Công hạ, chương 2; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "“Đại trượng phu” là cách gọi người có khí phách thời xưa. Ngày nay có thể hiểu là người có nhân cách vững vàng, dù là nam hay nữ."
+     },
+     "dap": "Thời ta, có người được khen là bậc đại trượng phu chỉ vì một cơn giận của họ làm các nước chư hầu run sợ. Ta không nghĩ vậy. Người vững vàng thật là người mà giàu sang không làm hư, nghèo khó không làm đổi lòng, sức ép không làm cúi đầu. Đề bài của em nói mặt trời bị mây che mà không mất bản thể. Ta nghĩ cái bản thể ấy ở con người chính là phần thiện và chí hướng mà mỗi người tự nuôi dưỡng. Khó khăn đến thì nó bị che đi một lúc, nhưng nếu em không tự bỏ nó, nó sẽ sáng lại.",
+     "hoiLai": "Trong ba thử thách là giàu sang, nghèo khó và sức ép, em nghĩ điều nào dễ làm em đổi lòng nhất? Vì sao?",
+     "pb": {
+      "em": "Nghe cao xa quá, em chỉ là học sinh, đâu cần làm đại trượng phu.",
+      "dap": "Ta nói với ai cũng như vậy, vì ai cũng có sẵn cái mầm ấy. Với em, không để giàu sang làm hư có thể chỉ là không coi thường người bạn nghèo hơn mình. Không để sức ép khuất phục có thể là không chép bài dù cả nhóm rủ. Những việc nhỏ như thế chính là cách nuôi cái mầm lớn."
+     }
+    },
+    {
+     "ai": "nguyentrai",
+     "trich": {
+      "goc": "",
+      "dich": "Như nước Đại Việt ta từ trước,\nVốn xưng nền văn hiến đã lâu.\nNúi sông bờ cõi đã chia,\nPhong tục Bắc Nam cũng khác.",
+      "nguon": "Nguyễn Trãi, Bình Ngô đại cáo (1428), bản dịch thơ; đối chiếu bản đăng trên Wikisource tiếng Việt.",
+      "tin": "cao",
+      "ghi": "Nguyên tác viết bằng chữ Hán. Wikisource tiếng Việt ghi bản dịch này là của Ngô Tất Tố, trong khi nhiều sách quen ghi là bản dịch của Bùi Kỷ. Khi trích, em nên dùng đúng bản trong sách giáo khoa đang học và ghi người dịch theo sách ấy.",
+      "dichSan": true
+     },
+     "dap": "Đất nước ta từng bị đô hộ, từng có lúc tưởng như mất hết. Nhưng ta viết rằng nước ta vốn có nền văn hiến từ lâu, có núi sông, có phong tục riêng. Cái gốc ấy không ai lấy đi được, nên dù bị che lấp bao lâu, nó vẫn trở lại. Em hỏi một con người giữ mình thế nào khi gặp khó khăn. Ta nghĩ em cũng cần biết gốc của mình ở đâu: em là con của ai, lớn lên giữa núi sông và phong tục nào, em tin vào điều gì. Người biết gốc của mình thì khi bị cuốn đi, vẫn tìm được đường về.",
+     "hoiLai": "Nếu phải kể ba điều làm nên “gốc” của em, em sẽ kể những gì?",
+     "pb": {
+      "em": "Nhưng giữ gốc quá chặt thì có khó thích nghi với cái mới không?",
+      "dap": "Giữ gốc không phải là đứng yên. Trong cuộc kháng chiến, nghĩa quân cũng phải đổi cách đánh nhiều lần, có lúc rút lui, có lúc dùng mưu. Cái không đổi là mục đích: yên dân, giữ nước. Em cũng vậy, cách làm có thể đổi, nhưng điều em coi trọng thì cần giữ."
+     }
+    },
+    {
+     "ai": "epictetus",
+     "trich": {
+      "goc": "…to distinguish that some things are in our power, while others are not.",
+      "dich": "…phân biệt rằng có những điều nằm trong quyền của ta, và có những điều không.",
+      "nguon": "Epictetus, Các bài giảng (Discourses), quyển I, chương 22, bản tiếng Anh của T. W. Higginson; đối chiếu trên Wikisource tiếng Anh.",
+      "tin": "cao",
+      "ghi": "Ý này cũng mở đầu cuốn Sổ tay (Enchiridion) do Arrian biên soạn từ lời giảng của ông."
+     },
+     "dap": "Ta từng là nô lệ, thân thể ta không thuộc về ta, chân ta lại mang tật. Ta học được rằng điều người khác làm với ta, ta không quyết định được. Điều ta quyết định được là cách ta nhìn và cách ta đáp lại. Em thi không như ý, em không quay lại được ngày thi. Nhưng em quyết định được em sẽ học lại phần nào, ôn theo cách nào, và em nói với chính mình điều gì. Giữ được mình là đặt sức lực vào đúng phần thuộc về mình.",
+     "hoiLai": "Trong nỗi lo lớn nhất của em lúc này, phần nào nằm trong tay em, phần nào không?",
+     "pb": {
+      "em": "Nói thế dễ thành buông xuôi, cái gì không làm được thì thôi, kệ nó.",
+      "dap": "Không phải kệ nó, mà là đừng phí sức. Người buông xuôi bỏ luôn cả phần mình làm được. Còn ta muốn em dồn hết sức vào phần ấy, và bình tĩnh với phần còn lại. Đó là hai việc khác hẳn nhau."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2026 (Toàn quốc II), em thử đặt câu của Ứng Thiệu cạnh câu của một nhà tư tưởng em vừa gặp. Hai câu giống nhau ở đâu, khác nhau ở đâu? Em viết hai đến ba câu.",
+   "truc": "Ba nhà tư tưởng gợi ba cách giữ mình: giữ chí hướng, giữ cội nguồn, giữ phần thuộc về mình. Em có thể chọn cách hợp với em, nhưng bài viết vẫn phải trả lời câu hỏi của đề về “bản thể” và “nguồn”.",
+   "tram": [
+    {
+     "so": "4",
+     "ten": "Điền chọn ở lại bên vợ con"
+    },
+    {
+     "so": "7",
+     "ten": "Cô gái đi tỉnh về và bộ áo mới"
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "so": 7,
+   "ten": "Giữ chữ tín có phải lúc nào cũng dễ?",
+   "de": {
+    "nam": 2001,
+    "bo": "Đề Viết Cao khảo, Toàn quốc",
+    "x": "Một chàng trai mang bảy chiếc ba lô qua sông: sắc đẹp, sức khỏe, tiền bạc, danh vọng, tài năng, cơ hội và thành tín. Thuyền gặp sóng lớn, ông lái đò bảo phải bỏ bớt một thứ, và chàng trai bỏ chiếc ba lô thành tín xuống sông."
+   },
+   "thu": "Nếu em là chàng trai trên thuyền, em sẽ bỏ chiếc ba lô nào? Em ghi lựa chọn và lí do thật của mình, không cần chọn cho “đẹp”.",
+   "the": [
+    {
+     "ai": "khongtu",
+     "trich": {
+      "goc": "人而無信，不知其可也。大車無輗，小車無軏，其何以行之哉？",
+      "am": "Nhân nhi vô tín, bất tri kì khả dã. Đại xa vô nghê, tiểu xa vô ngột, kì hà dĩ hành chi tai?",
+      "dich": "Người mà không có chữ tín thì không biết làm sao được. Xe lớn không có chốt ách, xe nhỏ không có chốt càng, thì làm sao mà đi được?",
+      "nguon": "Luận ngữ, thiên Vi chính, chương 22; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "“Nghê” (輗) và “ngột” (軏) là những chốt gỗ nối càng xe với cái ách đặt trên cổ trâu, ngựa."
+     },
+     "dap": "Ta ví chữ tín như cái chốt nhỏ nối càng xe với con vật kéo. Cái chốt ấy rất bé, người ta ít khi để ý, nhưng thiếu nó thì xe đẹp mấy cũng không đi được. Chàng trai trong đề bỏ chữ tín vì nghĩ nó nhẹ nhất. Ta e rằng chàng chưa hiểu: sắc đẹp, tiền bạc, tài năng đều cần có chữ tín mới dùng được với người khác. Bỏ cái chốt rồi, những thứ còn lại trên thuyền cũng chẳng chở chàng đi đến đâu.",
+     "hoiLai": "Có lời hứa nhỏ nào gần đây em quên giữ không? Người kia có nhận ra không?",
+     "pb": {
+      "em": "Nhưng có lúc giữ lời hứa lại làm hại người khác, ví dụ đã hứa giữ bí mật mà bạn đang gặp nguy hiểm.",
+      "dap": "Ta không bảo em giữ lời một cách mù quáng. Với ta, chữ tín luôn đi cùng điều nhân và điều nghĩa. Nếu giữ một bí mật mà để bạn gặp nguy hiểm, em nên tìm một người lớn tin cậy để giúp bạn, và nói thật với bạn vì sao em làm thế. Chữ tín là để người với người tin nhau mà sống tốt hơn, không phải để làm hại nhau."
+     }
+    },
+    {
+     "ai": "aristotle",
+     "trich": {
+      "goc": "…we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.",
+      "dich": "…chúng ta trở nên công chính nhờ làm những việc công chính, trở nên điều độ nhờ làm những việc điều độ, trở nên can đảm nhờ làm những việc can đảm.",
+      "nguon": "Aristotle, Đạo đức học Nicomachus, quyển II, chương 1 (1103b), bản tiếng Anh của W. D. Ross; đối chiếu trên Wikisource tiếng Anh.",
+      "tin": "cao",
+      "ghi": ""
+     },
+     "dap": "Người ta không sinh ra đã có chữ tín, cũng như không sinh ra đã biết chơi đàn. Người chơi đàn giỏi vì đã chơi đàn rất nhiều lần. Người giữ được chữ tín vì đã giữ lời rất nhiều lần, từ những lời hứa rất nhỏ. Chàng trai trong đề bỏ chữ tín dễ dàng, có lẽ vì chàng chưa từng tập giữ nó, nên chàng không thấy nó nặng. Ta khuyên em đừng chờ đến một thử thách lớn mới nghĩ đến chữ tín. Hãy tập nó trong những việc thường ngày, như nộp bài đúng hẹn hay trả lại đồ đã mượn.",
+     "hoiLai": "Em đang tập thói quen giữ lời qua việc nhỏ nào? Nếu chưa, em có thể bắt đầu bằng việc gì ngay tuần này?",
+     "pb": {
+      "em": "Một lần lỡ hẹn thì có sao đâu, ai cũng có lúc quên.",
+      "dap": "Đúng là một lần chưa làm nên con người em. Nhưng thói quen được làm từ rất nhiều “một lần”. Điều quan trọng là sau lần lỡ hẹn ấy em làm gì: xin lỗi, sửa lại, và cố để lần sau không lặp lại. Như vậy, chính lần lỡ hẹn cũng giúp em tập giữ chữ tín."
+     }
+    },
+    {
+     "ai": "manhtu",
+     "trich": {
+      "goc": "如知其非義，斯速已矣，何待來年？",
+      "am": "Như tri kì phi nghĩa, tư tốc dĩ hĩ, hà đãi lai niên?",
+      "dich": "Nếu đã biết việc ấy là sai thì hãy thôi ngay, cần gì phải đợi đến năm sau?",
+      "nguon": "Mạnh Tử, thiên Đằng Văn Công hạ, chương 8; đối chiếu bản chữ Hán trên Wikisource tiếng Trung.",
+      "tin": "cao",
+      "ghi": "Câu này là kết của một câu chuyện ngụ ngôn: có người ngày nào cũng lấy trộm một con gà nhà hàng xóm; bị nhắc, người ấy xin bớt lại còn mỗi tháng một con, đợi sang năm sẽ thôi hẳn."
+     },
+     "dap": "Ta từng kể chuyện một người ngày nào cũng trộm gà nhà hàng xóm. Có người bảo việc ấy không phải việc của người tử tế. Anh ta đáp: vậy tôi bớt lại, mỗi tháng chỉ trộm một con, sang năm thì thôi hẳn. Em thấy buồn cười chứ? Thế mà nhiều người cũng sửa lỗi theo cách ấy. Chàng trai trong đề đã lỡ bỏ chiếc ba lô thành tín xuống sông. Ta nghĩ điều đáng quý là chàng có nhận ra và tìm cách lấy lại ngay hay không. Biết sai mà sửa ngay, đó là lúc chữ tín được nhặt lên lại.",
+     "hoiLai": "Có thói quen nào em biết là chưa tốt, nhưng vẫn đang tự hẹn với mình là “từ từ sẽ bỏ”?",
+     "pb": {
+      "em": "Thay đổi từ từ chẳng phải dễ thành công hơn thay đổi đột ngột sao?",
+      "dap": "Với một kĩ năng mới, như tập chạy hay học từ vựng, đi từ từ là đúng. Còn với một việc em biết là sai, là làm thiệt người khác, thì không nên hẹn đến năm sau, vì mỗi ngày trì hoãn là thêm một ngày có người chịu thiệt. Em hãy phân biệt hai chuyện ấy."
+     }
+    }
+   ],
+   "noi": "Với đề năm 2001, em viết một luận điểm có dùng ý của một nhà tư tưởng. Câu đầu nêu ý của em, câu giữa dẫn ý của nhà tư tưởng có ghi nguồn, câu cuối nối về chính đời sống của em.",
+   "truc": "Sau khi nghe ba nhà tư tưởng, em có thể đổi lựa chọn về chiếc ba lô. Đổi ý là chuyện bình thường nếu em có căn cứ. Điều cần giữ là em nói được vì sao mình chọn như vậy.",
+   "tram": [
+    {
+     "so": "5",
+     "ten": "Tư Bền diễn hài trong đêm cha hấp hối"
+    },
+    {
+     "so": "6",
+     "ten": "Vì đâu Lộ trở thành người không biết nhục?"
+    }
+   ]
+  }
+ ],
+ "cach": [
+  {
+   "buoc": "Thử",
+   "x": "Em ghi lại suy nghĩ của mình trước khi gặp ai. Lời đáp của các nhà tư tưởng chỉ mở ra sau khi em đã viết."
+  },
+  {
+   "buoc": "Hỏi",
+   "x": "Em chọn từng nhà tư tưởng, đọc lời gốc có nguồn, rồi đặt câu hỏi của bàn tròn và đọc lời đáp diễn giải."
+  },
+  {
+   "buoc": "Nghĩ",
+   "x": "Em trả lời câu họ hỏi lại, rồi tự viết một lời phản biện. Mỗi người còn chờ một câu hỏi của riêng em."
+  },
+  {
+   "buoc": "Nối",
+   "x": "Em đưa một ý vào bài viết: dẫn có nguồn, rồi nói rõ ý kiến của chính mình."
+  },
+  {
+   "buoc": "Chia sẻ",
+   "x": "Em rủ hai bạn đóng vai ba nhà tư tưởng và tranh luận với nhau."
+  }
+ ],
+ "nguyenTac": [
+  "Ghi rõ ai nói và nói trong tác phẩm nào. Nếu em chỉ nhớ ý, em viết “đại ý là…” và không đặt trong ngoặc kép.",
+  "Câu càng nổi tiếng trên mạng thì càng cần kiểm tra. Rất nhiều câu được gắn tên người nổi tiếng mà không có nguồn.",
+  "Lời đáp của các nhà tư tưởng trên trang này là diễn giải do người soạn viết theo tinh thần tư tưởng của họ. Em không đặt những lời ấy trong ngoặc kép như thể họ đã nói."
+ ],
+ "chiaSe": "Em rủ hai bạn ngồi thành một bàn tròn. Mỗi bạn nhận vai một nhà tư tưởng, đọc kĩ phần lời gốc và cách nghĩ, rồi trả lời câu hỏi của bàn tròn bằng lời của mình. Em làm người hỏi, sau đó cả ba đổi vai. Cuối buổi, mỗi người nói một điều mình nghĩ khác đi nhờ góc nhìn của bạn.",
+ "loaiTrich": [
+  "Có nguồn rõ ràng",
+  "Có thật nhưng đã bị rút gọn hoặc viết lại",
+  "Chưa tìm thấy nguồn, bị gán tên"
+ ],
+ "trichDung": [
+  {
+   "cau": "“Một cuộc sống không được tự vấn thì không đáng để sống.” (Socrates)",
+   "loai": 0,
+   "giai": "Câu này có trong tác phẩm Biện hộ của Plato, đoạn 38a, là lời Socrates nói trước toà án."
+  },
+  {
+   "cau": "“Tôi chỉ biết một điều là tôi không biết gì cả.” (Socrates)",
+   "loai": 1,
+   "giai": "Câu này là lời rút gọn quen thuộc. Trong Biện hộ (đoạn 21d), Socrates nói đại ý: điều gì tôi không biết thì tôi cũng không nghĩ là mình biết. Ý gần nhau nhưng câu chữ khác hẳn."
+  },
+  {
+   "cau": "“Hãy là sự thay đổi mà bạn muốn thấy trên thế giới.” (Gandhi)",
+   "loai": 1,
+   "giai": "Năm 1913, Gandhi viết trên tờ Indian Opinion một câu đại ý: nếu chúng ta thay đổi được chính mình, khuynh hướng của thế giới cũng sẽ đổi theo. Câu ngắn gọn quen thuộc ngày nay được tìm thấy sớm nhất vào năm 1974, trong bài của một nhà giáo người Mỹ, không phải của Gandhi."
+  },
+  {
+   "cau": "“Điên rồ là làm đi làm lại một việc mà vẫn mong có kết quả khác.” (Einstein)",
+   "loai": 2,
+   "giai": "Chưa ai tìm thấy câu này trong thư từ hay bài viết của Einstein. Bản sớm nhất được tìm thấy là lời một người tham dự buổi sinh hoạt của một nhóm tự giúp nhau, in trên một tờ báo Mỹ năm 1981."
+  },
+  {
+   "cau": "“Hãy chọn công việc mình yêu thích, và cả đời em sẽ không phải làm việc ngày nào.” (Khổng Tử)",
+   "loai": 2,
+   "giai": "Câu này không có trong Luận ngữ. Bản sớm nhất được tìm thấy là năm 1982, trong lời một giáo sư Mỹ kể lại câu nói của một người quen. Đến năm 1985 mới thấy câu này bị gán cho Khổng Tử."
+  },
+  {
+   "cau": "“Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi.” (Wittgenstein)",
+   "loai": 0,
+   "giai": "Câu này là mệnh đề 5.6 trong cuốn Luận văn logic triết học của Wittgenstein."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Wikisource tiếng Trung: Luận ngữ (thiên Vi chính, Tử Hãn), Mạnh Tử (Đằng Văn Công hạ), Trang Tử (Thu thủy), các bản Đạo đức kinh",
+   "tin": "Cao (văn bản cổ, nhiều bản đã được hiệu đính)"
+  },
+  {
+   "ten": "Wikisource tiếng Pháp: Montaigne, Tiểu luận (ấn bản Michaud 1907 và Musart 1847); Pascal, Suy tưởng (ấn bản Brunschvicg)",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Wikisource tiếng Anh: Thoreau, Walden (1854); Woolf, A Room of One’s Own (1929); Aristotle, Nicomachean Ethics (bản dịch Ross); Epictetus, Discourses (bản dịch Higginson)",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Wikisource tiếng Việt: Bình Ngô đại cáo, bản dịch thơ",
+   "tin": "Cao về câu chữ; người dịch cần đối chiếu với sách giáo khoa"
+  },
+  {
+   "ten": "Thư viện số Perseus (Đại học Tufts) và Perseids: Plato, Biện hộ, bản tiếng Anh của H. N. Fowler",
+   "tin": "Cao"
+  },
+  {
+   "ten": "German History in Documents (Viện Sử học Đức, Washington): Kant, Trả lời câu hỏi: Khai sáng là gì? (1784)",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Đại học Ruhr Bochum: bảng trích Tractatus Logico-Philosophicus của Wittgenstein",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Studentville (Ý): văn bản Latin De brevitate vitae của Seneca",
+   "tin": "Khá đến cao (trang học liệu, khớp với các bản thông dụng)"
+  },
+  {
+   "ten": "Wikiquote (bản lưu trữ): câu của Martin Buber trong Ich und Du",
+   "tin": "Khá (nguồn tổng hợp)"
+  },
+  {
+   "ten": "Quote Investigator: các bài truy nguồn câu “điên rồ là làm đi làm lại” (2017), “hãy là sự thay đổi” (2017), “chọn công việc mình yêu” (2014)",
+   "tin": "Khá đến cao (trang chuyên truy nguồn trích dẫn, dẫn tư liệu gốc)"
+  }
+ ],
+ "chuaXm": [
+  "Câu của Heraclitus về dòng sông là lời được Plutarch dẫn lại. Học liệu chưa đối chiếu được văn bản Hi Lạp trong lúc soạn, nên ghi mức “Cần kiểm tra thêm” và dặn học sinh viết “tương truyền”.",
+  "Câu của Martin Buber mới được đối chiếu qua trang tổng hợp trích dẫn, chưa xem trực tiếp sách Ich und Du.",
+  "Người dịch bản thơ Bình Ngô đại cáo: Wikisource tiếng Việt ghi Ngô Tất Tố, nhiều sách quen ghi Bùi Kỷ. Cô nên đối chiếu với sách giáo khoa Ngữ văn 10 đang dùng ở trường.",
+  "Các chi tiết đời sống dùng trong lời đáp diễn giải (Thoreau ở bên hồ hơn hai năm, Epictetus từng là nô lệ và mang tật ở chân, Montaigne viết về gian phòng phía sau cửa hàng) lấy theo hiểu biết phổ thông về các tác giả, chưa đối chiếu riêng từng chi tiết."
+ ]
+};
+</script>
+<script>
+{
+  const nut = document.querySelector('.nut-menu'), bang = document.querySelector('.bang-menu');
+  if (nut && bang) nut.addEventListener('click', () => { const mo = bang.classList.toggle('mo'); nut.setAttribute('aria-expanded', mo ? 'true' : 'false'); nut.textContent = mo ? '✕ Đóng' : '☰ Menu'; });
+
+  const D = window.XC_DT;
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const XEM_TRUOC = location.protocol === "file:" || /claude/.test(location.hostname);
+
+  /* ---------- Lưu trên máy ---------- */
+  const TIEN_TO = "xc-dt-";
+  const doc = k => { try { return JSON.parse(localStorage.getItem(TIEN_TO + k) || "null"); } catch(_) { return null; } };
+  const ghi = (k, v) => { try { localStorage.setItem(TIEN_TO + k, JSON.stringify(v)); } catch(_) {} };
+
+  /* ---------- Khoá trang ---------- */
+  const thamSo = new URLSearchParams(location.search);
+  const conKhoa = MO_TU_NGAY && Date.now() < Date.parse(MO_TU_NGAY + "T00:00:00+07:00") && thamSo.get("lop") !== "tn";
+  /* Giữ ?lop=tn khi các em bấm sang trang Trạm tranh biện (trang đó cũng mở bằng ?lop=tn) */
+  const QLOP = thamSo.get("lop") === "tn" ? "?lop=tn" : "";
+  const noiLop = () => { if (!QLOP) return; document.querySelectorAll('a[href^="tram-tranh-bien-ngu-van.html"]').forEach(a => { const h = a.getAttribute("href"); if (!h.includes("?")) a.setAttribute("href", h.replace("tram-tranh-bien-ngu-van.html", "tram-tranh-bien-ngu-van.html" + QLOP)); }); document.querySelectorAll('a[href="hoc-lieu-cao-khao.html"]').forEach(a => { const h = a.getAttribute("href"); if (!h.includes("?")) a.setAttribute("href", h + QLOP); }); };
+  noiLop();
+  document.addEventListener("click", ev => { if (ev.target.closest && ev.target.closest("a")) noiLop(); }, true);
+  if (conKhoa && !XEM_TRUOC) {
+    const [y, m, d] = MO_TU_NGAY.split("-");
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0 0 8px"><b>Các bàn tròn đang được dùng ở một lớp trước.</b></p><p style="margin:0">Trang sẽ mở cho tất cả các em từ ngày ' + (+d) + '/' + (+m) + '/' + y + '. Trong lúc chờ, em có thể đọc phần giới thiệu và nguồn trích dẫn ở cuối trang.</p>';
+    document.querySelectorAll('[data-khoa]').forEach(x => x.hidden = true);
+  } else if (conKhoa && XEM_TRUOC) {
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0">Đây là bản xem trước. Trên website, trước ngày mở trang, học sinh chỉ thấy các bàn tròn khi mở bằng đường dẫn riêng có thêm <b>?lop=tn</b>.</p>';
+  }
+
+  /* ---------- Khung dùng chung ---------- */
+  const NG = D.nguoi;
+  const oViet = (key, nhan, dai) => '<div class="o-viet"><label for="o-' + key + '">' + e(nhan) + '</label><textarea id="o-' + key + '" data-luu="' + key + '"' + (dai ? ' class="dai"' : '') + '></textarea></div>';
+  const buocNhan = (ten, cau) => '<p class="buoc-nhan">' + e(ten) + ' <small>' + e(cau) + '</small></p>';
+  const nhanDg = ten => '<span class="nhan-dg">Diễn giải của học liệu theo tinh thần tư tưởng của ' + e(ten) + ', không phải lời của ' + e(ten) + '</span>';
+
+  const theNguoi = (b, t, i) => {
+    const n = NG[t.ai], k = b.id + '-' + t.ai, tr = t.trich, zh = /[\u4e00-\u9fff]/.test(tr.goc || "");
+    let h = '<div class="ng" role="tabpanel" id="p-' + k + '" data-the="' + k + '"' + (i ? ' hidden' : '') + '>';
+    h += '<div class="ng-dau"><h4>' + e(n.ten) + '</h4><p class="nam">' + e(n.nam) + '</p><p>' + e(n.mot) + '</p></div>';
+    h += '<div class="loi-goc"><div class="nhan">Lời gốc <span class="tin ' + tr.tin + '" title="' + e(D.tin[tr.tin].giai) + '">' + e(D.tin[tr.tin].nhan) + '</span></div>';
+    if (tr.goc) h += '<p class="goc' + (zh ? ' zh' : '') + '" lang="' + (zh ? 'zh-Hant' : '') + '">' + e(tr.goc) + '</p>';
+    if (tr.am) h += '<p class="am">' + e(tr.am) + '</p>';
+    h += '<p class="dich">' + (tr.dichSan ? '' : (tr.goc ? 'Dịch: ' : '')) + e(tr.dich) + '</p>';
+    h += '<p class="ng-nguon"><b>Nguồn:</b> ' + e(tr.nguon) + (tr.dichSan ? '' : ' Lời dịch tiếng Việt là của học liệu.') + '</p>';
+    if (tr.ghi) h += '<p class="ng-ghi">' + e(tr.ghi) + '</p>';
+    h += '</div>';
+    h += '<p class="cach-nghi"><b>Cách nghĩ của ' + e(n.ten) + ':</b> ' + e(n.cachNghi) + '</p>';
+    h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="hoi" data-k="' + k + '">Hỏi ' + e(n.ten) + ': “' + e(b.ten) + '”</button></div>';
+    h += '<p class="phan-hoi chua" data-nhac="' + k + '" hidden>Em viết vài dòng ở phần Thử trước đã nhé. Làm trước, nghe sau.</p>';
+    h += '<div data-mo="hoi-' + k + '" hidden><div class="loi-dap">' + nhanDg(n.ten) + '<p>' + e(t.dap) + '</p></div>';
+    h += oViet(k + '-hl', n.ten + ' hỏi lại em: ' + t.hoiLai);
+    h += oViet(k + '-pb', 'Em phản biện ' + n.ten + ' điều gì? Em viết ít nhất một câu.');
+    h += '<div class="hang-nut"><button class="nut nhe" type="button" data-hanh="pb" data-k="' + k + '">Xem một phản biện thường gặp và lời đáp</button></div>';
+    h += '<p class="phan-hoi chua" data-nhac="pb-' + k + '" hidden>Em viết phản biện của mình trước, rồi mới xem của bạn khác nhé.</p>';
+    h += '<div data-mo="pb-' + k + '" hidden><p class="ban-em">Một bạn khác phản biện: “' + e(t.pb.em) + '”</p><div class="loi-dap">' + nhanDg(n.ten) + '<p>' + e(t.pb.dap) + '</p></div></div>';
+    h += '<p class="buoc-nhan">Câu hỏi của riêng em <small>Trang không tự trả lời câu hỏi mới. Em thử đóng vai trước, rồi mang câu hỏi đến hỏi thầy cô hoặc bạn bè.</small></p>';
+    h += oViet(k + '-rieng', 'Em muốn hỏi ' + n.ten + ' thêm điều gì?');
+    h += oViet(k + '-thay', 'Em thử trả lời thay ' + n.ten + ', dựa vào lời gốc và cách nghĩ ở trên.', true);
+    h += '</div></div>';
+    return h;
+  };
+
+  /* ---------- Vẽ bảy bàn tròn ---------- */
+  $("ds-ban").innerHTML = D.ban.map(b => {
+    let h = '<article class="phan" id="ban-' + b.so + '" data-ban="' + b.id + '"><button class="phan-dau" type="button" aria-expanded="false"><span class="phan-so">' + b.so + '</span><span><span class="tag t1">' + e(b.de.bo) + ' · ' + b.de.nam + '</span><h3>' + e(b.ten) + '</h3><p class="tom">' + b.the.map(t => e(NG[t.ai].ten)).join(' · ') + '</p></span><span class="phan-mo" aria-hidden="true">+</span></button>';
+    h += '<div class="phan-than" hidden>';
+    h += '<div class="de-goc"><b>Câu hỏi lấy từ ' + e(b.de.bo) + ' năm ' + b.de.nam + '</b><p>' + e(b.de.x) + '</p></div>';
+    h += buocNhan("Thử", "Em nghĩ gì trước đã?") + oViet(b.id + '-thu', b.thu);
+    h += buocNhan("Hỏi", "Em gặp lần lượt ba nhà tư tưởng. Bấm vào tên để đổi người.");
+    h += '<div class="tab-ng" role="tablist" aria-label="Ba nhà tư tưởng">' + b.the.map((t, i) => '<button type="button" role="tab" data-tab="' + b.id + '-' + t.ai + '" aria-controls="p-' + b.id + '-' + t.ai + '" aria-selected="' + (i ? 'false' : 'true') + '">' + e(NG[t.ai].ten) + '</button>').join('') + '</div>';
+    h += b.the.map((t, i) => theNguoi(b, t, i)).join('');
+    h += buocNhan("Nghĩ", "Ba góc nhìn giúp em thấy thêm điều gì?");
+    h += '<div class="nv"><p class="q">Sau ba cuộc gặp, nhà tư tưởng nào gần với suy nghĩ của em nhất?</p><div class="chon-gan">' + b.the.map(t => '<label><input type="radio" name="' + b.id + '-gan" value="' + t.ai + '" data-luu-radio="' + b.id + '-gan"><span>' + e(NG[t.ai].ten) + '</span></label>').join('') + '</div>';
+    h += oViet(b.id + '-vi-sao', 'Vì sao em chọn người ấy? Có điểm nào người ấy nói chưa thuyết phục em không?');
+    h += oViet(b.id + '-doi', 'Nhìn lại điều em viết ở phần Thử: em giữ hay đổi suy nghĩ ban đầu? Vì sao?') + '</div>';
+    h += buocNhan("Nối", "Điều đã học có thể vận dụng sang bài viết như thế nào?");
+    h += '<div class="nv">' + oViet(b.id + '-noi', b.noi, true) + '<p style="margin:10px 0 4px"><b>Em tự kiểm tra</b></p><ul class="tu-kiem">' + ["Câu trích có ghi rõ ai nói và nói trong tác phẩm nào.", "Em không đặt lời diễn giải trên trang trong ngoặc kép như thể nhà tư tưởng đã nói.", "Ý kiến của em đứng rõ ràng, người đọc biết đâu là ý của em, đâu là ý được dẫn."].map((x, i) => '<li><label><input type="checkbox" data-luu="' + b.id + '-k' + i + '"><span>' + e(x) + '</span></label></li>').join('') + '</ul></div>';
+    if (b.tram) h += '<div class="hop-tram"><b>Mang lí lẽ sang trạm tranh biện</b><p>Nghe xong ba nhà tư tưởng, em có thể mang những lí lẽ vừa viết sang ' + b.tram.map(t => '<a href="tram-tranh-bien-ngu-van.html' + QLOP + '#tram-' + e(t.so) + '">Trạm ' + e(t.so) + ': ' + e(t.ten) + '</a>').join(' hoặc ') + '. Ở trạm, em sẽ đứng vào một phe, nghe bạn phản biện, rồi đổi sang phe bên kia.</p></div>';
+    h += '<div class="hop-buoc chia-se"><b>Chia sẻ · Góc nhìn của người khác giúp mình học thêm điều gì?</b><p>' + e(D.chiaSe) + '</p></div>';
+    h += '<div class="hop-buoc truc"><b>GIỮ TRỤC</b><p>' + e(b.truc) + '</p></div>';
+    h += '<div class="hang-nut nut-xong"><button class="nut cam" type="button" data-hanh="xong">Em đã ngồi xong bàn này</button>' + (b.so < D.ban.length ? '<a class="nut nhe" href="#ban-' + (b.so + 1) + '" data-sang="' + (b.so + 1) + '">Sang bàn ' + (b.so + 1) + '</a>' : '') + '</div>';
+    return h + '</div></article>';
+  }).join('');
+
+  /* ---------- Trích cho đúng ---------- */
+  $("trich").innerHTML = '<div class="ghep trich">' + D.trichDung.map((t, i) => '<div class="dong" data-i="' + i + '"><span>' + e(t.cau) + '</span><select aria-label="Chọn loại cho câu ' + (i + 1) + '" data-luu-sel="trich-' + i + '"><option value="">Chọn…</option>' + D.loaiTrich.map((l, j) => '<option value="' + j + '">' + e(l) + '</option>').join('') + '</select><p class="giai" hidden></p></div>').join('') + '</div><div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-trich">Kiểm tra</button></div><div class="phan-hoi" id="fb-trich" hidden></div>';
+
+  /* ---------- Nguồn ---------- */
+  $("ds-nguon").innerHTML = D.nguon.map(n => '<li>' + e(n.ten) + ' <i>(tin cậy: ' + e(n.tin) + ')</i></li>').join('');
+  $("ds-chua-xm").innerHTML = D.chuaXm.map(x => '<li>' + e(x) + '</li>').join('');
+
+  /* ---------- Tiến độ ---------- */
+  const xong = () => doc("xong") || {};
+  const veTienDo = () => {
+    const x = xong(), so = D.ban.filter(b => x[b.id]).length;
+    $("thanh").style.width = Math.round(so / D.ban.length * 100) + "%";
+    $("so-xong").textContent = so + "/" + D.ban.length;
+    $("chip-ban").innerHTML = D.ban.map(b => '<a href="#ban-' + b.so + '" data-sang="' + b.so + '"' + (x[b.id] ? ' class="xong"' : '') + '>Bàn ' + b.so + '</a>').join('') + '<a href="#trich-dung">Trích cho đúng</a><a href="#tu-lap">Tự lập bàn tròn</a>';
+    document.querySelectorAll(".phan").forEach(a => { const da = !!x[a.dataset.ban]; a.classList.toggle("xong", da); const b = a.querySelector('[data-hanh="xong"]'); if (b) b.textContent = da ? "✓ Đã ngồi xong. Bấm lần nữa để bỏ đánh dấu" : "Em đã ngồi xong bàn này"; });
+    document.querySelectorAll("[data-tab]").forEach(t => t.classList.toggle("da-gap", !!doc("mo-hoi-" + t.dataset.tab)));
+  };
+
+  /* ---------- Mở, đóng bàn ---------- */
+  const moBan = (so, cuon) => {
+    document.querySelectorAll(".phan").forEach(a => { const mo = a.id === "ban-" + so; a.dataset.mo = mo ? "1" : "0"; a.querySelector(".phan-than").hidden = !mo; a.querySelector(".phan-dau").setAttribute("aria-expanded", mo ? "true" : "false"); });
+    const el = $("ban-" + so); if (cuon && el && el.scrollIntoView) el.scrollIntoView({behavior: "smooth", block: "start"});
+  };
+  const moKhoi = k => { const s = document.querySelector('[data-mo="' + k + '"]'); if (s) s.hidden = false; };
+  const coViet = key => { const t = document.querySelector('[data-luu="' + key + '"]'); return t && t.value.trim().length >= 10; };
+
+  document.addEventListener("click", ev => {
+    const s = ev.target.closest("[data-sang]");
+    if (s) { ev.preventDefault(); moBan(+s.dataset.sang, true); history.replaceState(null, "", "#ban-" + s.dataset.sang); return; }
+    const dau = ev.target.closest(".phan-dau");
+    if (dau) { const a = dau.closest(".phan"); if (a.dataset.mo === "1") { a.dataset.mo = "0"; a.querySelector(".phan-than").hidden = true; dau.setAttribute("aria-expanded", "false"); } else moBan(a.id.split("-")[1]); return; }
+    const tab = ev.target.closest("[data-tab]");
+    if (tab) { const nhom = tab.parentNode; nhom.querySelectorAll("[data-tab]").forEach(t => { const chon = t === tab; t.setAttribute("aria-selected", chon ? "true" : "false"); const p = $("p-" + t.dataset.tab); if (p) p.hidden = !chon; }); return; }
+    const b = ev.target.closest("[data-hanh]"); if (!b) return;
+    switch (b.dataset.hanh) {
+      case "hoi": {
+        const k = b.dataset.k, ban = k.split("-")[0], nh = document.querySelector('[data-nhac="' + k + '"]');
+        if (!coViet(ban + "-thu")) { nh.hidden = false; const t = document.querySelector('[data-luu="' + ban + '-thu"]'); if (t) t.focus(); break; }
+        nh.hidden = true; moKhoi("hoi-" + k); ghi("mo-hoi-" + k, 1); b.hidden = true; veTienDo(); break; }
+      case "pb": {
+        const k = b.dataset.k, nh = document.querySelector('[data-nhac="pb-' + k + '"]');
+        if (!coViet(k + "-pb")) { nh.hidden = false; break; }
+        nh.hidden = true; moKhoi("pb-" + k); ghi("mo-pb-" + k, 1); b.hidden = true; break; }
+      case "kiem-trich": {
+        const ds = [...document.querySelectorAll("#trich .dong")]; let dung = 0, trong = 0;
+        ds.forEach((d, i) => { const v = d.querySelector("select").value; if (v === "") trong++; const ok = v !== "" && +v === D.trichDung[i].loai; if (ok) dung++; d.classList.toggle("dung", ok); d.classList.toggle("sai", v !== "" && !ok); const g = d.querySelector(".giai"); if (v !== "") { g.hidden = false; g.textContent = (ok ? "Đúng. " : "Chưa đúng, câu này thuộc loại “" + D.loaiTrich[D.trichDung[i].loai] + "”. ") + D.trichDung[i].giai; } });
+        const fb = $("fb-trich"); fb.hidden = false;
+        if (trong) { fb.className = "phan-hoi chua"; fb.textContent = "Em còn " + trong + " câu chưa chọn. Những câu đã chọn đã có lời giải ngay bên dưới."; }
+        else { fb.className = "phan-hoi " + (dung === ds.length ? "tot" : "chua"); fb.textContent = "Em đúng " + dung + " trên " + ds.length + " câu. Điều đáng nhớ: một câu nghe rất “triết” và được chia sẻ nhiều chưa chắc đã có nguồn. Trước khi đưa vào bài, em hãy tìm xem câu ấy nằm trong tác phẩm nào."; }
+        break; }
+      case "xong": { const a = b.closest(".phan"), x = xong(); if (x[a.dataset.ban]) delete x[a.dataset.ban]; else x[a.dataset.ban] = new Date().toISOString().slice(0, 10); ghi("xong", x); veTienDo(); break; }
+    }
+  });
+
+  /* ---------- Khôi phục bài đã làm ---------- */
+  document.querySelectorAll("[data-luu]").forEach(el => {
+    const v = doc("o-" + el.dataset.luu);
+    if (el.type === "checkbox") { el.checked = !!v; el.addEventListener("change", () => ghi("o-" + el.dataset.luu, el.checked)); }
+    else { if (v) el.value = v; el.addEventListener("input", () => ghi("o-" + el.dataset.luu, el.value)); }
+  });
+  document.querySelectorAll("[data-luu-radio]").forEach(el => {
+    if (doc("o-" + el.dataset.luuRadio) === el.value) el.checked = true;
+    el.addEventListener("change", () => { if (el.checked) ghi("o-" + el.dataset.luuRadio, el.value); });
+  });
+  document.querySelectorAll("[data-luu-sel]").forEach(el => {
+    const v = doc("o-" + el.dataset.luuSel); if (v != null) el.value = v;
+    el.addEventListener("change", () => ghi("o-" + el.dataset.luuSel, el.value));
+  });
+  document.querySelectorAll("[data-mo]").forEach(s => { if (doc("mo-" + s.dataset.mo)) { s.hidden = false; const k = s.dataset.mo.replace(/^(hoi|pb)-/, ""); const nutHoi = document.querySelector('[data-hanh="' + s.dataset.mo.split("-")[0] + '"][data-k="' + k + '"]'); if (nutHoi) nutHoi.hidden = true; } });
+
+  /* ---------- Xoá tiến độ ---------- */
+  let henXoa = 0;
+  $("nut-xoa").addEventListener("click", ev => {
+    const b = ev.currentTarget;
+    if (!henXoa) { b.textContent = "Bấm lần nữa để xoá hẳn (không lấy lại được)"; henXoa = setTimeout(() => { henXoa = 0; b.textContent = "Xoá tiến độ trên máy này"; }, 5000); return; }
+    clearTimeout(henXoa);
+    try { Object.keys(localStorage).filter(k => k.startsWith(TIEN_TO)).forEach(k => localStorage.removeItem(k)); } catch(_) {}
+    location.reload();
+  });
+
+  veTienDo();
+  const m = location.hash.match(/^#ban-(\d)/);
+  if (m) moBan(+m[1], true);
+}
+
+</script>
+</body>
+</html>
