@@ -67,6 +67,7 @@ var HOC_LIEU=[
  ['doi-thoai-triet-gia.html','💬','Đối thoại với nhà tư tưởng','Bảy bàn tròn với ba nhà tư tưởng Đông – Tây – Việt Nam, gắn với đề Viết Cao khảo.'],
  ['doi-thoai-tac-pham-kinh-dien.html','📚','Đối thoại với tác phẩm kinh điển','15 phòng đối thoại: mỗi phòng một tác phẩm văn học hoặc bộ phim, ba nhân vật để hỏi, nghe và phản biện.'],
  ['xuong-chuyen-the-van-hoc.html','🎬','Xưởng chuyển thể văn học','Mười nhiệm vụ chuyển thể tác phẩm sang loại hình nghệ thuật khác hoặc viết kết thúc giả định; bài viết lưu trên máy.'],
+ ['hoc-lieu-viet-thu-upu/index.html','✉️','Viết thư, xoay chiều','41 chủ đề viết thư quốc tế UPU: viết bản 1, đọc và góp ý thư đoạt giải cùng năm, làm nhiệm vụ xoay chiều rồi viết bản 2.'],
  ['tranh-danh-hoa-tuong-tac/index.html','🖼️','Em nghĩ gì về tranh danh hoạ?','Phiếu tương tác với 18 kiệt tác hội hoạ thế giới: quan sát, viết cảm nhận, lưu bài.']
 ];
 function dauTrang(){
