@@ -91,7 +91,7 @@
 
     'tc.hl.mu': ['Học liệu mở', 'Open resources'],
     'tc.hl.h2': ['Học liệu tương tác cho lớp học Ngữ văn', 'Interactive resources for the Literature classroom'],
-    'tc.hl.p': ['Sáu bộ học liệu tương tác: đọc ngữ liệu, đọc đề Cao khảo Trung Quốc, tranh biện, đối thoại với nhà tư tưởng và ngắm tranh danh hoạ. Học sinh làm trực tiếp trên trình duyệt, bài viết lưu trên máy; một số học liệu mở bằng đường dẫn riêng trong thời gian thực nghiệm.', 'Six interactive resource sets: read texts, explore China’s Gaokao essay prompts, debate, talk with thinkers and look closely at great paintings. Students work directly in the browser and their writing is saved on the device; some resources open through a private link during the trial period. (The linked resource pages are currently in Vietnamese.)'],
+    'tc.hl.p': ['Tám bộ học liệu tương tác: đọc ngữ liệu, đọc đề Cao khảo Trung Quốc, tranh biện, đối thoại với nhà tư tưởng, đối thoại với tác phẩm kinh điển, chuyển thể văn học và ngắm tranh danh hoạ. Học sinh làm trực tiếp trên trình duyệt, bài viết lưu trên máy; một số học liệu mở bằng đường dẫn riêng trong thời gian thực nghiệm.', 'Eight interactive resource sets: read texts, explore China’s Gaokao essay prompts, debate, talk with thinkers and with characters from literary classics, adapt a work into another art form and look closely at great paintings. Students work directly in the browser and their writing is saved on the device; some resources open through a private link during the trial period. (The linked resource pages are currently in Vietnamese.)'],
 
     'tc.lt.mu': ['Lan toả', 'Outreach'],
     'tc.lt.h2': ['Fanpage, cuộc thi và hoạt động', 'Fanpage, contests and activities'],
@@ -154,6 +154,8 @@
       'tram-tranh-bien-ngu-van.html': { ten: 'Vietnamese Literature Debate Stations', moTa: '13 interactive stations: read a text, pick a side, write reasons, switch sides.' },
       'hoc-lieu-cao-khao.html': { ten: 'Reading China’s Gaokao essay prompts', moTa: 'Six short self-study sessions on the Gaokao Chinese exam, 44 essay prompts from 2000–2026, 8 practice prompts.' },
       'doi-thoai-triet-gia.html': { ten: 'Dialogues with Thinkers', moTa: 'Seven round tables with three thinkers from East, West and Vietnam, linked to Gaokao essay prompts.' },
+      'doi-thoai-tac-pham-kinh-dien.html': { ten: 'Dialogues with Literary Classics', moTa: '15 dialogue rooms: each pairs a literary work or film with three characters to question, hear and argue with.' },
+      'xuong-chuyen-the-van-hoc.html': { ten: 'Literary Adaptation Workshop', moTa: 'Ten tasks for adapting a work into another art form or writing an alternative ending; drafts and journal are saved on the device.' },
       'tranh-danh-hoa-tuong-tac/index.html': { ten: 'What do you see in a masterpiece?', moTa: 'An interactive sheet on 18 world masterpieces: observe, write your response, save your work.' }
     },
     hoatDong: [

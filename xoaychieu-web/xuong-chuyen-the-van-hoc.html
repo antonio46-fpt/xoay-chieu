@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng chuyển thể văn học · Xoay Chiều</title>
+<meta name="claude:search" content="Xưởng chuyển thể văn học Agility Story: học sinh chọn một trong mười nhiệm vụ chuyển thể tác phẩm sang loại hình nghệ thuật khác hoặc viết kết thúc giả định. Các em làm bản 1, tự nhìn lại, mở mật lệnh để làm bản 2, rồi xuất nhật ký Thử, Nghĩ, Nối, Chia sẻ, Giữ trục. Trang có màu xanh mòng két và cam, giống một bàn làm việc có thẻ nhiệm vụ.">
+<meta name="theme-color" content="#13807f">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7fbfa,#0d1a1a);--card:light-dark(#ffffff,#132525);--ink:light-dark(#152826,#e6f1ef);--mute:light-dark(#4f6663,#9db5b1);
+--teal:#13807f;--teal2:light-dark(#0e6463,#5cc4c2);--tealbg:light-dark(#e3f2f1,#173434);
+--or:#c8641e;--or2:light-dark(#a84f12,#f0a36a);--orbg:light-dark(#fbeee3,#33231a);--line:light-dark(#cfe0de,#2a4241)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.15;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,textarea:focus-visible,input:focus-visible,.task:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{background:var(--teal);color:#fff;padding:28px 16px 30px}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:10px 0 0;max-width:760px;opacity:.95}
+.q{margin-top:16px;background:rgba(255,255,255,.13);border-radius:12px;padding:12px 16px;max-width:820px;font-family:Lora,serif;font-style:italic}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.side h2{font-size:20px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:8px}
+@media(max-width:860px){.list{grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.task{scroll-snap-align:start}}
+.task{text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px;font-weight:400;display:block;width:100%}
+.task.B{border-left-color:var(--or)}
+.task b{display:block;font-size:15px}
+.task small{color:var(--mute);display:block;font-size:13px;line-height:1.4}
+.task[aria-current=true]{background:var(--tealbg)}.task.B[aria-current=true]{background:var(--orbg)}
+.task .dot{float:right;font-size:12px;color:var(--mute)}
+.group{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.group label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.group input{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.top{padding:18px 20px;background:var(--teal);color:#fff}
+.top.B{background:var(--or)}
+.top .kind{font-size:13px;opacity:.9}
+.top h2{font-size:clamp(24px,3.4vw,34px);margin:4px 0 6px}
+.top .work{font-style:italic;opacity:.95}
+.steps{display:flex;gap:6px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.steps span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.steps span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps span.ok{color:var(--teal2);border-color:var(--teal2)}
+.step{padding:18px 20px;border-bottom:1px solid var(--line)}
+.step h3{font-size:20px;display:flex;align-items:baseline;gap:10px}
+.step h3 em{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;color:var(--mute);font-weight:500}
+.step p{margin:8px 0}
+textarea{width:100%;min-height:120px;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;line-height:1.55}
+.count{font-size:13px;color:var(--mute);margin-top:4px}
+.lock{background:var(--tealbg);border-radius:12px;padding:14px;margin-top:10px}
+.B .lock,.bench.B .lock{background:var(--orbg)}
+.pw{border:2px dashed var(--or);border-radius:12px;padding:14px;margin:10px 0;background:var(--orbg)}
+.pw b{color:var(--or2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pri{background:var(--teal);color:#fff}.bench.B .pri{background:var(--or)}
+.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.hint{margin-top:10px;font-size:15px}
+.hint ol{margin:6px 0 0;padding-left:22px}
+.truc{background:var(--bg);border-left:4px solid var(--teal);padding:10px 14px;border-radius:8px;margin:8px 0}
+.bench.B .truc{border-left-color:var(--or)}
+.out{padding:18px 20px}
+.out pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.55 "Be Vietnam Pro",sans-serif;max-height:420px;overflow:auto}
+.note{font-size:14px;color:var(--mute)}
+.muted{color:var(--mute)}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.step,.pw{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p style="margin:0 0 12px"><a href="index.html" style="color:#fff">← Về trang chủ Xoay Chiều</a></p>
+  <h1>Xưởng chuyển thể văn học</h1>
+  <p>Agility Story · Xoay Chiều. Các em chọn một nhiệm vụ, làm bản 1 theo cách của mình, tự nhìn lại, rồi mới mở mật lệnh để làm bản 2. Cuối buổi, các em xuất nhật ký để nộp hoặc lưu lại.</p>
+  <div class="q">Nếu cùng một tác phẩm được kể bằng một ngôn ngữ nghệ thuật khác, hoặc diễn ra trong hoàn cảnh hôm nay, thì điều gì có thể thay đổi, và điều gì cần được giữ lại?</div>
+</div></header>
+
+<main>
+  <aside class="side">
+    <h2>Chọn nhiệm vụ</h2>
+    <div class="tabs" role="group" aria-label="Lọc theo hướng">
+      <button id="fAll" aria-pressed="true" data-f="">Tất cả</button>
+      <button id="fA" aria-pressed="false" data-f="A">A · Chuyển thể</button>
+      <button id="fB" aria-pressed="false" data-f="B">B · Kết thúc mới</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="group">
+      <label for="grp">Mã nhóm (chỉ ghi mã tự tạo, không ghi họ tên)</label>
+      <input id="grp" maxlength="20" autocomplete="off" placeholder="Ví dụ: NHOM-SAO">
+    </div>
+  </aside>
+
+  <section class="bench" id="bench" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Bài làm chỉ được lưu trên trình duyệt của máy đang dùng, không gửi đi đâu và không ai khác xem được. Mọi kết thúc ở hướng B là kết thúc giả định do nhóm sáng tạo, không phải kết thúc của nguyên tác. Các em đọc văn bản trong sách giáo khoa; trang này không chép lại văn bản tác phẩm.</p>
+</footer>
+
+<script>
+{
+const CARDS = [{"code":"A01","dir":"A","title":"Vẽ lại một tứ thơ","short":"Vội vàng","form":"Thơ chuyển thành bộ tranh hoặc collage","formShort":"Thơ chuyển thành bộ tranh hoặc collage","work":"Vội vàng (Xuân Diệu), Ngữ văn 12","thu":"Các em đọc lại bài thơ trong sách và chọn ba hình ảnh hoặc ba tín hiệu ngôn từ mà nhóm thấy tiêu biểu nhất. Từ đó, nhóm làm một bộ bốn khung hình, mỗi khung có một dòng chú thích ngắn, sao cho người xem cảm được cảm xúc đang chuyển động qua từng khung, chứ không chỉ thấy từng câu thơ được minh họa riêng lẻ.","nghi":"Nhìn lại bộ tranh, người xem sẽ nhận ra tứ thơ, hay mới chỉ thấy những hình ảnh đẹp đặt cạnh nhau? Khung nào đang làm đứt mạch cảm xúc? Nhóm chọn một khung cần sửa và nói rõ vì sao.","noi":"Nhận mật lệnh A01. Nhóm thử nói lại cảm xúc ấy bằng màu, hình khối, biểu tượng hoặc bố cục, thay cho lời chú thích.","chia":"Đưa bộ tranh cho nhóm bạn và mời các bạn đoán mạch cảm xúc trước khi nghe nhóm giải thích. Sau đó hai nhóm cùng đối chiếu cách hiểu với văn bản, rồi nhóm hoàn thiện các khung hình.","sp":"Bản 1 và bản 2, mỗi bản bốn khung hình; ba căn cứ từ văn bản; đoạn giải trình khoảng 80 đến 100 chữ.","truc":"Mạch cảm xúc và tứ thơ. Nhóm không gán cho bài thơ một ý tưởng xa lạ khi chưa tìm được căn cứ trong văn bản.","note":""},{"code":"A02","dir":"A","title":"Kể truyện bằng ô tranh","short":"Gió lạnh đầu mùa","form":"Truyện ngắn chuyển thành truyện tranh","formShort":"Truyện ngắn chuyển thành truyện tranh","work":"Gió lạnh đầu mùa (Thạch Lam), Ngữ văn 6, đọc lại bằng con mắt người chuyển thể","thu":"Nhóm thiết kế sáu ô tranh kể lại việc chị em Sơn đem chiếc áo bông cũ cho Hiên và những gì xảy ra sau đó. Với mỗi ô, các em tự chọn điểm nhìn, nét mặt, khoảng cách giữa các nhân vật, và đặt vào ít nhất một đồ vật gợi được ý nghĩa.","nghi":"Ô nào cho thấy rõ khoảng cách về hoàn cảnh giữa các nhân vật, và ô nào cho thấy tấm lòng đã thành hành động? Có ô nào đang kể lại quá nhiều sự việc mà chưa nói được điều gì sâu hơn không?","noi":"Nhận mật lệnh A02. Nhóm thay góc nhìn, cắt bớt ô tranh và chọn lại khoảnh khắc thật sự quan trọng.","chia":"Đổi tranh cho một nhóm khác, lắng nghe cách hiểu của các bạn, rồi chỉnh lại ít nhất một ô và ghi lí do vì sao chỉnh.","sp":"Bản 1 gồm sáu ô; bản 2 theo mật lệnh; kèm bảng hai cột đối chiếu chi tiết trong truyện với ý nghĩa nhóm muốn gửi gắm.","truc":"Tình người, cụ thể là mối liên hệ giữa hoàn cảnh, lòng trắc ẩn và hành động giúp đỡ.","note":""},{"code":"A03","dir":"A","title":"Khoảnh khắc lựa chọn","short":"Héc-to từ biệt Ăng-đrô-mác","form":"Sử thi chuyển thành hoạt cảnh, phim ngắn hoặc hoạt hình","formShort":"Sử thi chuyển thành hoạt cảnh, phim ngắn hoặc hoạt hình","work":"Héc-to từ biệt Ăng-đrô-mác (trích I-li-át, Hô-me-rơ), Ngữ văn 10","thu":"Nhóm dựng một kịch bản dài khoảng 60 giây cho cuộc chia tay, ưu tiên điểm nhìn của Héc-to. Các em có thể vẽ bốn đến sáu khung hình, hoặc diễn thành hoạt cảnh với không quá bốn người. Lời thoại do nhóm tự viết bằng lời của mình, không chép dài bản dịch.","nghi":"Cảnh nào đã cho thấy rõ sự giằng co giữa tình yêu gia đình và bổn phận với thành Tơ-roa? Trong bản của nhóm, điểm nhìn của ai đang bị che khuất?","noi":"Nhận mật lệnh A03. Khi điểm nhìn và thời lượng thay đổi, nhóm chọn lại hành động, ánh mắt, khoảng lặng và khuôn hình.","chia":"Cho nhóm bạn xem cả hai bản, hỏi các bạn thấy điều gì được làm nổi bật và điều gì đã mất đi, rồi sửa theo những góp ý có căn cứ.","sp":"Hai kịch bản hoặc hai storyboard; nếu có điều kiện thì quay hoặc diễn thử, không bắt buộc dùng phần mềm.","truc":"Xung đột giữa tình yêu gia đình, danh dự và trách nhiệm với cộng đồng.","note":""},{"code":"A04","dir":"A","title":"Tiếng cười không cần màn hình","short":"Huyện đường","form":"Tuồng chuyển thành kịch truyền thanh hoặc podcast","formShort":"Tuồng chuyển thành kịch truyền thanh hoặc podcast","work":"Huyện đường (trích tuồng Nghêu, Sò, Ốc, Hến), Ngữ văn 10","thu":"Nhóm chọn một tình huống trong đoạn trích cho thấy rõ tiếng cười châm biếm, chẳng hạn lúc tri huyện và đề lại bàn nhau xem xử thế nào cho có lợi. Các em viết kịch bản hoạt cảnh dài 60 đến 90 giây, dự kiến động tác và không gian sân khấu. Lời thoại do nhóm tự sáng tạo dựa trên tinh thần đoạn trích.","nghi":"Tiếng cười trong bản của nhóm đang nhằm vào điều gì? Giọng nói, nhịp thoại và những khoảng lặng đã làm nổi bật được sự trớ trêu giữa chốn công đường và việc làm của người cầm cân nảy mực chưa?","noi":"Nhận mật lệnh A04. Hình ảnh sân khấu không còn nữa; nhóm chỉ còn lời nói, âm thanh tự tạo và khoảng lặng.","chia":"Cho nhóm bạn nghe bản ghi hoặc nghe nhóm đọc mà không nhìn kịch bản. Hỏi các bạn nhận ra tiếng cười đang nhắm vào ai và vào điều gì, rồi điều chỉnh nếu ý nghĩa chưa rõ.","sp":"Kịch bản hai phiên bản, tệp ghi âm nếu có, và hai chi tiết đối chiếu với văn bản.","truc":"Tinh thần châm biếm thói tham lam và sự lệch lạc của việc xử kiện trong thế giới tác phẩm; tiếng cười có đích, không cười cho vui.","note":""},{"code":"A05","dir":"A","title":"Một vật kể một câu chuyện","short":"Tự chọn","form":"Thẻ mở: origami, tạo hình, sắp đặt hoặc phim ngắn một phút","formShort":"thẻ mở, origami, tạo hình, sắp đặt hoặc phim ngắn một phút","work":"Tác phẩm tự chọn trong sách Ngữ văn các em đang học","thu":"Nhóm chọn một tác phẩm và tìm một đồ vật hoặc hình tượng mang sức nặng ý nghĩa trong đó. Các em làm một sản phẩm tạo hình nhỏ đặt vừa trên mặt bàn, có thể là chuỗi ba hình gấp giấy, một mô hình, hay một góc sắp đặt, sao cho người xem hiểu được vị trí của đồ vật ấy trong câu chuyện.","nghi":"Nếu chưa đọc tác phẩm, người xem có hiểu vì sao đồ vật ấy quan trọng không? Chất liệu, màu sắc và cách đặt để có thật sự mang nghĩa, hay chỉ để trang trí?","noi":"Nhận mật lệnh A05. Nhóm tìm cách để ý nghĩa nằm trong chính hình khối, nếp gấp và cách sắp đặt.","chia":"Bày sản phẩm thành một góc triển lãm nhỏ. Mỗi bạn đi xem để lại một mẩu giấy ghi điều mình đoán được, nhóm đọc lại rồi quyết định giữ hay sửa.","sp":"Sản phẩm bản 1 và bản 2 (chụp ảnh nếu không giữ được vật thật), kèm tấm nhãn trưng bày khoảng 60 đến 80 chữ nêu căn cứ văn bản.","truc":"Ý nghĩa của hình tượng trong tác phẩm. Vật thể mới làm ra phải dẫn người xem về với văn bản, không kéo họ đi xa khỏi văn bản.","note":""},{"code":"B01","dir":"B","title":"Khi cổ tích đi vào hôm nay","short":"Tấm Cám","form":"Kết thúc giả định trong bối cảnh hiện đại","formShort":"Kết thúc giả định trong bối cảnh hiện đại","work":"Tấm Cám (truyện cổ tích), theo bản kể lớp đã học","thu":"Nhóm xác định xung đột giữa Tấm với những người gây hại cho Tấm, và khát vọng công bằng ẩn sau câu chuyện. Sau đó, các em đặt câu chuyện vào một gia đình hoặc một trường học hôm nay và viết một kết thúc mới dài 150 đến 200 chữ.","nghi":"Động cơ, hành động và kết quả trong kết thúc mới có hợp lí với nhau không? So với cách cổ tích giải quyết bất công, kết thúc của nhóm đã thay đổi quan niệm ấy như thế nào?","noi":"Nhận mật lệnh B01. Nhóm viết phương án kết thúc thứ hai, trong đó hệ quả và trách nhiệm của từng bên được nói rõ.","chia":"Đối chiếu hai kết thúc với kết thúc trong bản kể đã học, chọn phương án thuyết phục hơn và giải thích vì sao.","sp":"Hai đoạn kết, hoặc hai sơ đồ cảnh; kèm hai điểm nhóm giữ lại và hai điểm nhóm thay đổi.","truc":"Vấn đề công bằng, quyền được sống và phẩm giá con người. Kết thúc không bị đơn giản hóa thành chuyện thắng hay thua.","note":""},{"code":"B02","dir":"B","title":"Sau chuyến tàu đêm","short":"Hai đứa trẻ","form":"Kết thúc giả định trong một thị trấn hôm nay","formShort":"Kết thúc giả định trong một thị trấn hôm nay","work":"Hai đứa trẻ (Thạch Lam), Ngữ văn 11","thu":"Các em hình dung Liên và An đang sống ở một thị trấn hôm nay. Một chuyến xe đêm, một tin tức mới hay một cơ hội học tập khiến buổi tối ấy khác đi. Nhóm viết một kết thúc dài 150 đến 200 chữ.","nghi":"Sự đổi khác ấy có phù hợp với đời sống và tâm lí của hai chị em không? Hình ảnh hay hành động nào trong đoạn kết mang được ý nghĩa của niềm mong đợi, của khát vọng vượt khỏi cuộc sống quẩn quanh?","noi":"Nhận mật lệnh B02. Nhóm tạo phương án thứ hai, trong đó trở ngại, lựa chọn và hệ quả đều hiện ra rõ ràng.","chia":"Nhóm bạn chỉ ra một chi tiết mới mà các bạn thấy có thể xảy ra thật, và một điểm chưa thuyết phục. Nhóm sửa lại đoạn kết sau khi nghe.","sp":"Hai kết thúc, kèm lời giải thích về một hình ảnh mà nhóm muốn mang ý nghĩa mới.","truc":"Niềm mong đợi, khát vọng và giới hạn của đời sống. Thay đổi trong đời sống không được biến thành phép màu.","note":""},{"code":"B03","dir":"B","title":"Cơ hội được nhìn nhận","short":"Chí Phèo","form":"Kết thúc giả định trong một cộng đồng hôm nay","formShort":"Kết thúc giả định trong một cộng đồng hôm nay","work":"Chí Phèo (Nam Cao), Ngữ văn 11","thu":"Nhóm điểm lại những điều đã đẩy Chí Phèo ra ngoài cộng đồng làng Vũ Đại. Sau đó, các em đặt một nhân vật có số phận tương tự vào hoàn cảnh hôm nay và xây một kết thúc mới, trong đó nhân vật có thể tìm đến một sự hỗ trợ có thật trong xã hội.","nghi":"Điều gì đến từ lựa chọn của cá nhân, điều gì đến từ định kiến và hoàn cảnh? Nhóm có đang dồn mọi vấn đề lên một người, hay đang chọn một lối giải quyết quá dễ dàng?","noi":"Nhận mật lệnh B03. Nhóm xây phương án thứ hai, trong đó trở ngại vẫn còn nhưng nhân vật có một bước đi tiếp theo hợp lí.","chia":"Đối chiếu số phận nhân vật với câu hỏi về quyền được sống một cuộc đời có phẩm giá, và cân nhắc điểm còn hạn chế của từng phương án.","sp":"Hai kết thúc dài 150 đến 200 chữ, hoặc storyboard năm cảnh; kèm sơ đồ nguyên nhân và hệ quả.","truc":"Bi kịch bị cự tuyệt quyền làm người và vấn đề xã hội phía sau nó. Câu chuyện không bị thu hẹp thành chuyện một người được cứu.","note":"Kết thúc mới không miêu tả chi tiết cảnh bạo lực hay cái chết. Giáo viên để ý những em có hoàn cảnh nhạy cảm và cho phép em chọn thẻ khác."},{"code":"B04","dir":"B","title":"Hai trách nhiệm, một lựa chọn","short":"Héc-to từ biệt Ăng-đrô-mác","form":"Xung đột của tác phẩm chuyển vào đời sống hôm nay","formShort":"Xung đột của tác phẩm chuyển vào đời sống hôm nay","work":"Héc-to từ biệt Ăng-đrô-mác, Ngữ văn 10","thu":"Nhóm đặt xung đột giữa tình yêu gia đình và trách nhiệm với cộng đồng vào một tình huống hôm nay có thật hoặc có thể xảy ra, chẳng hạn khi một lời hứa với tập thể trùng đúng lúc người thân cần được chăm sóc.","nghi":"Những ai chịu ảnh hưởng của quyết định này? Vì sao cả hai lựa chọn đều có lí? Điều gì sẽ xảy ra nếu nhân vật chỉ nghĩ cho một phía?","noi":"Nhận mật lệnh B04. Nhóm viết hoặc dựng hai kết thúc khác nhau, trong đó ít nhất một phương án cho thấy rõ những ràng buộc và cái giá của quyết định.","chia":"Lắng nghe phản biện của nhóm bạn, rồi chọn một kết thúc, hoặc đề xuất phương án thứ ba nếu có căn cứ.","sp":"Hai kết thúc, mỗi bản 120 đến 180 chữ hoặc bốn cảnh; kèm bảng ưu điểm và hạn chế của từng phương án.","truc":"Sức nặng của một lựa chọn đạo đức. Không có trách nhiệm nào lúc nào cũng thắng trách nhiệm kia.","note":""},{"code":"B05","dir":"B","title":"Một ngày sau kết thúc","short":"Tự chọn","form":"Thẻ mở: viết tiếp, không viết lại","formShort":"thẻ mở, viết tiếp, không viết lại","work":"Tác phẩm tự chọn có kết thúc mở hoặc kết thúc để lại nhiều suy nghĩ","thu":"Thay vì đổi kết thúc, nhóm giữ nguyên toàn bộ tác phẩm và viết tiếp một cảnh xảy ra một ngày, một tháng hoặc một năm sau kết thúc, dài 150 đến 200 chữ.","nghi":"Cảnh viết tiếp có nảy ra từ những gì tác phẩm đã gieo sẵn không, hay đang mở ra một câu chuyện hoàn toàn khác? Nhân vật có còn là chính mình không?","noi":"Nhận mật lệnh B05. Nhóm điều chỉnh cảnh viết tiếp để giữ đúng những gì đã xảy ra trong tác phẩm.","chia":"Đọc cho nhóm bạn nghe đoạn cuối của tác phẩm rồi đọc tiếp cảnh của nhóm. Hỏi các bạn chỗ nào nghe liền mạch và chỗ nào bị gãy, rồi sửa.","sp":"Hai phiên bản cảnh viết tiếp, kèm ba câu chỉ ra những chi tiết trong tác phẩm đã làm căn cứ.","truc":"Logic nhân vật và dư âm của kết thúc gốc. Phần viết tiếp làm sâu thêm tác phẩm chứ không phủ nhận nó.","note":""}];
+const PW = {"A01":["Bỏ toàn bộ chữ, kể cả chú thích. Bản 2 chỉ còn chuỗi hình, và người xem vẫn phải nhận ra đường đi của cảm xúc.","Chỉ được dùng hai màu. Sự đổi thay của cảm xúc phải hiện ra qua bố cục và khoảng trống."],"A02":["Kể lại câu chuyện từ điểm nhìn của Hiên, và chỉ được dùng tối đa ba ô tranh.","Để chiếc áo bông kể chuyện, và không dùng lời thoại."],"A03":["Chuyển sang điểm nhìn của Ăng-đrô-mác; bản 2 chỉ dài 30 giây.","Kể qua đôi mắt đứa con nhỏ của Héc-to, không có lời thoại nào."],"A04":["Bỏ hết hình ảnh sân khấu. Người nghe chỉ nhờ lời nói, âm thanh tự tạo và khoảng lặng mà nhận ra được tiếng cười châm biếm.","Chuyển thành một bản tin truyền thanh tường thuật buổi xử kiện. Tiếng cười phải bật ra từ chính lời nhân vật, không đến từ lời bình của người dẫn."],"A05":["Chỉ dùng một tờ giấy, không cắt, không viết chữ; ý nghĩa nằm ở nếp gấp và cách đặt.","Chuyển sản phẩm thành một đoạn phim 45 giây quay liền một cảnh, không lời thoại."],"B01":["Nhân vật gây hại phải chịu trách nhiệm về việc mình làm, nhưng câu chuyện không được giải quyết bằng sự trả thù cực đoan.","Kể kết thúc từ điểm nhìn của Cám, nhưng không được biến Cám thành người vô can."],"B02":["Thêm trở ngại: cơ hội mới chưa chắc chắn, và điều kiện gia đình còn nhiều hạn chế.","Đoạn kết chỉ dùng hành động và cảnh vật; không câu nào nói thẳng ra cảm xúc của Liên."],"B03":["Thêm trở ngại: định kiến của cộng đồng chưa mất đi, và kết thúc không được giải quyết chỉ nhờ tình yêu.","Kể kết thúc từ điểm nhìn của một người dân trong làng, người từng tránh mặt nhân vật."],"B04":["Cả nghĩa vụ với gia đình và cam kết với tập thể đều không thể bỏ qua; phương án nào cũng phải trả một cái giá thật.","Kể kết thúc từ điểm nhìn của người ở lại."],"B05":["Phần viết tiếp không được làm thay đổi bất cứ sự kiện nào đã xảy ra trong tác phẩm; nhóm chỉ được mở rộng.","Viết phần tiếp theo dưới dạng một bức thư hoặc một tin nhắn của một nhân vật phụ."]};
+const HINTS = {"A01":["Nếu chỉ được giữ một từ trong cả bài thơ để vẽ, nhóm sẽ giữ từ nào?","Thử xem cảm xúc của bài thơ đổi hướng ở những chỗ nào, rồi cho mỗi chỗ đổi hướng một khung.","Gợi ý cho nhóm dùng một yếu tố lặp lại qua bốn khung, chẳng hạn ánh sáng hoặc một vật nhỏ, và để yếu tố ấy thay đổi theo cảm xúc."],"A02":["Nếu Hiên được kể lại chuyện này, em ấy sẽ nhớ nhất khoảnh khắc nào?","Thử đặt chiếc áo bông ở một vị trí cố định trong mọi ô, rồi xem nó đã đi qua những bàn tay nào.","Gợi ý chọn ba khoảnh khắc: lúc Sơn nhìn thấy Hiên, lúc chiếc áo đổi tay, và lúc câu chuyện được người lớn biết đến."],"A03":["Trong cuộc chia tay, ai là người nói ít nhất mà cảm xúc lại nhiều nhất?","Thử bắt đầu bằng một âm thanh hoặc một đồ vật thay vì bắt đầu bằng lời thoại.","Gợi ý dùng chi tiết đứa trẻ sợ chiếc mũ trụ làm khoảnh khắc trung tâm, rồi dựng các cảnh khác xoay quanh nó."],"A04":["Câu thoại nào khiến cả lớp bật cười, và vì sao nó buồn cười?","Thử đọc cùng một câu thoại bằng ba giọng khác nhau, rồi chọn giọng làm lộ ra lòng tham rõ nhất.","Gợi ý dùng một âm thanh lặp lại, chẳng hạn tiếng gõ bàn hay tiếng đếm tiền, mỗi khi các nhân vật nghĩ đến chuyện được lợi."],"A05":["Nếu đồ vật ấy biến mất khỏi câu chuyện, điều gì sẽ thay đổi?","Thử nghĩ đến trạng thái của đồ vật ở đầu và ở cuối truyện, rồi dựng sự thay đổi ấy.","Gợi ý làm hai hình giống nhau đặt cạnh nhau, chỉ khác một chi tiết, để người xem tự tìm ra chỗ khác."],"B01":["Trong ngôi trường hay gia đình hôm nay, ai có thể là người bảo vệ Tấm?","Thử viết kết thúc như một buổi gặp mặt có đủ các bên, mỗi bên được nói một lần.","Gợi ý cho nhân vật gây hại phải sửa chữa một việc cụ thể, thay vì bị trừng phạt bằng một tai họa."],"B02":["Nếu chuyến xe hôm nay mang đến một thứ gì đó, Liên mong đó là thứ gì?","Thử giữ nguyên ngọn đèn nhỏ của chị Tí và thêm một nguồn sáng mới, rồi xem hai nguồn sáng ấy nói gì với nhau.","Gợi ý để Liên chưa nhận được ngay điều mình mong, mà chỉ bước được bước đầu tiên, như một lá đơn đã viết xong hay một lời hẹn."],"B03":["Ai trong làng là người đầu tiên có thể nhìn nhân vật như một con người?","Thử vẽ sơ đồ những người xung quanh nhân vật, đánh dấu ai đẩy ra xa và ai có thể kéo lại gần.","Gợi ý dùng một nơi chốn cụ thể của hôm nay, chẳng hạn trạm y tế, tổ dân phố hay một nhóm thiện nguyện, và để trở ngại xuất hiện ngay ở đó."],"B04":["Nếu nhân vật phải nhắn một tin cho người thân và một tin cho tập thể, nội dung sẽ là gì?","Thử liệt kê những gì nhân vật mất ở mỗi phương án, rồi chọn phương án có cái giá mà nhân vật dám nhận.","Gợi ý một phương án chia sẻ trách nhiệm với người khác, nhưng vẫn để lại một điều nhân vật không làm trọn được."],"B05":["Câu cuối của tác phẩm để lại câu hỏi nào chưa có lời đáp?","Thử viết cảnh tiếp theo hoàn toàn bằng những việc nhân vật làm, chưa cần đến suy nghĩ.","Gợi ý chọn một đồ vật hoặc nơi chốn đã có trong tác phẩm và cho nó xuất hiện lại trong cảnh viết tiếp."]};
+const KEY = "agility-story-xuong-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MIN1 = 40, MIN_NGHI = 15;
+
+let state = { cur: "A01", filter: "", group: "", t: {} };
+const blank = () => ({ v1: "", nghi: "", open: false, alt: false, v2: "", chia: "", truc: "", hint: 0, at: "" });
+const T = c => (state.t[c] ||= blank());
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load(d) {
+  let s = d && d.t ? d : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} }
+  if (s && s.t) state = Object.assign(state, s);
+}
+
+function progress(c) {
+  const t = state.t[c]; if (!t) return "";
+  if (t.v2.trim()) return "đã có bản 2";
+  if (t.open) return "đã mở mật lệnh";
+  if (t.v1.trim()) return "đang làm bản 1";
+  return "";
+}
+
+function renderList() {
+  $("list").innerHTML = CARDS.filter(c => !state.filter || c.dir === state.filter).map(c => `
+    <button class="task ${c.dir}" data-c="${c.code}" aria-current="${c.code === state.cur}">
+      <span class="dot">${esc(progress(c.code))}</span>
+      <b>${c.code} · ${esc(c.title)}</b>
+      <small>${esc(c.short)} · ${esc(c.formShort)}</small>
+    </button>`).join("");
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-pressed", String(b.dataset.f === state.filter));
+}
+
+function stepBar(t) {
+  const s = [["THỬ", t.v1.trim().length >= MIN1], ["NGHĨ", t.nghi.trim().length >= MIN_NGHI], ["NỐI", !!t.v2.trim()], ["CHIA SẺ", !!t.chia.trim()], ["GIỮ TRỤC", !!t.truc.trim()]];
+  let first = s.findIndex(x => !x[1]);
+  return s.map(([n, ok], i) => `<span class="${ok ? "ok" : ""} ${i === first ? "on" : ""}">${ok ? "✓ " : ""}${n}</span>`).join("");
+}
+
+function renderBench() {
+  const c = CARDS.find(x => x.code === state.cur) || CARDS[0];
+  const t = T(c.code);
+  const pw = PW[c.code], hs = HINTS[c.code];
+  const ready = t.v1.trim().length >= MIN1 && t.nghi.trim().length >= MIN_NGHI;
+  const bench = $("bench");
+  bench.className = "bench " + c.dir;
+  bench.innerHTML = `
+    <div class="top ${c.dir}">
+      <div class="kind">${c.dir === "A" ? "Hướng A · Chuyển thể đa nghệ thuật" : "Hướng B · Tái kiến tạo kết thúc"}</div>
+      <h2>${c.code} · ${esc(c.title)}</h2>
+      <div class="work">${esc(c.form)} · ${esc(c.work)}</div>
+    </div>
+    <div class="steps" id="bar">${stepBar(t)}</div>
+
+    <div class="step">
+      <h3>THỬ <em>Làm trước, gợi ý sau</em></h3>
+      <p>${esc(c.thu)}</p>
+      <label class="note" for="v1">Bản 1 của nhóm: các em mô tả sản phẩm, dán kịch bản, ghi mạch cảnh hoặc viết đoạn kết.</label>
+      <textarea id="v1" data-k="v1" placeholder="Bản 1…">${esc(t.v1)}</textarea>
+      <div class="count" id="c-v1"></div>
+      <div class="hint">
+        <button class="sec" id="hintBtn" ${t.hint >= 3 ? "disabled" : ""}>${t.hint === 0 ? "Nhóm đang bế tắc? Xem gợi ý mức 1" : t.hint < 3 ? "Vẫn chưa ra? Xem gợi ý mức " + (t.hint + 1) : "Đã mở hết ba mức gợi ý"}</button>
+        ${t.hint ? `<ol>${hs.slice(0, t.hint).map(h => `<li>${esc(h)}</li>`).join("")}</ol>` : ""}
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>NGHĨ <em>Vấp ở đâu, vì sao, lần sau làm gì?</em></h3>
+      <p>${esc(c.nghi)}</p>
+      <label class="note" for="nghi">Điều nhóm nhận ra ở bản 1</label>
+      <textarea id="nghi" data-k="nghi" style="min-height:90px" placeholder="Chỗ chưa ổn của bản 1 là…, vì…">${esc(t.nghi)}</textarea>
+    </div>
+
+    <div class="step">
+      <h3>NỐI <em>Điều đã học có thể vận dụng sang bài mới như thế nào?</em></h3>
+      <p>${esc(c.noi)}</p>
+      ${t.open ? `
+        <div class="pw"><b>Mật lệnh ${c.code}${t.alt ? " (dự phòng)" : ""}:</b> ${esc(t.alt ? pw[1] : pw[0])}</div>
+        <div class="row">${t.alt ? `<button class="sec" id="mainPw">Quay về mật lệnh chính</button>` : `<button class="sec" id="altPw">Thầy cô cho dùng mật lệnh dự phòng</button>`}</div>
+        <label class="note" for="v2" style="display:block;margin-top:12px">Bản 2 theo mật lệnh, kèm điều đã đổi và lí do</label>
+        <textarea id="v2" data-k="v2" placeholder="Bản 2…">${esc(t.v2)}</textarea>
+      ` : `
+        <div class="lock">
+          <p style="margin-top:0"><b>Mật lệnh đang khóa.</b> Mật lệnh chỉ mở khi nhóm đã có bản 1 (từ ${MIN1} kí tự) và đã ghi điều nhận ra ở bước NGHĨ.</p>
+          <button class="pri" id="openPw" ${ready ? "" : "disabled"}>Mở mật lệnh</button>
+          <span class="note" id="lockNote">${ready ? "Nhóm đã sẵn sàng." : ""}</span>
+        </div>`}
+    </div>
+
+    <div class="step">
+      <h3>CHIA SẺ <em>Góc nhìn của người khác giúp mình học thêm điều gì?</em></h3>
+      <p>${esc(c.chia)}</p>
+      <label class="note" for="chia">Góp ý của nhóm bạn, và nhóm đã tiếp nhận hay giữ ý mình, vì sao</label>
+      <textarea id="chia" data-k="chia" style="min-height:90px">${esc(t.chia)}</textarea>
+    </div>
+
+    <div class="step">
+      <h3>GIỮ TRỤC</h3>
+      <div class="truc">${esc(c.truc)}</div>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+      <label class="note" for="truc">Điều nhóm đã giữ lại qua hai bản, và lần sau sẽ vận dụng cách nghĩ này vào đâu</label>
+      <textarea id="truc" data-k="truc" style="min-height:90px">${esc(t.truc)}</textarea>
+      <p class="note">Sản phẩm cần có: ${esc(c.sp)}</p>
+    </div>
+
+    <div class="out">
+      <h3 style="font-size:20px">Xuất nhật ký</h3>
+      <p class="note">Nhật ký gom cả năm bước của nhiệm vụ này. Các em sao chép để dán vào tệp nộp bài, hoặc tải về thành tệp văn bản nếu máy cho phép.</p>
+      <div class="row">
+        <button class="pri" id="copy">Sao chép nhật ký</button>
+        <button class="sec" id="dl" hidden>Tải tệp .txt</button>
+        <button class="sec" id="clear">Làm lại nhiệm vụ này</button>
+        <span class="note" id="msg" role="status"></span>
+      </div>
+      <div id="confirm" hidden class="lock" style="margin-top:10px">
+        <p style="margin-top:0">Xóa toàn bộ bài làm của nhiệm vụ ${c.code} trên máy này?</p>
+        <div class="row"><button class="pri" id="yes">Xóa và làm lại</button><button class="sec" id="no">Giữ lại</button></div>
+      </div>
+      <pre id="log"></pre>
+    </div>`;
+  updateCounts();
+  $("log").textContent = journal(c);
+  if (downloads) $("dl").hidden = false;
+}
+
+function updateCounts() {
+  const t = T(state.cur);
+  const n = t.v1.trim().length;
+  const el = $("c-v1"); if (el) el.textContent = n >= MIN1 ? `${n} kí tự. Bản 1 đã đủ để mở mật lệnh sau bước NGHĨ.` : `${n} kí tự. Cần ít nhất ${MIN1} kí tự để mở mật lệnh.`;
+  const ready = n >= MIN1 && t.nghi.trim().length >= MIN_NGHI;
+  const b = $("openPw"); if (b) { b.disabled = !ready; $("lockNote").textContent = ready ? "Nhóm đã sẵn sàng." : ""; }
+  const bar = $("bar"); if (bar) bar.innerHTML = stepBar(t);
+}
+
+function today() {
+  const d = new Date(); const p = x => String(x).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function journal(c) {
+  const t = T(c.code), pw = PW[c.code];
+  const blk = (h, s) => `${h}\n${s.trim() || "(chưa ghi)"}\n`;
+  return [
+    `NHẬT KÝ XOAY CHIỀU · AGILITY STORY`,
+    `Nhiệm vụ: ${c.code} · ${c.title}`,
+    `Tác phẩm: ${c.work}`,
+    `Loại hình: ${c.form}`,
+    `Mã nhóm: ${state.group.trim() || "(chưa ghi)"}`,
+    `Xuất lúc: ${today()}`,
+    ``,
+    blk("THỬ · Bản 1", t.v1),
+    blk("NGHĨ · Điều nhóm nhận ra", t.nghi),
+    `NỐI · Mật lệnh${t.alt ? " (dự phòng)" : ""}\n${t.open ? (t.alt ? pw[1] : pw[0]) : "(chưa mở mật lệnh)"}\n`,
+    blk("NỐI · Bản 2", t.v2),
+    blk("CHIA SẺ · Phản hồi và quyết định", t.chia),
+    blk("GIỮ TRỤC · Điều giữ lại và lần sau", t.truc),
+    `Trục của nhiệm vụ: ${c.truc}`,
+    c.dir === "B" ? `\nGhi chú: các kết thúc trên là kết thúc giả định do nhóm sáng tạo, không phải kết thúc của nguyên tác.` : ``,
+  ].join("\n");
+}
+
+let downloads = null;
+let typingTimer;
+
+document.addEventListener("click", e => {
+  const task = e.target.closest(".task");
+  if (task) { state.cur = task.dataset.c; save(); renderList(); renderBench(); $("bench").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  const f = e.target.closest(".tabs button");
+  if (f) { state.filter = f.dataset.f; save(); renderList(); return; }
+  const id = e.target.id; if (!id) return;
+  const t = T(state.cur), c = CARDS.find(x => x.code === state.cur);
+  if (id === "openPw") { t.open = true; t.at = t.at || today(); save(); renderList(); renderBench(); $("v2")?.focus(); }
+  else if (id === "altPw") { t.alt = true; save(); renderBench(); }
+  else if (id === "mainPw") { t.alt = false; save(); renderBench(); }
+  else if (id === "hintBtn") { t.hint = Math.min(3, t.hint + 1); save(); renderBench(); }
+  else if (id === "copy") {
+    const txt = journal(c);
+    navigator.clipboard.writeText(txt).then(() => $("msg").textContent = "Đã sao chép nhật ký.").catch(() => $("msg").textContent = "Máy chưa cho sao chép tự động. Các em chọn chữ trong khung dưới rồi sao chép nhé.");
+  }
+  else if (id === "dl" && downloads) {
+    downloads.save({ filename: `nhat-ky-${c.code}${state.group.trim() ? "-" + state.group.trim().replace(/[^\w-]+/g, "") : ""}.txt`, data: journal(c) })
+      .then(() => $("msg").textContent = "Đã gửi tệp để tải về.").catch(() => $("msg").textContent = "Chưa tải được tệp. Các em dùng nút Sao chép nhé.");
+  }
+  else if (id === "clear") { $("confirm").hidden = false; }
+  else if (id === "no") { $("confirm").hidden = true; }
+  else if (id === "yes") { state.t[state.cur] = blank(); save(); renderList(); renderBench(); }
+});
+
+document.addEventListener("input", e => {
+  const k = e.target.dataset?.k;
+  if (k) {
+    T(state.cur)[k] = e.target.value;
+    updateCounts();
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => { save(); renderList(); $("log").textContent = journal(CARDS.find(x => x.code === state.cur)); }, 400);
+  } else if (e.target.id === "grp") {
+    state.group = e.target.value; save(); $("log").textContent = journal(CARDS.find(x => x.code === state.cur));
+  }
+});
+
+function start(d) {
+  load(d);
+  if (!window.claude) downloads = { save: ({ filename, data }) => new Promise(res => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type: "text/plain;charset=utf-8" })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); res(); }) };
+  $("grp").value = state.group || "";
+  renderList(); renderBench();
+  window.claude?.hot?.snapshot?.(() => state);
+  window.claude?.use?.("downloads").then(x => { downloads = x; if (x && $("dl")) $("dl").hidden = false; }).catch(() => {});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

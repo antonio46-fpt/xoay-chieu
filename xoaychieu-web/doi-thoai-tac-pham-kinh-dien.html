@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối thoại với tác phẩm kinh điển · XOAY CHIỀU – AGILITY LAB</title>
+<meta name="claude:search" content="Trang học liệu tương tác tiếng Việt: học sinh vào 15 phòng đối thoại với thông điệp của các tác phẩm văn học và bộ phim kinh điển, hiện đại (Truyện Kiều, Chí Phèo, Những người khốn khổ, Hóa thân, Ông già và biển cả, Mười hai người đàn ông giận dữ, Thế giới của Truman, Bao giờ cho đến tháng Mười, Thời hiện đại, Rashomon, Giết con chim nhại, Vùng đất linh hồn, Harry Potter, Những mảnh ghép cảm xúc, Mắt biếc), hỏi và phản biện ba nhân vật trong mỗi tác phẩm. Thông tin tác phẩm có nguồn và mức tin cậy; lời đáp là diễn giải, có ghi rõ.">
+<meta name="description" content="Đối thoại với tác phẩm kinh điển: 15 phòng đối thoại, mỗi phòng một tác phẩm văn học hoặc một bộ phim, một thông điệp đáng tranh luận và ba nhân vật để học sinh hỏi, nghe và phản biện.">
+<meta name="theme-color" content="#13807f">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;display=swap">
+<style>
+/* Xoay Chiều – Agility Lab · hoc-lieu-cao-khao.html
+   Trang tự chứa: toàn bộ kiểu dáng nằm trong thẻ <style> này, lấy theo css/mo-rong.css.
+   Không cần sửa css/style.css hay css/mo-rong.css. */
+/* Xoay Chiều – Agility Lab · mo-rong.css
+   File bổ sung cho 3 trang mới (ly-thuyet.html, nghien-cuu.html, du-an.html).
+   Đặt SAU css/style.css. Phần đầu lặp lại biến và lớp cơ bản của style.css
+   để trang vẫn hiển thị đúng khi xem riêng; khi đặt vào website, style.css
+   đã có sẵn nên phần lặp không đổi gì. KHÔNG chép đè lên css/style.css. */
+
+:root{
+  --kem:#fbf6ec;--kem2:#f4ecdc;--giay:#fffdf8;--muc:#1e2b45;--nhat:#5d6577;--vien:#e6dcc8;
+  --teal:#13807f;--teal2:#0d6463;--vang:#f2b531;--cam:#ea7333;--xanh:#2f6db5;--cham:#2b3a6b;
+  --tim:#6b48a3;
+  --bong:0 1px 2px rgba(60,40,10,.06),0 10px 30px rgba(60,40,10,.08);
+  --bong2:0 2px 6px rgba(60,40,10,.08),0 20px 50px rgba(60,40,10,.14);
+  --bo:18px;--max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--kem);color:var(--muc);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4.2vw,3.1rem)}
+h2{font-size:clamp(1.45rem,2.8vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+
+/* Đầu trang */
+.dau{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.dau .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.thuonghieu{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muc);flex:none}
+.thuonghieu svg{width:40px;height:40px;animation:xoay 14s linear infinite}
+.thuonghieu b{font-weight:800;font-size:1.08rem;letter-spacing:.02em;display:block;line-height:1.1}
+.thuonghieu small{display:block;font-size:.7rem;color:var(--nhat);line-height:1.2}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muc);font-weight:600;font-size:.86rem;white-space:nowrap}
+.menu a:hover{background:var(--kem2)}
+.menu a.dang{background:var(--teal);color:#fff}
+.nut-menu{display:none;margin-left:auto;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.bang-menu{display:none}
+@keyframes xoay{to{transform:rotate(360deg)}}
+@media (max-width:1240px){
+  .menu{display:none}.nut-menu{display:block}
+  .bang-menu.mo{display:block;position:fixed;inset:66px 0 0 0;background:var(--kem);z-index:60;overflow:auto;padding:16px 20px 40px}
+  .bang-menu a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;text-decoration:none;color:var(--muc);font-weight:700;background:var(--giay);border:1px solid var(--vien);margin-bottom:8px}
+  .bang-menu a.dang{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .bang-menu .nhom-ten{font-size:.78rem;font-weight:800;color:var(--cam);margin:14px 4px 6px}
+}
+@media (prefers-reduced-motion:reduce){.thuonghieu svg{animation:none}html{scroll-behavior:auto}}
+
+/* Nút */
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-weight:700;text-decoration:none;cursor:pointer;font-size:.98rem;line-height:1.2;min-height:44px}
+.nut.chinh{background:var(--teal);color:#fff}.nut.chinh:hover{background:var(--teal2)}
+.nut.cam{background:var(--cam);color:#fff}
+.nut.nhe{background:var(--giay);border-color:var(--vien);color:var(--muc)}
+.hang-nut{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Khung trang */
+.dau-trang{padding:44px 0 34px;background:linear-gradient(180deg,#f0e7d4 0%,var(--kem) 100%);position:relative;overflow:hidden}
+.dau-trang .mu{font-weight:800;color:var(--cam);font-size:.82rem;letter-spacing:.08em}
+.dau-trang p{color:var(--nhat);max-width:46em;font-size:1.05rem}
+section.khoi{padding:56px 0}
+section.khoi.nen2{background:var(--kem2)}
+section.khoi.toi{background:var(--cham);color:#eef1f8}
+section.khoi.toi p{color:#cfd6e6}
+.tieu-de-khoi{max-width:780px;margin-bottom:26px}
+.tieu-de-khoi .mu{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--cam)}
+.tieu-de-khoi p{color:var(--nhat)}
+.luoi{display:grid;gap:18px}
+.luoi.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.luoi.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.luoi.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:980px){.luoi.c4,.luoi.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.luoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.luoi.c2,.luoi.c3,.luoi.c4,.luoi.c5{grid-template-columns:1fr}section.khoi{padding:42px 0}}
+.the{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:22px;box-shadow:var(--bong);position:relative}
+.the p{color:var(--nhat);font-size:.95rem}
+.the p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kem2);color:var(--muc);margin:0 4px 4px 0}
+.tag.t1{background:#e0f1ef;color:#0d6463}.tag.t2{background:#fdf0d0;color:#7a5600}.tag.t3{background:#fde3d4;color:#9a3f0f}.tag.t4{background:#dde8f7;color:#1f4f8b}.tag.t5{background:#ebe3f5;color:#57348a}
+.hop-luu-y{background:#fff7e3;border:1px solid #f0d491;border-radius:14px;padding:14px 16px;font-size:.93rem}
+.hop-luu-y.xanh{background:#e8f4f2;border-color:#a9d6cf}
+.hop-luu-y.do{background:#fdeceb;border-color:#efb3ad}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--vien);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--kem2);font-weight:700}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Chỗ cô cần điền: luôn hiện rõ để không lọt lên mạng khi chưa sửa */
+.cho-dien{background:repeating-linear-gradient(45deg,#fff1c7 0 8px,#ffe7a3 8px 16px);border:1px dashed #b98500;color:#6b4b00;font-weight:700;font-size:.85em;padding:1px 7px;border-radius:6px;white-space:normal}
+
+/* Chân trang */
+.chan{background:var(--cham);color:#e9ecf5;padding:40px 0 24px;margin-top:0}
+.chan a{color:#ffd77a}
+.chan .luoi{grid-template-columns:2fr 1fr 1fr}
+@media (max-width:760px){.chan .luoi{grid-template-columns:1fr}}
+.chan small{color:#aab3cc}
+.chan ul{list-style:none;padding:0;margin:0}
+.chan li{margin:4px 0}
+
+/* Thanh mục lục trong trang */
+.muc-luc{position:sticky;top:66px;z-index:40;background:rgba(251,246,236,.95);border-bottom:1px solid var(--vien)}
+.muc-luc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.muc-luc a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--giay);text-decoration:none;color:var(--muc);font-weight:700;font-size:.85rem}
+.muc-luc a:hover{border-color:var(--teal)}
+@media (max-width:900px){.muc-luc{position:static}}
+
+
+/* Thẻ dự án */
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.loc button{border:1px solid var(--vien);background:var(--giay);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px}
+.loc button.dang{background:var(--muc);color:#fff;border-color:var(--muc)}
+
+
+/* Riêng trang học liệu Cao khảo */
+.tag.t6{background:#e4efdc;color:#3b6420}
+.tien-do{display:grid;gap:12px;background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong)}
+.tien-do .thanh{height:14px;border-radius:999px;background:var(--kem2);overflow:hidden}
+.tien-do .thanh i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--vang));transition:width .4s}
+.tien-do .chip{display:flex;flex-wrap:wrap;gap:8px}
+.tien-do .chip a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--vien);background:var(--kem);text-decoration:none;color:var(--muc);font-weight:700;font-size:.86rem;min-height:40px}
+.tien-do .chip a.xong{background:#e0f1ef;border-color:#a9d6cf;color:var(--teal2)}
+.tien-do .chip a.xong::before{content:"✓"}
+.tien-do .nho{font-size:.85rem;color:var(--nhat);margin:0}
+.vong{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.vong{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.vong{grid-template-columns:1fr}}
+.vong .the h3{font-size:1.02rem;margin-bottom:6px}
+.phan{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);box-shadow:var(--bong);margin-bottom:16px;overflow:hidden}
+.phan-dau{width:100%;display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:14px;align-items:start;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer}
+.phan-dau:hover{background:#fffaf0}
+.phan-so{width:3.2em;height:3.2em;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--teal);color:#fff}
+.phan.xong .phan-so{background:var(--vang);color:var(--muc)}
+.phan-dau h3{margin:2px 0 4px;font-size:1.15rem}
+.phan-dau .tom{font-size:.95rem;color:var(--nhat);margin:0}
+.phan-mo{font-size:1.4rem;font-weight:800;color:var(--teal);transition:transform .2s}
+.phan[data-mo="1"] .phan-mo{transform:rotate(45deg)}
+.phan-than{padding:0 20px 22px;border-top:1px dashed var(--vien)}
+.buoc-nhan{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cam);font-weight:800;margin:22px 0 8px}
+.buoc-nhan small{text-transform:none;letter-spacing:0;color:var(--nhat);font-weight:600;font-size:.86rem}
+.doc h4{margin:16px 0 6px;font-size:1.02rem}
+.doc p{max-width:50em}
+.doc ul{padding-left:1.2em;max-width:50em}
+.doc li{margin:4px 0}
+.vidu{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:12px 0}
+.vidu b{display:block;margin-bottom:4px}
+.vidu ul{margin:0}
+.ghichu{border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem;border:1px solid var(--vien);background:var(--kem)}
+.ghichu b{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.ghichu.nguon b{color:var(--teal2)}
+.ghichu.nhandinh{background:#f1ecf8;border-color:#d6c7ec}.ghichu.nhandinh b{color:#57348a}
+.ghichu.dasua{background:#e8f4f2;border-color:#a9d6cf}.ghichu.dasua b{color:var(--teal2)}
+.ghichu.chuaxm{background:#fff7e3;border-color:#f0d491}.ghichu.chuaxm b{color:#7a5600}
+.nv{background:#f7fbfa;border:1px solid #cfe5e1;border-radius:16px;padding:16px 18px;margin:14px 0}
+.nv .q{font-weight:700;margin:0 0 10px}
+.nv label.lc{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer;min-height:44px}
+.nv label.lc input{margin-top:5px;flex:none}
+.nv label.lc.dung{border-color:#7cc3a0;background:#ecf8f1}
+.nv label.lc.sai{border-color:#efb3ad;background:#fdeceb}
+.nv .hang-nut{margin-top:10px}
+.nv .nut{padding:10px 16px;font-size:.92rem}
+.phan-hoi{margin-top:10px;border-radius:12px;padding:10px 14px;background:#fff;border:1px solid var(--vien);font-size:.95rem}
+.phan-hoi.tot{border-color:#7cc3a0;background:#ecf8f1}
+.phan-hoi.chua{border-color:#f0d491;background:#fff7e3}
+.the-lat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.the-lat button{min-height:120px;border-radius:14px;border:1px solid var(--vien);background:var(--kem);padding:14px;text-align:left;cursor:pointer;font-weight:700;line-height:1.4}
+.the-lat button[aria-pressed="true"]{background:#e0f1ef;border-color:#a9d6cf;font-weight:500}
+.the-lat button small{display:block;color:var(--nhat);font-weight:600;font-size:.78rem;margin-top:6px}
+.xep{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.xep li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.xep li.dung{border-color:#7cc3a0;background:#ecf8f1}.xep li.sai{border-color:#efb3ad;background:#fdeceb}
+.xep .stt{font-weight:800;color:var(--teal2)}
+.xep .di{display:flex;gap:4px}
+.xep .di button{width:40px;height:40px;border-radius:10px;border:1px solid var(--vien);background:var(--kem);cursor:pointer;font-weight:800}
+.ghep{display:grid;gap:8px}
+.ghep .dong{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--vien);border-radius:12px;padding:8px 10px}
+.ghep .dong.dung{border-color:#7cc3a0;background:#ecf8f1}.ghep .dong.sai{border-color:#efb3ad;background:#fdeceb}
+.ghep select{width:100%;min-height:44px;border:1px solid var(--vien);border-radius:10px;padding:6px 8px;background:var(--giay)}
+@media (max-width:620px){.ghep .dong{grid-template-columns:1fr}}
+.o-viet label{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
+.o-viet textarea{width:100%;min-height:76px;border:1px solid #bfdcd6;border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}
+.o-viet textarea.dai{min-height:130px}
+.goi-y{background:var(--kem2);border-radius:14px;padding:12px 16px;border-left:4px solid var(--cam);margin-top:12px}
+.goi-y p{margin:0 0 6px}
+.tu-kiem{margin:8px 0 0;padding:0;list-style:none}
+.tu-kiem label{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;margin:4px 0;cursor:pointer}
+.tu-kiem input{margin-top:5px}
+.tra-loi{background:#fff;border:1px dashed var(--vien);border-radius:12px;padding:10px 14px;font-style:italic;margin:0 0 10px}
+.hop-buoc{border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop-buoc.chia-se{background:#fdf0d0}
+.hop-buoc.truc{background:var(--cham);color:#eef1f8}
+.hop-buoc b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hop-buoc.truc b{color:var(--vang)}
+.hop-buoc p{margin:0}
+.nut-xong{margin-top:16px}
+.loc-kho{display:grid;gap:10px;margin-bottom:16px}
+.loc-kho input{min-height:44px;border:1px solid var(--vien);border-radius:14px;padding:10px 14px;background:var(--giay);max-width:420px;width:100%}
+.dang-loc{font-size:.9rem;color:var(--nhat);margin:0}
+.kho{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.kho{grid-template-columns:1fr}}
+.de{background:var(--giay);border:1px solid var(--vien);border-radius:16px;padding:16px 18px;box-shadow:var(--bong)}
+.de .dau-de{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.de .nam{font-weight:800;font-size:1.25rem;color:var(--teal2)}
+.de .bo{font-weight:700;color:var(--nhat);font-size:.9rem}
+.de .zh{font-size:.95rem;color:var(--cham);font-weight:700}
+.de p{margin:6px 0;font-size:.95rem}
+.de .xm{font-size:.74rem;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:auto}
+.xm.ok{background:#e0f1ef;color:#0d6463}.xm.sua{background:#fde3d4;color:#9a3f0f}.xm.bc{background:#eee8dc;color:#5d6577}
+.de .gc{font-size:.86rem;color:var(--nhat);font-style:italic}
+.ts{background:var(--giay);border:1px solid var(--vien);border-radius:var(--bo);padding:18px 20px;box-shadow:var(--bong);margin-bottom:14px}
+.ts .de-dich{background:#fffaf1;border-left:4px solid var(--cham);border-radius:0 14px 14px 0;padding:12px 16px;margin:8px 0 6px}
+details.them{background:var(--giay);border:1px solid var(--vien);border-radius:16px;margin-bottom:10px;padding:0 18px}
+details.them summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+details.them[open]{padding-bottom:16px}
+.khoa{max-width:46em;margin-bottom:18px}
+.an-chu{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.phan-dau{grid-template-columns:2.6em minmax(0,1fr) 1.4em;gap:10px;padding:16px}.phan-so{width:2.6em;height:2.6em}.phan-than{padding:0 14px 18px}}
+@media print{.dau,.muc-luc,.chan,.hang-nut,.tien-do,.loc-kho,.phan-mo,button.nut{display:none!important}.phan-than{display:block!important}.phan,.de,.ts{box-shadow:none;break-inside:avoid}details.them{display:block}}
+
+</style>
+
+<style>
+/* Riêng trang Đối thoại với tác phẩm kinh điển */
+.the-tp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;background:#fffaf1;border:1px solid var(--vien);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:.93rem}
+@media (max-width:640px){.the-tp{grid-template-columns:1fr}}
+.the-tp b{color:var(--cham)}
+.tom-tp{margin:10px 0}
+.tom-tp .nhan-tom,.khoanh .nhan-tom{display:block;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--nhat);margin-bottom:4px}
+.thong-diep{background:#f6f1e6;border-left:4px solid var(--cam,#e07a3f);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0}
+.thong-diep b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:#9a3f0f;margin-bottom:4px}
+.thong-diep p{margin:0}
+.luu-y-tp{font-size:.9rem;background:#fff7e3;border:1px dashed #f0d491;border-radius:12px;padding:8px 12px;margin:10px 0}
+.tab-ng{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.tab-ng button{min-height:44px;border-radius:999px;border:1px solid var(--vien);background:var(--kem);padding:8px 14px;font-weight:700;cursor:pointer;color:var(--muc)}
+.tab-ng button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tab-ng button.da-gap::after{content:" ✓"}
+.ng{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:16px 18px}
+.ng-dau h4{margin:0;font-size:1.15rem}
+.ng-dau .nam{font-size:.9rem;color:var(--nhat);margin:2px 0 8px}
+.khoanh{background:#f4f6fb;border:1px solid #d9dfee;border-radius:14px;padding:12px 16px;margin:12px 0}
+.khoanh p{margin:0}
+.loi-goc{border:1px solid #cfe5e1;background:#f7fbfa;border-radius:14px;padding:12px 16px;margin:12px 0}
+.loi-goc .nhan{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--teal2);margin-bottom:6px}
+.loi-goc .goc{font-size:1.02rem;margin:4px 0;font-style:italic;white-space:pre-line}
+.loi-goc .dich{font-weight:700;margin:6px 0;white-space:pre-line}
+.loi-goc .ng-nguon{font-size:.86rem;color:var(--nhat);margin:6px 0 0}
+.loi-goc .ng-ghi{font-size:.86rem;margin:6px 0 0}
+.tin{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;letter-spacing:0;text-transform:none;font-weight:800}
+.tin.cao{background:#e0f1ef;color:#0d6463}.tin.kha{background:#fdf0d0;color:#7a5600}.tin.tb{background:#fde3d4;color:#9a3f0f}
+.loi-dap{background:#f1ecf8;border:1px solid #d6c7ec;border-radius:16px;padding:12px 16px;margin:12px 0}
+.loi-dap .nhan-dg{display:block;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#57348a;margin-bottom:6px}
+.loi-dap p{margin:0}
+.ban-em{background:#fff7e3;border:1px dashed #f0d491;border-radius:14px;padding:10px 14px;margin:10px 0;font-style:italic}
+.chon-gan label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:6px 0;cursor:pointer;min-height:44px}
+.hop-tram{background:#e4efdc;border-radius:14px;padding:12px 16px;margin:14px 0 0}
+.hop-tram b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:#3b6420}
+.hop-tram p{margin:0}
+.hop-tram a{font-weight:700}
+.nguyen-tac{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.nguyen-tac{grid-template-columns:1fr}}
+.nguyen-tac .the p{margin:0}
+.chu-giai-tin{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-top:12px}
+.trich .dong{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.trich .giai{grid-column:1/-1;font-size:.9rem;margin:4px 0 0}
+.vong5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.vong5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.vong5{grid-template-columns:1fr}}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.loc button{min-height:40px;border-radius:999px;border:1px solid var(--vien);background:#fff;padding:6px 14px;font-weight:700;cursor:pointer;color:var(--muc)}
+.loc button[aria-pressed="true"]{background:var(--cham);border-color:var(--cham);color:#fff}
+@media print{.tab-ng,.loc{display:none}.ng{display:block!important;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="dau"><div class="wrap">
+<a class="thuonghieu" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g><path d="M0 0 L0 -44 A44 44 0 0 1 31 -31 Z" fill="#13807f"/><path d="M0 0 L44 0 A44 44 0 0 1 31 31 Z" fill="#f2b531"/><path d="M0 0 L0 44 A44 44 0 0 1 -31 31 Z" fill="#ea7333"/><path d="M0 0 L-44 0 A44 44 0 0 1 -31 -31 Z" fill="#2f6db5"/></g><circle r="9" fill="#fffdf8" stroke="#1e2b45" stroke-width="3"/></svg><span><b>XOAY CHIỀU</b><small>AGILITY LAB</small></span></a>
+<nav class="menu" aria-label="9 phân hệ"><a href="khao-sat.html">Test</a><a href="nhat-ky.html">Journal</a><a href="challenge.html">Challenge</a><a href="truyen-tranh.html">Comics</a><a href="rap-phim.html">Cinema</a><a href="the-tram.html">Debate</a><a href="an-pham.html">Everyday</a><a href="ket-qua.html">Research</a><a href="giao-vien.html">Teacher</a></nav>
+<button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
+</div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Đề tài</p><a href="ly-thuyet.html">Nền tảng khoa học</a><a href="nghien-cuu.html">Kết quả nghiên cứu</a><a href="du-an.html">Dự án học sinh</a><p class="nhom-ten">Học liệu</p><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a><a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a><a href="doi-thoai-tac-pham-kinh-dien.html" class="dang">Đối thoại với tác phẩm kinh điển</a><a href="xuong-chuyen-the-van-hoc.html">Xưởng chuyển thể văn học</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
+
+<main>
+<section class="dau-trang">
+  <div class="wrap">
+    <p class="mu">HỌC LIỆU NGỮ VĂN · ĐỐI THOẠI</p>
+    <h1>Đối thoại với tác phẩm kinh điển</h1>
+    <p>Có những cuốn sách và những bộ phim, dù đã đi qua nhiều thế hệ hay mới ra đời gần đây, vẫn khiến người ta tranh luận. Chúng không trao cho ta một bài học có sẵn, mà đặt ra những câu hỏi khó: có nên hi sinh vì gia đình, có nên nói dối vì thương, có nên đứng một mình trước số đông. Trang này mời các em vào 15 phòng đối thoại, gồm 5 tác phẩm văn học và 10 bộ phim. Ở mỗi phòng có một thông điệp cần đối thoại và ba nhân vật để em gặp gỡ.</p>
+    <p>Em đặt câu hỏi, nghe nhân vật đáp, rồi phản biện lại. Lời đáp trên trang là <b>diễn giải</b> do người soạn đặt vào lời nhân vật, không phải lời trong tác phẩm. Phần tóm tắt được viết bằng lời của học liệu; những câu trong khung “Lời trong tác phẩm” thì có nguồn và có ghi mức tin cậy. Trang không chấm điểm, không hỏi họ tên, và những gì em viết chỉ lưu trên chiếc máy em đang dùng.</p>
+    <div class="hang-nut"><a class="nut chinh" href="#phong-1" data-sang="1">Vào phòng 1</a><a class="nut nhe" href="#trich-dung">Trích cho đúng</a><a class="nut nhe" href="#tu-lap">Tự mở phòng</a></div>
+  </div>
+</section>
+
+<section class="khoi" id="cach">
+  <div class="wrap">
+    <div id="khoa" class="hop-luu-y khoa" hidden></div>
+    <div class="tieu-de-khoi"><p class="mu">CÁCH VÀO MỘT PHÒNG ĐỐI THOẠI</p><h2>Năm bước, quanh một trục</h2><p>Mỗi phòng đi theo vòng xoay quen thuộc của Xoay Chiều và kết thúc bằng lời nhắc GIỮ TRỤC. Một phòng vừa một buổi khoảng 25 phút, nếu em đã đọc hoặc đã xem tác phẩm.</p></div>
+    <div class="vong5">
+      <div class="the"><span class="tag t3">1</span><h3>Thử</h3><p>Em ghi lại suy nghĩ của mình trước khi gặp các nhân vật. Lời đáp của nhân vật chỉ mở ra sau khi em đã viết.</p></div>
+      <div class="the"><span class="tag t2">2</span><h3>Gặp</h3><p>Em đọc phần tóm tắt và khoảnh khắc trong tác phẩm, rồi đặt câu hỏi của phòng cho từng nhân vật.</p></div>
+      <div class="the"><span class="tag t1">3</span><h3>Nghĩ</h3><p>Em trả lời câu nhân vật hỏi lại, tự viết một lời phản biện, rồi nhìn lại suy nghĩ ban đầu của mình.</p></div>
+      <div class="the"><span class="tag t4">4</span><h3>Nối</h3><p>Em đưa tác phẩm vào bài viết như một dẫn chứng có nguồn, và nói rõ ý kiến của chính mình.</p></div>
+      <div class="the"><span class="tag t5">5</span><h3>Chia sẻ</h3><p>Em rủ hai bạn đóng vai ba nhân vật, tranh luận với nhau rồi đổi vai.</p></div>
+    </div>
+    <div class="tieu-de-khoi" style="margin-top:34px"><p class="mu">BA ĐIỀU KHI DẪN TÁC PHẨM</p><h2>Dẫn cho trung thực</h2></div>
+    <div class="nguyen-tac">
+      <div class="the"><span class="tag t2">1</span><p>Khi dẫn tác phẩm, em ghi rõ tên tác phẩm, tác giả hoặc đạo diễn và năm. Nếu chỉ nhớ ý, em viết “đại ý là…” và không đặt trong ngoặc kép.</p></div>
+      <div class="the"><span class="tag t2">2</span><p>Lời của nhân vật không phải lúc nào cũng là quan điểm của nhà văn hay người làm phim. Câu nói của bà cô Thị Nở hay của Christof là lời nhân vật, có khi chính là điều tác phẩm muốn phê phán.</p></div>
+      <div class="the"><span class="tag t2">3</span><p>Lời đáp của nhân vật trên trang này là diễn giải do người soạn viết. Em không đặt những lời ấy trong ngoặc kép như thể nhân vật đã nói trong tác phẩm.</p></div>
+    </div>
+    <div class="chu-giai-tin"><span><span class="tin cao">Tin cậy cao</span> Đã đối chiếu với văn bản gốc của tác phẩm.</span><span><span class="tin kha">Tin cậy khá</span> Đối chiếu qua nguồn thứ cấp đáng tin (bách khoa, bài phê bình), chưa xem trực tiếp bản gốc.</span><span><span class="tin tb">Cần kiểm tra thêm</span> Các nguồn chưa thống nhất hoặc học liệu chưa đối chiếu được.</span></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="cac-phong">
+  <div class="wrap">
+    <div class="tien-do" data-khoa>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b>Hành trình của em</b><span>Đã đối thoại xong <b id="so-xong">0/15</b> phòng</span></div>
+      <div class="thanh" role="presentation"><i id="thanh"></i></div>
+      <div class="chip" id="chip-phong"></div>
+      <p class="nho">Tiến độ và bài viết lưu trên trình duyệt của máy này. Nếu em dùng máy chung, bạn khác dùng máy sẽ thấy bài của em. <button type="button" id="nut-xoa" class="nut nhe" style="min-height:36px;padding:6px 12px;font-size:.85rem">Xoá tiến độ trên máy này</button></p>
+    </div>
+    <div class="tieu-de-khoi" style="margin-top:34px" data-khoa><p class="mu">15 PHÒNG ĐỐI THOẠI</p><h2>Mỗi phòng một tác phẩm, một câu hỏi, ba nhân vật</h2><p>Em không cần vào hết các phòng. Em chọn tác phẩm em đã đọc hoặc đã xem, hoặc phòng mà thầy cô gợi ý cho buổi học. Trang chỉ tóm tắt tác phẩm, không thay cho việc đọc sách hay xem phim. Nhiều phòng có đường dẫn sang <a href="doi-thoai-triet-gia.html">bàn tròn của các nhà tư tưởng</a> cùng chủ đề.</p></div>
+    <div class="loc" id="loc" data-khoa role="group" aria-label="Lọc theo loại tác phẩm"><button type="button" data-loc="tat" aria-pressed="true">Tất cả</button><button type="button" data-loc="van" aria-pressed="false">Văn học</button><button type="button" data-loc="phim" aria-pressed="false">Phim</button></div>
+    <div id="ds-phong" data-khoa></div>
+  </div>
+</section>
+
+<section class="khoi" id="trich-dung" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">TRÍCH CHO ĐÚNG</p><h2>Câu nào thật sự có trong tác phẩm?</h2><p>Nhiều câu văn, câu thoại nổi tiếng được nhớ chệch hoặc gắn nhầm người nói. Em đọc sáu câu dưới đây, xếp mỗi câu vào một loại, rồi bấm Kiểm tra.</p></div>
+    <div class="nv" id="trich"></div>
+  </div>
+</section>
+
+<section class="khoi nen2" id="tu-lap" data-khoa>
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">TỰ MỞ PHÒNG</p><h2>Phòng đối thoại của riêng em</h2><p>Em chọn một cuốn sách hay một bộ phim em yêu thích, tìm thông điệp em muốn tranh luận, rồi mời ba nhân vật. Trước khi đóng vai, em cần ghi được thông tin tác phẩm có nguồn rõ ràng.</p></div>
+    <div class="nv">
+      <div class="o-viet"><label for="o-tl-tp">Tác phẩm: tên, tác giả hoặc đạo diễn, năm (và em tra thông tin ở đâu)</label><textarea id="o-tl-tp" data-luu="tl-tp"></textarea></div>
+      <div class="o-viet"><label for="o-tl-td">Thông điệp em muốn đối thoại, viết thành một câu hỏi</label><textarea id="o-tl-td" data-luu="tl-td"></textarea></div>
+      <div class="o-viet"><label for="o-tl-nv1">Nhân vật 1: tên, vai trong tác phẩm và một khoảnh khắc em tóm tắt bằng lời của mình</label><textarea id="o-tl-nv1" data-luu="tl-nv1"></textarea></div>
+      <div class="o-viet"><label for="o-tl-nv2">Nhân vật 2: tên, vai trong tác phẩm và một khoảnh khắc em tóm tắt bằng lời của mình</label><textarea id="o-tl-nv2" data-luu="tl-nv2"></textarea></div>
+      <div class="o-viet"><label for="o-tl-nv3">Nhân vật 3: tên, vai trong tác phẩm và một khoảnh khắc em tóm tắt bằng lời của mình</label><textarea id="o-tl-nv3" data-luu="tl-nv3"></textarea></div>
+      <div class="o-viet"><label for="o-tl-dap">Em đóng vai một nhân vật và trả lời câu hỏi của phòng. Nhớ ghi rõ đây là lời diễn giải của em.</label><textarea id="o-tl-dap" data-luu="tl-dap" class="dai"></textarea></div>
+      <div class="goi-y"><p><b>Gợi ý tìm nguồn</b></p><p>Em ưu tiên sách giáo khoa, sách in có ghi người dịch, trang của nhà xuất bản hoặc hãng phim, các thư viện số lưu văn bản gốc. Với phim, em ghi tên đạo diễn và năm phát hành. Em không chép dài lời thoại hay đoạn văn, chỉ tóm tắt bằng lời của mình.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="khoi" id="nguon-khoi">
+  <div class="wrap">
+    <div class="tieu-de-khoi"><p class="mu">NGUỒN VÀ ĐỘ TIN CẬY</p><h2>Thông tin trên trang được đối chiếu ở đâu</h2></div>
+    <details class="them"><summary>Nguồn đã đối chiếu và mức tin cậy</summary><ul id="ds-nguon"></ul></details>
+    <details class="them"><summary>Những chỗ chưa xác minh được</summary><ul id="ds-chua-xm"></ul></details>
+    <details class="them"><summary>Dành cho thầy cô</summary><div class="doc">
+      <p>Mỗi phòng vừa một buổi khoảng 25 phút khi học sinh đã đọc hoặc đã xem tác phẩm: 3 phút Thử, 12 phút gặp ba nhân vật, 5 phút Nghĩ, 5 phút Nối. Phần Chia sẻ hợp với giờ học trên lớp, khi ba em đóng vai ba nhân vật. Với tác phẩm học sinh chưa biết, thầy cô có thể dành thêm một buổi để đọc đoạn trích trong sách giáo khoa hoặc chiếu một trích đoạn phim từ bản có bản quyền. Trang không chứa phim và không đưa đường dẫn xem phim.</p>
+      <p>Lời đáp của nhân vật do người soạn viết, bám vào diễn biến của tác phẩm nhưng vẫn là một cách đọc. Thầy cô có thể dùng chính những lời đáp ấy làm đề phản biện: “Theo em, người soạn đã hiểu đúng nhân vật Javert chưa? Chi tiết nào trong tác phẩm cho thấy điều đó?”.</p>
+      <p>Một vài tác phẩm có bạo lực hoặc cái chết (Chí Phèo, Những người khốn khổ, Hóa thân). Học liệu chỉ nhắc đến ở mức cần thiết. Nếu thấy học sinh xúc động mạnh, thầy cô nên dừng lại trò chuyện riêng với em ấy.</p>
+      <p>Trang không gửi bài đi đâu. Nếu muốn thu sản phẩm, thầy cô đề nghị học sinh chép phần Nối vào vở hoặc nhật ký học tập.</p>
+    </div></details>
+    <p class="hop-luu-y xanh" style="margin-top:16px">Phần tóm tắt và lời dịch là của học liệu. Học liệu không chép lời thoại phim hay đoạn văn của các tác phẩm còn bản quyền. Muốn đọc thêm các câu hỏi lớn của nhân loại, em xem trang <a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="chan"><div class="wrap"><div class="luoi">
+<div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
+<div><small>Học liệu</small><ul><li><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a></li><li><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a></li><li><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a></li><li><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a></li><li><a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a></li><li><a href="doi-thoai-tac-pham-kinh-dien.html">Đối thoại với tác phẩm kinh điển</a></li><li><a href="xuong-chuyen-the-van-hoc.html">Xưởng chuyển thể văn học</a></li></ul></div>
+<div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="nhat-ky.html">Agility Journal</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="giao-vien.html">Agility Teacher</a></li></ul></div>
+</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Trang này không hỏi họ tên, không cần tài khoản và không gửi bài đi đâu. Những gì em viết chỉ lưu trên trình duyệt của chiếc máy em đang dùng.</small></p></div></footer>
+
+<script>
+
+/* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
+   MO_TU_NGAY : trước ngày này, trang chỉ hiện các phòng đối thoại khi đường dẫn có thêm ?lop=tn
+                (dành cho lớp thực nghiệm). Từ ngày này, trang mở cho mọi người.
+                Muốn mở ngay cho tất cả, để MO_TU_NGAY = "". */
+const MO_TU_NGAY = "2027-01-21";
+</script>
+<script>
+window.XC_TP = {
+ "tin": {
+  "cao": {
+   "nhan": "Tin cậy cao",
+   "giai": "Đã đối chiếu với văn bản gốc của tác phẩm."
+  },
+  "kha": {
+   "nhan": "Tin cậy khá",
+   "giai": "Đối chiếu qua nguồn thứ cấp đáng tin (bách khoa, bài phê bình), chưa xem trực tiếp bản gốc."
+  },
+  "tb": {
+   "nhan": "Cần kiểm tra thêm",
+   "giai": "Các nguồn chưa thống nhất hoặc học liệu chưa đối chiếu được."
+  }
+ },
+ "phong": [
+  {
+   "id": "p1",
+   "so": 1,
+   "loai": "van",
+   "ten": "Truyện Kiều",
+   "tenGoc": "Đoạn trường tân thanh",
+   "tacGia": "Nguyễn Du",
+   "nam": "đầu thế kỉ XIX",
+   "nuoc": "Việt Nam",
+   "the": "truyện thơ Nôm, 3254 câu lục bát",
+   "tin": "cao",
+   "kiem": "Câu thơ đối chiếu với bản quốc ngữ trên Wikisource tiếng Việt. Các bản Kiều có thể khác nhau vài chữ.",
+   "cauHoi": "Hi sinh vì gia đình: đáng phục hay đáng tiếc?",
+   "tom": "Gia đình Thúy Kiều bị vu oan, cha và em trai bị bắt giam. Kim Trọng, người Kiều đã thề nguyền, lại đang đi xa lo tang cho người chú. Kiều quyết định bán mình lấy tiền chuộc cha, rồi nhờ em gái là Thúy Vân thay mình kết duyên với Kim Trọng. Từ đó nàng trải qua mười lăm năm lưu lạc, chịu nhiều đau khổ. Khi đoàn tụ, Kiều và Kim Trọng chọn giữ tình xưa bằng tình bạn chứ không nối lại duyên vợ chồng.",
+   "thongDiep": "Nhiều người đọc thấy Truyện Kiều ca ngợi chữ hiếu và tấm lòng hi sinh của Kiều. Cũng có người đặt câu hỏi: một cô gái mười mấy tuổi có nên phải gánh cả số phận gia đình, và cái giá của sự hi sinh ấy có quá đắt không?",
+   "thu": "Trước khi gặp các nhân vật, em ghi lại suy nghĩ của mình: nếu người thân gặp nạn và chỉ mình em cứu được, nhưng phải đánh đổi ước mơ hay tình yêu của mình, em sẽ nghĩ gì đầu tiên?",
+   "nv": [
+    {
+     "ten": "Thúy Kiều",
+     "vai": "người con gái tài sắc, chọn bán mình chuộc cha",
+     "khoanh": "Đêm gia biến, Kiều tự hỏi chữ tình và chữ hiếu bên nào nặng hơn, rồi chọn gác lời thề với Kim Trọng lại để cứu cha.",
+     "trich": {
+      "goc": "Để lời thệ hải minh sơn,\nLàm con trước phải đền ơn sinh thành.",
+      "nguon": "Nguyễn Du, Truyện Kiều, đoạn Kiều bán mình; đối chiếu bản quốc ngữ trên Wikisource tiếng Việt.",
+      "tin": "cao",
+      "ghi": "Ngay trước đó, Kiều tự hỏi: “Bên tình bên hiếu, bên nào nặng hơn?”."
+     },
+     "dap": "Em hỏi ta có hối hận không. Ta nghĩ lâu lắm mới trả lời được câu ấy. Đêm hôm đó, ta không có nhiều con đường để chọn. Cha ta bị trói, em ta bị đánh, nhà cửa tan hoang, mà người ta yêu lại ở rất xa. Ta chọn cứu cha vì ta không thể nhìn người đã sinh ra mình chịu khổ mà làm ngơ. Nhưng ta không muốn em nghĩ rằng hi sinh là điều đẹp đẽ tự nó. Mười lăm năm sau đó là những năm ta mất đi rất nhiều thứ, có những thứ không bao giờ lấy lại được. Điều đáng quý trong lựa chọn của ta là tấm lòng thương người thân, chứ không phải nỗi đau ta đã phải chịu.",
+     "hoiLai": "Có khi nào em làm một việc vì người thân mà trong lòng vẫn tiếc cho điều mình phải bỏ lại không?",
+     "pb": {
+      "em": "Nếu là em, em sẽ tìm cách khác, ví dụ nhờ Kim Trọng giúp, chứ không bán mình như vậy.",
+      "dap": "Em nghĩ được nhiều cách là điều tốt, và ta mong ở thời của em, người gặp nạn có nhiều cách hơn để tự cứu mình. Thời của ta, một cô gái không có tiếng nói trước quan nha, cũng không có của cải riêng. Kim Trọng đang ở xa, mà việc thì gấp. Em có thể chê lựa chọn của ta là vội vàng, ta không giận. Nhưng khi em xét một lựa chọn, hãy nhìn cả những con đường người ấy thật sự có lúc đó."
+     }
+    },
+    {
+     "ten": "Kim Trọng",
+     "vai": "người yêu của Kiều, trở về khi Kiều đã ra đi",
+     "khoanh": "Kim Trọng trở về thì Kiều đã bán mình. Chàng đau đớn, về sau kết duyên với Thúy Vân theo lời gửi gắm của Kiều, nhưng vẫn đi tìm Kiều suốt nhiều năm.",
+     "dap": "Khi ta trở lại vườn Thúy, mọi thứ đã khác. Người ta yêu đã đi, chỉ để lại lời nhờ em gái thay mình. Lúc đầu ta thấy mình bị gạt ra khỏi một quyết định lẽ ra cũng là của ta. Kiều đã chọn một mình, không hỏi ta. Về sau ta hiểu hơn: lúc ấy nàng không có thời gian để chờ ai. Nhưng ta vẫn nghĩ rằng hi sinh thật lòng cũng cần được nói ra với những người mình thương. Giá như ta biết sớm hơn, có lẽ ta đã không thể làm gì, nhưng ít ra ta đã được cùng nàng gánh nỗi đau ấy.",
+     "hoiLai": "Khi em quyết định một việc lớn vì người khác, em có hỏi ý những người cũng bị ảnh hưởng bởi quyết định ấy không?",
+     "pb": {
+      "em": "Anh lấy Thúy Vân rồi mà vẫn đi tìm Kiều, như vậy có công bằng với Thúy Vân không?",
+      "dap": "Câu hỏi của em làm ta day dứt. Ta thương Thúy Vân bằng tấm lòng biết ơn và trách nhiệm, còn với Kiều là một món nợ chưa trả. Ta không chắc mình đã làm đúng với cả hai người. Có lẽ chính vì vậy mà câu chuyện này cứ khiến người đọc tranh cãi mãi."
+     }
+    },
+    {
+     "ten": "Thúy Vân",
+     "vai": "em gái của Kiều, nhận lời thay chị kết duyên với Kim Trọng",
+     "khoanh": "Trước khi đi, Kiều trao lại kỉ vật và nhờ Vân thay mình đáp nghĩa Kim Trọng. Vân nhận lời và giữ lời hứa ấy.",
+     "dap": "Người ta hay nhắc đến chị Kiều mà ít ai hỏi em đã nghĩ gì. Đêm chị nhờ em, em thương chị lắm, nên em nhận lời. Em cũng là người hi sinh, chỉ là theo một cách lặng lẽ hơn. Em kết duyên với một người vẫn còn thương chị mình, và em chấp nhận điều đó. Em kể ra không phải để so ai khổ hơn ai. Em chỉ muốn nói rằng trong một gia đình, khi một người hi sinh, thường sẽ có thêm những người khác cũng phải gánh một phần, chỉ là phần của họ ít được kể lại.",
+     "hoiLai": "Trong nhà em, có ai đang lặng lẽ gánh một phần việc mà ít ai nhận ra không?",
+     "pb": {
+      "em": "Chị nhận lời nhanh quá. Chị có thật sự muốn lấy Kim Trọng không, hay chỉ vì thương chị Kiều?",
+      "dap": "Em hỏi đúng vào điều em ít khi tự hỏi mình. Có lẽ cả hai đều có. Nhưng em nghĩ một lời hứa nhận vì thương vẫn có thể trở thành một cuộc sống tử tế, nếu mình sống với nó bằng lòng thành. Chuyện đó không đơn giản, và em hiểu vì sao bạn băn khoăn."
+     }
+    }
+   ],
+   "noi": "Nếu gặp một đề nghị luận về sự hi sinh hay về trách nhiệm với gia đình, em sẽ dùng lựa chọn của nhân vật nào làm dẫn chứng? Em viết một câu nêu dẫn chứng (ghi rõ tác phẩm, tác giả) và một câu nói em đồng tình đến đâu.",
+   "truc": "Câu hỏi của phòng này là: hi sinh vì gia đình đáng phục hay đáng tiếc. Em có thể vừa thương Kiều vừa không muốn ai phải chịu cảnh như Kiều. Hãy giữ câu hỏi ấy, đừng để cảm xúc kéo em trượt sang chuyện khác.",
+   "ban": [
+    {
+     "so": 7,
+     "ten": "Giữ chữ tín có phải lúc nào cũng dễ?"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "so": 2,
+   "loai": "van",
+   "ten": "Chí Phèo",
+   "tenGoc": "",
+   "tacGia": "Nam Cao",
+   "nam": "1941",
+   "nuoc": "Việt Nam",
+   "the": "truyện ngắn",
+   "tin": "cao",
+   "kiem": "Lời nhân vật đối chiếu với bản in năm 1941 (tập Đôi lứa xứng đôi) trên Wikisource tiếng Việt. Đây là tên Nhà xuất bản Đời Mới đặt khi in; về sau Nam Cao đặt lại tên Chí Phèo.",
+   "cauHoi": "Con người trở nên xấu vì hoàn cảnh, hay vì chính mình?",
+   "tom": "Chí Phèo là đứa trẻ bị bỏ rơi bên lò gạch cũ, lớn lên đi ở cho nhà người. Sau bảy, tám năm ở tù, mà theo lời Chí là do Bá Kiến đẩy vào, Chí trở về làng thành kẻ say rượu, rạch mặt ăn vạ và làm tay sai cho Bá Kiến. Một đêm gặp Thị Nở, được chăm sóc bằng bát cháo hành, Chí bỗng thèm được sống lương thiện. Nhưng bà cô của Thị Nở ngăn cản, Thị Nở từ chối, và Chí rơi lại vào tuyệt vọng. Truyện kết thúc bằng cái chết của cả Bá Kiến lẫn Chí Phèo.",
+   "thongDiep": "Truyện thường được đọc như lời tố cáo một xã hội đã cướp đi nhân hình và nhân tính của người nông dân. Nhưng học sinh vẫn có quyền hỏi: nếu mọi lỗi đều do hoàn cảnh, thì trách nhiệm của mỗi người với việc mình làm nằm ở đâu?",
+   "luuY": "Truyện có bạo lực và cái chết. Thầy cô nên dẫn dắt nhẹ nhàng; học liệu chỉ nhắc đến kết thúc ở mức cần thiết.",
+   "thu": "Em nghĩ về một người em từng thấy cư xử rất tệ. Em có biết điều gì đã xảy ra trong đời người ấy không? Biết thêm điều đó có làm em nhìn họ khác đi không?",
+   "nv": [
+    {
+     "ten": "Chí Phèo",
+     "vai": "người nông dân bị đẩy thành kẻ say rượu, ăn vạ",
+     "khoanh": "Sau bát cháo hành, Chí tỉnh lại và mong được làm hòa với mọi người. Khi bị từ chối, Chí đến nhà Bá Kiến và hỏi ai cho mình được lương thiện.",
+     "trich": {
+      "goc": "Ai cho tao lương-thiện? Làm thế nào cho mất được những vết mảnh chai trên mặt này?",
+      "nguon": "Nam Cao, Chí Phèo (bản in trong tập Đôi lứa xứng đôi, 1941, ghi viết tháng 2/1941); đối chiếu trên Wikisource tiếng Việt.",
+      "tin": "cao",
+      "ghi": "Giữ nguyên chính tả của bản in năm 1941 (lương-thiện). Trước đó, truyện kể Chí “thèm lương-thiện, hắn muốn làm hòa với mọi người biết bao!”."
+     },
+     "dap": "Có một sáng tôi tỉnh dậy, nghe tiếng chim hót, tiếng người đi chợ, và tôi thấy mình đã già mà chưa từng sống một ngày cho ra người. Bát cháo hành của Thị Nở làm tôi nhớ ra mình cũng từng hiền lành, từng mơ có một gia đình nhỏ. Em hỏi tôi có lỗi không. Tôi có lỗi, tôi đã làm khổ biết bao người. Nhưng em thử nghĩ: khi một người muốn quay lại làm người tử tế, mà cả làng đều đóng cửa, thì người ấy đi về đâu? Tôi không xin em tha thứ. Tôi chỉ mong em nhìn những người như tôi lâu hơn một chút trước khi kết luận.",
+     "hoiLai": "Nếu một bạn trong lớp từng mắc lỗi lớn và bây giờ muốn thay đổi, em có sẵn lòng cho bạn ấy một cơ hội không?",
+     "pb": {
+      "em": "Nhưng nhiều người nghèo khổ như Chí vẫn sống lương thiện. Hoàn cảnh không thể là lí do cho mọi việc xấu.",
+      "dap": "Em nói đúng, và tôi không muốn đổ hết cho người khác. Có những người nghèo hơn tôi mà vẫn giữ được mình. Nhưng em cũng thấy đấy, tôi bị đẩy vào tù khi còn rất trẻ, ra tù thì bị người ta dùng làm tay sai. Mỗi người có một phần trách nhiệm, và hoàn cảnh cũng có phần của nó. Nếu em chỉ nhìn một phía, em sẽ hoặc quá khắt khe, hoặc quá dễ dãi."
+     }
+    },
+    {
+     "ten": "Thị Nở",
+     "vai": "người đàn bà xấu, nghèo, đã chăm sóc Chí một đêm",
+     "khoanh": "Thị Nở nấu cho Chí bát cháo hành khi Chí ốm. Đến khi định về nhà hỏi bà cô chuyện ở với Chí, thị bị bà cô mắng và quay lại từ chối Chí.",
+     "dap": "Người ta bảo tôi ngẩn ngơ, xấu xí, nên chẳng ai để ý tôi nghĩ gì. Đêm ấy tôi thấy Chí ốm, tôi thương, thế là tôi nấu cháo. Chỉ là một việc nhỏ thôi, vậy mà Chí thay đổi hẳn. Tôi không ngờ một bát cháo lại có sức như vậy. Nhưng rồi tôi nghe lời bà cô và quay lưng lại với Chí. Tôi không biết mình sai hay đúng, vì tôi cũng sợ người làng cười chê. Em có thấy không, người tốt bụng cũng có thể bỏ cuộc khi bị số đông phản đối.",
+     "hoiLai": "Có lần nào em định làm một việc tốt nhưng rồi thôi vì sợ người khác nghĩ khác về mình không?",
+     "pb": {
+      "em": "Chị bỏ Chí đúng lúc anh ấy cần chị nhất. Chị cũng có lỗi trong bi kịch này.",
+      "dap": "Có lẽ vậy. Tôi cũng chẳng có ai bênh vực mình, nên tôi nghe theo người nói to nhất. Em có thể trách tôi, nhưng em cũng nên tự hỏi: nếu cả làng không ai đứng về phía mình, em có đủ can đảm để đứng một mình không?"
+     }
+    },
+    {
+     "ten": "Bà cô Thị Nở",
+     "vai": "người giữ nếp nhà, ngăn cháu đến với Chí",
+     "khoanh": "Nghe cháu kể chuyện, bà cô nổi giận, cho rằng cháu mình đi lấy một thằng không cha là điều nhục nhã.",
+     "trich": {
+      "goc": "Đã nhịn được đến bằng này tuổi thì nhịn hẳn; ai lại đi lấy thằng Chí-Phèo!",
+      "nguon": "Nam Cao, Chí Phèo (bản in năm 1941); đối chiếu trên Wikisource tiếng Việt.",
+      "tin": "cao",
+      "ghi": "Đây là lời của nhân vật, không phải quan điểm của nhà văn."
+     },
+     "dap": "Em đừng vội nghĩ tôi ác. Tôi sống cả đời trong cái làng này, tôi biết người ta nói ra nói vào thế nào. Cái thằng ấy say rượu, rạch mặt, ai cũng sợ. Tôi chỉ muốn giữ cho cháu tôi khỏi khổ và giữ cho nhà tôi khỏi bị người ta cười. Nhưng giờ nghĩ lại, có lẽ tôi chỉ nhìn thấy cái tiếng của nhà mình mà không nhìn thấy con người đang muốn đổi khác. Nhiều khi người ta làm hại người khác không phải bằng dao, mà bằng một lời phán xét đóng sập cửa.",
+     "hoiLai": "Em đã bao giờ phán xét ai đó chỉ dựa vào lời đồn hoặc quá khứ của họ chưa?",
+     "pb": {
+      "em": "Bà lo cho cháu là đúng thôi. Ai dám chắc Chí sẽ thay đổi thật?",
+      "dap": "Đúng là không ai dám chắc. Nỗi lo của tôi có lí do. Nhưng lo cho người thân là một chuyện, còn tước đi cơ hội của người khác mà không cần hỏi han là chuyện khác. Giá như tôi chịu gặp nó một lần, nghe nó nói một câu, thì có lẽ mọi chuyện đã khác."
+     }
+    }
+   ],
+   "noi": "Em viết một đoạn ngắn trả lời câu hỏi: con người trở nên xấu vì hoàn cảnh hay vì chính mình. Dùng một chi tiết trong Chí Phèo làm dẫn chứng, ghi rõ tác phẩm, rồi thêm một ví dụ từ đời sống hôm nay.",
+   "truc": "Phòng này hỏi về trách nhiệm của hoàn cảnh và của mỗi người. Em có thể thương Chí mà vẫn không bào chữa cho việc làm của Chí. Giữ cả hai vế ấy là đang giữ trục.",
+   "ban": [
+    {
+     "so": 6,
+     "ten": "Gặp lúc khó khăn, làm sao giữ được mình?"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "so": 3,
+   "loai": "van",
+   "ten": "Những người khốn khổ",
+   "tenGoc": "Les Misérables",
+   "tacGia": "Victor Hugo",
+   "nam": "1862",
+   "nuoc": "Pháp",
+   "the": "tiểu thuyết",
+   "tin": "cao",
+   "kiem": "Câu nói của giám mục đối chiếu với bản tiếng Pháp (ấn bản Testard, 1890) trên Wikisource tiếng Pháp.",
+   "cauHoi": "Luật pháp và lòng nhân: đâu mới là công bằng?",
+   "tom": "Jean Valjean bị tù khổ sai mười chín năm, khởi đầu chỉ vì lấy trộm một ổ bánh mì. Ra tù, không ai chịu cho anh trọ, chỉ có giám mục Myriel mời vào nhà. Đêm đó Valjean lấy trộm bộ đồ bạc. Khi cảnh sát bắt anh mang trở lại, giám mục nói rằng mình đã cho anh, còn đưa thêm đôi chân nến. Từ đó Valjean làm lại cuộc đời, nhưng suốt nhiều năm vẫn bị thanh tra Javert, người tin tuyệt đối vào luật pháp, truy đuổi.",
+   "thongDiep": "Tác phẩm thường được đọc như lời khẳng định rằng lòng nhân có thể cảm hóa con người, còn luật pháp lạnh lùng có thể đẩy họ vào đường cùng. Nhưng một xã hội có thể sống chỉ bằng lòng tốt, không cần luật lệ nghiêm minh không?",
+   "thu": "Em nhớ lại một lần em mắc lỗi và được tha thứ, hoặc bị phạt rất nghiêm. Cách người lớn đối xử với em lần ấy khiến em thay đổi thế nào?",
+   "nv": [
+    {
+     "ten": "Jean Valjean",
+     "vai": "người tù khổ sai làm lại cuộc đời",
+     "khoanh": "Valjean bị bắt lại với bộ đồ bạc, tưởng sẽ trở về nhà tù. Giám mục lại nói đó là quà tặng và dặn anh dùng nó để trở thành người lương thiện.",
+     "dap": "Mười chín năm trong tù dạy tôi rằng thế gian này chỉ có trừng phạt. Tôi ra tù với một trái tim đầy hận thù. Rồi một ông già không biết tôi là ai đã gọi tôi là anh em, đã nói dối cảnh sát để cứu tôi. Tôi bàng hoàng mất mấy ngày, vì lần đầu tiên có người đối xử với tôi như một con người. Từ hôm ấy tôi không thể sống như cũ được nữa. Em hỏi tôi lòng tốt có thay đổi được ai không. Nó đã thay đổi tôi. Nhưng tôi cũng biết, lòng tốt ấy đòi tôi phải sống xứng đáng với nó suốt phần đời còn lại.",
+     "hoiLai": "Có ai từng tin em hơn mức em nghĩ mình xứng đáng không? Niềm tin ấy đòi hỏi em điều gì?",
+     "pb": {
+      "em": "Anh may mắn gặp được giám mục. Nếu ai phạm lỗi cũng được tha, thì người ta sẽ không sợ phạm lỗi nữa.",
+      "dap": "Em nói có lí. Tôi không nghĩ mọi lỗi lầm đều nên được bỏ qua. Nhưng điều cứu tôi không phải là việc tôi thoát tội, mà là việc có người nhìn thấy trong tôi một con người có thể tốt hơn. Sự tha thứ ấy không làm tôi coi thường lỗi lầm. Nó làm tôi xấu hổ với lỗi lầm của mình và muốn sửa."
+     }
+    },
+    {
+     "ten": "Javert",
+     "vai": "thanh tra cảnh sát, tin tuyệt đối vào luật pháp",
+     "khoanh": "Javert theo dấu Valjean suốt nhiều năm. Đến khi chính Valjean tha mạng cho mình, niềm tin của Javert vào một thế giới chỉ có tội và phạt bắt đầu lung lay.",
+     "dap": "Tôi sinh ra trong nhà tù, lớn lên giữa những kẻ phạm pháp, và tôi thề sẽ đứng về phía luật pháp. Với tôi, luật là luật: một kẻ đã phạm tội thì mãi mãi là kẻ phạm tội. Nếu ai cũng tự cho mình quyền tha thứ, xã hội sẽ hỗn loạn. Em có thể thấy tôi cứng nhắc, nhưng em hãy nghĩ đến những người bị hại. Ai sẽ bảo vệ họ nếu luật pháp mềm yếu? Chỉ có điều, khi gặp một người như Valjean, tôi không biết phải xếp ông ta vào đâu trong cái trật tự mà tôi đã tin cả đời.",
+     "hoiLai": "Có quy định nào em làm theo mà chưa từng hỏi vì sao nó tồn tại không?",
+     "pb": {
+      "em": "Luật pháp phải phục vụ con người. Ông chỉ nhìn vào tội mà không nhìn vào người.",
+      "dap": "Tôi sợ chính câu đó, vì nếu luật phải nhìn vào từng người, thì ai sẽ quyết định người nào đáng được tha? Nhưng tôi thừa nhận: khi một kẻ tôi coi là tội phạm lại cứu mạng tôi, tôi không còn trả lời được câu hỏi của em nữa. Có lẽ một trật tự tốt phải biết chừa chỗ cho con người thay đổi."
+     }
+    },
+    {
+     "ten": "Giám mục Myriel",
+     "vai": "vị giám mục sống giản dị, cho Valjean một cơ hội",
+     "khoanh": "Sáng hôm sau, khi người giúp việc than bộ đồ bạc bị lấy mất, giám mục hỏi lại rằng bộ đồ bạc ấy có thật là của mình không, vì ông nghĩ nó thuộc về người nghèo.",
+     "trich": {
+      "goc": "Jean Valjean, mon frère, vous n’appartenez plus au mal, mais au bien.",
+      "dich": "Jean Valjean, người anh em của tôi, anh không còn thuộc về cái ác nữa, mà thuộc về điều thiện.",
+      "nguon": "Victor Hugo, Những người khốn khổ, phần I (Fantine), quyển 2, chương 12 “Giám mục làm việc”; đối chiếu bản tiếng Pháp (ấn bản Émile Testard, 1890) trên Wikisource tiếng Pháp.",
+      "tin": "cao",
+      "ghi": ""
+     },
+     "dap": "Ta không làm điều gì phi thường cả. Một người đói rét gõ cửa thì ta mời vào, thế thôi. Khi cảnh sát dẫn anh ấy về, ta chỉ có một giây để chọn: nói thật để anh ấy quay lại nhà tù, hay trao cho anh ấy một cơ hội. Ta chọn cơ hội. Ta biết có thể ta sai, có thể anh ấy sẽ lại lấy trộm của người khác. Nhưng ta nghĩ, nếu chẳng ai dám tin một người từng sa ngã, thì con đường trở lại sẽ mãi đóng kín. Đôi chân nến bằng bạc chẳng đáng là bao, so với một con người được cứu.",
+     "hoiLai": "Nếu em là giám mục, em có dám tin một người vừa lấy trộm của mình không? Em cần điều gì để dám tin?",
+     "pb": {
+      "em": "Nhưng ông đã nói dối cảnh sát. Một người tu hành có được nói dối không?",
+      "dap": "Em hỏi một câu khó và rất chính đáng. Ta đã chọn giữa hai điều tốt: sự thật trước pháp luật và cơ hội sống của một con người. Ta chọn điều thứ hai, và ta chấp nhận mang phần trách nhiệm ấy. Em không cần đồng ý với ta. Nhưng mỗi khi phải chọn như vậy, em hãy tự hỏi: điều mình chọn sẽ làm thế giới tốt lên hay tệ đi?"
+     }
+    }
+   ],
+   "noi": "Với một đề bàn về khoan dung hay về công bằng, em chọn một nhân vật trong Những người khốn khổ làm dẫn chứng. Em viết một câu giới thiệu dẫn chứng (ghi tác phẩm, tác giả), một câu nêu ý kiến của mình và một câu nói rõ giới hạn của ý kiến ấy.",
+   "truc": "Câu hỏi là: đâu mới là công bằng. Em không cần chọn hẳn phe lòng nhân hay phe luật pháp. Điều quan trọng là em nói được vì sao mình nghiêng về một bên, và bên kia đúng ở điểm nào.",
+   "ban": [
+    {
+     "so": 7,
+     "ten": "Giữ chữ tín có phải lúc nào cũng dễ?"
+    },
+    {
+     "so": 6,
+     "ten": "Gặp lúc khó khăn, làm sao giữ được mình?"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "so": 4,
+   "loai": "van",
+   "ten": "Hóa thân",
+   "tenGoc": "Die Verwandlung",
+   "tacGia": "Franz Kafka",
+   "nam": "1915",
+   "nuoc": "Áo – Hung (Kafka sống ở Praha, viết bằng tiếng Đức)",
+   "the": "truyện vừa",
+   "tin": "cao",
+   "kiem": "Câu mở đầu và lời của cô em gái đối chiếu với bản in đầu tiên trên tạp chí Die Weißen Blätter (tháng 10/1915), có trên Wikisource tiếng Đức.",
+   "cauHoi": "Tình thân có điều kiện không?",
+   "tom": "Gregor Samsa là người chào hàng lưu động, một mình làm việc vất vả để nuôi cả nhà và trả nợ cho cha mẹ. Một buổi sáng, anh tỉnh dậy và thấy mình đã biến thành một con côn trùng khổng lồ. Lúc đầu gia đình hoảng sợ, cô em gái Grete còn mang thức ăn cho anh. Dần dần, khi Gregor không còn kiếm tiền được nữa và trở thành gánh nặng, mọi người mệt mỏi, xa lánh, rồi muốn thoát khỏi anh. Gregor chết trong cô độc, và gia đình thở phào, cùng nhau đi chơi ngoại ô.",
+   "thongDiep": "Nhiều người đọc Hóa thân như câu chuyện về việc con người bị đánh giá theo mức có ích của mình, ngay cả trong gia đình. Nhưng cũng có thể hỏi lại: gia đình Gregor tệ bạc, hay họ chỉ là những người bình thường bị kiệt sức?",
+   "thu": "Em thử tưởng tượng: một ngày em không thể học, không thể giúp việc nhà, không thể làm những điều mọi người vẫn trông đợi ở em. Em nghĩ những người thân sẽ đối xử với em thế nào?",
+   "nv": [
+    {
+     "ten": "Gregor Samsa",
+     "vai": "người con trai gánh cả gia đình, bỗng biến thành côn trùng",
+     "khoanh": "Ngay buổi sáng đầu tiên sau khi biến đổi, điều Gregor lo nhất không phải hình dạng mới của mình, mà là sợ trễ chuyến tàu và bị mất việc.",
+     "trich": {
+      "goc": "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.",
+      "dich": "Một buổi sáng, khi Gregor Samsa tỉnh dậy sau những giấc mơ bất an, anh thấy mình đã biến thành một con sâu bọ khổng lồ ngay trên giường.",
+      "nguon": "Franz Kafka, Die Verwandlung, câu mở đầu; đối chiếu bản in trên tạp chí Die Weißen Blätter, tháng 10/1915, trên Wikisource tiếng Đức.",
+      "tin": "cao",
+      "ghi": "Chữ “Ungeziefer” chỉ chung loài sâu bọ, côn trùng gây hại. Kafka không gọi tên một loài cụ thể; cách nói “Gregor biến thành con gián” là của người đọc về sau."
+     },
+     "dap": "Suốt năm năm tôi dậy từ bốn giờ sáng, đi hết thành phố này sang thành phố khác, chỉ mong trả hết nợ cho cha mẹ và cho em gái đi học nhạc. Tôi chưa bao giờ hỏi mình muốn gì. Khi tôi không còn làm được những việc ấy nữa, tôi mới thấy mình như chưa từng tồn tại, nếu không tính đến đồng lương tôi mang về. Em hỏi tôi có trách gia đình không. Tôi thương họ, cả đến lúc cuối. Nhưng tôi ước gì trước đây, khi còn là người, tôi đã được hỏi một câu: con có mệt không?",
+     "hoiLai": "Em có đang cố gắng vì kì vọng của người khác mà quên hỏi mình thật sự muốn gì không?",
+     "pb": {
+      "em": "Anh tự nguyện gánh hết mọi việc, không ai ép anh cả. Anh cũng có phần làm gia đình quen dựa dẫm.",
+      "dap": "Có lẽ em nói đúng. Tôi đã nghĩ rằng gánh hết mọi thứ là cách duy nhất để yêu thương. Tôi không cho ai cơ hội chia sẻ với mình. Nếu được sống lại, tôi sẽ nói ra khi mình mệt, và để cha mẹ, em gái cùng gánh. Tình thân không phải là một người cho mãi và những người khác chỉ nhận."
+     }
+    },
+    {
+     "ten": "Grete",
+     "vai": "cô em gái, lúc đầu chăm sóc anh, về sau muốn thoát khỏi anh",
+     "khoanh": "Lúc đầu Grete là người duy nhất mang thức ăn cho anh. Về sau, kiệt sức vì đi làm và chăm sóc, chính cô là người nói với cha mẹ rằng cả nhà phải tìm cách thoát khỏi “nó”.",
+     "trich": {
+      "goc": "…wir müssen versuchen, es loszuwerden.",
+      "dich": "…chúng ta phải tìm cách thoát khỏi nó.",
+      "nguon": "Franz Kafka, Die Verwandlung, phần III; đối chiếu bản in năm 1915 trên Wikisource tiếng Đức.",
+      "tin": "cao",
+      "ghi": "Grete gọi Gregor là “nó” (es) và nói không muốn gọi tên anh trai trước con vật này."
+     },
+     "dap": "Em đừng nghĩ tôi không thương anh ấy. Mấy tháng đầu, ngày nào tôi cũng mang thức ăn, dọn phòng, để ý xem anh thích ăn gì. Nhưng rồi tôi phải đi làm, cha mẹ già yếu, nhà phải cho người lạ thuê phòng. Tôi mệt đến mức không còn nhìn thấy anh trai mình trong cái hình dạng ấy nữa. Tôi biết lời tôi nói rất tàn nhẫn. Tôi chỉ muốn em hiểu rằng người ta thường không trở nên lạnh lùng trong một ngày. Họ mệt mỏi dần dần, cho đến khi lòng thương cạn mất lúc nào không hay.",
+     "hoiLai": "Khi chăm sóc ai đó lâu ngày, điều gì có thể giúp lòng thương không bị cạn đi?",
+     "pb": {
+      "em": "Mệt mỏi đến đâu cũng không thể gọi anh trai mình là “nó”. Chị đã quá tàn nhẫn.",
+      "dap": "Tôi không bào chữa cho câu nói ấy. Có lẽ chính vì tôi không chịu nổi nỗi đau khi nhìn anh, nên tôi phải tự nhủ rằng đó không còn là anh nữa. Em nhớ nhé: khi một gia đình phải gánh quá sức mà không ai giúp, những người tốt cũng có thể làm điều tàn nhẫn. Điều đó không làm cho việc tàn nhẫn trở thành đúng, nhưng nó giúp em hiểu cần giúp những gia đình như thế từ sớm."
+     }
+    },
+    {
+     "ten": "Ông bố",
+     "vai": "người cha nghiêm khắc, quay lại đi làm sau khi con hóa thân",
+     "khoanh": "Người cha từ chỗ để con trai nuôi cả nhà đã phải quay lại đi làm. Ông nhiều lần xua đuổi Gregor bằng sự giận dữ và bạo lực.",
+     "dap": "Cậu đừng nhìn tôi như một ông bố độc ác. Tôi đã thất bại trong làm ăn, đã để con trai gánh nợ cho mình, và tôi xấu hổ vì điều đó. Khi thằng bé biến thành cái thứ kia, tôi giận, nhưng có lẽ là giận chính mình hơn. Tôi không biết cách nói lời thương, tôi chỉ biết quát tháo. Giờ nghĩ lại, tôi thấy mình chưa bao giờ hỏi con lấy một câu nó có muốn làm công việc ấy không. Có những người cha yêu con mà không biết cách thể hiện, và cái không biết ấy cũng có thể làm con đau.",
+     "hoiLai": "Có khi nào em hiểu lầm sự nghiêm khắc của người lớn, hoặc người lớn hiểu lầm sự im lặng của em không?",
+     "pb": {
+      "em": "Không biết cách thể hiện không thể là lí do để làm con mình bị thương.",
+      "dap": "Em nói đúng. Không có lí do nào biện minh cho bạo lực trong nhà, kể cả nỗi xấu hổ hay sự bất lực của tôi. Tôi chỉ mong em, khi lớn lên làm cha mẹ, sẽ học cách nói lời thương sớm hơn tôi."
+     }
+    }
+   ],
+   "noi": "Em viết một đoạn ngắn bàn về câu hỏi: con người có nên được yêu thương vì những gì mình làm được không. Dùng một chi tiết trong Hóa thân làm dẫn chứng, ghi rõ tác phẩm và tác giả.",
+   "truc": "Phòng này hỏi tình thân có điều kiện hay không. Em có thể giận gia đình Gregor, cũng có thể thương họ. Nhưng câu trả lời cuối cùng của em phải trả lời đúng câu hỏi về điều kiện của tình thương.",
+   "ban": [
+    {
+     "so": 4,
+     "ten": "Mình có cần một khoảng riêng cho mình không?"
+    },
+    {
+     "so": 3,
+     "ten": "Mình làm chủ thời gian, hay thời gian làm chủ mình?"
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "so": 5,
+   "loai": "van",
+   "ten": "Ông già và biển cả",
+   "tenGoc": "The Old Man and the Sea",
+   "tacGia": "Ernest Hemingway",
+   "nam": "1952",
+   "nuoc": "Mỹ",
+   "the": "truyện vừa",
+   "tin": "kha",
+   "kiem": "Năm xuất bản, giải thưởng và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Tác phẩm còn bản quyền nên học liệu chỉ tóm tắt và dẫn đại ý, không trích nguyên văn.",
+   "cauHoi": "Thua cuộc mà vẫn không bị đánh bại?",
+   "tom": "Ông lão đánh cá Santiago đã tám mươi tư ngày không câu được con cá nào. Cha mẹ cậu bé Manolin bắt cậu sang thuyền khác vì cho rằng ông lão xui xẻo. Ngày thứ tám mươi lăm, ông ra khơi xa một mình và mắc được một con cá kiếm khổng lồ. Ông vật lộn với nó suốt ba ngày hai đêm rồi mới hạ được. Trên đường về, đàn cá mập lần lượt xâu xé, đến khi vào bờ chỉ còn lại bộ xương. Cậu bé khóc khi thấy ông kiệt sức, và nói từ nay sẽ lại đi biển cùng ông.",
+   "thongDiep": "Truyện thường được đọc như lời ca ngợi ý chí của con người: có thể bị hủy diệt nhưng không thể bị đánh bại. Nhưng nếu kết quả cuối cùng chỉ là một bộ xương, thì cố gắng ấy có ý nghĩa với ai?",
+   "thu": "Em nhớ lại một lần em rất cố gắng mà kết quả không như mong muốn. Lúc ấy em thấy mình thua hay không? Em ghi lại vì sao.",
+   "nv": [
+    {
+     "ten": "Ông lão Santiago",
+     "vai": "ông lão đánh cá, ra khơi một mình",
+     "khoanh": "Trên đường về, khi cá mập kéo đến, ông lão vẫn chống trả bằng mọi thứ trong tay, dù biết mình không thể giữ được con cá.",
+     "trich": {
+      "goc": "",
+      "dich": "Đại ý: con người có thể bị hủy diệt, nhưng không thể bị đánh bại.",
+      "nguon": "Ernest Hemingway, Ông già và biển cả (1952), lời Santiago khi đánh trả đàn cá mập; theo bách khoa Wikipedia tiếng Anh, mục The Old Man and the Sea.",
+      "tin": "kha",
+      "ghi": "Tác phẩm còn bản quyền, học liệu chỉ dẫn đại ý. Khi viết, em ghi “đại ý” và không đặt trong ngoặc kép như nguyên văn, trừ khi em lấy từ một bản dịch in có ghi người dịch."
+     },
+     "dap": "Cháu hỏi ông có buồn không khi mang về chỉ một bộ xương. Có chứ, ông buồn lắm. Ông đã đi quá xa, xa hơn sức của một ông già. Nhưng cháu thử nghĩ xem: suốt ba ngày ấy, ông đã không buông dây, không đầu hàng con cá, không đầu hàng lũ cá mập. Ông đã làm hết những gì một người đánh cá có thể làm. Người ta có thể lấy đi con cá của ông, nhưng không lấy được cách ông đã chiến đấu. Thua và bị đánh bại khác nhau, cháu ạ. Thua là khi kết quả không như mình muốn. Bị đánh bại là khi mình bỏ cuộc trong lòng.",
+     "hoiLai": "Với cháu, điều gì khiến một lần thất bại trở thành bài học, chứ không phải một vết thương?",
+     "pb": {
+      "em": "Nhưng ông đi quá xa là do ông liều lĩnh. Biết lượng sức mình mới là khôn ngoan.",
+      "dap": "Cháu nói phải, và ông cũng đã tự trách mình như thế ngay trên biển. Ông đi xa vì muốn chứng minh rằng mình vẫn làm được. Ý chí là tốt, nhưng ý chí không có giới hạn thì có thể hại chính mình. Nếu được làm lại, có lẽ ông vẫn ra khơi, nhưng ông sẽ biết dừng sớm hơn một chút."
+     }
+    },
+    {
+     "ten": "Cậu bé Manolin",
+     "vai": "cậu bé học nghề từ ông lão, luôn tin ông",
+     "khoanh": "Dù bị cha mẹ bắt sang thuyền khác, cậu bé vẫn chăm sóc ông lão mỗi ngày. Khi ông trở về, cậu khóc và quyết định sẽ đi biển cùng ông.",
+     "dap": "Bố mẹ mình bảo ông ấy hết thời rồi, mình phải sang thuyền khác cho có cá. Mình nghe lời, nhưng trong lòng mình vẫn tin ông. Khi thấy ông nằm kiệt sức, bàn tay đầy vết thương, mình đã khóc. Mình không khóc vì con cá bị mất. Mình khóc vì ông đã chiến đấu một mình, không có ai bên cạnh. Từ hôm đó mình quyết định sẽ đi cùng ông, dù người ta nói gì. Mình nghĩ người thầy không cần lúc nào cũng thắng. Người thầy là người cho mình thấy cách đứng dậy.",
+     "hoiLai": "Có ai em vẫn tin dù người khác nói người ấy đã thất bại không? Vì sao em tin?",
+     "pb": {
+      "em": "Bạn đi theo ông lão là liều lĩnh. Bố mẹ bạn lo cho bạn là đúng.",
+      "dap": "Bố mẹ mình lo là đúng, mình hiểu mà. Nhưng mình nghĩ, nếu ông có người đi cùng thì đã không phải chịu cảnh ấy một mình. Mình sẽ nói chuyện với bố mẹ, để họ thấy mình đi theo ông vì muốn học, chứ không phải vì bướng bỉnh."
+     }
+    },
+    {
+     "ten": "Người du khách",
+     "vai": "người khách lạ nhìn thấy bộ xương cá ở bến",
+     "khoanh": "Cuối truyện, vài du khách nhìn bộ xương khổng lồ dưới nước và tưởng đó là xương cá mập. Họ không biết gì về ba ngày ông lão đã trải qua.",
+     "dap": "Tôi chỉ là một người khách ghé qua. Tôi thấy một bộ xương cá rất to dập dềnh ở bến, và tôi đoán sai nó là con gì. Tôi không biết rằng ở đâu đó trong làng có một ông lão vừa trải qua ba ngày đáng nhớ nhất đời. Người ta hay kể tôi như một chi tiết buồn cười. Nhưng em có nghĩ rằng phần lớn chúng ta đều là du khách trước cuộc đời người khác không? Ta chỉ thấy kết quả, bảng điểm, giải thưởng, mà hiếm khi thấy được những ngày đêm phía sau.",
+     "hoiLai": "Em đã bao giờ đánh giá một người chỉ qua kết quả của họ mà không biết họ đã cố gắng thế nào không?",
+     "pb": {
+      "em": "Người khác không cần biết quá trình. Cuối cùng, kết quả mới là thứ được ghi nhận.",
+      "dap": "Có thể đúng ở trường thi hay nơi làm việc. Nhưng nếu ai cũng chỉ nhìn kết quả, thì ông lão kia sẽ chỉ là một kẻ thua cuộc. Tôi nghĩ ta vẫn cần kết quả, chỉ là đừng để kết quả trở thành điều duy nhất ta nhìn thấy ở một con người."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về thất bại hay về ý chí, em dùng hình ảnh bộ xương cá ở cuối truyện làm dẫn chứng. Em viết một câu nêu dẫn chứng (ghi tác phẩm, tác giả) và một câu nói em hiểu “thua” và “bị đánh bại” khác nhau thế nào.",
+   "truc": "Câu hỏi của phòng này là: thua cuộc mà vẫn không bị đánh bại. Giữ trục ở đây là giữ mục tiêu, nhưng biết điều chỉnh cách làm khi có căn cứ, như Santiago tự nhận mình đã đi quá xa.",
+   "ban": [
+    {
+     "so": 6,
+     "ten": "Gặp lúc khó khăn, làm sao giữ được mình?"
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "so": 6,
+   "loai": "phim",
+   "ten": "Mười hai người đàn ông giận dữ",
+   "tenGoc": "12 Angry Men",
+   "tacGia": "Sidney Lumet (đạo diễn), Reginald Rose (kịch bản)",
+   "nam": "1957",
+   "nuoc": "Mỹ",
+   "the": "phim truyện, đen trắng",
+   "tin": "kha",
+   "kiem": "Năm, đạo diễn, kịch bản và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Một người có nên đứng ngược với số đông?",
+   "tom": "Mười hai bồi thẩm viên ngồi trong một căn phòng nóng nực để quyết định số phận của một chàng trai mười tám tuổi bị buộc tội giết cha. Nếu kết luận có tội, chàng trai sẽ bị tử hình. Lần bỏ phiếu đầu tiên, mười một người cho là có tội, chỉ bồi thẩm số 8 muốn bàn kĩ trước đã. Ông lần lượt đặt câu hỏi về từng chứng cứ: con dao, tiếng tàu điện, lời khai của nhân chứng. Từng người một đổi ý, cho đến khi cả mười hai người cùng kết luận chưa đủ căn cứ để buộc tội.",
+   "thongDiep": "Phim thường được xem như bài học về sự hoài nghi có lí và lòng can đảm khi đứng ngược số đông. Nhưng đứng ngược số đông có phải lúc nào cũng đúng, và làm sao phân biệt can đảm với cố chấp?",
+   "luuY": "Phim không có cảnh bạo lực; câu chuyện xoay quanh một vụ án mạng và án tử hình.",
+   "thu": "Em nhớ lại một lần cả lớp nghĩ một đằng còn em nghĩ khác. Em đã nói ra hay im lặng? Vì sao?",
+   "nv": [
+    {
+     "ten": "Bồi thẩm số 8",
+     "vai": "người duy nhất bỏ phiếu “không có tội” ở lần đầu",
+     "khoanh": "Khi mười một người giơ tay, số 8 nói rằng ông không chắc chàng trai vô tội, nhưng ông không muốn quyết định một mạng người chỉ trong năm phút.",
+     "dap": "Tôi không chắc cậu bé ấy vô tội. Tôi chỉ không chắc cậu ấy có tội. Hai điều ấy khác nhau lắm, em ạ. Khi cả phòng giơ tay, tôi cũng ngại. Ai cũng muốn về nhà sớm, ai cũng nghĩ vụ này rõ ràng rồi. Nhưng tôi nghĩ, nếu mười hai người chúng tôi không chịu ngồi xuống nói chuyện, thì ai sẽ làm điều đó cho cậu bé? Tôi không cố thuyết phục ai bằng giọng to. Tôi chỉ đặt câu hỏi, và để chứng cứ tự nói. Đứng một mình không đáng sợ bằng việc làm theo số đông mà không biết mình đang làm gì.",
+     "hoiLai": "Lần gần nhất em đồng ý với mọi người, em đã thật sự nghĩ kĩ chưa, hay chỉ vì không muốn khác biệt?",
+     "pb": {
+      "em": "Nếu ai cũng nghi ngờ như ông thì chẳng bao giờ quyết định được việc gì.",
+      "dap": "Em nói đúng, nghi ngờ mọi thứ thì không thể sống được. Tôi không nghi ngờ vì thích tranh cãi. Tôi nghi ngờ vì cái giá của sai lầm ở đây là một mạng người. Việc càng hệ trọng thì càng cần nghĩ kĩ. Với những việc nhỏ, em cứ quyết nhanh. Với những việc không thể làm lại, em hãy chậm một chút."
+     }
+    },
+    {
+     "ten": "Bồi thẩm số 3",
+     "vai": "người nóng tính, là người cuối cùng giữ ý “có tội”",
+     "khoanh": "Số 3 là người kiên quyết nhất đòi kết tội. Đến cuối, ông nhận ra sự giận dữ với chính con trai mình đã ảnh hưởng đến cách ông nhìn chàng trai bị cáo.",
+     "dap": "Tôi đã chắc chắn lắm. Tôi la hét, tôi đập bàn, tôi gọi những người đổi ý là mềm yếu. Mãi đến cuối, khi chỉ còn mình tôi, tôi mới thấy điều mình không muốn thấy: tôi đang giận con trai tôi, đứa đã bỏ nhà đi, và tôi đổ cơn giận ấy lên một cậu bé xa lạ. Em có biết điều đáng sợ nhất không? Là khi mình tưởng mình đang lí lẽ, nhưng thật ra mình đang để nỗi đau riêng quyết định thay. Tôi không xấu hổ vì đã đổi ý. Tôi xấu hổ vì đã mất quá lâu mới chịu nhìn vào lòng mình.",
+     "hoiLai": "Có khi nào cảm xúc riêng của em làm em nhìn sai một người hay một việc không?",
+     "pb": {
+      "em": "Ông đổi ý vì bị cả phòng ép, chứ đâu phải vì chứng cứ.",
+      "dap": "Cũng có phần như vậy, đứng một mình chẳng dễ chịu gì. Nhưng nếu chỉ vì bị ép, tôi đã đổi từ sớm. Tôi đổi khi tôi không còn trả lời được những câu hỏi về chứng cứ, và khi tôi hiểu vì sao mình cứ cố bám lấy ý ban đầu. Đổi ý vì có căn cứ không phải là thua cuộc."
+     }
+    },
+    {
+     "ten": "Bồi thẩm số 9",
+     "vai": "ông cụ lớn tuổi, người đầu tiên đứng cùng số 8",
+     "khoanh": "Trong lần bỏ phiếu kín thứ hai, ông cụ là người đầu tiên đổi sang ủng hộ việc bàn tiếp. Về sau ông nhận ra chi tiết vết kính trên sống mũi của nhân chứng.",
+     "dap": "Ông già rồi, cháu ạ, người ta ít khi nghe ông nói. Ông đổi phiếu không phải vì ông chắc cậu bé vô tội, mà vì ông thấy một người dám đứng một mình thì không nên bị bỏ lại một mình. Có khi người đầu tiên lên tiếng cần nhất là một người thứ hai. Người thứ hai làm cho ý kiến khác biệt trở thành một cuộc trò chuyện, chứ không còn là sự lập dị của một người. Ông cũng có thói quen để ý những chi tiết nhỏ, như vết hằn trên mũi của một người hay đeo kính. Tuổi già cho ông nhiều thời gian để quan sát hơn là để nói.",
+     "hoiLai": "Khi một bạn dám nói ý kiến khác trong lớp, em có sẵn lòng làm người thứ hai lắng nghe bạn ấy không?",
+     "pb": {
+      "em": "Ông theo số 8 chỉ vì thương ông ấy đứng một mình, thế là theo cảm xúc chứ đâu phải lí lẽ.",
+      "dap": "Lúc đầu thì đúng là vậy. Nhưng ông không đổi phiếu để kết luận, ông chỉ đổi để cuộc bàn bạc được tiếp tục. Muốn tìm ra sự thật, trước hết phải có người chịu ngồi lại nghe. Phần lí lẽ đến sau, và nó phải đứng vững được bằng chứng cứ."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về chính kiến, về số đông hay về tư duy phản biện, em dùng một khoảnh khắc trong phim làm dẫn chứng. Em ghi rõ tên phim, đạo diễn, năm, rồi viết một câu nói rõ ranh giới giữa can đảm và cố chấp theo cách em hiểu.",
+   "truc": "Đây chính là tinh thần “Linh hoạt có trục”: số 3 đổi ý khi có căn cứ, còn số 8 giữ vững mục tiêu là xét xử cho công bằng. Đổi cách nghĩ khi có căn cứ, giữ mục tiêu khi bị áp lực.",
+   "ban": [
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    },
+    {
+     "so": 1,
+     "ten": "Khi máy trả lời được mọi thứ, mình còn cần hỏi nữa không?"
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "so": 7,
+   "loai": "phim",
+   "ten": "Thế giới của Truman",
+   "tenGoc": "The Truman Show",
+   "tacGia": "Peter Weir (đạo diễn), Andrew Niccol (kịch bản)",
+   "nam": "1998",
+   "nuoc": "Mỹ",
+   "the": "phim truyện",
+   "tin": "kha",
+   "kiem": "Năm, đạo diễn, kịch bản và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Một cuộc sống an toàn được sắp đặt, hay một sự thật đầy bất trắc?",
+   "tom": "Truman Burbank sống ở thị trấn đảo Seahaven yên bình, có vợ, có bạn thân và công việc ổn định. Anh không biết rằng từ khi chào đời, cả cuộc sống của mình là một chương trình truyền hình phát liên tục, mọi người quanh anh đều là diễn viên, và thị trấn là một trường quay khổng lồ. Nhà sản xuất Christof điều khiển mọi thứ, kể cả dựng một tai nạn để Truman sợ biển và không bao giờ rời đảo. Khi phát hiện sự thật, Truman vượt qua nỗi sợ, ra khơi, đi đến tận bức tường của trường quay và tìm thấy cánh cửa ra ngoài.",
+   "thongDiep": "Phim thường được hiểu là lời khẳng định rằng tự do và sự thật quý hơn một cuộc sống an toàn được sắp đặt. Nhưng nếu thế giới thật bên ngoài khắc nghiệt hơn nhiều, thì lựa chọn của Truman có phải lúc nào cũng đáng làm theo?",
+   "thu": "Nếu có người hứa sắp xếp sẵn cho em một cuộc đời an toàn, không thất bại, nhưng mọi lựa chọn đều do họ quyết, em có nhận không? Em ghi lại suy nghĩ đầu tiên.",
+   "nv": [
+    {
+     "ten": "Truman Burbank",
+     "vai": "người đàn ông sống cả đời trong một chương trình truyền hình mà không biết",
+     "khoanh": "Đứng trước cánh cửa của trường quay, nghe Christof khuyên ở lại, Truman chào khán giả như mọi ngày rồi bước ra ngoài.",
+     "dap": "Có lẽ em nghĩ anh dũng cảm lắm. Thật ra anh sợ đến run người. Anh sợ biển từ nhỏ, và anh không biết bên kia cánh cửa có gì. Nhưng khi biết những người anh thương đều đang đóng vai, anh không thể sống tiếp như chưa biết gì được nữa. Một cuộc sống dù dễ chịu đến đâu, nếu không phải do mình chọn, thì cũng chỉ là một căn phòng đẹp có khóa ngoài. Anh không chắc thế giới thật sẽ tử tế với anh. Anh chỉ chắc rằng từ nay, những sai lầm anh mắc phải sẽ là của chính anh.",
+     "hoiLai": "Có điều gì trong cuộc sống của em đang được người khác quyết định thay mà em chưa từng hỏi lại không?",
+     "pb": {
+      "em": "Anh bỏ lại một cuộc sống ổn định để đi vào nơi không biết gì. Như vậy là liều lĩnh.",
+      "dap": "Đúng là liều thật. Nhưng ổn định trong một thế giới giả không còn là ổn định nữa, khi anh đã biết sự thật. Anh nghĩ, người ta có thể chọn ở lại một nơi an toàn, miễn là họ chọn khi đã biết đủ. Điều anh không chấp nhận được là bị giữ lại vì không được biết."
+     }
+    },
+    {
+     "ten": "Christof",
+     "vai": "người tạo ra chương trình, điều khiển cuộc đời Truman",
+     "khoanh": "Christof cất tiếng nói với Truman từ trên cao rằng thế giới bên ngoài không có nhiều sự thật hơn thế giới ông dựng, và mời Truman ở lại.",
+     "dap": "Em có thể thấy tôi là kẻ xấu, nhưng hãy nghe tôi một chút. Tôi cho Truman một cuộc sống không chiến tranh, không đói nghèo, không bạo lực. Thế giới ngoài kia đầy dối trá, lừa lọc. Trong thế giới của tôi, ít ra Truman được an toàn. Tôi yêu cậu ấy theo cách của tôi, tôi đã nhìn cậu ấy lớn lên từng ngày. Bao nhiêu cha mẹ cũng muốn che chắn cho con khỏi mọi đau đớn. Tôi chỉ làm điều đó trọn vẹn hơn họ thôi.",
+     "hoiLai": "Theo em, che chở một người khác với kiểm soát người ấy ở điểm nào?",
+     "pb": {
+      "em": "Ông không yêu Truman. Ông yêu chương trình và khán giả của ông.",
+      "dap": "Có lẽ em nhìn ra điều tôi không muốn thừa nhận. Tôi kiếm được rất nhiều từ cuộc đời của cậu ấy. Khi tình thương đi cùng với lợi ích, rất khó biết người ta đang làm vì ai. Có một điều tôi không nghĩ tới: một người được che chở mà không được biết sự thật thì không thể thật sự trưởng thành."
+     }
+    },
+    {
+     "ten": "Sylvia",
+     "vai": "cô gái đóng vai bạn học, cố nói cho Truman biết sự thật",
+     "khoanh": "Sylvia bị đưa ra khỏi trường quay ngay sau khi cố nói với Truman rằng mọi thứ quanh anh là giả. Cô theo dõi anh từ bên ngoài suốt nhiều năm.",
+     "dap": "Chị chỉ được đóng một vai nhỏ, vậy mà chị đã phá luật. Chị không chịu nổi khi thấy một con người bị lừa mỗi ngày mà ai cũng coi là chuyện giải trí. Chị bị đuổi khỏi chương trình, nhưng chị không hối hận. Em biết không, nhiều khi người ta không cần một vị cứu tinh, chỉ cần một người dám nói một câu thật. Câu nói ấy có thể không thay đổi gì ngay, nhưng nó gieo một hạt nghi ngờ. Truman đã nhớ chị và câu nói ấy suốt nhiều năm, và chính hạt nghi ngờ ấy đã đưa anh đến cánh cửa.",
+     "hoiLai": "Nếu em biết một điều sai mà mọi người đều im lặng, em sẽ làm gì? Em cần điều gì để dám nói?",
+     "pb": {
+      "em": "Chị phá hỏng công việc của cả đoàn và hợp đồng của mình. Như vậy là thiếu trách nhiệm.",
+      "dap": "Chị đã thất hứa với đoàn làm phim, chị nhận điều đó. Nhưng có những lời hứa không nên giữ, khi giữ nó nghĩa là tiếp tục làm hại một người. Trách nhiệm với một con người, theo chị, đứng trên trách nhiệm với một bản hợp đồng."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về tự do, về sự thật hay về việc sống trong thế giới mạng hôm nay, em dùng một khoảnh khắc của phim làm dẫn chứng. Em ghi rõ tên phim, đạo diễn, năm, và nối dẫn chứng với một ví dụ từ đời sống của chính em.",
+   "truc": "Phòng này hỏi về lựa chọn giữa an toàn và sự thật. Em có thể chọn khác Truman, nhưng em cần nói rõ: em chọn khi đã biết đủ, hay vì sợ biết.",
+   "ban": [
+    {
+     "so": 1,
+     "ten": "Khi máy trả lời được mọi thứ, mình còn cần hỏi nữa không?"
+    },
+    {
+     "so": 4,
+     "ten": "Mình có cần một khoảng riêng cho mình không?"
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "so": 8,
+   "loai": "phim",
+   "ten": "Bao giờ cho đến tháng Mười",
+   "tenGoc": "",
+   "tacGia": "Đặng Nhật Minh (biên kịch và đạo diễn)",
+   "nam": "1984",
+   "nuoc": "Việt Nam",
+   "the": "phim truyện, đen trắng",
+   "tin": "kha",
+   "kiem": "Năm, đạo diễn, diễn viên và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh và bài giới thiệu phim của Vietcetera. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Có nên nói dối để người thân bớt đau?",
+   "tom": "Duyên, một cô gái ở làng quê miền Bắc, đi thăm chồng là anh Nam đang ở đơn vị, thì nhận tin anh đã hi sinh. Thương bố chồng đang ốm, sợ ông không chịu nổi tin dữ, Duyên giấu mọi người. Chị nhờ thầy giáo Khang trong làng viết những lá thư giả như thư của chồng gửi về. Người làng không hiểu chuyện, đàm tiếu về hai người, và thầy Khang phải chuyển đi nơi khác. Đến khi tin hi sinh được báo chính thức, mọi người mới hiểu tấm lòng của Duyên và thầy Khang.",
+   "thongDiep": "Phim thường được xem như câu chuyện về lòng chung thủy và sự hi sinh thầm lặng của người ở hậu phương. Nhưng phim cũng đặt ra một câu hỏi khó: lời nói dối vì thương có làm người thân bớt đau, hay chỉ làm nỗi đau đến muộn hơn?",
+   "luuY": "Phim có cảnh người vợ gặp lại hồn người chồng ở chợ Âm Dương, theo tín ngưỡng dân gian. Thầy cô có thể giải thích đây là cách nghệ thuật nói về nỗi nhớ thương.",
+   "thu": "Nếu em biết một tin rất buồn mà người thân đang ốm yếu chưa biết, em sẽ nói ngay hay giấu một thời gian? Em ghi lại lí do.",
+   "nv": [
+    {
+     "ten": "Duyên",
+     "vai": "người vợ trẻ giấu tin chồng hi sinh",
+     "khoanh": "Duyên nhờ thầy Khang viết thư giả và đọc cho cả nhà nghe như thư của chồng. Chị phải giấu nỗi đau của mình mỗi ngày.",
+     "dap": "Chị không nghĩ mình làm điều gì lớn lao. Chị chỉ thấy bố chồng ốm yếu, ông đã mất một người con trai trong chiến tranh rồi, chị không nỡ để ông nhận thêm một tin dữ nữa. Mỗi lá thư giả là một ngày ông còn được vui. Nhưng em có biết không, chị phải đóng vai người vợ hạnh phúc trong khi lòng chị tan nát. Chị không được khóc với ai. Lời nói dối ấy che cho bố chồng, nhưng lại đè nặng lên chị. Vì thế chị không chắc mình đúng. Chị chỉ biết lúc ấy chị không thể làm khác.",
+     "hoiLai": "Có khi nào em giữ một điều buồn trong lòng để người khác không phải lo không? Em đã chia sẻ nó với ai chưa?",
+     "pb": {
+      "em": "Bố chồng chị có quyền được biết sự thật về con trai mình. Chị đã quyết định thay ông.",
+      "dap": "Em nói đúng, chị đã quyết định thay ông. Chị vẫn tự hỏi liệu ông có muốn được biết sớm hơn để được khóc thương con mình không. Có những sự thật mà người trong cuộc có quyền được biết. Chị chỉ mong em hiểu rằng, khi yêu thương, người ta có thể chọn sai mà vẫn rất thật lòng."
+     }
+    },
+    {
+     "ten": "Thầy giáo Khang",
+     "vai": "thầy giáo làng nhận lời viết thư giả",
+     "khoanh": "Thầy Khang viết những lá thư bằng giọng của người lính đã mất, bị người làng nghi ngờ và đàm tiếu, rồi phải chuyển sang dạy ở làng khác.",
+     "dap": "Thầy là người dạy chữ, nên khi Duyên nhờ, thầy nghĩ đó là cách duy nhất thầy giúp được. Viết thư thay một người đã mất là việc khó nhất thầy từng làm. Thầy phải tưởng tượng anh ấy sẽ nói gì với cha già, với vợ con, mà không được viết sai một chữ. Rồi người làng bàn tán, thầy phải chuyển đi. Thầy không giận họ. Thầy chỉ nghĩ, đôi khi người ta làm việc tốt mà không được hiểu, và mình phải chấp nhận điều đó, nếu mình tin việc mình làm là đúng.",
+     "hoiLai": "Em có sẵn lòng làm một việc tốt mà biết trước có thể bị hiểu lầm không?",
+     "pb": {
+      "em": "Thầy là người dạy học sinh phải trung thực, vậy mà thầy lại giúp người khác nói dối.",
+      "dap": "Câu hỏi ấy thầy cũng tự hỏi mình nhiều đêm. Thầy vẫn dạy các em phải trung thực, và thầy tin điều đó. Nhưng thầy cũng hiểu rằng trong đời có những lúc hai điều tốt va vào nhau: sự thật và lòng thương. Thầy đã chọn lòng thương, và chấp nhận phần trách nhiệm của mình. Em không cần đồng ý với thầy, nhưng thầy mong em hiểu vì sao thầy chọn vậy."
+     }
+    },
+    {
+     "ten": "Hồn anh Nam",
+     "vai": "người chồng đã hi sinh, hiện về trong cảnh chợ Âm Dương",
+     "khoanh": "Trong cảnh chợ Âm Dương, Duyên gặp lại hồn chồng. Anh không đòi chị phải quên anh, chỉ mong người còn sống được hạnh phúc và bước tiếp.",
+     "dap": "Anh đã đi xa rồi, em ạ, phần của anh đã xong. Anh chỉ mong những người ở lại được sống cho tốt. Khi thấy Duyên phải gồng mình đóng vai hạnh phúc, anh thương chị ấy lắm. Anh không trách lời nói dối ấy, vì anh biết nó xuất phát từ tình thương. Nhưng anh mong một ngày nào đó, mọi người được khóc thương anh một cách đàng hoàng, rồi lau nước mắt mà sống tiếp. Nỗi đau được nói ra và được chia sẻ, theo anh, sẽ nhẹ hơn nỗi đau phải giấu một mình.",
+     "hoiLai": "Theo em, người đã khuất mong điều gì nhất ở những người còn sống?",
+     "pb": {
+      "em": "Đây chỉ là cảnh tưởng tượng của phim. Người mất rồi thì đâu nói được gì.",
+      "dap": "Em nói đúng, đây là cảnh nghệ thuật. Nhưng có lẽ đó là cách người làm phim để Duyên tự nghe được điều chị cần nghe: rằng chị được phép bước tiếp. Nhiều khi, khi nghĩ người mình thương sẽ muốn gì, ta mới tìm ra điều đúng cho chính mình."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về sự trung thực hay về lời nói dối thiện ý, em dùng một khoảnh khắc trong phim làm dẫn chứng (ghi tên phim, đạo diễn, năm). Em viết thêm một câu nêu rõ: theo em, lời nói dối vì thương chỉ nên dùng trong giới hạn nào.",
+   "truc": "Phòng này hỏi có nên nói dối để người thân bớt đau. Em có thể cảm phục Duyên mà vẫn không đồng ý với lựa chọn của chị. Điều quan trọng là em nói rõ giới hạn của lời nói dối thiện ý theo em.",
+   "ban": [
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    }
+   ]
+  },
+  {
+   "id": "p9",
+   "so": 9,
+   "loai": "phim",
+   "ten": "Thời hiện đại",
+   "tenGoc": "Modern Times",
+   "tacGia": "Charlie Chaplin (biên kịch, đạo diễn, đóng vai chính, viết nhạc)",
+   "nam": "1936",
+   "nuoc": "Mỹ",
+   "the": "phim hài, gần như không lời",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Con người làm chủ máy móc, hay máy móc làm chủ con người?",
+   "tom": "Thời kì Đại khủng hoảng ở Mỹ, gã lang thang Charlot làm công nhân trên một dây chuyền nhà máy. Ngày nào anh cũng chỉ vặn ốc theo nhịp máy, nhanh đến mức kiệt sức, rồi bị cuốn vào trong cỗ máy. Sau đó anh đi tù, ra tù, đổi hết việc này sang việc khác. Anh gặp một cô gái mồ côi nghèo khổ, hai người nương tựa nhau qua bao lần bị bắt và chạy trốn. Phim kết thúc khi hai người cùng bước trên một con đường dài, chưa biết đi đâu nhưng vẫn mỉm cười.",
+   "thongDiep": "Phim thường được xem như lời cảnh báo về việc máy móc và năng suất biến con người thành một bộ phận của cỗ máy. Nhưng hôm nay, khi máy móc và trí tuệ nhân tạo giúp con người bớt vất vả rất nhiều, lời cảnh báo ấy còn đúng đến đâu?",
+   "thu": "Em nghĩ về một ngày học của mình. Có lúc nào em thấy mình làm việc như một cỗ máy, chỉ lặp lại mà không nghĩ gì không? Đó là lúc nào?",
+   "nv": [
+    {
+     "ten": "Charlot, gã lang thang",
+     "vai": "người công nhân bị cuốn theo nhịp dây chuyền",
+     "khoanh": "Trên dây chuyền, Charlot vặn ốc liên tục đến mức khi rời máy, tay anh vẫn cứ vặn theo thói quen, rồi anh bị cuốn vào giữa những bánh răng khổng lồ.",
+     "dap": "Tôi không ghét máy móc đâu, em ạ. Tôi chỉ ghét cái lúc tôi không còn được là người nữa. Ở nhà máy, người ta tính xem tôi vặn được bao nhiêu con ốc một phút, chứ chẳng ai hỏi tôi có mệt không, có đói không. Dần dần tay tôi cứ vặn ngay cả khi không còn con ốc nào. Em thấy buồn cười, và tôi cũng muốn em cười. Nhưng sau tiếng cười, em hãy tự hỏi: mình đang dùng những cỗ máy của mình, hay mình đang sống theo nhịp của chúng?",
+     "hoiLai": "Có thiết bị hay ứng dụng nào đang đặt nhịp sống cho em mà em chưa từng để ý không?",
+     "pb": {
+      "em": "Nhưng nhờ dây chuyền mà hàng hóa rẻ hơn, nhiều người có việc làm hơn.",
+      "dap": "Em nói đúng, và tôi cũng cần một công việc lắm chứ. Tôi không đòi đập bỏ nhà máy. Tôi chỉ mong cỗ máy chạy theo nhịp của con người, chứ không phải con người chạy theo nhịp của cỗ máy. Một xã hội khôn ngoan sẽ dùng máy để con người có thêm thời gian sống, chứ không phải để vắt kiệt họ."
+     }
+    },
+    {
+     "ten": "Cô gái mồ côi",
+     "vai": "cô gái nghèo cùng Charlot vượt qua khó khăn",
+     "khoanh": "Cô gái mồ côi trộm bánh mì vì đói, gặp Charlot, rồi hai người cùng mơ về một ngôi nhà nhỏ. Họ bị bắt, bỏ chạy, lại làm lại từ đầu nhiều lần.",
+     "dap": "Tôi chẳng có gì cả, không cha mẹ, không nhà, có hôm không có bánh mì. Vậy mà tôi vẫn thấy mình giàu hơn những cỗ máy chạy suốt ngày đêm, vì tôi còn biết mơ. Charlot với tôi mơ một ngôi nhà nhỏ, có bữa sáng, có cửa sổ nhìn ra vườn. Giấc mơ ấy chưa thành, nhưng nó giúp chúng tôi đứng dậy sau mỗi lần ngã. Em hỏi con người có thua máy móc không. Tôi nghĩ chừng nào còn biết thương nhau và còn biết mơ, con người vẫn chưa thua.",
+     "hoiLai": "Khi mọi việc đều trục trặc, điều gì giúp em đứng dậy và thử lại?",
+     "pb": {
+      "em": "Mơ mộng thì không làm no bụng được. Chị nên lo kiếm sống thực tế hơn.",
+      "dap": "Tôi lo kiếm sống từng ngày đấy chứ, tôi còn đi múa ở quán để có tiền. Nhưng nếu chỉ có lo kiếm sống mà không có điều gì để mong, người ta rất dễ buông xuôi. Giấc mơ không thay được bánh mì, nhưng nó cho mình lí do để đi kiếm bánh mì ngày mai."
+     }
+    },
+    {
+     "ten": "Ông chủ nhà máy",
+     "vai": "người đứng đầu nhà máy, theo dõi công nhân qua màn hình",
+     "khoanh": "Ông chủ ngồi trong phòng làm việc, theo dõi công nhân qua một màn hình lớn và ra lệnh tăng tốc dây chuyền. Ông còn cho thử một cỗ máy tự đút cơm để công nhân khỏi mất thời gian ăn trưa.",
+     "dap": "Tôi phải lo cho cả nhà máy, cho hàng trăm công nhân có việc làm. Muốn tồn tại, nhà máy phải làm nhanh hơn, rẻ hơn các nhà máy khác. Cỗ máy đút cơm nghe thì lạ, nhưng tôi chỉ nghĩ đến việc tiết kiệm từng phút. Em có thể chê tôi lạnh lùng. Nhưng em thử nghĩ xem, ở trường của em, có phải người ta cũng hay đo em bằng điểm số, bằng số bài làm được trong một giờ không? Có lẽ chúng ta đều dễ quên con người khi chỉ chăm chăm vào những con số.",
+     "hoiLai": "Theo em, điều gì không thể đo bằng con số trong việc học của em?",
+     "pb": {
+      "em": "Ông chỉ nghĩ đến lợi nhuận. Một ông chủ tốt phải nghĩ đến sức khỏe của công nhân.",
+      "dap": "Em nói phải. Tôi đã nhìn công nhân như những con số trên màn hình. Nếu tôi chịu xuống xưởng đứng thử trên dây chuyền một ngày, có lẽ tôi sẽ hiểu họ hơn. Năng suất quan trọng, nhưng một nhà máy làm người ta kiệt sức thì sớm muộn cũng sẽ kiệt sức theo."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về công nghệ, trí tuệ nhân tạo hay áp lực học tập, em dùng một khoảnh khắc của phim làm dẫn chứng (ghi tên phim, người làm phim, năm). Em viết thêm một câu nói rõ: theo em, con người cần giữ lại điều gì khi làm việc cùng máy móc.",
+   "truc": "Câu hỏi của phòng này là ai làm chủ ai. Em có thể yêu công nghệ mà vẫn đồng ý với lời cảnh báo của phim. Hãy giữ câu hỏi, đừng trượt sang chuyện công nghệ tốt hay xấu nói chung.",
+   "ban": [
+    {
+     "so": 1,
+     "ten": "Khi máy trả lời được mọi thứ, mình còn cần hỏi nữa không?"
+    },
+    {
+     "so": 3,
+     "ten": "Mình làm chủ thời gian, hay thời gian làm chủ mình?"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "so": 10,
+   "loai": "phim",
+   "ten": "Rashomon",
+   "tenGoc": "羅生門",
+   "tacGia": "Kurosawa Akira (đạo diễn), cùng Hashimoto Shinobu viết kịch bản",
+   "nam": "1950",
+   "nuoc": "Nhật Bản",
+   "the": "phim truyện, đen trắng",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim, nguồn truyện và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Phim dựa trên hai truyện ngắn của Akutagawa Ryūnosuke là Trong rừng trúc và Rashōmon. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Sự thật chỉ có một, hay mỗi người một sự thật?",
+   "tom": "Dưới cổng thành Rashōmon trong một ngày mưa, một tiều phu và một nhà sư kể lại cho người đi đường nghe về một vụ án trong rừng: một võ sĩ bị giết, vợ ông bị tên cướp Tajōmaru tấn công. Tên cướp, người vợ, hồn người võ sĩ (nói qua một bà đồng) và chính người tiều phu lần lượt kể bốn câu chuyện khác hẳn nhau, mỗi người đều kể sao cho mình đẹp hơn. Cuối phim, có tiếng trẻ sơ sinh bị bỏ rơi bên cổng. Người tiều phu nhận đứa bé về nuôi, và nhà sư lấy lại được niềm tin vào con người.",
+   "thongDiep": "Phim thường được xem như lời nhắc rằng con người hay kể sự thật theo cách có lợi cho mình, đến mức sự thật trở nên khó nắm bắt. Người ta còn gọi hiện tượng này là “hiệu ứng Rashomon”. Nhưng nếu sự thật nào cũng tương đối, thì ta còn dựa vào đâu để phán xét đúng sai?",
+   "luuY": "Phim xoay quanh một vụ án có bạo lực và cái chết. Học liệu chỉ nhắc ở mức cần thiết để bàn về cách kể sự thật.",
+   "thu": "Em nhớ lại một lần em và một người bạn kể cùng một chuyện theo hai cách rất khác nhau. Vì sao lại như vậy?",
+   "nv": [
+    {
+     "ten": "Người tiều phu",
+     "vai": "người tìm thấy xác, về sau thừa nhận mình đã thấy nhiều hơn",
+     "khoanh": "Lúc đầu, người tiều phu nói mình chỉ tình cờ thấy xác người võ sĩ. Về sau ông kể một phiên bản khác, và người nghe nhận ra chính ông cũng giấu điều có lợi cho mình.",
+     "dap": "Tôi đã chê cả ba người kia đều nói dối. Rồi chính tôi cũng bị lộ là đã giấu một phần sự thật, vì tôi có lỗi nhỏ của riêng mình. Em thấy không, ai cũng muốn mình trông tử tế hơn trong câu chuyện mình kể. Nhưng tôi không muốn em kết luận rằng chẳng có sự thật nào cả. Có một sự thật, chỉ là nó bị che đi bởi nỗi sợ và lòng tự ái của từng người. Muốn đến gần nó, mình phải nghe nhiều phía và trước hết phải thành thật với chính mình.",
+     "hoiLai": "Khi kể lại một chuyện có lỗi của mình, em có xu hướng kể nhẹ phần lỗi ấy đi không?",
+     "pb": {
+      "em": "Ông cũng nói dối như những người khác, vậy lời kể của ông có gì đáng tin hơn?",
+      "dap": "Em nghi ngờ tôi là đúng. Lời tôi cũng cần được đối chiếu như lời mọi người. Có lẽ điều duy nhất tôi làm được để lấy lại lòng tin là việc tôi làm sau đó, khi tôi nhận nuôi đứa bé. Đôi khi việc làm nói thật hơn lời kể."
+     }
+    },
+    {
+     "ten": "Nhà sư",
+     "vai": "người nghe các lời kể và suýt mất niềm tin vào con người",
+     "khoanh": "Nghe xong những lời kể trái ngược nhau, nhà sư hoang mang vì không còn biết tin ai. Đến khi người tiều phu nhận nuôi đứa bé, ông mới tìm lại niềm tin.",
+     "dap": "Ta đã nghe người ta kể về chiến tranh, dịch bệnh, đói kém, nhưng chưa bao giờ ta sợ như hôm ấy. Ta sợ vì thấy ai cũng nói dối, và nếu không tin được ai, con người sẽ sống thế nào? Rồi ta thấy người tiều phu ôm đứa bé về nhà, dù nhà ông đã đông con. Ta nhận ra rằng niềm tin không đến từ việc mọi người đều nói thật, mà đến từ những người dù có lỗi vẫn chọn làm điều tốt. Em đừng vì một vài lời dối trá mà thôi tin vào con người.",
+     "hoiLai": "Có khi nào em mất lòng tin vào một người rồi tìm lại được không? Điều gì đã giúp em?",
+     "pb": {
+      "em": "Một việc tốt không xóa được việc ông ấy đã nói dối. Nhà sư tin người dễ quá.",
+      "dap": "Có thể ta tin hơi nhanh. Nhưng nếu đợi một người hoàn hảo mới tin, ta sẽ chẳng tin được ai. Ta không quên lời dối của ông ấy. Ta chỉ không để nó trở thành điều duy nhất ta biết về ông ấy."
+     }
+    },
+    {
+     "ten": "Tên cướp Tajōmaru",
+     "vai": "kẻ gây án, kể mình như một kẻ can trường",
+     "khoanh": "Trước quan tòa, Tajōmaru kể rằng hắn đã đấu kiếm sòng phẳng và oai hùng với người võ sĩ. Người tiều phu về sau lại kể một trận đánh vụng về, chẳng có gì oai hùng.",
+     "dap": "Ta biết mình là kẻ có tội, ta không chối. Nhưng khi kể lại, ta muốn mình là một kẻ cướp can đảm, đánh nhau ngay thẳng, chứ không phải một gã vụng về hoảng sợ. Em thấy lạ không? Đến cả kẻ có tội cũng muốn giữ thể diện. Con người sợ bị coi thường còn hơn sợ bị phạt. Nếu em muốn hiểu vì sao người ta nói dối, hãy hỏi xem họ đang cố giữ cái hình ảnh nào về chính mình.",
+     "hoiLai": "Hình ảnh nào về bản thân mà em sợ đánh mất nhất trong mắt người khác?",
+     "pb": {
+      "em": "Học sinh không nên nghe lời một kẻ có tội phân tích về sự thật.",
+      "dap": "Em không cần học theo ta. Nhưng em có thể học từ ta, vì lời nói dối của ta cho thấy rõ một điều trong lòng người. Kẻ có tội cũng là người, và hiểu vì sao họ nói dối giúp em tỉnh táo hơn khi nghe những lời kể đẹp đẽ."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về sự thật, về tin đồn hay về việc đọc thông tin trên mạng, em dùng cấu trúc bốn lời kể của Rashomon làm dẫn chứng (ghi tên phim, đạo diễn, năm). Em viết một câu nói rõ: theo em, làm sao để đến gần sự thật khi mỗi người kể một khác.",
+   "truc": "Phòng này hỏi sự thật có một hay nhiều. Linh hoạt là chịu nghe nhiều phía, còn giữ trục là vẫn đi tìm sự thật chứ không bỏ cuộc với câu “ai cũng đúng”.",
+   "ban": [
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    },
+    {
+     "so": 5,
+     "ten": "Một từ ngữ có thể đổi nghĩa khi mình lớn lên không?"
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "so": 11,
+   "loai": "phim",
+   "ten": "Giết con chim nhại",
+   "tenGoc": "To Kill a Mockingbird",
+   "tacGia": "Robert Mulligan (đạo diễn), Horton Foote (kịch bản), dựa trên tiểu thuyết của Harper Lee",
+   "nam": "1962",
+   "nuoc": "Mỹ",
+   "the": "phim truyện, đen trắng",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Tiểu thuyết gốc của Harper Lee còn bản quyền; học liệu chỉ tóm tắt.",
+   "cauHoi": "Muốn hiểu một người, mình phải đứng vào chỗ của họ?",
+   "tom": "Ở một thị trấn miền Nam nước Mỹ thời Đại khủng hoảng, luật sư Atticus Finch nhận bào chữa cho Tom Robinson, một người da đen bị vu oan phạm tội nghiêm trọng với một cô gái da trắng. Atticus chỉ ra những chứng cứ cho thấy Tom vô tội, nhưng bồi thẩm đoàn toàn người da trắng vẫn kết tội anh, và Tom chết sau đó. Hai con của Atticus là Scout và Jem lớn lên qua vụ án ấy. Cuối phim, người hàng xóm bí ẩn Boo Radley, người bọn trẻ vẫn sợ, lại chính là người cứu chúng khỏi một cuộc tấn công.",
+   "thongDiep": "Phim thường được xem như bài học về lòng dũng cảm, sự công bằng và việc không phán xét người khác khi chưa hiểu họ. Nhưng có người hỏi: một người tốt như Atticus có đủ để thay đổi một xã hội đầy định kiến không?",
+   "luuY": "Phim có vụ án oan, nạn phân biệt chủng tộc và cái chết. Học liệu chỉ nhắc ở mức cần thiết.",
+   "thu": "Em nghĩ đến một người mà lúc đầu em sợ hoặc không thích, rồi về sau em hiểu họ hơn. Điều gì đã làm em thay đổi?",
+   "nv": [
+    {
+     "ten": "Atticus Finch",
+     "vai": "luật sư nhận bào chữa cho một người bị vu oan",
+     "khoanh": "Cả thị trấn phản đối khi Atticus nhận bào chữa cho Tom Robinson. Ông vẫn làm hết sức mình trước tòa, dù biết mình gần như chắc chắn sẽ thua.",
+     "dap": "Có người hỏi tôi sao lại nhận một vụ biết trước là thua. Tôi trả lời rằng nếu tôi từ chối, tôi sẽ không thể ngẩng đầu nhìn các con mình nữa. Dũng cảm không phải là cầm súng. Dũng cảm là biết mình sẽ thua mà vẫn làm điều đúng đến cùng. Tôi cũng hay dạy các con rằng muốn hiểu một người, phải thử đứng vào chỗ của họ mà nhìn mọi việc. Điều đó khó lắm, nhất là với người mình không ưa. Nhưng nếu không làm vậy, ta sẽ chỉ thấy những gì nỗi sợ của mình cho ta thấy.",
+     "hoiLai": "Em đã bao giờ làm một việc em cho là đúng dù biết trước kết quả không như ý chưa?",
+     "pb": {
+      "em": "Ông thua kiện, Tom vẫn chết. Vậy sự dũng cảm ấy có ích gì?",
+      "dap": "Câu hỏi của em làm tôi đau. Tôi không cứu được Tom, đó là sự thật. Nhưng các con tôi đã thấy thế nào là làm điều đúng, và nhiều người trong thị trấn bắt đầu nghĩ lại. Thay đổi một xã hội thường chậm hơn một đời người. Mỗi người làm đúng phần của mình là đang góp vào sự thay đổi ấy."
+     }
+    },
+    {
+     "ten": "Scout Finch",
+     "vai": "cô bé con gái Atticus, người kể chuyện",
+     "khoanh": "Scout lớn lên giữa vụ án, nghe người lớn chế giễu cha mình, và từng sợ người hàng xóm Boo Radley. Đến cuối phim, Scout đưa Boo về nhà và đứng trên hiên nhà anh.",
+     "dap": "Hồi nhỏ, mình với anh Jem kể cho nhau nghe đủ chuyện đáng sợ về anh Boo nhà bên, dù chưa bao giờ thật sự gặp anh ấy. Rồi chính anh Boo đã cứu tụi mình. Đứng trên hiên nhà anh, mình mới hiểu điều bố dạy: phải đứng vào chỗ người khác thì mới hiểu được họ. Từ chỗ của anh, khu phố trông khác hẳn. Mình nghĩ nhiều điều người lớn sợ hay ghét cũng giống như nỗi sợ anh Boo của tụi mình hồi đó, chỉ là tin đồn chưa ai kiểm tra.",
+     "hoiLai": "Có tin đồn nào về một người mà em từng tin, rồi sau mới biết là sai không?",
+     "pb": {
+      "em": "Bạn còn nhỏ, chưa thể hiểu hết chuyện của người lớn.",
+      "dap": "Có lẽ vậy, mình còn nhiều điều chưa hiểu. Nhưng đôi khi trẻ con lại thấy rõ một điều mà người lớn đã quen không nhìn nữa: một người vô tội bị kết tội là sai. Mình nghĩ không cần lớn mới biết điều đó là sai."
+     }
+    },
+    {
+     "ten": "Cảnh sát trưởng Tate",
+     "vai": "người quyết định không đưa Boo Radley ra tòa",
+     "khoanh": "Sau cuộc tấn công, cảnh sát trưởng Tate tuyên bố kẻ tấn công tự ngã vào dao của mình, để Boo Radley, người đã cứu bọn trẻ, không bị lôi ra trước tòa và đám đông.",
+     "dap": "Tôi là người giữ luật ở thị trấn này, và tôi đã chọn một lời kết luận để bảo vệ một con người. Anh Boo sống khép kín cả đời, nếu bị đưa ra tòa giữa đám đông tò mò, anh ấy sẽ bị tổn thương như con chim nhại bị bắn. Có người sẽ bảo tôi bẻ cong luật. Tôi nghĩ luật sinh ra để bảo vệ người lương thiện, và lần này, giữ đúng từng chữ của luật có khi lại làm hại đúng người cần được bảo vệ.",
+     "hoiLai": "Theo em, có khi nào làm đúng từng chữ của quy định lại làm hại người tốt không? Em sẽ làm gì khi gặp tình huống ấy?",
+     "pb": {
+      "em": "Ông là người thực thi pháp luật mà lại tự quyết định thay tòa án. Như vậy rất nguy hiểm.",
+      "dap": "Em nói đúng, nếu ai cũng tự quyết định thay luật thì sẽ loạn. Tôi đã chọn trong một tình huống rất đặc biệt, và tôi chịu trách nhiệm về lựa chọn ấy. Câu chuyện của tôi không phải để em học cách bỏ qua luật, mà để em thấy luật cũng cần đến lòng nhân và sự sáng suốt của người thực thi."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về định kiến, về lòng dũng cảm hay về việc thấu hiểu người khác, em dùng một khoảnh khắc trong phim làm dẫn chứng (ghi tên phim, đạo diễn, năm và nói rõ phim dựa trên tiểu thuyết của Harper Lee). Em nối dẫn chứng ấy với một ví dụ ở trường hoặc trên mạng xã hội hôm nay.",
+   "truc": "Câu hỏi của phòng này là: muốn hiểu một người, mình có phải đứng vào chỗ của họ không. Em có thể bàn thêm về công lí, nhưng câu trả lời cuối cùng cần quay về chuyện thấu hiểu.",
+   "ban": [
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    },
+    {
+     "so": 7,
+     "ten": "Giữ chữ tín có phải lúc nào cũng dễ?"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "so": 12,
+   "loai": "phim",
+   "ten": "Vùng đất linh hồn",
+   "tenGoc": "千と千尋の神隠し (Spirited Away)",
+   "tacGia": "Miyazaki Hayao (đạo diễn), xưởng phim Ghibli",
+   "nam": "2001",
+   "nuoc": "Nhật Bản",
+   "the": "phim hoạt hình",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim, giải thưởng và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Điều gì giữ mình là mình khi mọi thứ xung quanh đổi khác?",
+   "tom": "Cô bé mười tuổi Chihiro cùng bố mẹ chuyển nhà thì lạc vào thế giới của các linh hồn. Bố mẹ cô ăn uống tham lam và bị biến thành lợn. Để cứu bố mẹ, Chihiro phải làm việc ở nhà tắm của mụ phù thủy Yubaba, người lấy đi tên thật của cô và gọi cô là Sen. Nếu quên tên mình, cô sẽ không bao giờ trở về được. Nhờ cậu bé Haku, người cũng đã quên tên thật của mình, và nhờ chính sự chăm chỉ, tử tế của mình, Chihiro dần trưởng thành, giúp Haku nhớ lại tên và cứu được bố mẹ.",
+   "thongDiep": "Phim thường được hiểu là câu chuyện về việc giữ lấy bản thân giữa một thế giới đầy cám dỗ và lòng tham. Nhưng Chihiro cũng phải thay đổi rất nhiều để sống sót. Vậy lớn lên là giữ nguyên mình, hay là thay đổi mà không đánh mất mình?",
+   "thu": "Khi chuyển đến một môi trường mới, như vào trường chuyên hay ở nội trú, em đã thay đổi những gì? Có điều gì em cố giữ lại không?",
+   "nv": [
+    {
+     "ten": "Chihiro",
+     "vai": "cô bé mười tuổi phải làm việc để cứu bố mẹ",
+     "khoanh": "Mụ Yubaba lấy tên Chihiro, chỉ để lại chữ Sen. Cậu bé Haku dặn cô phải giữ lấy tên thật, vì quên tên là không còn đường về.",
+     "dap": "Lúc mới đến, mình chỉ biết sợ và khóc. Mình là đứa trẻ hay nhõng nhẽo, chẳng biết làm gì. Ở nhà tắm, mình phải lau sàn, dọn dẹp, làm những việc chưa bao giờ làm. Mình đã thay đổi rất nhiều, mạnh mẽ hơn, biết chịu khó hơn. Nhưng có một thứ mình không chịu để mất là cái tên của mình, nghĩa là mình nhớ mình là ai và vì sao mình ở đây. Mình nghĩ lớn lên không phải là giữ nguyên tất cả, mà là biết điều gì không được phép quên.",
+     "hoiLai": "Nếu phải chọn một điều về bản thân em nhất định không đánh đổi, em sẽ chọn điều gì?",
+     "pb": {
+      "em": "Bạn nhận làm việc cho mụ phù thủy, như vậy là chịu khuất phục rồi.",
+      "dap": "Mình nhận việc vì đó là cách duy nhất để ở lại và cứu bố mẹ. Làm theo luật của một nơi không có nghĩa là để nơi đó quyết định mình là ai. Mình vẫn làm theo cách của mình: tử tế với mọi người, không nhận vàng của Vô Diện. Khuất phục là khi mình quên mất mình muốn gì."
+     }
+    },
+    {
+     "ten": "Haku",
+     "vai": "cậu bé bí ẩn đã quên tên thật của mình",
+     "khoanh": "Haku giúp Chihiro ngay từ ngày đầu, dù chính cậu đã quên tên thật và phải làm theo lệnh của Yubaba. Nhờ Chihiro, cậu nhớ ra mình là linh hồn của dòng sông Kohaku.",
+     "dap": "Ta đã quên tên mình lâu đến mức tưởng mình sinh ra để làm theo lệnh người khác. Ta khuyên Chihiro giữ tên, nhưng chính ta lại không giữ được. Rồi một hôm, Chihiro nhớ ra cô từng rơi xuống một dòng sông khi còn bé, và dòng sông ấy chính là ta. Khoảnh khắc ấy ta được trả lại chính mình. Em biết không, đôi khi ta không tự nhớ được mình là ai. Ta cần một người khác nhắc lại cho ta, bằng một kỉ niệm, một lời nói, một niềm tin.",
+     "hoiLai": "Có ai từng giúp em nhớ lại điều tốt đẹp ở chính mình khi em quên mất không?",
+     "pb": {
+      "em": "Anh tự quên tên mình, đâu thể trách ai. Mỗi người phải tự giữ lấy mình chứ.",
+      "dap": "Em nói đúng, ta phải tự giữ lấy mình trước. Nhưng không ai mạnh mẽ mãi được. Một người bạn biết nhắc ta khi ta lạc lối không làm ta yếu đi. Họ chỉ cho ta thấy mình chưa bao giờ phải đi một mình."
+     }
+    },
+    {
+     "ten": "Vô Diện",
+     "vai": "linh hồn không mặt, đem vàng ra đổi lấy sự chú ý",
+     "khoanh": "Vô Diện lặng lẽ theo Chihiro, rồi tung vàng ra để mọi người trong nhà tắm phục vụ mình. Càng được chiều chuộng, nó càng ăn nhiều và trở nên dữ dằn. Chỉ có Chihiro không nhận vàng.",
+     "dap": "Ta không có mặt, không có tiếng nói của riêng mình. Ta chỉ muốn được ai đó nhìn thấy. Khi ta tung vàng ra, ai cũng cúi chào, ai cũng chạy đến. Ta tưởng như thế là được yêu quý. Nhưng càng nhận được nhiều, ta càng đói, càng muốn nuốt thêm. Chỉ có cô bé Chihiro từ chối vàng của ta, và thật lạ, đó lại là lần đầu ta cảm thấy được đối xử thật lòng. Em có thấy không, những lượt thích và lời khen mua được bằng thứ gì đó thì chẳng bao giờ làm ta no.",
+     "hoiLai": "Có khi nào em làm một việc chỉ để được người khác chú ý hay khen ngợi không? Sau đó em cảm thấy thế nào?",
+     "pb": {
+      "em": "Vô Diện là kẻ xấu, gây hại cho cả nhà tắm. Không nên thương cảm cho nó.",
+      "dap": "Ta đã gây hại thật, và ta phải chịu trách nhiệm. Nhưng ta không sinh ra đã dữ. Ta trở nên như vậy khi sống giữa những người chỉ nhìn thấy vàng. Khi rời khỏi nơi ấy và được ngồi yên bên một người tử tế, ta lại hiền lành. Môi trường xung quanh có sức mạnh lớn hơn em tưởng."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về bản sắc, về sự trưởng thành hay về lòng tham, em dùng một khoảnh khắc của phim làm dẫn chứng (ghi tên phim, đạo diễn, năm). Em viết thêm một câu nêu điều mà theo em, một người không được phép quên khi bước vào môi trường mới.",
+   "truc": "Đây chính là “Linh hoạt có trục”: Chihiro thay đổi cách sống để thích nghi, nhưng giữ lấy tên mình, tức là giữ mục tiêu và giá trị của mình.",
+   "ban": [
+    {
+     "so": 6,
+     "ten": "Gặp lúc khó khăn, làm sao giữ được mình?"
+    },
+    {
+     "so": 4,
+     "ten": "Mình có cần một khoảng riêng cho mình không?"
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "so": 13,
+   "loai": "phim",
+   "ten": "Harry Potter",
+   "tenGoc": "Harry Potter",
+   "tacGia": "Loạt tám phim của hãng Warner Bros., dựa trên bảy tập truyện của J. K. Rowling",
+   "nam": "2001–2011 (truyện 1997–2007)",
+   "nuoc": "Anh, Mỹ",
+   "the": "loạt phim và truyện giả tưởng",
+   "tin": "kha",
+   "kiem": "Thông tin về loạt truyện, loạt phim và hai câu đại ý đối chiếu qua bách khoa Harry Potter Lexicon và trang chính thức harrypotter.com. Tác phẩm còn bản quyền; học liệu chỉ tóm tắt và dẫn đại ý.",
+   "cauHoi": "Điều gì làm nên con người mình: năng lực hay lựa chọn?",
+   "tom": "Harry Potter, cậu bé mồ côi sống khổ sở với gia đình người dì, đến năm mười một tuổi mới biết mình là phù thủy và vào học ở trường Hogwarts. Cậu được cả giới phù thủy biết tiếng vì đã sống sót khi còn bé trước Chúa tể Voldemort, kẻ đã giết cha mẹ cậu. Qua bảy năm học, Harry cùng hai người bạn Ron và Hermione đối đầu với Voldemort. Harry nhiều lần lo sợ vì mình có những điểm giống kẻ thù, nhưng chính những lựa chọn của cậu, chứ không phải năng lực bẩm sinh, làm nên con người cậu.",
+   "thongDiep": "Bộ truyện và loạt phim thường được hiểu là lời khẳng định rằng lựa chọn của con người quan trọng hơn năng lực hay xuất thân. Nhưng trong đời thật, xuất thân và năng lực có thật sự nhẹ đến vậy không?",
+   "thu": "Em nghĩ về một lần em chọn làm điều khó nhưng đúng, thay vì điều dễ hơn. Điều gì giúp em chọn như vậy?",
+   "nv": [
+    {
+     "ten": "Harry Potter",
+     "vai": "cậu bé phù thủy lo sợ mình giống kẻ thù",
+     "khoanh": "Sau những gì xảy ra trong Phòng chứa Bí mật, Harry lo lắng vì nhận ra mình có nhiều điểm giống Tom Riddle, tức Voldemort lúc trẻ: cùng mồ côi, cùng có những năng lực hiếm có.",
+     "dap": "Có một thời gian mình sợ chính mình. Mình và Voldemort đều mồ côi, đều lớn lên không được yêu thương, đều có những năng lực khác người. Mình tự hỏi liệu mình có đang đi trên con đường của hắn không. Thầy Dumbledore đã giúp mình hiểu rằng điểm giống nhau ấy không quyết định mình là ai. Điều khác nhau giữa mình và hắn nằm ở những lần chọn lựa: mình chọn bạn bè, chọn đứng về phía người yếu. Mình nghĩ ai cũng có lúc sợ mình giống một điều xấu nào đó. Điều quan trọng là mình chọn gì sau nỗi sợ ấy.",
+     "hoiLai": "Có điểm nào ở em mà em sợ sẽ kéo em theo hướng không tốt? Em có thể chọn khác thế nào?",
+     "pb": {
+      "em": "Bạn nói dễ vì bạn có tài năng và có nhiều người giúp. Người bình thường đâu có nhiều lựa chọn như vậy.",
+      "dap": "Bạn nói đúng, mình may mắn có bạn bè và thầy cô tốt. Không phải ai cũng có những điều đó. Nhưng mình cũng từng sống mười năm trong gầm cầu thang, chẳng có ai bên cạnh. Lựa chọn có thể nhỏ thôi, như đối xử tử tế với một người khi chẳng ai nhìn thấy. Những lựa chọn nhỏ ấy cộng lại sẽ thành con người mình."
+     }
+    },
+    {
+     "ten": "Thầy Dumbledore",
+     "vai": "hiệu trưởng Hogwarts, người dẫn đường cho Harry",
+     "khoanh": "Khi Harry băn khoăn mình có giống Voldemort không, thầy Dumbledore nói với cậu rằng lựa chọn của mỗi người mới cho thấy họ thật sự là ai.",
+     "trich": {
+      "goc": "",
+      "dich": "Đại ý: chính những lựa chọn của chúng ta, chứ không phải năng lực, mới cho thấy chúng ta thật sự là ai.",
+      "nguon": "J. K. Rowling, Harry Potter và Phòng chứa Bí mật (1998), chương 18; theo bách khoa Harry Potter Lexicon.",
+      "tin": "kha",
+      "ghi": "Tác phẩm còn bản quyền, học liệu chỉ dẫn đại ý. Khi viết, em ghi “đại ý”, hoặc dùng bản dịch in có ghi người dịch."
+     },
+     "dap": "Ta đã sống đủ lâu để thấy nhiều người tài giỏi đi lạc đường, và nhiều người bình thường làm nên những điều phi thường. Năng lực giống như một món quà ta được trao khi sinh ra, ta không chọn được. Nhưng dùng món quà ấy vào việc gì thì ta chọn được. Ta cũng từng mắc sai lầm vì quá tin vào trí tuệ của mình. Vì thế ta mong em đừng quá tự hào về điều mình giỏi, cũng đừng quá buồn về điều mình kém. Hãy để ý xem mỗi ngày em đang chọn trở thành người như thế nào.",
+     "hoiLai": "Một năng lực em có, em đang dùng nó vào việc gì? Em muốn dùng nó vào việc gì hơn?",
+     "pb": {
+      "em": "Nhưng điểm thi, giải thưởng đều tính bằng năng lực, đâu ai chấm điểm lựa chọn.",
+      "dap": "Đúng là kì thi đo năng lực, và năng lực rất đáng được rèn luyện. Nhưng điểm số chỉ cho biết em làm được gì, còn lựa chọn cho biết em là ai. Một người giỏi mà chọn gian dối vẫn có thể đạt điểm cao. Về lâu dài, người ta nhớ đến em vì điều em chọn hơn là điểm em đạt."
+     }
+    },
+    {
+     "ten": "Neville Longbottom",
+     "vai": "cậu bạn vụng về, dám ngăn cản cả bạn bè",
+     "khoanh": "Ở năm thứ nhất, Neville đứng chắn ở cửa để ngăn ba người bạn lén ra ngoài vào ban đêm, dù bị Hermione dùng phép làm cứng đờ người. Cuối năm, thầy Dumbledore cộng điểm cho Neville vì lòng can đảm ấy.",
+     "trich": {
+      "goc": "",
+      "dich": "Đại ý: dám đứng lên chống lại kẻ thù đã cần nhiều can đảm, dám đứng lên ngăn cản bạn bè cũng cần can đảm không kém.",
+      "nguon": "J. K. Rowling, Harry Potter và Hòn đá phù thủy (1997), lời thầy Dumbledore ở bữa tiệc cuối năm; theo bách khoa Harry Potter Lexicon và trang harrypotter.com.",
+      "tin": "kha",
+      "ghi": "Tác phẩm còn bản quyền, học liệu chỉ dẫn đại ý."
+     },
+     "dap": "Mình là đứa hay quên, học kém môn Độc dược, bay chổi thì ngã gãy tay. Ai cũng nghĩ mình chẳng có gì đặc biệt. Đêm ấy mình đứng chắn cửa vì sợ ba bạn bị phạt, sợ cả nhà Gryffindor bị trừ điểm. Mình run lắm, và mình bị hạ gục ngay. Nhưng thầy Dumbledore nói rằng ngăn cản bạn bè cũng cần can đảm. Mình nhớ mãi câu ấy. Em biết không, can đảm không chỉ là đánh nhau với kẻ xấu. Can đảm còn là dám nói “không” với những người mình quý.",
+     "hoiLai": "Có khi nào em cần nói “không” với bạn thân nhưng lại im lặng không? Lần sau em sẽ làm gì?",
+     "pb": {
+      "em": "Cậu ngăn nhầm rồi, vì ba người bạn ra ngoài là để làm việc tốt.",
+      "dap": "Lúc đó mình không biết, đúng là mình đã ngăn nhầm. Nhưng mình đã làm theo điều mình tin là đúng với những gì mình biết. Về sau mình học thêm được một điều: dám lên tiếng là tốt, nhưng cũng nên hỏi bạn vì sao trước khi kết luận. Can đảm đi cùng lắng nghe thì tốt hơn."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về lựa chọn, về năng lực hay về lòng can đảm, em dùng một khoảnh khắc trong Harry Potter làm dẫn chứng. Em ghi rõ đó là truyện của J. K. Rowling (tập nào) hay phim (năm nào), dẫn đại ý chứ không chép nguyên văn, rồi viết một câu nêu ý kiến của riêng em.",
+   "truc": "Câu hỏi của phòng này là năng lực hay lựa chọn làm nên con người. Em có thể nói cả hai đều quan trọng, nhưng em cần nói rõ cái nào nặng hơn theo em, và vì sao.",
+   "ban": [
+    {
+     "so": 6,
+     "ten": "Gặp lúc khó khăn, làm sao giữ được mình?"
+    },
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "so": 14,
+   "loai": "phim",
+   "ten": "Những mảnh ghép cảm xúc",
+   "tenGoc": "Inside Out",
+   "tacGia": "Pete Docter (đạo diễn), xưởng phim Pixar",
+   "nam": "2015",
+   "nuoc": "Mỹ",
+   "the": "phim hoạt hình",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim, giải thưởng và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh. Đoàn làm phim có tham khảo ý kiến hai nhà tâm lí học Paul Ekman và Dacher Keltner. Học liệu không chép lời thoại phim.",
+   "cauHoi": "Có nên lúc nào cũng cố tỏ ra vui vẻ?",
+   "tom": "Cô bé mười một tuổi Riley chuyển nhà từ bang Minnesota đến thành phố San Francisco. Trong đầu cô có năm cảm xúc điều khiển: Niềm Vui, Nỗi Buồn, Sợ Hãi, Giận Dữ và Chán Ghét. Niềm Vui luôn tìm cách để Nỗi Buồn tránh xa mọi kí ức. Một tai nạn làm Niềm Vui và Nỗi Buồn lạc khỏi trung tâm điều khiển, để Riley chỉ còn sợ hãi, giận dữ và chán ghét, đến mức cô định bỏ nhà đi. Cuối cùng Niềm Vui hiểu rằng Nỗi Buồn giúp người khác nhận ra Riley cần được an ủi. Riley quay về, khóc và nói với bố mẹ rằng mình nhớ nhà cũ.",
+   "thongDiep": "Phim thường được hiểu là lời khẳng định rằng nỗi buồn có giá trị, và một người cần được buồn để được thấu hiểu. Nhưng trong một môi trường đề cao sự lạc quan, nói ra nỗi buồn có phải lúc nào cũng an toàn không?",
+   "luuY": "Phim nói về cảm xúc. Nếu em đang buồn kéo dài, em hãy chia sẻ với một người lớn em tin tưởng, như thầy cô, bố mẹ hay chuyên viên tư vấn của trường.",
+   "thu": "Có khi nào em cố tỏ ra vui vẻ trong khi lòng đang buồn không? Vì sao em làm vậy?",
+   "nv": [
+    {
+     "ten": "Niềm Vui",
+     "vai": "cảm xúc luôn muốn Riley được vui",
+     "khoanh": "Niềm Vui vẽ một vòng tròn và bảo Nỗi Buồn đứng yên trong đó, để Nỗi Buồn không chạm vào kí ức nào của Riley.",
+     "dap": "Mình thương Riley nhất trên đời, nên mình muốn cô ấy lúc nào cũng cười. Mình cứ nghĩ nỗi buồn là một vết bẩn, phải lau sạch đi. Mình đã đẩy Nỗi Buồn ra một góc, không cho bạn ấy chạm vào đâu cả. Rồi mình nhận ra chính lúc Riley buồn và nói ra nỗi buồn, bố mẹ mới đến ôm cô ấy. Những kí ức đẹp nhất của Riley hóa ra có cả vui lẫn buồn. Bây giờ mình hiểu, muốn người mình thương hạnh phúc không có nghĩa là bắt họ lúc nào cũng phải vui.",
+     "hoiLai": "Em có từng bảo một người bạn “thôi đừng buồn nữa” khi bạn ấy chỉ cần được nghe không?",
+     "pb": {
+      "em": "Nhưng suy nghĩ tích cực giúp người ta vượt qua khó khăn mà.",
+      "dap": "Đúng vậy, mình vẫn tin vào điều đó. Lạc quan rất quý, nhưng lạc quan không phải là giả vờ không buồn. Người ta chỉ thật sự vượt qua được nỗi buồn khi đã dám nhìn thẳng vào nó. Mình vẫn giữ việc của mình, chỉ là giờ mình biết nhường chỗ cho Nỗi Buồn khi cần."
+     }
+    },
+    {
+     "ten": "Nỗi Buồn",
+     "vai": "cảm xúc bị coi là phiền phức, về sau giúp Riley được thấu hiểu",
+     "khoanh": "Khi người bạn tưởng tượng Bing Bong khóc vì mất chiếc xe tên lửa, Niềm Vui cố làm cậu vui lên mà không được. Nỗi Buồn chỉ ngồi xuống bên cạnh và lắng nghe, và Bing Bong dần bình tĩnh lại.",
+     "dap": "Mình hay bị bảo là làm hỏng mọi thứ. Mình cũng chẳng biết mình có ích gì. Hôm Bing Bong khóc, mình không biết nói gì cho cậu ấy vui, nên mình chỉ ngồi cạnh và nói rằng mình hiểu cậu buồn lắm. Thế mà cậu ấy lại thấy nhẹ lòng. Mình nghĩ nhiều khi người đang buồn không cần một lời khuyên, chỉ cần một người chịu ngồi cạnh mình. Nỗi buồn cũng là một tín hiệu, nó báo cho người xung quanh biết mình cần được quan tâm.",
+     "hoiLai": "Khi một người bạn buồn, em thường làm gì? Em có thử chỉ ngồi cạnh và lắng nghe chưa?",
+     "pb": {
+      "em": "Nếu ai cũng để nỗi buồn lên tiếng, cả lớp sẽ ủ rũ mất.",
+      "dap": "Mình không muốn ai buồn mãi đâu. Mình chỉ cần được lên tiếng đúng lúc, rồi nhường chỗ lại cho những cảm xúc khác. Một lớp học mà ai cũng phải giấu nỗi buồn có khi còn nặng nề hơn một lớp học biết chia sẻ với nhau."
+     }
+    },
+    {
+     "ten": "Riley",
+     "vai": "cô bé mười một tuổi chuyển đến thành phố mới",
+     "khoanh": "Riley lên xe buýt định một mình quay về Minnesota, rồi đổi ý xuống xe, về nhà. Cô khóc và nói với bố mẹ rằng mình nhớ nhà cũ, nhớ bạn bè và đội khúc côn cầu.",
+     "dap": "Bố mẹ mình bảo mình là cô con gái vui vẻ, và mình cố giữ nụ cười để bố mẹ đỡ lo khi chuyển nhà. Nhưng càng cố, mình càng thấy trống rỗng, rồi mình chẳng còn cảm thấy gì nữa. Mình đã định bỏ đi, may mà mình quay lại. Khi mình khóc và nói thật với bố mẹ, bố mẹ cũng kể rằng họ nhớ nhà cũ. Mình thấy nhẹ lòng lắm. Mình nghĩ người lớn cũng có lúc buồn, và nói thật với nhau thì cả nhà gần nhau hơn.",
+     "hoiLai": "Em có điều gì muốn nói thật với bố mẹ hay thầy cô mà chưa nói không? Điều gì làm em ngại?",
+     "pb": {
+      "em": "Bạn định bỏ nhà đi là rất nguy hiểm, không nên làm theo.",
+      "dap": "Đúng vậy, đó là quyết định sai và rất nguy hiểm. Mình đã làm vậy khi không còn cảm thấy gì và không biết nói với ai. Vì thế mình mong các bạn khi buồn kéo dài thì hãy nói với một người lớn mình tin, trước khi mọi chuyện đi quá xa."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về cảm xúc, về áp lực phải tỏ ra tích cực hay về sự thấu hiểu trong gia đình, em dùng một khoảnh khắc trong phim làm dẫn chứng (ghi tên phim, đạo diễn, năm). Em viết thêm một câu nêu cách em muốn được đối xử khi mình buồn.",
+   "truc": "Phòng này hỏi có nên lúc nào cũng tỏ ra vui. Em có thể đề cao sự lạc quan, nhưng cần trả lời thẳng: lạc quan và giả vờ vui khác nhau ở đâu.",
+   "ban": [
+    {
+     "so": 4,
+     "ten": "Mình có cần một khoảng riêng cho mình không?"
+    },
+    {
+     "so": 2,
+     "ten": "Nói thật lòng có làm mất lòng nhau không?"
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "so": 15,
+   "loai": "phim",
+   "ten": "Mắt biếc",
+   "tenGoc": "",
+   "tacGia": "Victor Vũ (đạo diễn), dựa trên tiểu thuyết của Nguyễn Nhật Ánh",
+   "nam": "2019",
+   "nuoc": "Việt Nam",
+   "the": "phim truyện",
+   "tin": "kha",
+   "kiem": "Năm, người làm phim, diễn viên và diễn biến chính đối chiếu qua bách khoa Wikipedia tiếng Anh và bài giới thiệu phim của báo VnExpress. Theo VnExpress, đoạn kết là phần sáng tạo của đoàn làm phim. Học liệu không chép lời thoại phim hay văn bản tiểu thuyết.",
+   "cauHoi": "Thủy chung với một người: đẹp hay là tự trói mình?",
+   "tom": "Ngạn lớn lên cùng Hà Lan ở làng Đo Đo và thương cô từ thuở nhỏ. Hà Lan lên thành phố học, rồi yêu Dũng, người anh họ phong lưu của Ngạn, và có con với Dũng nhưng bị bỏ rơi. Ngạn vẫn lặng lẽ ở bên, về làng dạy học và chăm sóc con gái của Hà Lan là Trà Long như con mình. Khi Trà Long lớn lên và đem lòng thương Ngạn, anh quyết định rời làng mãi mãi. Phim khép lại khi Ngạn lên tàu đi xa, còn Hà Lan chạy theo con tàu mà không kịp.",
+   "thongDiep": "Nhiều người xem Mắt biếc như một khúc ca đẹp về tình yêu thủy chung và sự hi sinh thầm lặng. Nhưng cũng có người hỏi: một tình yêu cả đời không được đáp lại có phải là đẹp, hay là một cách tự giam mình trong quá khứ?",
+   "thu": "Theo em, chung thủy với một người hay một ước mơ đến mức nào thì là đẹp, và đến mức nào thì nên buông?",
+   "nv": [
+    {
+     "ten": "Ngạn",
+     "vai": "chàng trai thương Hà Lan suốt từ nhỏ",
+     "khoanh": "Ngạn ở lại bên Hà Lan qua mọi đổ vỡ, chăm Trà Long như con. Đến khi Trà Long thương mình, Ngạn viết một lá thư từ biệt và lặng lẽ ra đi.",
+     "dap": "Từ nhỏ tôi đã quen nhìn đôi mắt ấy, và tôi nghĩ cả đời mình sẽ chỉ thương một người. Tôi chưa bao giờ hối hận vì đã thương Hà Lan. Nhưng em hỏi tôi có tự trói mình không, thì có lẽ có. Tôi đã để cả tuổi trẻ đứng chờ một người không quay lại phía mình. Khi Trà Long lớn lên, tôi hiểu rằng nếu ở lại, tôi sẽ làm khổ thêm một người nữa. Ra đi là lần đầu tiên tôi chọn cho chính mình. Thủy chung là đẹp, nhưng thủy chung mà quên mất cuộc đời mình thì buồn lắm.",
+     "hoiLai": "Có điều gì em đang cố giữ mãi dù biết nó không còn hợp với mình nữa không?",
+     "pb": {
+      "em": "Anh ra đi là bỏ rơi Hà Lan và Trà Long lúc họ cần anh nhất.",
+      "dap": "Tôi cũng tự hỏi mình như vậy suốt chuyến tàu. Nhưng nếu tôi ở lại, Trà Long sẽ thương một người không thể đáp lại cô ấy, giống như tôi từng thương mẹ cô ấy. Tôi muốn cô ấy được sống cuộc đời của riêng mình. Có khi rời đi cũng là một cách thương người khác."
+     }
+    },
+    {
+     "ten": "Hà Lan",
+     "vai": "cô gái có đôi mắt biếc, chọn đi theo ánh sáng thành phố",
+     "khoanh": "Hà Lan rời làng lên phố, yêu Dũng và bị bỏ rơi. Cuối phim, cô chạy theo con tàu chở Ngạn đi nhưng không kịp.",
+     "dap": "Người ta hay trách tôi không biết quý tình cảm của Ngạn. Tôi biết chứ, nhưng tôi không thương Ngạn theo cách anh ấy thương tôi. Tôi cũng muốn được sống, được ra phố, được yêu một người làm tim mình rung động, dù về sau người ấy làm tôi đau. Tôi đã chọn sai, nhưng đó là lựa chọn của tôi. Em đừng nghĩ người được yêu là người có lỗi. Tình cảm không thể ép, kể cả khi người kia rất tốt.",
+     "hoiLai": "Theo em, mình có nợ ai điều gì khi người ấy thương mình mà mình không thương lại không?",
+     "pb": {
+      "em": "Chị biết Ngạn thương chị mà vẫn để anh ấy ở bên chăm sóc mình, như vậy là ích kỉ.",
+      "dap": "Có lẽ em nói đúng. Tôi đã dựa vào Ngạn mà không dám nói rõ lòng mình, vì tôi sợ mất người bạn tốt nhất. Đó là lỗi của tôi. Nếu được làm lại, tôi sẽ nói thật sớm hơn để anh ấy được tự do."
+     }
+    },
+    {
+     "ten": "Trà Long",
+     "vai": "con gái Hà Lan, lớn lên bên Ngạn",
+     "khoanh": "Trà Long được Ngạn chăm sóc từ nhỏ. Lớn lên, cô có đôi mắt giống mẹ và đem lòng thương Ngạn, điều khiến anh quyết định ra đi.",
+     "dap": "Mình lớn lên với chú Ngạn như một người thân ruột thịt. Mình không chọn để thương chú, tình cảm ấy cứ thế đến. Khi chú đi, mình buồn lắm, nhưng rồi mình hiểu chú đi vì thương mình. Chú không muốn mình lặp lại câu chuyện của chú với mẹ. Mình nghĩ nhiều khi người lớn yêu thương mình bằng cách buông tay, và phải mất một thời gian mình mới hiểu được điều ấy.",
+     "hoiLai": "Có khi nào người lớn làm một việc khiến em buồn, rồi về sau em mới hiểu là họ làm vì thương em không?",
+     "pb": {
+      "em": "Câu chuyện này lặp lại quá nhiều bi kịch. Thương ai cũng buồn như vậy thì ai dám thương.",
+      "dap": "Mình hiểu cảm giác của bạn. Nhưng mình nghĩ câu chuyện buồn không phải vì thương nhau, mà vì không ai dám nói thật lòng mình sớm. Nếu được kể tiếp, mình muốn đoạn đời của mình khác đi: thương thì nói, không thương thì cũng nói, để không ai phải chờ đợi mãi."
+     }
+    }
+   ],
+   "noi": "Với đề bàn về sự thủy chung, về chờ đợi hay về việc biết buông bỏ, em dùng một khoảnh khắc trong phim làm dẫn chứng (ghi tên phim, đạo diễn, năm, dựa trên tiểu thuyết của Nguyễn Nhật Ánh). Em viết thêm một câu nói rõ ranh giới giữa thủy chung và tự giam mình theo em.",
+   "truc": "Câu hỏi của phòng này là thủy chung đẹp hay là tự trói mình. Giữ trục ở đây là nói được khi nào nên giữ, khi nào nên buông, chứ không chỉ khen hay chê Ngạn.",
+   "ban": [
+    {
+     "so": 7,
+     "ten": "Giữ chữ tín có phải lúc nào cũng dễ?"
+    },
+    {
+     "so": 3,
+     "ten": "Mình làm chủ thời gian, hay thời gian làm chủ mình?"
+    }
+   ]
+  }
+ ],
+ "chiaSe": "Em rủ hai bạn ngồi thành một nhóm. Mỗi bạn nhận vai một nhân vật, đọc kĩ khoảnh khắc trong tác phẩm, rồi trả lời câu hỏi của phòng bằng lời của nhân vật ấy. Em làm người hỏi, sau đó cả ba đổi vai. Cuối buổi, mỗi người nói một điều mình nghĩ khác đi nhờ góc nhìn của bạn.",
+ "loaiTrich": [
+  "Đúng lời trong tác phẩm",
+  "Có trong tác phẩm nhưng đã bị sửa lời hoặc tách khỏi người nói",
+  "Không có trong tác phẩm"
+ ],
+ "trichDung": [
+  {
+   "cau": "“Thiện căn ở tại lòng ta, / Chữ tâm kia mới bằng ba chữ tài.” (Nguyễn Du, Truyện Kiều)",
+   "loai": 0,
+   "giai": "Hai câu này có ở phần kết của Truyện Kiều. Các bản Kiều có thể khác nhau vài chữ, nên khi viết bài, em đối chiếu với sách giáo khoa."
+  },
+  {
+   "cau": "“Ai cho tao lương thiện?” (Chí Phèo nói với Bá Kiến, trong truyện Chí Phèo của Nam Cao)",
+   "loai": 0,
+   "giai": "Câu này có trong đoạn Chí Phèo đến nhà Bá Kiến ở cuối truyện, ngay sau khi Bá Kiến cười nhạo mong muốn được làm người lương thiện của Chí."
+  },
+  {
+   "cau": "“Trên hết thảy, hãy trung thực với chính mình.” (lời khuyên của Shakespeare)",
+   "loai": 1,
+   "giai": "Câu này có thật trong vở Hamlet (hồi 1, cảnh 3), nhưng là lời của Polonius dặn con trai. Polonius là một ông quan hay nói những điều nghe rất hay mà chính mình không làm. Gọi đó là “lời khuyên của Shakespeare” là tách câu nói khỏi người nói."
+  },
+  {
+   "cau": "“Mở đầu truyện Hóa thân, Gregor tỉnh dậy và thấy mình biến thành một con gián.”",
+   "loai": 1,
+   "giai": "Kafka viết Gregor biến thành một “ungeheueres Ungeziefer”, nghĩa là một con sâu bọ khổng lồ, không gọi tên loài nào. “Con gián” là cách hình dung của người đọc về sau."
+  },
+  {
+   "cau": "“Hãy chơi lại bài ấy đi, Sam.” (câu thoại nổi tiếng trong phim Casablanca, 1942)",
+   "loai": 1,
+   "giai": "Trong phim, nhân vật Ilsa chỉ nói đại ý “Chơi đi, Sam” và “Chơi một lần thôi, Sam”, còn Rick nói “Chơi đi!”. Câu “chơi lại đi” quen thuộc ngày nay là lời người xem nhớ chệch."
+  },
+  {
+   "cau": "“Đơn giản thôi, Watson thân mến của tôi.” (Sherlock Holmes, trong truyện của Conan Doyle)",
+   "loai": 2,
+   "giai": "Câu đầy đủ này không có trong bốn tiểu thuyết và năm mươi sáu truyện ngắn của Conan Doyle. Holmes có lần nói một chữ “Đơn giản” trong truyện Kẻ gù lưng, còn câu quen thuộc kia xuất hiện trên báo chí và trong phim về sau."
+  }
+ ],
+ "nguon": [
+  {
+   "ten": "Wikisource tiếng Việt: Nam Cao, Chí Phèo (bản in trong tập Đôi lứa xứng đôi, 1941); Nguyễn Du, Truyện Kiều (bản quốc ngữ)",
+   "tin": "Cao về câu chữ; các bản Kiều có thể khác nhau vài chữ"
+  },
+  {
+   "ten": "Wikisource tiếng Pháp: Victor Hugo, Les Misérables, ấn bản Émile Testard, 1890",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Wikisource tiếng Đức: Franz Kafka, Die Verwandlung, bản in trên tạp chí Die Weißen Blätter, tháng 10/1915",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Bộ Shakespeare toàn tập của Viện Công nghệ Massachusetts (MIT): Hamlet, hồi 1, cảnh 3",
+   "tin": "Cao"
+  },
+  {
+   "ten": "Bách khoa Wikipedia tiếng Anh: các mục 12 Angry Men (1957), The Truman Show, The Old Man and the Sea, When the Tenth Month Comes",
+   "tin": "Khá (nguồn tổng hợp, dùng cho năm, đạo diễn và diễn biến chính)"
+  },
+  {
+   "ten": "Vietcetera: bài giới thiệu phim Bao giờ cho đến tháng Mười (cảnh chợ Âm Dương)",
+   "tin": "Khá (bài phê bình phim)"
+  },
+  {
+   "ten": "Quote Investigator (2016): bài truy nguồn câu “Elementary, my dear Watson”",
+   "tin": "Khá đến cao (trang chuyên truy nguồn trích dẫn)"
+  },
+  {
+   "ten": "The Phrase Finder: bài về câu thoại trong phim Casablanca",
+   "tin": "Khá"
+  },
+  {
+   "ten": "Bách khoa Wikipedia tiếng Anh: các mục Modern Times, Rashomon, To Kill a Mockingbird (film), Spirited Away, Inside Out (2015 film), Dreamy Eyes (film)",
+   "tin": "Khá (nguồn tổng hợp, dùng cho năm, đạo diễn và diễn biến chính)"
+  },
+  {
+   "ten": "Harry Potter Lexicon và trang chính thức harrypotter.com: hai câu đại ý của thầy Dumbledore và chi tiết về Neville",
+   "tin": "Khá (bách khoa của người hâm mộ và trang chính thức)"
+  },
+  {
+   "ten": "VnExpress (20/12/2019): bài giới thiệu phim Mắt biếc",
+   "tin": "Khá (báo chí)"
+  }
+ ],
+ "chuaXm": [
+  "Phim Bao giờ cho đến tháng Mười: các nguồn chưa thống nhất anh Nam hi sinh ở mặt trận nào (bách khoa Wikipedia tiếng Anh có chỗ nói miền Nam, có chỗ nói cuộc chiến ở biên giới với Khmer Đỏ). Học liệu không ghi mặt trận. Thầy cô nên xem lại phim hoặc tài liệu tiếng Việt chính thức trước khi dạy.",
+  "Tên Nhà xuất bản Đời Mới đổi khi in Chí Phèo (Đôi lứa xứng đôi) đã có trên bản Wikisource. Còn tên gốc tác giả đặt lúc đầu (thường được sách giáo khoa ghi là Cái lò gạch cũ) học liệu chưa đối chiếu được trực tiếp nên không đưa lên trang.",
+  "Diễn biến ba phim và truyện Ông già và biển cả mới được đối chiếu qua nguồn thứ cấp đáng tin, chưa xem lại toàn bộ phim hay bản gốc.",
+  "Các phim bổ sung (phòng 9 đến 15) mới được đối chiếu qua nguồn thứ cấp. Tên tiếng Việt của phim nước ngoài là tên thường dùng; có phim lưu hành ở Việt Nam dưới tên khác.",
+  "Hai câu của thầy Dumbledore trong Harry Potter chỉ dẫn đại ý. Nếu cần nguyên văn tiếng Việt, thầy cô dùng bản dịch in có ghi người dịch.",
+  "Câu “con người có thể bị hủy diệt nhưng không thể bị đánh bại” chỉ được dẫn đại ý vì tác phẩm còn bản quyền. Nếu cần nguyên văn tiếng Việt, thầy cô dùng bản dịch in có ghi người dịch."
+ ]
+};
+</script>
+<script>
+{
+  const nut = document.querySelector('.nut-menu'), bang = document.querySelector('.bang-menu');
+  if (nut && bang) nut.addEventListener('click', () => { const mo = bang.classList.toggle('mo'); nut.setAttribute('aria-expanded', mo ? 'true' : 'false'); nut.textContent = mo ? '✕ Đóng' : '☰ Menu'; });
+
+  const D = window.XC_TP;
+  const $ = id => document.getElementById(id);
+  const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const XEM_TRUOC = location.protocol === "file:" || /claude/.test(location.hostname);
+
+  /* ---------- Lưu trên máy ---------- */
+  const TIEN_TO = "xc-tp-";
+  const doc = k => { try { return JSON.parse(localStorage.getItem(TIEN_TO + k) || "null"); } catch(_) { return null; } };
+  const ghi = (k, v) => { try { localStorage.setItem(TIEN_TO + k, JSON.stringify(v)); } catch(_) {} };
+
+  /* ---------- Khoá trang ---------- */
+  const thamSo = new URLSearchParams(location.search);
+  const conKhoa = MO_TU_NGAY && Date.now() < Date.parse(MO_TU_NGAY + "T00:00:00+07:00") && thamSo.get("lop") !== "tn";
+  /* Giữ ?lop=tn khi các em bấm sang trang Đối thoại với nhà tư tưởng / Đọc đề Cao khảo (cũng mở bằng ?lop=tn) */
+  const QLOP = thamSo.get("lop") === "tn" ? "?lop=tn" : "";
+  const noiLop = () => { if (!QLOP) return; document.querySelectorAll('a[href^="doi-thoai-triet-gia.html"],a[href="hoc-lieu-cao-khao.html"]').forEach(a => { const h = a.getAttribute("href"); if (h.includes("?")) return; if (h.indexOf("doi-thoai-triet-gia.html") === 0) a.setAttribute("href", h.replace("doi-thoai-triet-gia.html", "doi-thoai-triet-gia.html" + QLOP)); else a.setAttribute("href", h + QLOP); }); };
+  if (conKhoa && !XEM_TRUOC) {
+    const [y, m, d] = MO_TU_NGAY.split("-");
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0 0 8px"><b>Các phòng đối thoại đang được dùng ở một lớp trước.</b></p><p style="margin:0">Trang sẽ mở cho tất cả các em từ ngày ' + (+d) + '/' + (+m) + '/' + y + '. Trong lúc chờ, em có thể đọc phần giới thiệu và nguồn đối chiếu ở cuối trang.</p>';
+    document.querySelectorAll('[data-khoa]').forEach(x => x.hidden = true);
+  } else if (conKhoa && XEM_TRUOC) {
+    $("khoa").hidden = false;
+    $("khoa").innerHTML = '<p style="margin:0">Đây là bản xem trước. Trên website, trước ngày mở trang, học sinh chỉ thấy các phòng đối thoại khi mở bằng đường dẫn riêng có thêm <b>?lop=tn</b>.</p>';
+  }
+
+  /* ---------- Khung dùng chung ---------- */
+  const oViet = (key, nhan, dai) => '<div class="o-viet"><label for="o-' + key + '">' + e(nhan) + '</label><textarea id="o-' + key + '" data-luu="' + key + '"' + (dai ? ' class="dai"' : '') + '></textarea></div>';
+  const buocNhan = (ten, cau) => '<p class="buoc-nhan">' + e(ten) + ' <small>' + e(cau) + '</small></p>';
+  const nhanDg = ten => '<span class="nhan-dg">Diễn giải của học liệu, đặt vào lời ' + e(ten) + '; không phải lời trong tác phẩm</span>';
+  const loaiTen = p => p.loai === "phim" ? "Phim" : "Văn học";
+
+  const theNv = (p, n, i) => {
+    const k = p.id + '-n' + i, tr = n.trich;
+    let h = '<div class="ng" role="tabpanel" id="pn-' + k + '" data-the="' + k + '"' + (i ? ' hidden' : '') + '>';
+    h += '<div class="ng-dau"><h4>' + e(n.ten) + '</h4><p class="nam">' + e(n.vai) + '</p></div>';
+    h += '<div class="khoanh"><span class="nhan-tom">Khoảnh khắc trong tác phẩm · tóm tắt bằng lời của học liệu</span><p>' + e(n.khoanh) + '</p></div>';
+    if (tr) {
+      h += '<div class="loi-goc"><div class="nhan">' + (tr.goc ? 'Lời trong tác phẩm' : 'Đại ý') + ' <span class="tin ' + tr.tin + '" title="' + e(D.tin[tr.tin].giai) + '">' + e(D.tin[tr.tin].nhan) + '</span></div>';
+      if (tr.goc) h += '<p class="goc">' + e(tr.goc) + '</p>';
+      if (tr.dich) h += '<p class="dich">' + (tr.goc ? 'Dịch: ' : '') + e(tr.dich) + '</p>';
+      h += '<p class="ng-nguon"><b>Nguồn:</b> ' + e(tr.nguon) + (tr.goc && tr.dich ? ' Lời dịch tiếng Việt là của học liệu.' : '') + '</p>';
+      if (tr.ghi) h += '<p class="ng-ghi">' + e(tr.ghi) + '</p>';
+      h += '</div>';
+    }
+    h += '<div class="hang-nut"><button class="nut chinh" type="button" data-hanh="hoi" data-k="' + k + '">Hỏi ' + e(n.ten) + ': “' + e(p.cauHoi) + '”</button></div>';
+    h += '<p class="phan-hoi chua" data-nhac="' + k + '" hidden>Em viết vài dòng ở phần Thử trước đã nhé. Làm trước, nghe sau.</p>';
+    h += '<div data-mo="hoi-' + k + '" hidden><div class="loi-dap">' + nhanDg(n.ten) + '<p>' + e(n.dap) + '</p></div>';
+    h += oViet(k + '-hl', n.ten + ' hỏi lại em: ' + n.hoiLai);
+    h += oViet(k + '-pb', 'Em phản biện ' + n.ten + ' điều gì? Em viết ít nhất một câu.');
+    h += '<div class="hang-nut"><button class="nut nhe" type="button" data-hanh="pb" data-k="' + k + '">Xem một phản biện thường gặp và lời đáp</button></div>';
+    h += '<p class="phan-hoi chua" data-nhac="pb-' + k + '" hidden>Em viết phản biện của mình trước, rồi mới xem của bạn khác nhé.</p>';
+    h += '<div data-mo="pb-' + k + '" hidden><p class="ban-em">Một bạn khác phản biện: “' + e(n.pb.em) + '”</p><div class="loi-dap">' + nhanDg(n.ten) + '<p>' + e(n.pb.dap) + '</p></div></div>';
+    h += '<p class="buoc-nhan">Câu hỏi của riêng em <small>Trang không tự trả lời câu hỏi mới. Em thử đóng vai trước, rồi mang câu hỏi đến hỏi thầy cô hoặc bạn bè.</small></p>';
+    h += oViet(k + '-rieng', 'Em muốn hỏi ' + n.ten + ' thêm điều gì?');
+    h += oViet(k + '-thay', 'Em thử trả lời thay ' + n.ten + ', dựa vào khoảnh khắc trong tác phẩm ở trên.', true);
+    h += '</div></div>';
+    return h;
+  };
+
+  /* ---------- Vẽ tám phòng ---------- */
+  $("ds-phong").innerHTML = D.phong.map(p => {
+    let h = '<article class="phan" id="phong-' + p.so + '" data-phong="' + p.id + '" data-loai="' + p.loai + '"><button class="phan-dau" type="button" aria-expanded="false"><span class="phan-so">' + p.so + '</span><span><span class="tag ' + (p.loai === "phim" ? "t4" : "t1") + '">' + loaiTen(p) + ' · ' + e(p.ten) + ' · ' + e(p.nam) + '</span><h3>' + e(p.cauHoi) + '</h3><p class="tom">' + p.nv.map(n => e(n.ten)).join(' · ') + '</p></span><span class="phan-mo" aria-hidden="true">+</span></button>';
+    h += '<div class="phan-than" hidden>';
+    h += '<div class="the-tp"><span><b>Tác phẩm:</b> ' + e(p.ten) + (p.tenGoc ? ' (' + e(p.tenGoc) + ')' : '') + '</span><span><b>' + (p.loai === "phim" ? 'Làm phim' : 'Tác giả') + ':</b> ' + e(p.tacGia) + '</span><span><b>Năm:</b> ' + e(p.nam) + ' · ' + e(p.nuoc) + '</span><span><b>Thể loại:</b> ' + e(p.the) + '</span><span style="grid-column:1/-1"><span class="tin ' + p.tin + '" title="' + e(D.tin[p.tin].giai) + '">' + e(D.tin[p.tin].nhan) + '</span> ' + e(p.kiem) + '</span></div>';
+    h += '<div class="tom-tp"><span class="nhan-tom">Tóm tắt bằng lời của học liệu</span><p style="margin:0">' + e(p.tom) + '</p></div>';
+    if (p.luuY) h += '<p class="luu-y-tp"><b>Lưu ý:</b> ' + e(p.luuY) + '</p>';
+    h += '<div class="thong-diep"><b>Thông điệp cần đối thoại</b><p>' + e(p.thongDiep) + '</p></div>';
+    h += buocNhan("Thử", "Em nghĩ gì trước đã?") + oViet(p.id + '-thu', p.thu);
+    h += buocNhan("Gặp", "Em gặp lần lượt ba nhân vật. Bấm vào tên để đổi người.");
+    h += '<div class="tab-ng" role="tablist" aria-label="Ba nhân vật">' + p.nv.map((n, i) => '<button type="button" role="tab" data-tab="' + p.id + '-n' + i + '" aria-controls="pn-' + p.id + '-n' + i + '" aria-selected="' + (i ? 'false' : 'true') + '">' + e(n.ten) + '</button>').join('') + '</div>';
+    h += p.nv.map((n, i) => theNv(p, n, i)).join('');
+    h += buocNhan("Nghĩ", "Vấp ở đâu, vì sao, lần sau nghĩ khác thế nào?");
+    h += '<div class="nv"><p class="q">Sau ba cuộc gặp, nhân vật nào gần với suy nghĩ của em nhất?</p><div class="chon-gan">' + p.nv.map((n, i) => '<label><input type="radio" name="' + p.id + '-gan" value="' + i + '" data-luu-radio="' + p.id + '-gan"><span>' + e(n.ten) + '</span></label>').join('') + '</div>';
+    h += oViet(p.id + '-vi-sao', 'Vì sao em chọn nhân vật ấy? Có điểm nào nhân vật ấy nói chưa thuyết phục em không?');
+    h += oViet(p.id + '-dong-y', 'Em đồng ý với “thông điệp cần đối thoại” ở trên đến đâu? Chỗ nào em muốn cãi lại tác phẩm?');
+    h += oViet(p.id + '-doi', 'Nhìn lại điều em viết ở phần Thử: em giữ hay đổi suy nghĩ ban đầu? Vì sao?') + '</div>';
+    h += buocNhan("Nối", "Điều đã học có thể vận dụng sang bài viết như thế nào?");
+    h += '<div class="nv">' + oViet(p.id + '-noi', p.noi, true) + '<p style="margin:10px 0 4px"><b>Em tự kiểm tra</b></p><ul class="tu-kiem">' + ["Dẫn chứng có ghi rõ tên tác phẩm, tác giả hoặc đạo diễn và năm.", "Em không đặt lời diễn giải trên trang trong ngoặc kép như thể nhân vật đã nói.", "Em tách được lời nhân vật với quan điểm của tác phẩm, và ý kiến của em đứng rõ ràng."].map((x, i) => '<li><label><input type="checkbox" data-luu="' + p.id + '-k' + i + '"><span>' + e(x) + '</span></label></li>').join('') + '</ul></div>';
+    if (p.ban && p.ban.length) h += '<div class="hop-tram"><b>Ghé bàn tròn của các nhà tư tưởng</b><p>Câu hỏi của phòng này có họ hàng với ' + p.ban.map(b => '<a href="doi-thoai-triet-gia.html' + QLOP + '#ban-' + b.so + '">Bàn ' + b.so + ': ' + e(b.ten) + '</a>').join(' và ') + ' ở trang Đối thoại với nhà tư tưởng. Em có thể mang dẫn chứng từ tác phẩm sang đó, đặt cạnh lời của các nhà tư tưởng.</p></div>';
+    h += '<div class="hop-buoc chia-se"><b>Chia sẻ · Góc nhìn của người khác giúp mình học thêm điều gì?</b><p>' + e(D.chiaSe) + '</p></div>';
+    h += '<div class="hop-buoc truc"><b>GIỮ TRỤC</b><p>' + e(p.truc) + '</p></div>';
+    h += '<div class="hang-nut nut-xong"><button class="nut cam" type="button" data-hanh="xong">Em đã đối thoại xong phòng này</button>' + (p.so < D.phong.length ? '<a class="nut nhe" href="#phong-' + (p.so + 1) + '" data-sang="' + (p.so + 1) + '">Sang phòng ' + (p.so + 1) + '</a>' : '') + '</div>';
+    return h + '</div></article>';
+  }).join('');
+  noiLop();
+  document.addEventListener("click", ev => { if (ev.target.closest && ev.target.closest("a")) noiLop(); }, true);
+
+  /* ---------- Lọc phim, văn học ---------- */
+  document.querySelectorAll("#loc button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#loc button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    const v = b.dataset.loc;
+    document.querySelectorAll("#ds-phong .phan").forEach(a => { a.hidden = v !== "tat" && a.dataset.loai !== v; });
+  }));
+
+  /* ---------- Trích cho đúng ---------- */
+  $("trich").innerHTML = '<div class="ghep trich">' + D.trichDung.map((t, i) => '<div class="dong" data-i="' + i + '"><span>' + e(t.cau) + '</span><select aria-label="Chọn loại cho câu ' + (i + 1) + '" data-luu-sel="trich-' + i + '"><option value="">Chọn…</option>' + D.loaiTrich.map((l, j) => '<option value="' + j + '">' + e(l) + '</option>').join('') + '</select><p class="giai" hidden></p></div>').join('') + '</div><div class="hang-nut"><button class="nut chinh" type="button" data-hanh="kiem-trich">Kiểm tra</button></div><div class="phan-hoi" id="fb-trich" hidden></div>';
+
+  /* ---------- Nguồn ---------- */
+  $("ds-nguon").innerHTML = D.nguon.map(n => '<li>' + e(n.ten) + ' <i>(tin cậy: ' + e(n.tin) + ')</i></li>').join('');
+  $("ds-chua-xm").innerHTML = D.chuaXm.map(x => '<li>' + e(x) + '</li>').join('');
+
+  /* ---------- Tiến độ ---------- */
+  const xong = () => doc("xong") || {};
+  const veTienDo = () => {
+    const x = xong(), so = D.phong.filter(p => x[p.id]).length;
+    $("thanh").style.width = Math.round(so / D.phong.length * 100) + "%";
+    $("so-xong").textContent = so + "/" + D.phong.length;
+    $("chip-phong").innerHTML = D.phong.map(p => '<a href="#phong-' + p.so + '" data-sang="' + p.so + '"' + (x[p.id] ? ' class="xong"' : '') + '>Phòng ' + p.so + '</a>').join('') + '<a href="#trich-dung">Trích cho đúng</a><a href="#tu-lap">Tự mở phòng</a>';
+    document.querySelectorAll(".phan").forEach(a => { const da = !!x[a.dataset.phong]; a.classList.toggle("xong", da); const b = a.querySelector('[data-hanh="xong"]'); if (b) b.textContent = da ? "✓ Đã đối thoại xong. Bấm lần nữa để bỏ đánh dấu" : "Em đã đối thoại xong phòng này"; });
+    document.querySelectorAll("[data-tab]").forEach(t => t.classList.toggle("da-gap", !!doc("mo-hoi-" + t.dataset.tab)));
+  };
+
+  /* ---------- Mở, đóng phòng ---------- */
+  const moPhong = (so, cuon) => {
+    document.querySelectorAll(".phan").forEach(a => { const mo = a.id === "phong-" + so; a.dataset.mo = mo ? "1" : "0"; a.querySelector(".phan-than").hidden = !mo; a.querySelector(".phan-dau").setAttribute("aria-expanded", mo ? "true" : "false"); if (mo) a.hidden = false; });
+    const el = $("phong-" + so); if (cuon && el && el.scrollIntoView) el.scrollIntoView({behavior: "smooth", block: "start"});
+  };
+  const moKhoi = k => { const s = document.querySelector('[data-mo="' + k + '"]'); if (s) s.hidden = false; };
+  const coViet = key => { const t = document.querySelector('[data-luu="' + key + '"]'); return t && t.value.trim().length >= 10; };
+
+  document.addEventListener("click", ev => {
+    const s = ev.target.closest("[data-sang]");
+    if (s) { ev.preventDefault(); moPhong(+s.dataset.sang, true); history.replaceState(null, "", "#phong-" + s.dataset.sang); return; }
+    const dau = ev.target.closest(".phan-dau");
+    if (dau) { const a = dau.closest(".phan"); if (a.dataset.mo === "1") { a.dataset.mo = "0"; a.querySelector(".phan-than").hidden = true; dau.setAttribute("aria-expanded", "false"); } else moPhong(a.id.split("-")[1]); return; }
+    const tab = ev.target.closest("[data-tab]");
+    if (tab) { const nhom = tab.parentNode; nhom.querySelectorAll("[data-tab]").forEach(t => { const chon = t === tab; t.setAttribute("aria-selected", chon ? "true" : "false"); const p = $("pn-" + t.dataset.tab); if (p) p.hidden = !chon; }); return; }
+    const b = ev.target.closest("[data-hanh]"); if (!b) return;
+    switch (b.dataset.hanh) {
+      case "hoi": {
+        const k = b.dataset.k, phong = k.split("-")[0], nh = document.querySelector('[data-nhac="' + k + '"]');
+        if (!coViet(phong + "-thu")) { nh.hidden = false; const t = document.querySelector('[data-luu="' + phong + '-thu"]'); if (t) t.focus(); break; }
+        nh.hidden = true; moKhoi("hoi-" + k); ghi("mo-hoi-" + k, 1); b.hidden = true; veTienDo(); break; }
+      case "pb": {
+        const k = b.dataset.k, nh = document.querySelector('[data-nhac="pb-' + k + '"]');
+        if (!coViet(k + "-pb")) { nh.hidden = false; break; }
+        nh.hidden = true; moKhoi("pb-" + k); ghi("mo-pb-" + k, 1); b.hidden = true; break; }
+      case "kiem-trich": {
+        const ds = [...document.querySelectorAll("#trich .dong")]; let dung = 0, trong = 0;
+        ds.forEach((d, i) => { const v = d.querySelector("select").value; if (v === "") trong++; const ok = v !== "" && +v === D.trichDung[i].loai; if (ok) dung++; d.classList.toggle("dung", ok); d.classList.toggle("sai", v !== "" && !ok); const g = d.querySelector(".giai"); if (v !== "") { g.hidden = false; g.textContent = (ok ? "Đúng. " : "Chưa đúng, câu này thuộc loại “" + D.loaiTrich[D.trichDung[i].loai] + "”. ") + D.trichDung[i].giai; } });
+        const fb = $("fb-trich"); fb.hidden = false;
+        if (trong) { fb.className = "phan-hoi chua"; fb.textContent = "Em còn " + trong + " câu chưa chọn. Những câu đã chọn đã có lời giải ngay bên dưới."; }
+        else { fb.className = "phan-hoi " + (dung === ds.length ? "tot" : "chua"); fb.textContent = "Em đúng " + dung + " trên " + ds.length + " câu. Điều đáng nhớ: câu thoại hay câu văn được chia sẻ nhiều nhất chưa chắc đã đúng lời, đúng người nói. Trước khi đưa vào bài, em hãy tìm lại trong chính tác phẩm."; }
+        break; }
+      case "xong": { const a = b.closest(".phan"), x = xong(); if (x[a.dataset.phong]) delete x[a.dataset.phong]; else x[a.dataset.phong] = new Date().toISOString().slice(0, 10); ghi("xong", x); veTienDo(); break; }
+    }
+  });
+
+  /* ---------- Khôi phục bài đã làm ---------- */
+  document.querySelectorAll("[data-luu]").forEach(el => {
+    const v = doc("o-" + el.dataset.luu);
+    if (el.type === "checkbox") { el.checked = !!v; el.addEventListener("change", () => ghi("o-" + el.dataset.luu, el.checked)); }
+    else { if (v) el.value = v; el.addEventListener("input", () => ghi("o-" + el.dataset.luu, el.value)); }
+  });
+  document.querySelectorAll("[data-luu-radio]").forEach(el => {
+    if (doc("o-" + el.dataset.luuRadio) === el.value) el.checked = true;
+    el.addEventListener("change", () => { if (el.checked) ghi("o-" + el.dataset.luuRadio, el.value); });
+  });
+  document.querySelectorAll("[data-luu-sel]").forEach(el => {
+    const v = doc("o-" + el.dataset.luuSel); if (v != null) el.value = v;
+    el.addEventListener("change", () => ghi("o-" + el.dataset.luuSel, el.value));
+  });
+  document.querySelectorAll("[data-mo]").forEach(s => { if (doc("mo-" + s.dataset.mo)) { s.hidden = false; const loai = s.dataset.mo.split("-")[0], k = s.dataset.mo.slice(loai.length + 1); const nutHoi = document.querySelector('[data-hanh="' + loai + '"][data-k="' + k + '"]'); if (nutHoi) nutHoi.hidden = true; } });
+
+  /* ---------- Xoá tiến độ ---------- */
+  let henXoa = 0;
+  $("nut-xoa").addEventListener("click", ev => {
+    const b = ev.currentTarget;
+    if (!henXoa) { b.textContent = "Bấm lần nữa để xoá hẳn (không lấy lại được)"; henXoa = setTimeout(() => { henXoa = 0; b.textContent = "Xoá tiến độ trên máy này"; }, 5000); return; }
+    clearTimeout(henXoa);
+    try { Object.keys(localStorage).filter(k => k.startsWith(TIEN_TO)).forEach(k => localStorage.removeItem(k)); } catch(_) {}
+    location.reload();
+  });
+
+  veTienDo();
+  const m = location.hash.match(/^#phong-(\d+)/);
+  if (m) moPhong(+m[1], true);
+}
+
+</script>
+</body>
+</html>

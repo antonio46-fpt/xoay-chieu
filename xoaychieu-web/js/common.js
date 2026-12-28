@@ -65,6 +65,8 @@ var HOC_LIEU=[
  ['tram-tranh-bien-ngu-van.html','📖','Trạm tranh biện Ngữ văn','13 trạm tương tác: đọc ngữ liệu, chọn phe, viết lí lẽ, đổi phe.'],
  ['hoc-lieu-cao-khao.html','📝','Đọc đề Cao khảo Trung Quốc','Sáu buổi tự học về đề Ngữ văn Cao khảo, kho 44 đề Viết 2000–2026, 8 đề thử sức.'],
  ['doi-thoai-triet-gia.html','💬','Đối thoại với nhà tư tưởng','Bảy bàn tròn với ba nhà tư tưởng Đông – Tây – Việt Nam, gắn với đề Viết Cao khảo.'],
+ ['doi-thoai-tac-pham-kinh-dien.html','📚','Đối thoại với tác phẩm kinh điển','15 phòng đối thoại: mỗi phòng một tác phẩm văn học hoặc bộ phim, ba nhân vật để hỏi, nghe và phản biện.'],
+ ['xuong-chuyen-the-van-hoc.html','🎬','Xưởng chuyển thể văn học','Mười nhiệm vụ chuyển thể tác phẩm sang loại hình nghệ thuật khác hoặc viết kết thúc giả định; bài viết lưu trên máy.'],
  ['tranh-danh-hoa-tuong-tac/index.html','🖼️','Em nghĩ gì về tranh danh hoạ?','Phiếu tương tác với 18 kiệt tác hội hoạ thế giới: quan sát, viết cảm nhận, lưu bài.']
 ];
 function dauTrang(){
