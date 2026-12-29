@@ -110,7 +110,9 @@ export async function authRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pro
    */
   app.post(
     '/code-login',
-    { config: { rateLimit: { max: config.NODE_ENV === 'test' ? 1000 : 20, timeWindow: '1 minute' } } },
+    // Cả lớp cùng đăng nhập từ một mạng trường (chung IP) nên hạn mức phải đủ
+    // cho ~40 học sinh và vài lần gõ nhầm; vẫn chặn dò mã tự động ở mức thô.
+    { config: { rateLimit: { max: config.NODE_ENV === 'test' ? 1000 : 300, timeWindow: '1 minute' } } },
     async (request: FastifyRequest, reply: FastifyReply) => {
       const body = request.body as { code?: unknown; classId?: unknown };
       const maNhap = typeof body?.code === 'string' ? body.code.trim().toUpperCase().replace(/\s+/g, '') : '';

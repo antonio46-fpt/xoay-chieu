@@ -27,7 +27,6 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
       .then(kq => {
         if (!con) return;
         setLopList(kq.classes ?? []);
-        setLopId(prev => prev || kq.classes?.[0]?.id || '');
       })
       .catch(() => undefined);
     return () => {
@@ -210,15 +209,14 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
                     value={lopId}
                     onChange={e => setLopId(e.target.value)}
                   >
-                    {lopList.length === 0 ? (
-                      <option value="">Đang tải danh sách lớp…</option>
-                    ) : (
-                      lopList.map(l => (
-                        <option key={l.id} value={l.id}>
-                          {l.ten} — {l.truong}
-                        </option>
-                      ))
-                    )}
+                    <option value="" disabled>
+                      {lopList.length === 0 ? 'Đang tải danh sách lớp…' : '— Chọn lớp của em —'}
+                    </option>
+                    {lopList.map(l => (
+                      <option key={l.id} value={l.id}>
+                        {l.ten} — {l.truong}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </>
