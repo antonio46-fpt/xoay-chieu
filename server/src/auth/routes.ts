@@ -8,7 +8,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import type { AppConfig } from '../config.ts';
-import { COOKIE_NAME } from '../security/token.ts';
+import { COOKIE_NAME, hashToken, newSessionToken } from '../security/token.ts';
 import { LoginSchema } from '../validation.ts';
 import { dangNhap, docPhien, thuHoiPhien } from './service.ts';
 import { hashPassword, passwordIssues, verifyPassword } from '../security/password.ts';
@@ -84,6 +84,103 @@ export async function authRoutes(app: FastifyInstance, opts: PhuThuocRoute): Pro
           role: ketQua.nguoiDung.role,
           phaiDoiMatKhau: ketQua.nguoiDung.phai_doi_mat_khau
         },
+        student: phien?.student ?? null
+      });
+    }
+  );
+
+  /** Danh sách lớp cho ô chọn lớp ở màn hình đăng nhập bằng mã nhật kí. */
+  app.get('/code-classes', async (_request: FastifyRequest, reply: FastifyReply) => {
+    const rows = await query<{ id: string; ma: string; ten: string; truong: string }>(
+      db,
+      `select c.id, c.ma, c.ten, sc.ten as truong
+         from classes c
+         join schools sc on sc.id = c.school_id
+        where c.dang_hoat_dong and sc.dang_hoat_dong
+          and exists (select 1 from students st where st.class_id = c.id)
+        order by sc.ten, c.ten`
+    );
+    return reply.send({ classes: rows });
+  });
+
+  /**
+   * Đăng nhập bằng mã nhật kí (không cần mật khẩu) cho học sinh.
+   * Mã được chuẩn hoá chữ hoa, bỏ khoảng trắng; chấp nhận cả mã phụ (alias)
+   * và phân biệt mã trùng nhau giữa các lớp nhờ classId.
+   */
+  app.post(
+    '/code-login',
+    { config: { rateLimit: { max: config.NODE_ENV === 'test' ? 1000 : 20, timeWindow: '1 minute' } } },
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      const body = request.body as { code?: unknown; classId?: unknown };
+      const maNhap = typeof body?.code === 'string' ? body.code.trim().toUpperCase().replace(/\s+/g, '') : '';
+      const lopId = typeof body?.classId === 'string' ? body.classId : '';
+      if (maNhap.length < 3 || maNhap.length > 24 || !/^[A-Z0-9-]+$/.test(maNhap) || !lopId) {
+        return reply.code(400).send({
+          error: 'DU_LIEU_KHONG_HOP_LE',
+          message: 'Em nhập mã nhật kí và chọn lớp của mình nhé.'
+        });
+      }
+
+      const rows = await query<{
+        user_id: string;
+        username: string;
+        role: string;
+        dang_hoat_dong: boolean;
+      }>(
+        db,
+        `select u.id as user_id, u.username, u.role, u.dang_hoat_dong
+           from students st
+           join classes c on c.id = st.class_id
+           join schools sc on sc.id = st.school_id
+           join users u on u.student_id = st.id and u.role = 'student'
+          where st.class_id = $1
+            and (
+              upper(st.ma) = $2
+              or exists (
+                select 1 from student_code_aliases a
+                 where a.student_id = st.id and upper(a.alias) = $2
+              )
+            )
+          limit 1`,
+        [lopId, maNhap]
+      );
+      const row = rows[0];
+      if (!row) {
+        return reply.code(401).send({
+          error: 'SAI_THONG_TIN',
+          message: 'Mã nhật kí hoặc lớp chưa đúng. Em kiểm tra lại mã và chọn đúng lớp của mình nhé.'
+        });
+      }
+      if (!row.dang_hoat_dong) {
+        return reply.code(403).send({
+          error: 'BI_KHOA',
+          message: 'Tài khoản đã bị khoá. Liên hệ giáo viên hoặc quản trị viên.'
+        });
+      }
+
+      const token = newSessionToken();
+      await query(
+        db,
+        `insert into sessions (user_id, token_hash, ip, user_agent, het_han)
+         values ($1, $2, $3, $4, now() + ($5 || ' hours')::interval)`,
+        [row.user_id, hashToken(token), request.ip, request.headers['user-agent'] ?? null, String(config.SESSION_HOURS)]
+      );
+      await query(db, `update users set dang_nhap_cuoi = now(), cap_nhat_luc = now() where id = $1`, [
+        row.user_id
+      ]);
+
+      reply.setCookie(COOKIE_NAME, token, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: config.NODE_ENV === 'production',
+        path: '/',
+        maxAge: config.SESSION_HOURS * 3600
+      });
+
+      const phien = await docPhien(db, token);
+      return reply.send({
+        user: { username: row.username, role: row.role, phaiDoiMatKhau: false },
         student: phien?.student ?? null
       });
     }

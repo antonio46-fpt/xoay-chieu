@@ -108,10 +108,15 @@ export type KetQuaNopBai = {
   nguyenLiGiaoVien?: string;
 };
 
+export type LopMaNhatKi = { id: string; ma: string; ten: string; truong: string };
+
 export const authApi = {
   me: () => api<PhienNguoiDung>('/api/auth/me'),
   login: (username: string, password: string) =>
     api<PhienNguoiDung>('/api/auth/login', { method: 'POST', body: { username, password } }),
+  codeClasses: () => api<{ classes: LopMaNhatKi[] }>('/api/auth/code-classes'),
+  codeLogin: (code: string, classId: string) =>
+    api<PhienNguoiDung>('/api/auth/code-login', { method: 'POST', body: { code, classId } }),
   logout: () => api<{ ok: true }>('/api/auth/logout', { method: 'POST' }),
   changePassword: (currentPassword: string, newPassword: string) =>
     api<{ ok: true }>('/api/auth/change-password', {

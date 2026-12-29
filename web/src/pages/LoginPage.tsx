@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { ApiError, authApi, type PhienNguoiDung } from '../api/client';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ApiError, authApi, type LopMaNhatKi, type PhienNguoiDung } from '../api/client';
 
 type Props = { onSuccess: (phien: PhienNguoiDung) => void };
 
@@ -10,11 +10,30 @@ const DIEM_NHAN = [
 ];
 
 export default function LoginPage({ onSuccess }: Props): JSX.Element {
+  const [kieu, setKieu] = useState<'hoc-sinh' | 'giao-vien'>('hoc-sinh');
+  const [maNhatKi, setMaNhatKi] = useState('');
+  const [lopId, setLopId] = useState('');
+  const [lopList, setLopList] = useState<LopMaNhatKi[]>([]);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [hienMatKhau, setHienMatKhau] = useState(false);
   const [dangGui, setDangGui] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
+
+  useEffect(() => {
+    let con = true;
+    authApi
+      .codeClasses()
+      .then(kq => {
+        if (!con) return;
+        setLopList(kq.classes ?? []);
+        setLopId(prev => prev || kq.classes?.[0]?.id || '');
+      })
+      .catch(() => undefined);
+    return () => {
+      con = false;
+    };
+  }, []);
 
   async function gui(event: FormEvent): Promise<void> {
     event.preventDefault();
@@ -22,14 +41,22 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
     setLoi(null);
     setDangGui(true);
     try {
-      const phien = await authApi.login(username.trim(), password);
+      const phien =
+        kieu === 'hoc-sinh'
+          ? await authApi.codeLogin(maNhatKi.trim(), lopId)
+          : await authApi.login(username.trim(), password);
       onSuccess(phien);
     } catch (e) {
       setLoi(e instanceof ApiError ? e.message : 'Không đăng nhập được. Kiểm tra kết nối mạng rồi thử lại.');
-      setPassword('');
+      if (kieu === 'giao-vien') setPassword('');
     } finally {
       setDangGui(false);
     }
+  }
+
+  function doiKieu(k: 'hoc-sinh' | 'giao-vien'): void {
+    setKieu(k);
+    setLoi(null);
   }
 
   return (
@@ -105,8 +132,98 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
             className="mx-auto w-full max-w-[420px] rounded-2xl border border-white/15 bg-[#06232e]/90 p-6 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)] sm:p-8"
           >
             <h2 className="text-[20px] font-bold text-white">Đăng nhập</h2>
-            <p className="mt-1 text-[13px] text-[#9cc4d0]">Dùng tài khoản do giáo viên cấp.</p>
+            <p className="mt-1 text-[13px] text-[#9cc4d0]">
+              Học sinh nhập mã nhật kí; giáo viên và quản trị dùng tài khoản được cấp.
+            </p>
 
+            <div
+              className="mt-4 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1"
+              role="tablist"
+              aria-label="Cách đăng nhập"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={kieu === 'hoc-sinh'}
+                onClick={() => doiKieu('hoc-sinh')}
+                className={
+                  'rounded-lg px-3 py-2 text-[13px] font-bold transition ' +
+                  (kieu === 'hoc-sinh' ? 'bg-[#1a9fb8] text-[#04141f]' : 'text-[#9cc4d0] hover:bg-white/10')
+                }
+              >
+                Học sinh
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={kieu === 'giao-vien'}
+                onClick={() => doiKieu('giao-vien')}
+                className={
+                  'rounded-lg px-3 py-2 text-[13px] font-bold transition ' +
+                  (kieu === 'giao-vien' ? 'bg-[#1a9fb8] text-[#04141f]' : 'text-[#9cc4d0] hover:bg-white/10')
+                }
+              >
+                Giáo viên / Quản trị
+              </button>
+            </div>
+
+            {kieu === 'hoc-sinh' ? (
+              <>
+                <div className="mt-5">
+                  <label htmlFor="code" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#7fd6e6]">
+                    Mã nhật kí
+                  </label>
+                  <div className="relative">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5f8b99]" aria-hidden>
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <rect x="3" y="5.5" width="18" height="13" rx="2.4" />
+                        <path d="M4 7.5l8 5.5 8-5.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <input
+                      id="code"
+                      name="code"
+                      className="w-full rounded-xl border border-white/15 bg-white/[0.06] py-3 pl-10 pr-3.5 text-[15px] uppercase tracking-wide text-white outline-none transition placeholder:normal-case placeholder:tracking-normal placeholder:text-[#6f929f] hover:border-white/25 focus:border-[#3fd4e8] focus:bg-white/[0.1] focus:ring-4 focus:ring-[#3fd4e8]/20"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      required
+                      value={maNhatKi}
+                      onChange={e => setMaNhatKi(e.target.value.toUpperCase())}
+                      placeholder="Ví dụ: TH01-T"
+                    />
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#7fa3af]">
+                    Mã gồm 2 chữ cái đầu tên mẹ, 2 số ngày sinh, gạch nối và chữ cái đầu tên đệm. Em có thể gõ mã khác đã dùng khi làm khảo sát.
+                  </p>
+                </div>
+
+                <div className="mt-4">
+                  <label htmlFor="classId" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#7fd6e6]">
+                    Lớp
+                  </label>
+                  <select
+                    id="classId"
+                    name="classId"
+                    className="w-full rounded-xl border border-white/15 bg-[#0a2b3d] px-3.5 py-3 text-[15px] text-white outline-none transition hover:border-white/25 focus:border-[#3fd4e8] focus:ring-4 focus:ring-[#3fd4e8]/20"
+                    required
+                    value={lopId}
+                    onChange={e => setLopId(e.target.value)}
+                  >
+                    {lopList.length === 0 ? (
+                      <option value="">Đang tải danh sách lớp…</option>
+                    ) : (
+                      lopList.map(l => (
+                        <option key={l.id} value={l.id}>
+                          {l.ten} — {l.truong}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                </div>
+              </>
+            ) : (
+              <>
             <div className="mt-6">
               <label htmlFor="username" className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#7fd6e6]">
                 Tên đăng nhập
@@ -165,6 +282,8 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
                 </button>
               </div>
             </div>
+              </>
+            )}
 
             {loi && (
               <p
@@ -178,7 +297,7 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
 
             <button
               type="submit"
-              disabled={dangGui || !username || !password}
+              disabled={dangGui || (kieu === 'hoc-sinh' ? !maNhatKi.trim() || !lopId : !username || !password)}
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#63e6f5] to-[#1a9fb8] px-4 py-3.5 text-[15px] font-bold text-[#04141f] shadow-[0_12px_30px_-10px_rgba(60,220,240,0.9)] transition hover:-translate-y-0.5 hover:from-[#8bf3ff] hover:to-[#23b8d2] active:translate-y-0 disabled:pointer-events-none disabled:from-[#17323c] disabled:to-[#132a33] disabled:text-[#5f828d] disabled:shadow-none"
             >
               {dangGui ? (
@@ -192,7 +311,9 @@ export default function LoginPage({ onSuccess }: Props): JSX.Element {
             </button>
 
             <p className="mt-5 text-center text-[11.5px] leading-relaxed text-[#7fa3af]">
-              Quên mật khẩu thì báo giáo viên chủ nhiệm để được cấp lại.
+              {kieu === 'hoc-sinh'
+                ? 'Em dùng đúng mã nhật kí của mình và chọn đúng lớp. Nếu mã chưa đúng, báo giáo viên để được hỗ trợ.'
+                : 'Quên mật khẩu thì báo giáo viên chủ nhiệm để được cấp lại.'}
             </p>
           </form>
 
