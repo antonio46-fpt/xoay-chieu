@@ -19,6 +19,7 @@ const AdminContent = lazy(() => import('./pages/admin/AdminContent'));
 const AdminTests = lazy(() => import('./pages/admin/AdminTests'));
 const AdminTestResults = lazy(() => import('./pages/admin/AdminTestResults'));
 const AdminResources = lazy(() => import('./pages/admin/AdminResources'));
+const AdminTramTranhBien = lazy(() => import('./pages/admin/AdminTramTranhBien'));
 const TestPage = lazy(() => import('./pages/TestPage'));
 const HocLieuPage = lazy(() => import('./pages/HocLieuPage'));
 
@@ -170,6 +171,13 @@ export default function App(): JSX.Element {
       return (
         <ChoTai>
           <AdminResources phien={phien} />
+        </ChoTai>
+      );
+    }
+    if (duong.startsWith('/admin/tram-tranh-bien')) {
+      return (
+        <ChoTai>
+          <AdminTramTranhBien phien={phien} />
         </ChoTai>
       );
     }

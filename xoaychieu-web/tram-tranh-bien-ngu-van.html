@@ -207,19 +207,13 @@ th{background:var(--kem2);font-weight:700}
 <button class="nut-menu" type="button" aria-expanded="false" aria-controls="bang-menu">☰ Menu</button>
 </div><nav class="bang-menu" id="bang-menu" aria-label="Menu"><p class="nhom-ten">Đề tài</p><a href="index.html#mo-hinh">Nền tảng khoa học</a><a href="ket-qua.html">Kết quả nghiên cứu</a><a href="index.html#lan-toa">Dự án học sinh</a><p class="nhom-ten">Học liệu</p><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a><a href="tram-tranh-bien-ngu-van.html" class="dang">Trạm tranh biện Ngữ văn</a><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a><a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a><a href="doi-thoai-tac-pham-kinh-dien.html">Đối thoại với tác phẩm kinh điển</a><a href="xuong-chuyen-the-van-hoc.html">Xưởng chuyển thể văn học</a><a href="hoc-lieu-viet-thu-upu/index.html">Viết thư, xoay chiều</a><a href="phong-tranh-3d/index.html">Phòng tranh 3D</a><p class="nhom-ten">9 phân hệ</p><a href="khao-sat.html">Agility Test</a><a href="nhat-ky.html">Agility Journal</a><a href="challenge.html">Agility Challenge</a><a href="truyen-tranh.html">Agility Comics</a><a href="rap-phim.html">Agility Cinema</a><a href="the-tram.html">Agility Debate</a><a href="an-pham.html">Agility Everyday</a><a href="ket-qua.html">Agility Research</a><a href="giao-vien.html">Agility Teacher</a></nav></header>
 
-<!-- Biểu mẫu ẩn để Netlify nhận ra bài gửi khi đưa trang lên. Không xoá, không đổi tên các ô. -->
-<form name="tram-tranh-bien" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="tram-tranh-bien">
-  <input name="tram"><input name="phe-dau"><textarea name="li-le-dau"></textarea><textarea name="tra-loi-doc-hieu"></textarea><textarea name="vap"></textarea><textarea name="li-le-doi-phe"></textarea><textarea name="noi"></textarea><input name="ket-thuc"><textarea name="cau-muon-nho"></textarea><textarea name="hieu-them"></textarea><input name="ma-tu-dat"><input name="bot-field">
-</form>
-
 <main>
 <section class="dau-trang">
   <div class="wrap">
     <p class="mu">Agility Debate · Ngữ văn</p>
     <h1>Trạm tranh biện Ngữ văn</h1>
     <p>Mỗi trạm bắt đầu từ một đoạn thơ, đoạn truyện hay một câu chuyện thần thoại mà các em đã gặp trong đề ôn tập. Các em đọc kĩ văn bản, chọn cho mình một phe, viết lí lẽ của riêng mình, rồi thử đứng sang phía bên kia để nhìn vấn đề bằng con mắt của người khác.</p>
-    <p>Trang này giữ bài nháp ngay trên máy của em. Khi đi hết một trạm, em có thể gửi bài cho cô. Trạm tranh biện không chấm điểm và không xếp hạng ai đúng ai sai.</p>
+    <p>Bài nháp được giữ tự động trên máy của em. Khi đi hết một trạm, em bấm “Gửi bài cho cô”: bài được lưu trong cơ sở dữ liệu của hệ thống Xoay Chiều (máy chủ xoaychieu.agility.ink) để cô xem ở trang quản trị. Trạm tranh biện không chấm điểm và không xếp hạng ai đúng ai sai.</p>
     <div class="hang-nut"><a class="nut chinh" href="#cac-tram">Vào các trạm</a><a class="nut nhe" href="#cach-choi">Cách chơi</a></div>
   </div>
 </section>
@@ -259,17 +253,19 @@ th{background:var(--kem2);font-weight:700}
 
 <script>
 /* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
-   CACH_GUI = "netlify"     : bài của học sinh gửi về mục Forms của Netlify, biểu mẫu tên tram-tranh-bien (mặc định).
-   CACH_GUI = "google-form" : thay nút gửi bằng nút mở Google Form; dán đường link vào LINK_GOOGLE_FORM.
-   CACH_GUI = "tat"         : không có nút gửi, học sinh chỉ làm và tự lưu trên máy.
+   CACH_GUI = "may-chu" : bài của học sinh gửi về máy chủ Xoay Chiều (API tại API_TRANH_BIEN),
+                          lưu trong cơ sở dữ liệu PostgreSQL của hệ thống; giáo viên xem ở trang quản trị
+                          xoaychieu.agility.ink → mục “Bài gửi tranh biện” (/admin/tram-tranh-bien). (mặc định)
+   CACH_GUI = "tat"     : không có nút gửi, học sinh chỉ làm và tự lưu trên máy.
 
+   API_TRANH_BIEN : địa chỉ nhận bài của máy chủ Xoay Chiều (không dùng Netlify/Google Form).
    MO_TU_NGAY : trước ngày này, trang chỉ hiện các trạm khi đường dẫn có thêm ?lop=tn
                 (đường dẫn chung với trang Đối thoại với nhà tư tưởng, dùng cho lớp thực nghiệm).
                 Đường dẫn cũ ?lop=b vẫn mở được. Sau ngày này, trang mở cho mọi người.
                 Muốn mở ngay cho tất cả, để MO_TU_NGAY = "".
    Muốn ẩn một trạm: tìm dòng "so": "<số trạm>" trong dữ liệu bên dưới và đổi "an": false thành "an": true. */
-const CACH_GUI = "netlify";
-const LINK_GOOGLE_FORM = "";
+const CACH_GUI = "may-chu";
+const API_TRANH_BIEN = "https://xoaychieu.agility.ink/api/hoc-lieu/tram-tranh-bien";
 const MO_TU_NGAY = "2027-01-14";
 </script>
 <script>
@@ -816,7 +812,7 @@ window.XC_TRAM = {
       <h4>Câu hỏi đọc hiểu</h4>
       <div class="hoi">${x.docHieu.map((q, i) => ta(x.so, "dh" + (i + 1), `${i + 1}. ${e(q)}`, "", true)).join('')}</div>
       ${x.ghiChuDocHieu ? `<p class="nho">${e(x.ghiChuDocHieu)}</p>` : ''}
-      <p class="nho">Câu trả lời đọc hiểu chỉ lưu trên máy của em, để em tự ôn.</p>
+      <p class="nho">Câu trả lời đọc hiểu được lưu nháp trên máy của em; khi gửi bài, các câu này được gửi kèm để cô xem.</p>
       <h4>Vấn đề tranh biện</h4>
       <p class="van-de">${e(x.vanDe)}</p>
       ${x.banTron ? `<p class="ghe-ban">Muốn chuẩn bị lí lẽ trước khi chọn phe, em có thể ghé <a href="doi-thoai-triet-gia.html${QLOP}#ban-${e(x.banTron.so)}">Bàn tròn ${e(x.banTron.so)}: ${e(x.banTron.ten)}</a> trên trang Đối thoại với nhà tư tưởng. ${e(x.banTron.vi)}</p>` : ''}
@@ -876,10 +872,9 @@ window.XC_TRAM = {
   }
   function guiPhan(x){
     if (CACH_GUI === "tat") return `<p class="nho">Bài của em được lưu trên máy này. Em có thể chép lại vào nhật ký trạm.</p>`;
-    if (CACH_GUI === "google-form") return LINK_GOOGLE_FORM ? `<div class="hang-nut"><a class="nut chinh" href="${e(LINK_GOOGLE_FORM)}" target="_blank" rel="noopener">Mở phiếu gửi bài</a></div><p class="nho">Khi mở phiếu, em chọn trạm ${e(x.so)} rồi chép lại những gì em đã viết.</p>` : "";
     return `<div class="o-viet"><label for="ma-${x.so}">Mã tự đặt (không bắt buộc)</label><input id="ma-${x.so}" data-k="ma" maxlength="30" autocomplete="off" value="${e(doc(x.so, "ma"))}" placeholder="Ví dụ: hoa-sen-12. Em đừng ghi họ tên, lớp hay số điện thoại."></div>
       <p class="an-chu"><label>Bỏ trống ô này <input data-bot tabindex="-1" autocomplete="off"></label></p>
-      <p class="nho">Khi gửi, cô sẽ nhận được phe em chọn lúc đầu và những gì em đã viết ở các bước. Bài chỉ gửi về cho cô, không hiện công khai trên trang.</p>
+      <p class="nho">Nháp được lưu tự động trên trình duyệt của máy này. Khi bấm gửi, bài được lưu trong cơ sở dữ liệu của hệ thống Xoay Chiều (máy chủ xoaychieu.agility.ink); cô xem được ở trang quản trị, bài không hiện công khai.</p>
       <div class="hang-nut"><button class="nut chinh" type="button" data-gui>Gửi bài cho cô</button></div>
       <p class="bao" data-bao-gui aria-live="polite"></p>`;
   }
@@ -956,26 +951,30 @@ window.XC_TRAM = {
     if (!doc(so, "phe") || lile.length < 30){ bao.className = "bao loi"; bao.textContent = "Bài của em còn thiếu phe hoặc lí lẽ ở bước 1. Em quay lại bước 1 để viết thêm nhé."; return; }
     if (XEM_TRUOC){ bao.className = "bao loi"; bao.textContent = "Đây là bản xem trước nên chưa gửi được. Khi trang đưa lên website Xoay Chiều, nút này sẽ gửi bài về cho cô. Những gì em viết vẫn còn trên máy."; return; }
     const nutGui = a.querySelector('[data-gui]'); nutGui.disabled = true; bao.className = "bao"; bao.textContent = "Đang gửi…";
-    const du = new URLSearchParams({
-      "form-name": "tram-tranh-bien",
-      "tram": `Trạm ${x.so}. ${x.ten}`,
-      "phe-dau": "Phe " + TEN_PHE[doc(so, "phe")],
-      "li-le-dau": lile,
-      "tra-loi-doc-hieu": x.docHieu.map((q, i) => `${i + 1}. ${doc(so, "dh" + (i + 1)).trim()}`).join("\n"),
-      "vap": doc(so, "vap").trim(),
-      "li-le-doi-phe": doc(so, "doiphe").trim(),
-      "noi": doc(so, "noi").trim(),
-      "ket-thuc": doc(so, "ketthuc"),
-      "cau-muon-nho": doc(so, "caunho").trim(),
-      "hieu-them": doc(so, "hieuthem").trim(),
-      "ma-tu-dat": doc(so, "ma").trim(),
-      "bot-field": (a.querySelector('[data-bot]') || {}).value || ""
-    });
+    const du = {
+      loai: "tram",
+      tramSo: so,
+      tramTen: x.ten,
+      pheDau: doc(so, "phe"),
+      ketThuc: doc(so, "ketthuc"),
+      maTuDat: doc(so, "ma").trim(),
+      traLoi: {
+        dh1: doc(so, "dh1").trim(),
+        dh2: doc(so, "dh2").trim(),
+        lile: lile,
+        vap: doc(so, "vap").trim(),
+        doiphe: doc(so, "doiphe").trim(),
+        noi: doc(so, "noi").trim(),
+        hieuthem: doc(so, "hieuthem").trim(),
+        caunho: doc(so, "caunho").trim()
+      },
+      botField: (a.querySelector('[data-bot]') || {}).value || ""
+    };
     try {
-      const r = await fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: du.toString()});
+      const r = await fetch(API_TRANH_BIEN, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(du)});
       if (!r.ok) throw new Error(r.status);
       ghi(so, "dagui", "1"); capNhatTien(a);
-      bao.className = "bao tot"; bao.textContent = "Cô đã nhận được bài của em. Cảm ơn em đã đi hết trạm này.";
+      bao.className = "bao tot"; bao.textContent = "Bài của em đã được lưu trên máy chủ Xoay Chiều. Cảm ơn em đã đi hết trạm này.";
     } catch(_) {
       bao.className = "bao loi"; bao.textContent = "Chưa gửi được, có thể do mạng chập chờn. Những gì em viết vẫn còn trên máy, em thử gửi lại sau ít phút nhé.";
     } finally { nutGui.disabled = false; }

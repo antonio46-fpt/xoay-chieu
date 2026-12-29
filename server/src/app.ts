@@ -18,6 +18,7 @@ import { staffRoutes } from './routes/staff.ts';
 import { adminTestRoutes, studentTestRoutes } from './routes/tests.ts';
 import { adminTestResultRoutes } from './routes/testResults.ts';
 import { adminResourceRoutes, resourceFileRoutes, studentResourceRoutes } from './routes/resources.ts';
+import { adminTramTranhBienRoutes, publicTramTranhBienRoutes } from './routes/tramTranhBien.ts';
 
 export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   const app = Fastify({
@@ -53,8 +54,17 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   await app.register(cookie, { secret: config.COOKIE_SECRET });
 
   // Frontend chạy khác cổng khi phát triển, nên cần CORS kèm credentials.
+  // Portal tĩnh (jouna.agility.ink) gửi bài tranh biện về API này nên luôn nằm trong danh sách cho phép.
+  const corsOrigin = new Set(
+    config.CORS_ORIGIN.split(',')
+      .map(item => item.trim())
+      .filter(Boolean)
+  );
+  for (const origin of ['https://jouna.agility.ink', 'http://localhost:8765', 'http://127.0.0.1:8765']) {
+    corsOrigin.add(origin);
+  }
   await app.register(cors, {
-    origin: config.CORS_ORIGIN.split(',').map(item => item.trim()),
+    origin: [...corsOrigin],
     credentials: true
   });
 
@@ -98,6 +108,10 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   await app.register(studentResourceRoutes, { prefix: '/api/me/resources', db, config });
   await app.register(adminResourceRoutes, { prefix: '/api/admin/resources', db, config });
   await app.register(resourceFileRoutes, { prefix: '/api/hoc-lieu', db, config });
+
+  // Bài gửi từ các phần tranh biện ngoài nhật ký (portal tĩnh jouna.agility.ink).
+  await app.register(publicTramTranhBienRoutes, { prefix: '/api/hoc-lieu/tram-tranh-bien', db, config });
+  await app.register(adminTramTranhBienRoutes, { prefix: '/api/admin/tram-tranh-bien', db, config });
 
   // Phản hồi lỗi thống nhất. Không lộ stack trace ra ngoài khi production.
   app.setErrorHandler((loi: Error & { statusCode?: number }, request, reply) => {
