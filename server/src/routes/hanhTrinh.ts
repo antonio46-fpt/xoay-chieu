@@ -922,6 +922,9 @@ export async function adminHanhTrinhRoutes(app: FastifyInstance, opts: PhuThuocR
     const ten = `rubric-${loai === 'all' ? 'tat-ca' : loai}${daKiem.data.from ? `-tu-${daKiem.data.from}` : ''}${daKiem.data.to ? `-den-${daKiem.data.to}` : ''}.csv`;
     reply.header('content-type', 'text/csv; charset=utf-8');
     reply.header('content-disposition', `attachment; filename="${ten}"`);
+    // Dữ liệu học sinh: cấm mọi tầng (trình duyệt/CDN) lưu đệm.
+    reply.header('cache-control', 'private, no-store, max-age=0');
+    reply.header('pragma', 'no-cache');
     return reply.send(csv);
   });
 

@@ -251,7 +251,9 @@ export default function AdminHanhTrinh({ phien }: { phien: PhienNguoiDung }): JS
     if (xuatTu) ts.set('from', xuatTu);
     if (xuatDen) ts.set('to', xuatDen);
     if (xuatLoai !== 'all') ts.set('loai', xuatLoai);
-    return `/api/admin/hanh-trinh/xuat.csv${ts.toString() ? `?${ts.toString()}` : ''}`;
+    // Đổi khi đổi cột/định dạng để không dùng bản CSV cũ trong bộ nhớ đệm CDN.
+    ts.set('v', '2');
+    return `/api/admin/hanh-trinh/xuat.csv?${ts.toString()}`;
   }, [xuatLop, xuatTu, xuatDen, xuatLoai]);
 
   const cacEm = ketQua?.hocSinh ?? [];

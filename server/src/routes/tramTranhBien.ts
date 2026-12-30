@@ -302,6 +302,9 @@ export async function adminTramTranhBienRoutes(app: FastifyInstance, opts: PhuTh
 
     reply.header('content-type', 'text/csv; charset=utf-8');
     reply.header('content-disposition', 'attachment; filename="tram-tranh-bien.csv"');
+    // Dữ liệu học sinh: cấm mọi tầng (trình duyệt/CDN) lưu đệm.
+    reply.header('cache-control', 'private, no-store, max-age=0');
+    reply.header('pragma', 'no-cache');
     return reply.send(ghiCsv(tieuDe, cacDong));
   });
 }

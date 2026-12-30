@@ -113,7 +113,9 @@ export default function AdminTramTranhBien({ phien }: { phien: PhienNguoiDung })
   const tsXuat = new URLSearchParams();
   if (loai !== 'all') tsXuat.set('loai', loai);
   if (q.trim()) tsXuat.set('q', q.trim());
-  const duongXuat = `/api/admin/tram-tranh-bien/xuat.csv${tsXuat.toString() ? `?${tsXuat.toString()}` : ''}`;
+  // Đổi khi đổi cột/định dạng để không dùng bản CSV cũ trong bộ nhớ đệm CDN.
+  tsXuat.set('v', '2');
+  const duongXuat = `/api/admin/tram-tranh-bien/xuat.csv?${tsXuat.toString()}`;
   const cacO = dangXem ? cacOTraLoi(dangXem) : [];
 
   return (
