@@ -30,7 +30,9 @@ type Phieu = Phieu32Tram | PhieuDoiThoai | PhieuBuoi;
 type TraLoi = { text: string; chon: string[] };
 type BangTraLoi = Record<number, TraLoi>;
 
+// Phiên bản tài nguyên tĩnh: đổi khi cần bỏ qua bản lưu trong bộ nhớ đệm CDN.
 const GOC_TINH = '/hoc-lieu-nhat-ky/';
+const PHIEN_BAN_TEP_TINH = '1';
 
 const TEN_BO: Record<BoKey, { ten: string; moTa: string; icon: string }> = {
   '32-tram': {
@@ -54,7 +56,7 @@ const THU_TU_BO: BoKey[] = ['32-tram', 'doi-thoai-co-tich', 'buoi'];
 
 function duongDanTinh(duong: string | undefined): string {
   if (!duong) return '';
-  return GOC_TINH + duong.split('/').map(encodeURIComponent).join('/');
+  return GOC_TINH + duong.split('/').map(encodeURIComponent).join('/') + '?v=' + PHIEN_BAN_TEP_TINH;
 }
 
 function dinhDangLuc(iso: string | null | undefined): string {
