@@ -10,6 +10,8 @@ import {
 test('bài trạm tranh biện: chấp nhận dữ liệu hợp lệ và bỏ ô trống', () => {
   const daKiem = BaiTranhBienSchema.safeParse({
     loai: 'tram',
+    classId: '11111111-1111-4111-8111-111111111111',
+    maHocSinh: 'HS01',
     tramSo: '3',
     tramTen: 'Trạm 3',
     pheDau: 'co',
@@ -26,22 +28,24 @@ test('bài trạm tranh biện: chấp nhận dữ liệu hợp lệ và bỏ ô
 });
 
 test('bài rỗng bị từ chối', () => {
-  const daKiem = BaiTranhBienSchema.safeParse({ loai: 'tram', tramSo: '3', traLoi: { lile: '   ' } });
+  const daKiem = BaiTranhBienSchema.safeParse({ loai: 'tram', classId: '11111111-1111-4111-8111-111111111111', maHocSinh: 'HS01', tramSo: '3', traLoi: { lile: '   ' } });
   assert.equal(daKiem.success, true);
   if (!daKiem.success) return;
   assert.equal(baiTranhBienRong(chuanHoaBaiTranhBien(daKiem.data)), true);
 });
 
 test('mã trạm sai định dạng hoặc quá dài bị từ chối', () => {
-  assert.equal(BaiTranhBienSchema.safeParse({ tramSo: '../etc', traLoi: { a: 'x' } }).success, false);
-  assert.equal(BaiTranhBienSchema.safeParse({ tramSo: '', traLoi: { a: 'x' } }).success, false);
-  assert.equal(BaiTranhBienSchema.safeParse({ tramSo: '1', traLoi: { a: 'x'.repeat(6001) } }).success, false);
-  assert.equal(BaiTranhBienSchema.safeParse({ loai: 'khac', tramSo: '1', traLoi: { a: 'x' } }).success, false);
+  assert.equal(BaiTranhBienSchema.safeParse({ classId: '11111111-1111-4111-8111-111111111111', maHocSinh: 'HS01', tramSo: '../etc', traLoi: { a: 'x' } }).success, false);
+  assert.equal(BaiTranhBienSchema.safeParse({ classId: '11111111-1111-4111-8111-111111111111', maHocSinh: 'HS01', tramSo: '', traLoi: { a: 'x' } }).success, false);
+  assert.equal(BaiTranhBienSchema.safeParse({ classId: '11111111-1111-4111-8111-111111111111', maHocSinh: 'HS01', tramSo: '1', traLoi: { a: 'x'.repeat(6001) } }).success, false);
+  assert.equal(BaiTranhBienSchema.safeParse({ loai: 'khac', classId: '11111111-1111-4111-8111-111111111111', maHocSinh: 'HS01', tramSo: '1', traLoi: { a: 'x' } }).success, false);
 });
 
 test('phiếu đổi/giữ ý (the) và bộ cột CSV không trùng khóa', () => {
   const daKiem = BaiTranhBienSchema.safeParse({
     loai: 'the',
+    classId: '11111111-1111-4111-8111-111111111111',
+    maHocSinh: 'HS01',
     tramSo: 'phieu-doi-giu-y',
     tramTen: 'Phiếu đổi/giữ ý',
     ketThuc: 'Giữ quan điểm',

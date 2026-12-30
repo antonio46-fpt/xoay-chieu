@@ -5,6 +5,7 @@
   var P = D.paintings;
   var IMG = window.PT3D_IMG || {};
   var KEY = 'xc_phong_tranh_3d_v1';
+  var API_PHONG_TRANH = 'https://xoaychieu.agility.ink/api/hoc-lieu/phong-tranh';
   var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) {
@@ -121,11 +122,97 @@
     if (p.note) s += '<div class="note">' + esc(p.note) + '</div>';
     return s + '</dl>';
   }
+  function phongTranhBlock(p, st) {
+    var muc = parseInt(st.muc_goi_y || '0', 10) || 0;
+    var h = '<div class="sheet" id="pt-cach-hieu"><div class="sec-head"><span class="pill" style="background:#5E8199">PHÒNG TRANH · GHI CÁCH HIỂU</span></div>';
+    h += '<p class="q"><b>Cách hiểu đầu tiên của em khi mới nhìn tranh</b></p>' + ta(p.key, 'cach_hieu_dau', st.cach_hieu_dau, 3);
+    h += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">';
+    h += '<button type="button" class="btn" data-mo-goi-y="1">Mở thẻ gợi ý 1 · Đọc tên tranh</button>';
+    h += '<button type="button" class="btn" data-mo-goi-y="2">Mở thẻ gợi ý 2 · Nghe góc nhìn khác</button></div>';
+    h += '<div data-hien-goi-y="1"' + (muc >= 1 ? '' : ' hidden') + '><p class="hint"><b>Thẻ gợi ý 1 — Tên tranh:</b> ' + esc(p.vn) + ' — ' + esc(p.painter) + ' (' + esc(p.year) + '). Sau khi biết tên tranh, em nhìn lại bức tranh thế nào?</p></div>';
+    h += '<div data-hien-goi-y="2"' + (muc >= 2 ? '' : ' hidden') + '><p class="hint"><b>Thẻ gợi ý 2 — Góc nhìn khác:</b> ' + esc(p.obs2 || 'Hãy nghe một bạn khác nói về bức tranh, rồi tự ghi cách hiểu của em.') + '</p></div>';
+    h += '<p class="q"><b>Cách hiểu của em sau khi đọc tên tranh hoặc nghe góc nhìn khác</b></p>' + ta(p.key, 'cach_hieu_sau', st.cach_hieu_sau, 3);
+    h += '<p class="q"><b>Mình đã sửa gì?</b></p>' + ta(p.key, 'sua_gi', st.sua_gi, 2);
+    h += '<p class="q"><b>Vì sao?</b></p>' + ta(p.key, 'vi_sao', st.vi_sao, 2);
+    h += '<div style="margin-top:10px"><button type="button" class="btn btn-main" data-gui-tranh="' + esc(p.key) + '">Gửi bài phòng tranh</button></div>';
+    h += '<p class="hint" data-bao-tranh aria-live="polite">Bài được gửi kèm mã học sinh + lớp (như Nhật kí); không lưu họ tên. Bài mới nhận đến hết ngày 09/01/2027.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  var dangGuiTranh = false;
+  function guiTranh(btn) {
+    if (dangGuiTranh) return;
+    var p = P[curIdx];
+    if (!p) return;
+    var st = getP(p.key);
+    var sheet = btn.closest('.sheet');
+    var bao = sheet ? sheet.querySelector('[data-bao-tranh]') : null;
+    function datBao(loi, text) {
+      if (!bao) return;
+      bao.textContent = text;
+      bao.style.color = loi ? '#b42318' : '#13807f';
+    }
+    if (!val(st, 'cach_hieu_dau') && !val(st, 'cach_hieu_sau') && !val(st, 'sua_gi') && !val(st, 'vi_sao')) {
+      datBao(true, 'Em viết ít nhất một câu trả lời rồi hãy gửi nhé.');
+      return;
+    }
+    if (!window.XCDinhDanh) {
+      datBao(true, 'Chưa tải được phần nhập mã học sinh. Em thử tải lại trang nhé.');
+      return;
+    }
+    window.XCDinhDanh.xacNhan().then(function (hs) {
+      if (!hs) return;
+      dangGuiTranh = true;
+      btn.disabled = true;
+      datBao(false, 'Đang gửi…');
+      var goiY = (st.goi_y_mo || '').split(',').filter(Boolean);
+      var du = {
+        classId: hs.classId,
+        maHocSinh: hs.ma,
+        tranhKey: p.key,
+        tranhTen: p.vn,
+        cachHieuDau: val(st, 'cach_hieu_dau'),
+        cachHieuSau: val(st, 'cach_hieu_sau'),
+        suaGi: val(st, 'sua_gi'),
+        viSao: val(st, 'vi_sao'),
+        mucGoiY: parseInt(st.muc_goi_y || '0', 10) || 0,
+        goiYDaMo: goiY
+      };
+      var thongBaoLoi = '';
+      fetch(API_PHONG_TRANH, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(du)
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (j) {
+            if (!r.ok) {
+              thongBaoLoi = (j && j.message) || '';
+              if (j && j.error === 'SAI_THONG_TIN_HOC_SINH' && window.XCDinhDanh) window.XCDinhDanh.xoa();
+              throw new Error('HTTP ' + r.status);
+            }
+          });
+        })
+        .then(function () {
+          datBao(false, 'Đã gửi bài phòng tranh lên máy chủ Xoay Chiều. Cảm ơn em!');
+        })
+        .catch(function () {
+          datBao(true, thongBaoLoi || 'Chưa gửi được, có thể do mạng chập chờn. Bài vẫn còn trên máy, em thử lại sau ít phút nhé.');
+        })
+        .then(function () {
+          dangGuiTranh = false;
+          btn.disabled = false;
+        });
+    });
+  }
+
   function paintingHTML(p) {
     var st = getP(p.key);
     var stepName = p.step === 'Bước 2' ? 'Tạo nhiều phiên bản' : 'Đổi góc nhìn';
     var h = '<div class="save-note"></div>';
     h += '<div class="phead"><span class="num">' + p.num + '</span><div><h1 id="ov-title">' + esc(p.vn) + '</h1><div class="painter">' + esc(p.painter) + ' · ' + esc(p.year) + '</div></div></div>';
+    h += phongTranhBlock(p, st);
     h += '<div class="info"><h2>GIỚI THIỆU TÁC PHẨM</h2>' + infoRows(p) + '</div>';
     if (p.batu) {
       h += '<div class="sheet"><div class="batu"><div class="lbl"><b>Ba từ em chọn để tả bức tranh:</b></div><div class="batu-row">';
@@ -196,7 +283,7 @@
     var out = [];
     out.push('PHÒNG TRANH 3D · EM NGHĨ GÌ VỀ TRANH DANH HOẠ?');
     out.push('');
-    out.push(line('Họ và tên:', val(state.profile, 'name')));
+    out.push(line('Mã học sinh:', val(state.profile, 'name')));
     out.push(line('Lớp:', val(state.profile, 'klass')));
     var any = false;
     P.forEach(function (p) {
@@ -228,7 +315,7 @@
   }
   function buildPrintHTML() {
     var h = '<h1>Phòng tranh 3D · Em nghĩ gì về tranh danh hoạ?</h1>';
-    h += '<p>Họ và tên: ' + esc(val(state.profile, 'name') || '........................') + ' &nbsp;&nbsp; Lớp: ' + esc(val(state.profile, 'klass') || '..........') + '</p>';
+    h += '<p>Mã học sinh: ' + esc(val(state.profile, 'name') || '........................') + ' &nbsp;&nbsp; Lớp: ' + esc(val(state.profile, 'klass') || '..........') + '</p>';
     var any = false;
     P.forEach(function (p) {
       if (!countWritten(p)) return;
@@ -369,6 +456,27 @@
   $('ov-prev').addEventListener('click', function () { openPainting(curIdx - 1); });
   $('ov-next').addEventListener('click', function () { openPainting(curIdx + 1); });
   $('ov-text').addEventListener('click', function (e) {
+    var gy = e.target.closest('[data-mo-goi-y]');
+    if (gy) {
+      var p = P[curIdx];
+      if (!p) return;
+      var st = getP(p.key);
+      var lv = +gy.getAttribute('data-mo-goi-y');
+      var cur = parseInt(st.muc_goi_y || '0', 10) || 0;
+      if (lv > cur) st.muc_goi_y = String(lv);
+      var ds = (st.goi_y_mo || '').split(',').filter(Boolean);
+      var tag = lv === 1 ? 'ten-tranh' : 'goc-nhin-khac';
+      if (ds.indexOf(tag) < 0) ds.push(tag);
+      st.goi_y_mo = ds.join(',');
+      save();
+      for (var i = 1; i <= lv; i++) {
+        var box = $('ov-text').querySelector('[data-hien-goi-y="' + i + '"]');
+        if (box) box.hidden = false;
+      }
+      return;
+    }
+    var guiBtn = e.target.closest('[data-gui-tranh]');
+    if (guiBtn) { guiTranh(guiBtn); return; }
     var b = e.target.closest('[data-go]');
     if (!b) return;
     var g = +b.getAttribute('data-go');

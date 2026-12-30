@@ -1,12 +1,12 @@
 /**
  * API cho các phần tranh biện ngoài nhật ký (trang tĩnh jouna.agility.ink).
  *
- *   POST /api/hoc-lieu/tram-tranh-bien          — học sinh gửi bài (không cần đăng nhập)
+ *   POST /api/hoc-lieu/tram-tranh-bien          — học sinh gửi bài (mã học sinh + lớp)
  *   GET  /api/admin/tram-tranh-bien             — quản trị/nghiên cứu xem danh sách
  *   GET  /api/admin/tram-tranh-bien/xuat.csv    — xuất CSV
  *
- * Bài gửi được lưu trong PostgreSQL của Xoay Chiều (bảng tram_tranh_bien_bai);
- * không lưu họ tên, IP hay tài khoản — chỉ mã tự đặt do học sinh chọn.
+ * Bài gửi được lưu trong PostgreSQL của Xoay Chiều (bảng tram_tranh_bien_bai),
+ * gắn với học sinh như bài Nhật kí; không lưu họ tên hay IP.
  */
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
@@ -23,6 +23,13 @@ import {
   chuanHoaBaiTranhBien,
   type LoaiTranhBien
 } from '../tramTranhBien.ts';
+import {
+  nhanGoiYDaMo,
+  nhanMucGoiYTram,
+  quaHanNopMoi,
+  thongBaoHetHan,
+  timHocSinhTheoMa
+} from '../hocLieuHan.ts';
 
 type HangBai = {
   id: string;
@@ -33,10 +40,16 @@ type HangBai = {
   ket_thuc: string;
   ma_tu_dat: string;
   tra_loi: Record<string, string> | null;
+  muc_goi_y: number;
+  goi_y_da_mo: unknown;
+  ma_hoc_sinh: string;
+  lop: string;
+  truong: string;
   tao_luc: Date;
 };
 
-const COT_BAI = `id, loai, tram_so, tram_ten, phe_dau, ket_thuc, ma_tu_dat, tra_loi, tao_luc`;
+const COT_BAI = `id, loai, tram_so, tram_ten, phe_dau, ket_thuc, ma_tu_dat, tra_loi,
+  muc_goi_y, goi_y_da_mo, ma_hoc_sinh, lop, truong, tao_luc`;
 
 function baiApi(r: HangBai): Record<string, unknown> {
   const traLoi: Record<string, string> = {};
@@ -51,10 +64,17 @@ function baiApi(r: HangBai): Record<string, unknown> {
     nhanLoai: NHAN_LOAI[r.loai] ?? r.loai,
     tramSo: r.tram_so,
     tramTen: r.tram_ten,
+    maHocSinh: r.ma_hoc_sinh,
+    lop: r.lop,
+    truong: r.truong,
     pheDau: r.phe_dau,
     ketThuc: r.ket_thuc,
     maTuDat: r.ma_tu_dat,
     traLoi,
+    mucGoiY: r.muc_goi_y,
+    mucGoiYNhan: nhanMucGoiYTram(r.muc_goi_y),
+    goiYDaMo: r.goi_y_da_mo,
+    goiYDaMoNhan: nhanGoiYDaMo('tram', r.goi_y_da_mo),
     thoiGianNop: r.tao_luc
   };
 }
@@ -89,7 +109,7 @@ const DanhSachQuerySchema = z.object({
 // =====================================================================
 
 export async function publicTramTranhBienRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db } = opts;
+  const { db, config } = opts;
 
   app.post(
     '/',
@@ -99,6 +119,10 @@ export async function publicTramTranhBienRoutes(app: FastifyInstance, opts: PhuT
       config: { rateLimit: { max: 240, timeWindow: '1 minute' } }
     },
     async (request: FastifyRequest, reply: FastifyReply) => {
+      if (quaHanNopMoi(config)) {
+        return reply.code(403).send({ error: 'DA_HET_HAN_NOP_BAI', message: thongBaoHetHan(config) });
+      }
+
       const daKiem = BaiTranhBienSchema.safeParse(request.body);
       if (!daKiem.success) {
         return reply.code(400).send({
@@ -121,10 +145,35 @@ export async function publicTramTranhBienRoutes(app: FastifyInstance, opts: PhuT
         });
       }
 
+      const hs = await timHocSinhTheoMa(db, bai.classId, bai.maHocSinh);
+      if (!hs) {
+        return reply.code(400).send({
+          error: 'SAI_THONG_TIN_HOC_SINH',
+          message: 'Mã học sinh hoặc lớp chưa đúng. Em chọn đúng lớp và nhập mã như khi vào Nhật kí nhé.'
+        });
+      }
+
       const row = await queryOne<{ id: string; tao_luc: Date }>(
         db,
-        `insert into tram_tranh_bien_bai (loai, tram_so, tram_ten, phe_dau, ket_thuc, ma_tu_dat, tra_loi)
-         values ($1, $2, $3, $4, $5, $6, $7::jsonb)
+        `insert into tram_tranh_bien_bai
+           (loai, tram_so, tram_ten, phe_dau, ket_thuc, ma_tu_dat, tra_loi,
+            student_id, class_id, school_id, ma_hoc_sinh, lop, truong, muc_goi_y, goi_y_da_mo)
+         values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11, $12, $13, $14, $15::jsonb)
+         on conflict (student_id, loai, tram_so) where student_id is not null
+         do update set
+           tram_ten = excluded.tram_ten,
+           phe_dau = excluded.phe_dau,
+           ket_thuc = excluded.ket_thuc,
+           ma_tu_dat = excluded.ma_tu_dat,
+           tra_loi = excluded.tra_loi,
+           school_id = excluded.school_id,
+           class_id = excluded.class_id,
+           ma_hoc_sinh = excluded.ma_hoc_sinh,
+           lop = excluded.lop,
+           truong = excluded.truong,
+           muc_goi_y = excluded.muc_goi_y,
+           goi_y_da_mo = excluded.goi_y_da_mo,
+           tao_luc = now()
          returning id, tao_luc`,
         [
           bai.loai,
@@ -133,7 +182,15 @@ export async function publicTramTranhBienRoutes(app: FastifyInstance, opts: PhuT
           bai.pheDau,
           bai.ketThuc,
           bai.maTuDat,
-          JSON.stringify(bai.traLoi)
+          JSON.stringify(bai.traLoi),
+          hs.studentId,
+          hs.classId,
+          hs.schoolId,
+          hs.ma,
+          hs.lop,
+          hs.truong,
+          bai.mucGoiY,
+          JSON.stringify(bai.goiYDaMo)
         ]
       );
       if (!row) throw new Error('TRAM_TRANH_BIEN_NOT_CREATED');
@@ -161,7 +218,7 @@ export async function adminTramTranhBienRoutes(app: FastifyInstance, opts: PhuTh
       params.push(`%${escapeLike(q.q)}%`);
       const n = params.length;
       dieu.push(
-        `(tram_so ilike $${n} escape '\\' or tram_ten ilike $${n} escape '\\' or ma_tu_dat ilike $${n} escape '\\' or tra_loi::text ilike $${n} escape '\\')`
+        `(tram_so ilike $${n} escape '\\' or tram_ten ilike $${n} escape '\\' or ma_hoc_sinh ilike $${n} escape '\\' or lop ilike $${n} escape '\\' or ma_tu_dat ilike $${n} escape '\\' or tra_loi::text ilike $${n} escape '\\')`
       );
     }
     return { where: dieu.length ? `where ${dieu.join(' and ')}` : '', params };
@@ -214,11 +271,15 @@ export async function adminTramTranhBienRoutes(app: FastifyInstance, opts: PhuTh
     const tieuDe = [
       'Thời gian nộp',
       'Loại bài',
+      'Mã học sinh',
+      'Lớp',
       'Mã trạm',
       'Tên trạm',
       'Mã tự đặt',
       'Phe ban đầu',
       'Kết thúc trạm',
+      'Mức gợi ý',
+      'Gợi ý đã mở',
       ...COT_CSV_TRA_LOI.map(c => c.nhan)
     ];
     const cacDong = rows.map(r => {
@@ -226,11 +287,15 @@ export async function adminTramTranhBienRoutes(app: FastifyInstance, opts: PhuTh
       return [
         dinhDangNgay(r.tao_luc),
         NHAN_LOAI[r.loai] ?? r.loai,
+        r.ma_hoc_sinh,
+        r.lop,
         r.tram_so,
         r.tram_ten,
         r.ma_tu_dat,
         NHAN_PHE[r.phe_dau] ?? r.phe_dau,
         r.ket_thuc,
+        nhanMucGoiYTram(r.muc_goi_y),
+        nhanGoiYDaMo('tram', r.goi_y_da_mo),
         ...COT_CSV_TRA_LOI.map(c => (typeof tl[c.khoa] === 'string' ? tl[c.khoa] : ''))
       ];
     });

@@ -15,7 +15,8 @@ export type MucAdmin =
   | 'de-test'
   | 'ket-qua-test'
   | 'hoc-lieu'
-  | 'tram-tranh-bien';
+  | 'tram-tranh-bien'
+  | 'hanh-trinh';
 
 type Props = {
   phien: PhienNguoiDung;
@@ -34,7 +35,8 @@ const MUC: { key: MucAdmin; nhan: string; icon: string; duong: string; san: bool
   { key: 'de-test', nhan: 'Bài kiểm tra', icon: '✓', duong: '/admin/tests', san: true },
   { key: 'ket-qua-test', nhan: 'Kết quả Bài Test', icon: '▥', duong: '/admin/test-results', san: true },
   { key: 'hoc-lieu', nhan: 'Kho học liệu', icon: '▶', duong: '/admin/resources', san: true },
-  { key: 'tram-tranh-bien', nhan: 'Bài gửi tranh biện', icon: '⚖', duong: '/admin/tram-tranh-bien', san: true }
+  { key: 'tram-tranh-bien', nhan: 'Bài gửi tranh biện', icon: '⚖', duong: '/admin/tram-tranh-bien', san: true },
+  { key: 'hanh-trinh', nhan: 'Hành trình & rubric', icon: '⌘', duong: '/admin/hanh-trinh', san: true }
 ];
 
 const NHAN_VAI: Record<string, string> = {

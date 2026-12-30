@@ -249,8 +249,9 @@ th{background:var(--kem2);font-weight:700}
 <div><b>XOAY CHIỀU – AGILITY LAB</b><p>Phòng thí nghiệm học tập linh hoạt<br><small>Thử cách mới – Nghĩ khác đi – Học không giới hạn. Đổi cách khi có căn cứ, nhưng giữ mục tiêu học tập.</small></p><small>Dự án khoa học kĩ thuật của học sinh THPT, Lạng Sơn. Học liệu dùng cho mục đích giáo dục.</small></div>
 <div><small>Học liệu</small><ul><li><a href="ngu-lieu-tia-sang.html">Ngữ liệu từ Tia Sáng</a></li><li><a href="ngu-lieu-goc-nhin.html">Ngữ liệu từ Góc nhìn</a></li><li><a href="tram-tranh-bien-ngu-van.html">Trạm tranh biện Ngữ văn</a></li><li><a href="hoc-lieu-cao-khao.html">Đọc đề Cao khảo</a></li><li><a href="doi-thoai-triet-gia.html">Đối thoại với nhà tư tưởng</a></li><li><a href="doi-thoai-tac-pham-kinh-dien.html">Đối thoại với tác phẩm kinh điển</a></li><li><a href="xuong-chuyen-the-van-hoc.html">Xưởng chuyển thể văn học</a></li><li><a href="hoc-lieu-viet-thu-upu/index.html">Viết thư, xoay chiều</a></li><li><a href="phong-tranh-3d/index.html">Phòng tranh 3D</a></li></ul></div>
 <div><small>Hệ sinh thái</small><ul><li><a href="khao-sat.html">Agility Test</a></li><li><a href="the-tram.html">Agility Debate</a></li><li><a href="an-pham.html">Agility Everyday</a></li><li><a href="giao-vien.html">Agility Teacher</a></li></ul></div>
-</div><p style="margin-top:22px"><small>Website không thu thập thông tin cá nhân. Bài gửi từ trang này không kèm họ tên; các em chỉ ghi mã tự đặt nếu muốn.</small></p></div></footer>
+</div><p style="margin-top:22px"><small>Website không thu thập họ tên hay thông tin cá nhân. Khi gửi bài, hệ thống chỉ lưu mã học sinh và lớp (như khi vào Nhật kí). Bài mới được nhận đến hết ngày 09/01/2027.</small></p></div></footer>
 
+<script src="js/dinh-danh-hs.js?v=20261230a"></script>
 <script>
 /* ===== CÀI ĐẶT (người quản trị sửa ở đây) =====
    CACH_GUI = "may-chu" : bài của học sinh gửi về máy chủ Xoay Chiều (API tại API_TRANH_BIEN),
@@ -266,7 +267,7 @@ th{background:var(--kem2);font-weight:700}
    Muốn ẩn một trạm: tìm dòng "so": "<số trạm>" trong dữ liệu bên dưới và đổi "an": false thành "an": true. */
 const CACH_GUI = "may-chu";
 const API_TRANH_BIEN = "https://xoaychieu.agility.ink/api/hoc-lieu/tram-tranh-bien";
-const MO_TU_NGAY = "2027-01-14";
+const MO_TU_NGAY = "";
 </script>
 <script>
 window.XC_TRAM = {
@@ -870,11 +871,17 @@ window.XC_TRAM = {
       <div class="hang-nut"><button class="nut nhe" type="button" data-di="4">Quay lại</button><button class="nut nhe" type="button" data-lam-lai>Làm lại trạm này</button></div>
     </div>`;
   }
+  function goiYDaMo(so){
+    const muc = Math.max(0, +doc(so, "goiy") || 0);
+    const ds = [];
+    if (muc >= 1) ds.push("hai-phe");
+    if (muc >= 2) ds.push("phe-kia");
+    return ds;
+  }
   function guiPhan(x){
     if (CACH_GUI === "tat") return `<p class="nho">Bài của em được lưu trên máy này. Em có thể chép lại vào nhật ký trạm.</p>`;
-    return `<div class="o-viet"><label for="ma-${x.so}">Mã tự đặt (không bắt buộc)</label><input id="ma-${x.so}" data-k="ma" maxlength="30" autocomplete="off" value="${e(doc(x.so, "ma"))}" placeholder="Ví dụ: hoa-sen-12. Em đừng ghi họ tên, lớp hay số điện thoại."></div>
-      <p class="an-chu"><label>Bỏ trống ô này <input data-bot tabindex="-1" autocomplete="off"></label></p>
-      <p class="nho">Nháp được lưu tự động trên trình duyệt của máy này. Khi bấm gửi, bài được lưu trong cơ sở dữ liệu của hệ thống Xoay Chiều (máy chủ xoaychieu.agility.ink); cô xem được ở trang quản trị, bài không hiện công khai.</p>
+    return `<p class="an-chu"><label>Bỏ trống ô này <input data-bot tabindex="-1" autocomplete="off"></label></p>
+      <p class="nho">Nháp được lưu tự động trên trình duyệt của máy này. Khi bấm gửi, em chọn lớp và nhập mã học sinh như khi vào Nhật kí; bài được lưu trong cơ sở dữ liệu của hệ thống Xoay Chiều (máy chủ xoaychieu.agility.ink) để cô xem ở trang quản trị. Bài không hiện công khai. Bài mới được nhận đến hết ngày 09/01/2027.</p>
       <div class="hang-nut"><button class="nut chinh" type="button" data-gui>Gửi bài cho cô</button></div>
       <p class="bao" data-bao-gui aria-live="polite"></p>`;
   }
@@ -939,6 +946,7 @@ window.XC_TRAM = {
       if (doc(so, "lile").trim().length < 30) return hienBao("Em viết lí lẽ của mình dài thêm một chút, ít nhất một hai câu, rồi mới xem gợi ý nhé.");
     }
     if (n === 4 && buocMo(so) < 4 && doc(so, "doiphe").trim().length < 20) return hienBao("Em thử viết ít nhất một câu cho phe bên kia rồi hãy đi tiếp nhé.");
+    if (n >= 2) ghi(so, "goiy", String(Math.max(+doc(so, "goiy") || 0, n === 2 ? 1 : n >= 3 ? 2 : 0)));
     if (n > buocMo(so)) ghi(so, "buoc", n);
     a.dataset.buoc = n;
     veThan(a);
@@ -950,14 +958,20 @@ window.XC_TRAM = {
     const lile = doc(so, "lile").trim();
     if (!doc(so, "phe") || lile.length < 30){ bao.className = "bao loi"; bao.textContent = "Bài của em còn thiếu phe hoặc lí lẽ ở bước 1. Em quay lại bước 1 để viết thêm nhé."; return; }
     if (XEM_TRUOC){ bao.className = "bao loi"; bao.textContent = "Đây là bản xem trước nên chưa gửi được. Khi trang đưa lên website Xoay Chiều, nút này sẽ gửi bài về cho cô. Những gì em viết vẫn còn trên máy."; return; }
+    if (!window.XCDinhDanh){ bao.className = "bao loi"; bao.textContent = "Chưa tải được phần nhập mã học sinh. Em thử tải lại trang nhé."; return; }
+    const hs = await window.XCDinhDanh.xacNhan();
+    if (!hs){ return; }
     const nutGui = a.querySelector('[data-gui]'); nutGui.disabled = true; bao.className = "bao"; bao.textContent = "Đang gửi…";
     const du = {
       loai: "tram",
+      classId: hs.classId,
+      maHocSinh: hs.ma,
       tramSo: so,
       tramTen: x.ten,
       pheDau: doc(so, "phe"),
       ketThuc: doc(so, "ketthuc"),
-      maTuDat: doc(so, "ma").trim(),
+      mucGoiY: Math.max(0, +doc(so, "goiy") || 0),
+      goiYDaMo: goiYDaMo(so),
       traLoi: {
         dh1: doc(so, "dh1").trim(),
         dh2: doc(so, "dh2").trim(),
@@ -970,13 +984,21 @@ window.XC_TRAM = {
       },
       botField: (a.querySelector('[data-bot]') || {}).value || ""
     };
+    let thongBaoLoi = "";
     try {
       const r = await fetch(API_TRANH_BIEN, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(du)});
-      if (!r.ok) throw new Error(r.status);
+      let j = null;
+      try { j = await r.json(); } catch(_) {}
+      if (!r.ok) {
+        thongBaoLoi = (j && j.message) || "";
+        if (j && j.error === "SAI_THONG_TIN_HOC_SINH" && window.XCDinhDanh) window.XCDinhDanh.xoa();
+        throw new Error("HTTP " + r.status);
+      }
       ghi(so, "dagui", "1"); capNhatTien(a);
       bao.className = "bao tot"; bao.textContent = "Bài của em đã được lưu trên máy chủ Xoay Chiều. Cảm ơn em đã đi hết trạm này.";
-    } catch(_) {
-      bao.className = "bao loi"; bao.textContent = "Chưa gửi được, có thể do mạng chập chờn. Những gì em viết vẫn còn trên máy, em thử gửi lại sau ít phút nhé.";
+    } catch(err) {
+      bao.className = "bao loi";
+      bao.textContent = thongBaoLoi || "Chưa gửi được, có thể do mạng chập chờn. Những gì em viết vẫn còn trên máy, em thử gửi lại sau ít phút nhé.";
     } finally { nutGui.disabled = false; }
   }
 

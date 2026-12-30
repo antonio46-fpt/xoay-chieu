@@ -17,6 +17,7 @@ import { DraftSchema, SubmissionSchema, UploadSchema } from '../validation.ts';
 import { docChoHocSinh, docMotTuan } from '../content/store.ts';
 import { kiemTraBaiNangCao } from '../nangCao.ts';
 import { maTuTaoKhop } from '../maTuTao.ts';
+import { quaHanNopMoi, thongBaoHetHan } from '../hocLieuHan.ts';
 
 type PhienHocSinh = {
   userId: string;
@@ -99,7 +100,7 @@ function kieuAnhTheoChuKy(buf: Buffer): 'image/jpeg' | 'image/png' | 'image/webp
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function studentRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db } = opts;
+  const { db, config } = opts;
 
   // ------------------------------------------------- nội dung bốn tuần
   app.get('/content', async (request: FastifyRequest, reply: FastifyReply) => {
@@ -215,6 +216,9 @@ export async function studentRoutes(app: FastifyInstance, opts: PhuThuocRoute): 
   app.post('/submissions', async (request: FastifyRequest, reply: FastifyReply) => {
     const hs = await hocSinhCuaPhien(request, db);
     if (!hs) return reply.code(401).send({ error: 'CHUA_DANG_NHAP', message: 'Chưa đăng nhập.' });
+    if (quaHanNopMoi(config)) {
+      return reply.code(403).send({ error: 'DA_HET_HAN_NOP_BAI', message: thongBaoHetHan(config) });
+    }
 
     const daKiem = SubmissionSchema.safeParse(request.body);
     if (!daKiem.success) {

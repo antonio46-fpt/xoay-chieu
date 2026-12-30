@@ -18,7 +18,9 @@ import { staffRoutes } from './routes/staff.ts';
 import { adminTestRoutes, studentTestRoutes } from './routes/tests.ts';
 import { adminTestResultRoutes } from './routes/testResults.ts';
 import { adminResourceRoutes, resourceFileRoutes, studentResourceRoutes } from './routes/resources.ts';
+import { studentHocLieuNhatKyRoutes } from './routes/hocLieuNhatKy.ts';
 import { adminTramTranhBienRoutes, publicTramTranhBienRoutes } from './routes/tramTranhBien.ts';
+import { adminHanhTrinhRoutes, publicHocLieuRoutes } from './routes/hanhTrinh.ts';
 
 export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   const app = Fastify({
@@ -108,10 +110,15 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   await app.register(studentResourceRoutes, { prefix: '/api/me/resources', db, config });
   await app.register(adminResourceRoutes, { prefix: '/api/admin/resources', db, config });
   await app.register(resourceFileRoutes, { prefix: '/api/hoc-lieu', db, config });
+  await app.register(studentHocLieuNhatKyRoutes, { prefix: '/api/me/hoc-lieu-nhat-ky', db, config });
 
   // Bài gửi từ các phần tranh biện ngoài nhật ký (portal tĩnh jouna.agility.ink).
   await app.register(publicTramTranhBienRoutes, { prefix: '/api/hoc-lieu/tram-tranh-bien', db, config });
   await app.register(adminTramTranhBienRoutes, { prefix: '/api/admin/tram-tranh-bien', db, config });
+
+  // Hồ sơ hành trình học sinh (nhật kí + phòng tranh + trạm tranh biện) và xuất rubric.
+  await app.register(publicHocLieuRoutes, { prefix: '/api/hoc-lieu', db, config });
+  await app.register(adminHanhTrinhRoutes, { prefix: '/api/admin/hanh-trinh', db, config });
 
   // Phản hồi lỗi thống nhất. Không lộ stack trace ra ngoài khi production.
   app.setErrorHandler((loi: Error & { statusCode?: number }, request, reply) => {

@@ -1,0 +1,2603 @@
+{
+  "boHocLieu": {
+    "32-tram": {
+      "ten": "32 trạm nghị luận xã hội đương đại",
+      "soLuong": 32,
+      "pdfToanBo": "32-tram/Phieu-hoc-tap-32-tram.pdf"
+    },
+    "doi-thoai-co-tich": {
+      "ten": "Đối thoại với cổ tích",
+      "soLuong": 11,
+      "pdfToanBo": "doi-thoai-co-tich/Phieu-doi-thoai-co-tich.pdf"
+    },
+    "buoi": {
+      "ten": "Học liệu các buổi học",
+      "soLuong": 13
+    }
+  },
+  "32-tram": [
+    {
+      "id": "tram-01",
+      "so": 1,
+      "tieuDe": "Cây bút tự viết",
+      "chuDe": "Công nghệ và trí tuệ nhân tạo",
+      "anh": "32-tram/anh/tram-01.jpg",
+      "pdf": "32-tram/pdf/tram-01.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “cây bút tự viết” gợi ra nghịch lí nào giữa sự tiện lợi và sự trưởng thành?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: dùng trí tuệ nhân tạo để viết không làm con người lười suy nghĩ. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-02",
+      "so": 2,
+      "tieuDe": "Người bạn trong chiếc hộp sáng",
+      "chuDe": "Công nghệ và trí tuệ nhân tạo",
+      "anh": "32-tram/anh/tram-02.jpg",
+      "pdf": "32-tram/pdf/tram-02.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc hộp sáng” gợi ra nghịch lí nào giữa việc được lắng nghe và việc được thấu hiểu?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: tâm sự với máy không khiến con người xa nhau hơn. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-03",
+      "so": 3,
+      "tieuDe": "Cánh đồng của người máy",
+      "chuDe": "Công nghệ và trí tuệ nhân tạo",
+      "anh": "32-tram/anh/tram-03.jpg",
+      "pdf": "32-tram/pdf/tram-03.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc liềm cũ” gợi ra nghịch lí nào giữa sự nhàn nhã và cảm giác mình còn có ích?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: máy móc không cướp đi giá trị của người lao động. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-04",
+      "so": 4,
+      "tieuDe": "Tấm gương biết trước",
+      "chuDe": "Công nghệ và trí tuệ nhân tạo",
+      "anh": "32-tram/anh/tram-04.jpg",
+      "pdf": "32-tram/pdf/tram-04.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “tấm gương biết trước” gợi ra nghịch lí nào giữa việc được chiều theo ý thích và việc được tự do lựa chọn?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: thuật toán giúp ta hiểu mình hơn chứ không điều khiển ta. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-05",
+      "so": 5,
+      "tieuDe": "Phiên tòa của những ngón tay",
+      "chuDe": "Mạng xã hội",
+      "anh": "32-tram/anh/tram-05.jpg",
+      "pdf": "32-tram/pdf/tram-05.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “những ngón tay” gợi ra nghịch lí nào giữa lòng yêu công lí và sự tàn nhẫn?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: tiếng nói của đám đông trên mạng là cần thiết để bảo vệ lẽ phải. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-06",
+      "so": 6,
+      "tieuDe": "Những chiếc mặt nạ cười",
+      "chuDe": "Mạng xã hội",
+      "anh": "32-tram/anh/tram-06.jpg",
+      "pdf": "32-tram/pdf/tram-06.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc mặt nạ cười” gợi ra nghịch lí nào giữa việc được nhiều người nhìn thấy và việc được nhìn thấy thật sự?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: chỉ khoe khoảnh khắc đẹp không phải là sống giả dối. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-07",
+      "so": 7,
+      "tieuDe": "Dòng sông tin tức",
+      "chuDe": "Mạng xã hội",
+      "anh": "32-tram/anh/tram-07.jpg",
+      "pdf": "32-tram/pdf/tram-07.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc rây nhỏ” giữa dòng sông gợi ra nghịch lí nào giữa việc biết rất nhiều và việc hiểu rất ít?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: người đọc không phải là người có lỗi khi tin giả lan rộng. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-08",
+      "so": 8,
+      "tieuDe": "Một ngày không sóng",
+      "chuDe": "Mạng xã hội",
+      "anh": "32-tram/anh/tram-08.jpg",
+      "pdf": "32-tram/pdf/tram-08.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “người bạn ngoái nhìn chiếc giỏ” gợi ra nghịch lí nào giữa sự tự do và nỗi sợ bị bỏ lỡ?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: người trẻ không cần rời mạng xã hội để sống sâu sắc hơn. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-09",
+      "so": 9,
+      "tieuDe": "Chiếc cân điểm số",
+      "chuDe": "Học tập và thành công",
+      "anh": "32-tram/anh/tram-09.jpg",
+      "pdf": "32-tram/pdf/tram-09.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “mầm cây nhỏ” trên bàn cân gợi ra nghịch lí nào giữa điều đo được và điều đáng giá?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: điểm số vẫn là thước đo cần thiết và công bằng. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-10",
+      "so": 10,
+      "tieuDe": "Đường ray và lối mòn",
+      "chuDe": "Học tập và thành công",
+      "anh": "32-tram/anh/tram-10.jpg",
+      "pdf": "32-tram/pdf/tram-10.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “đường ray” và “lối mòn” gợi ra nghịch lí nào giữa sự an toàn và sự tự do?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: đi theo con đường đại học quen thuộc cũng là một lựa chọn can đảm. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-11",
+      "so": 11,
+      "tieuDe": "Chiếc đồng hồ chạy trước",
+      "chuDe": "Học tập và thành công",
+      "anh": "32-tram/anh/tram-11.jpg",
+      "pdf": "32-tram/pdf/tram-11.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “người dừng lại buộc dây giày” gợi ra nghịch lí nào giữa chậm lại và đi được xa?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: tuổi trẻ nên vội vàng để thành công sớm. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-12",
+      "so": 12,
+      "tieuDe": "Chiếc bình được hàn lại",
+      "chuDe": "Học tập và thành công",
+      "anh": "32-tram/anh/tram-12.jpg",
+      "pdf": "32-tram/pdf/tram-12.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “vết hàn bằng vàng” gợi ra nghịch lí nào giữa sự đổ vỡ và vẻ đẹp?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: không phải thất bại nào cũng đáng được ca ngợi. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-13",
+      "so": 13,
+      "tieuDe": "Con cá bơi ngược",
+      "chuDe": "Tuổi trẻ và bản thân",
+      "anh": "32-tram/anh/tram-13.jpg",
+      "pdf": "32-tram/pdf/tram-13.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “con cá bơi ngược” gợi ra nghịch lí nào giữa việc là chính mình và việc thuộc về một tập thể?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: hòa vào số đông không có nghĩa là đánh mất mình. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-14",
+      "so": 14,
+      "tieuDe": "Chiếc ba lô vô hình",
+      "chuDe": "Tuổi trẻ và bản thân",
+      "anh": "32-tram/anh/tram-14.jpg",
+      "pdf": "32-tram/pdf/tram-14.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc ba lô trong suốt” gợi ra nghịch lí nào giữa điều hiện ra rất rõ và điều không ai nhìn thấy?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: người trẻ hôm nay nói nhiều về áp lực không phải vì họ yếu đuối. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-15",
+      "so": 15,
+      "tieuDe": "Căn phòng một chiếc ghế",
+      "chuDe": "Tuổi trẻ và bản thân",
+      "anh": "32-tram/anh/tram-15.jpg",
+      "pdf": "32-tram/pdf/tram-15.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “căn phòng một chiếc ghế” gợi ra nghịch lí nào giữa sự một mình và sự đủ đầy?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: con người chỉ thật sự hiểu mình khi sống giữa những người khác. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-16",
+      "so": 16,
+      "tieuDe": "Người đi trên dây",
+      "chuDe": "Tuổi trẻ và bản thân",
+      "anh": "32-tram/anh/tram-16.jpg",
+      "pdf": "32-tram/pdf/tram-16.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “sợi dây” giữa hai mái nhà gợi ra nghịch lí nào giữa đam mê và sự ổn định?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: chọn công việc ổn định không phải là từ bỏ ước mơ. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-17",
+      "so": 17,
+      "tieuDe": "Chiếc áo may sẵn",
+      "chuDe": "Gia đình và thế hệ",
+      "anh": "32-tram/anh/tram-17.jpg",
+      "pdf": "32-tram/pdf/tram-17.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc áo quá khổ” gợi ra nghịch lí nào giữa tình yêu thương và sự áp đặt?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: cha mẹ nên định hướng tương lai cho con. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-18",
+      "so": 18,
+      "tieuDe": "Ngôi nhà nhiều ổ khóa",
+      "chuDe": "Gia đình và thế hệ",
+      "anh": "32-tram/anh/tram-18.jpg",
+      "pdf": "32-tram/pdf/tram-18.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh hai cha con cùng tựa vào một cánh cửa gợi ra nghịch lí nào giữa gần gũi và xa cách?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: những ổ khóa ấy không phải là dấu hiệu của sự thiếu tin tưởng. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-19",
+      "so": 19,
+      "tieuDe": "Mâm cơm chờ",
+      "chuDe": "Gia đình và thế hệ",
+      "anh": "32-tram/anh/tram-19.jpg",
+      "pdf": "32-tram/pdf/tram-19.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “những chiếc ghế trống” gợi ra nghịch lí nào giữa ước mơ đi xa và nơi ta thuộc về?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: người trẻ rời quê lập nghiệp không phải là kém hiếu thảo. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-20",
+      "so": 20,
+      "tieuDe": "Hai cách nói yêu thương",
+      "chuDe": "Gia đình và thế hệ",
+      "anh": "32-tram/anh/tram-20.jpg",
+      "pdf": "32-tram/pdf/tram-20.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “mảnh giấy trắng” gợi ra nghịch lí nào giữa sự im lặng và tình yêu thương?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: yêu thương không nhất thiết phải nói thành lời. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-21",
+      "so": 21,
+      "tieuDe": "Món quà dưới ánh đèn",
+      "chuDe": "Cộng đồng và lòng tốt",
+      "anh": "32-tram/anh/tram-21.jpg",
+      "pdf": "32-tram/pdf/tram-21.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “ánh đèn chói” gợi ra nghịch lí nào giữa lòng tốt và sự tổn thương?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: ghi hình việc thiện không phải là khoe khoang. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-22",
+      "so": 22,
+      "tieuDe": "Chiếc ô nhường nửa",
+      "chuDe": "Cộng đồng và lòng tốt",
+      "anh": "32-tram/anh/tram-22.jpg",
+      "pdf": "32-tram/pdf/tram-22.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “bờ vai ướt” gợi ra nghịch lí nào giữa mất đi và nhận lại?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: muốn giúp người khác lâu dài, ta cần biết giữ cho mình trước. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-23",
+      "so": 23,
+      "tieuDe": "Vạch xuất phát",
+      "chuDe": "Cộng đồng và lòng tốt",
+      "anh": "32-tram/anh/tram-23.jpg",
+      "pdf": "32-tram/pdf/tram-23.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “cùng một vạch xuất phát” gợi ra nghịch lí nào giữa bình đẳng và công bằng?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: nỗ lực của mỗi người quan trọng hơn hoàn cảnh xuất thân. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-24",
+      "so": 24,
+      "tieuDe": "Khu vườn nhiều tiếng nói",
+      "chuDe": "Cộng đồng và lòng tốt",
+      "anh": "32-tram/anh/tram-24.jpg",
+      "pdf": "32-tram/pdf/tram-24.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc kéo” trong khu vườn gợi ra nghịch lí nào giữa sự hài hòa và sự khác biệt?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: tôn trọng sự khác biệt không có nghĩa là chấp nhận mọi quan điểm. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-25",
+      "so": 25,
+      "tieuDe": "Tà áo giữa phố đèn",
+      "chuDe": "Văn hóa và tiêu dùng",
+      "anh": "32-tram/anh/tram-25.jpg",
+      "pdf": "32-tram/pdf/tram-25.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “chiếc bóng của người bà” gợi ra nghịch lí nào giữa đổi mới và gìn giữ?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: cách tân không làm mất đi hồn cốt của truyền thống. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    },
+    {
+      "id": "tram-26",
+      "so": 26,
+      "tieuDe": "Núi quần áo",
+      "chuDe": "Văn hóa và tiêu dùng",
+      "anh": "32-tram/anh/tram-26.jpg",
+      "pdf": "32-tram/pdf/tram-26.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “ngọn núi quần áo” gợi ra nghịch lí nào giữa có rất nhiều và vẫn thấy thiếu?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: mua sắm theo xu hướng là một niềm vui chính đáng. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-27",
+      "so": 27,
+      "tieuDe": "Ngôi sao trên cao",
+      "chuDe": "Văn hóa và tiêu dùng",
+      "anh": "32-tram/anh/tram-27.jpg",
+      "pdf": "32-tram/pdf/tram-27.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “những chiếc bóng mờ dần” gợi ra nghịch lí nào giữa ngưỡng mộ người khác và đánh mất mình?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: hâm mộ thần tượng giúp người trẻ lớn lên. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-28",
+      "so": 28,
+      "tieuDe": "Thư viện và dòng thác",
+      "chuDe": "Văn hóa và tiêu dùng",
+      "anh": "32-tram/anh/tram-28.jpg",
+      "pdf": "32-tram/pdf/tram-28.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “dòng thác” bên cạnh “ngọn đèn nhỏ” gợi ra nghịch lí nào giữa xem nhiều và nhớ lâu?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: video ngắn không phải là kẻ thù của việc đọc sách. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-29",
+      "so": 29,
+      "tieuDe": "Cái cây cuối phố",
+      "chuDe": "Môi trường và tương lai",
+      "anh": "32-tram/anh/tram-29.jpg",
+      "pdf": "32-tram/pdf/tram-29.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “cây cổ thụ giữa công trường” gợi ra nghịch lí nào giữa phát triển và mất mát?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: có lúc con người buộc phải đánh đổi một phần thiên nhiên để sống tốt hơn. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-30",
+      "so": 30,
+      "tieuDe": "Giọt nước và ngọn lửa",
+      "chuDe": "Môi trường và tương lai",
+      "anh": "32-tram/anh/tram-30.jpg",
+      "pdf": "32-tram/pdf/tram-30.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “giọt nước” trước đám cháy gợi ra nghịch lí nào giữa sự nhỏ bé và sức lay động?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: hành động nhỏ của cá nhân chưa đủ để cứu môi trường. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-31",
+      "so": 31,
+      "tieuDe": "Chiếc rương gửi mai sau",
+      "chuDe": "Môi trường và tương lai",
+      "anh": "32-tram/anh/tram-31.jpg",
+      "pdf": "32-tram/pdf/tram-31.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “hạt giống” nằm cạnh “chai nhựa” gợi ra nghịch lí nào giữa điều ta muốn để lại và điều ta thật sự để lại?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: trách nhiệm trước hết phải dành cho những người đang sống hôm nay. Lập luận của em là gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "tram-32",
+      "so": 32,
+      "tieuDe": "Cây cầu chưa xây xong",
+      "chuDe": "Môi trường và tương lai",
+      "anh": "32-tram/anh/tram-32.jpg",
+      "pdf": "32-tram/pdf/tram-32.pdf",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Hình ảnh “cây cầu dang dở” gợi ra nghịch lí nào giữa sự bất định và niềm tin?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 2,
+          "noiDung": "Hãy bảo vệ quan điểm ngược lại: không nên bắt đầu khi chưa nhìn thấy bờ bên kia. Lập luận của em là gì?",
+          "soDongGoiY": 9
+        }
+      ]
+    }
+  ],
+  "doi-thoai-co-tich": [
+    {
+      "id": "doi-thoai-01",
+      "so": 1,
+      "tieuDe": "Tiên hắc ám (Maleficent)",
+      "phim": {
+        "tieuDe": "Tiên hắc ám (Maleficent)",
+        "daoDien": "Robert Stromberg",
+        "hang": "Disney",
+        "nam": 2014,
+        "dongHienThi": "Robert Stromberg, Disney, 2014"
+      },
+      "truyenGoc": {
+        "tieuDe": "Người đẹp ngủ trong rừng",
+        "tacGia": "Charles Perrault và anh em nhà Grimm",
+        "dongHienThi": "Truyện gốc: Người đẹp ngủ trong rừng (Charles Perrault và anh em nhà Grimm)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-01.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-01.pdf",
+      "truyenGocKe": "Trong lễ rửa tội, bà tiên già không được mời đã nguyền công chúa: đến ngày bị ống suốt quay sợi đâm vào tay, nàng sẽ chết. Một bà tiên khác đổi lời nguyền thành giấc ngủ trăm năm.\n\nTrăm năm sau, một hoàng tử tìm đến lâu đài. Ở bản Grimm, chàng đánh thức nàng bằng một nụ hôn. Ở bản Perrault, không có nụ hôn: phép tự tan, nàng tỉnh dậy và hai người trò chuyện với nhau.\n\nKẻ gây ra lời nguyền chỉ là một bà tiên bị lãng quên, không được kể vì sao lại độc ác đến thế.",
+      "phimDaDoi": "Phim kể lại câu chuyện từ phía Maleficent: nàng tiên từng yêu chàng trai Stefan, rồi bị chính chàng phản bội, bị cắt mất đôi cánh để đổi lấy ngai vàng.\n\nVì đau đớn và cay đắng, Maleficent nguyền Aurora. Nhưng rồi bà dần yêu quý cô bé và đã thử gỡ lời nguyền mà không được.\n\nNụ hôn của hoàng tử Philip không đánh thức được Aurora. Lời nguyền chỉ tan khi Maleficent hôn lên trán cô trong niềm ân hận và tình thương.\n\nCuối phim, Maleficent lấy lại đôi cánh, gỡ bỏ bức tường gai và trao vương miện cho Aurora.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Giữa truyện gốc và phim, chi tiết nào em thấy thay đổi quan trọng nhất: việc kể chuyện từ phía Maleficent, lí do bà trở nên độc ác, hay người đánh thức Aurora? Vì sao em chọn chi tiết ấy?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao những người làm phim năm 2014 lại muốn kể câu chuyện từ phía nhân vật bị xem là ác? Theo em, cách kể ấy phản ánh cách nhìn nào của con người hôm nay về cái ác và về lỗi lầm?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Khi để Maleficent, chứ không phải hoàng tử, đánh thức Aurora, phim làm giàu thêm hay làm nghèo đi ý nghĩa của truyện gốc? Em chọn một phía và nêu lí lẽ, dẫn chi tiết cụ thể.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: bây giờ em bảo vệ phía ngược lại với câu 3. Hãy tìm lí lẽ mạnh nhất cho phía ấy, như thể em đang tranh luận với chính mình.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa bà tiên già trong truyện gốc và Maleficent trong phim. Hai người cùng mang tiếng là kẻ độc ác, họ sẽ nói gì với nhau về lời nguyền, về nỗi bị bỏ quên hay bị phản bội?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-02",
+      "so": 2,
+      "tieuDe": "Nữ hoàng băng giá (Frozen)",
+      "phim": {
+        "tieuDe": "Nữ hoàng băng giá (Frozen)",
+        "daoDien": "Chris Buck và Jennifer Lee",
+        "hang": "Disney",
+        "nam": 2013,
+        "dongHienThi": "Chris Buck và Jennifer Lee, Disney, 2013"
+      },
+      "truyenGoc": {
+        "tieuDe": "Bà chúa Tuyết",
+        "tacGia": "Hans Christian Andersen",
+        "dongHienThi": "Truyện gốc: Bà chúa Tuyết (Hans Christian Andersen)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-02.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-02.pdf",
+      "truyenGocKe": "Một chiếc gương của quỷ vỡ tan, mảnh gương găm vào mắt và tim cậu bé Kai khiến cậu chỉ còn nhìn thấy cái xấu, trở nên lạnh lùng với cả Gerda, người bạn thân thiết như em gái.\n\nBà chúa Tuyết đưa Kai về cung điện băng. Gerda một mình lên đường đi tìm bạn, vượt qua khu vườn của bà phù thủy, bọn cướp và xứ tuyết phương Bắc.\n\nGerda tìm thấy Kai, ôm bạn khóc. Nước mắt ấm áp của cô làm tan mảnh gương trong tim Kai. Hai bạn trở về nhà, đã lớn khôn.",
+      "phimDaDoi": "Phim chỉ lấy cảm hứng rất xa từ truyện Andersen và dựng một câu chuyện khác: Elsa và Anna là hai chị em ruột.\n\nElsa có phép thuật tạo băng tuyết. Vì sợ làm em bị thương, chị tự giam mình, rồi bỏ chạy lên núi tuyết, vô tình khiến vương quốc chìm trong mùa đông bất tận.\n\nHoàng tử Hans, người Anna vừa gặp đã nhận lời cầu hôn, hóa ra chỉ muốn đoạt ngôi. Khi Hans sắp giết Elsa, Anna lao ra chắn cho chị và hóa thành băng.\n\nSự hi sinh ấy chính là \"hành động của tình yêu đích thực\" làm Anna tan băng. Elsa hiểu ra tình yêu giúp mình làm chủ phép thuật và chấm dứt mùa đông.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Truyện gốc là hành trình của Gerda đi tìm người bạn Kai. Phim lại đặt vào trung tâm mối quan hệ của hai chị em Elsa và Anna. Em thấy sự thay đổi nào là quan trọng nhất, và nó làm câu chuyện khác đi thế nào?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao Disney có thể đã chọn tình chị em thay cho tình bạn, và thay cho chuyện công chúa chờ hoàng tử? Theo em, lựa chọn ấy nói lên điều gì về những giá trị mà khán giả hôm nay mong đợi ở một câu chuyện cổ tích?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Có người cho rằng phim đã làm mới truyện cổ một cách ý nghĩa, người khác lại tiếc câu chuyện của Gerda với lòng kiên trì và trái tim trong trẻo. Em đứng về phía nào? Vì sao?",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy bênh vực phía mà em không chọn ở câu 3. Nếu có thể, hãy dùng chính một chi tiết của truyện gốc hoặc của phim để làm lí lẽ.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa Gerda trong truyện gốc và Anna trong phim. Hai cô gái đều đã băng qua băng tuyết để cứu người thân yêu, họ sẽ kể cho nhau nghe điều gì, và hỏi nhau điều gì?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-03",
+      "so": 3,
+      "tieuDe": "Người đẹp tóc mây (Tangled)",
+      "phim": {
+        "tieuDe": "Người đẹp tóc mây (Tangled)",
+        "daoDien": "Nathan Greno và Byron Howard",
+        "hang": "Disney",
+        "nam": 2010,
+        "dongHienThi": "Nathan Greno và Byron Howard, Disney, 2010"
+      },
+      "truyenGoc": {
+        "tieuDe": "Rapunzel",
+        "tacGia": "anh em nhà Grimm",
+        "dongHienThi": "Truyện gốc: Rapunzel (anh em nhà Grimm)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-03.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-03.pdf",
+      "truyenGocKe": "Người vợ đang mang thai thèm rau rapunzel trong khu vườn của mụ phù thủy. Người chồng đi lấy trộm, bị bắt, đành hứa giao đứa con khi nó chào đời.\n\nNăm Rapunzel 12 tuổi, mụ phù thủy nhốt cô vào một ngọn tháp giữa rừng, không cửa, không cầu thang, và trèo lên bằng mái tóc dài của cô.\n\nHoàng tử nghe tiếng hát, tìm đến và yêu Rapunzel. Chuyện vỡ lở, mụ cắt tóc Rapunzel, đuổi cô vào nơi hoang vu. Hoàng tử nhảy từ tháp xuống, rơi vào bụi gai và bị mù.\n\nNhiều năm sau, chàng lần đến nơi Rapunzel sống cùng hai đứa con. Nước mắt nàng rơi vào mắt chàng, làm chàng sáng mắt trở lại.",
+      "phimDaDoi": "Gothel bắt cóc công chúa Rapunzel khi còn sơ sinh để giữ tuổi xuân nhờ mái tóc phép của cô, rồi nuôi cô trong tháp và luôn nói rằng thế giới bên ngoài rất nguy hiểm.\n\nRapunzel nhờ Flynn Rider, một tên trộm, đưa mình đi xem những chiếc đèn trời mà năm nào vương quốc cũng thả vào đêm sinh nhật cô.\n\nKhi nhận ra mình chính là công chúa bị lạc, Rapunzel chống lại Gothel. Flynn bị Gothel đâm trọng thương; để Rapunzel khỏi bị giam cầm cả đời, anh cắt đứt mái tóc của cô.\n\nMái tóc mất phép, Gothel già sọm rồi chết. Flynn tắt thở, nhưng giọt nước mắt của Rapunzel đã cứu sống anh.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Trong truyện Grimm, Rapunzel bị cắt tóc như một hình phạt. Trong phim, mái tóc lại bị cắt để giải thoát cho cô. Em thấy ý nghĩa của mái tóc đã thay đổi thế nào qua hai cách kể?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Phim cho Rapunzel tự đòi ra khỏi tháp, tự nhận ra mình là ai và dám chống lại Gothel. Theo em, vì sao người làm phim chọn một Rapunzel như vậy, và điều đó phản ánh mong muốn nào của người xem hôm nay?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Truyện Grimm kết thúc bằng cuộc đoàn tụ sau nhiều năm lưu lạc, phim kết thúc bằng sự lựa chọn và hi sinh. Em cho rằng phim đã làm giàu thêm hay làm mất đi điều gì quý của truyện gốc? Hãy bảo vệ ý kiến của em.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: hãy viết lời phản biện lại chính ý kiến em vừa nêu ở câu 3, bằng những lí lẽ thuyết phục nhất mà em nghĩ ra được.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa Rapunzel của truyện Grimm và Rapunzel của phim. Hai người từng cùng bị nhốt trên một ngọn tháp, họ sẽ nói gì với nhau về mái tóc, về Gothel và về cách mỗi người ra đi?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-04",
+      "so": 4,
+      "tieuDe": "Công chúa và chàng ếch (The Princess and the Frog)",
+      "phim": {
+        "tieuDe": "Công chúa và chàng ếch (The Princess and the Frog)",
+        "daoDien": "Ron Clements và John Musker",
+        "hang": "Disney",
+        "nam": 2009,
+        "dongHienThi": "Ron Clements và John Musker, Disney, 2009"
+      },
+      "truyenGoc": {
+        "tieuDe": "Hoàng tử ếch",
+        "tacGia": "anh em nhà Grimm",
+        "dongHienThi": "Truyện gốc: Hoàng tử ếch (anh em nhà Grimm)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-04.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-04.pdf",
+      "truyenGocKe": "Một nàng công chúa đánh rơi quả cầu vàng xuống giếng. Con ếch nhận lấy lên giúp, với điều kiện được làm bạn với nàng. Nàng hứa, nhưng lấy được quả cầu thì bỏ chạy.\n\nHôm sau, ếch đến cung điện đòi nàng giữ lời. Vua cha bắt con gái phải làm đúng lời hứa. Ếch đòi ăn cùng đĩa, rồi đòi ngủ trên giường của nàng.\n\nTức giận, công chúa ném con ếch vào tường. Ếch rơi xuống và hóa thành một hoàng tử, kể rằng mình bị mụ phù thủy độc ác nguyền phép. Hôm sau, hai người về vương quốc của chàng để làm đám cưới.\n\nBản Grimm không có nụ hôn nào. Chi tiết công chúa hôn ếch chỉ xuất hiện trong những bản kể lại về sau.",
+      "phimDaDoi": "Phim lấy cảm hứng từ truyện Grimm và đặt câu chuyện ở New Orleans năm 1926. Tiana không phải công chúa mà là một cô gái lao động, luôn mơ có một nhà hàng của riêng mình.\n\nHoàng tử Naveen bị một thầy phù thủy biến thành ếch. Tưởng Tiana là công chúa, Naveen nhờ cô hôn mình để giải phép. Tiana hôn, nhưng chính cô cũng biến thành ếch.\n\nHai người cùng lạc vào đầm lầy, cùng học cách hiểu nhau. Tiana dần nhận ra hạnh phúc không chỉ là làm việc để đạt ước mơ.\n\nKhi cưới Naveen, Tiana trở thành công chúa, nên nụ hôn của hai người đưa cả hai trở lại làm người. Sau đó họ cùng mở nhà hàng.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Ở truyện Grimm, nàng công chúa ném con ếch vào tường. Ở phim, Tiana lại hôn con ếch và biến thành ếch theo. Em thấy thay đổi nào đáng nói nhất trong cách hai câu chuyện đối xử với con ếch và với lời hứa?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Phim biến cô gái thành ếch, cho cô một ước mơ riêng và đặt câu chuyện vào một thành phố có thật. Theo em, những thay đổi ấy phản ánh điều gì về cách nhìn hôm nay đối với cô gái trong cổ tích?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Có ý kiến cho rằng phim đã làm câu chuyện về lời hứa và lòng vị tha trở nên gần gũi hơn. Ý kiến khác lại cho rằng phim đã bỏ mất bài học của truyện Grimm về việc giữ lời. Em nghĩ sao?",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy đứng sang phía đối lập với câu 3 và bảo vệ phía ấy bằng ít nhất hai lí lẽ.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa nàng công chúa trong truyện Grimm và Tiana trong phim. Hai người sẽ nói gì với nhau về con ếch, về lời hứa và về điều mỗi người mong muốn?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-05",
+      "so": 5,
+      "tieuDe": "Chuyện thần tiên ở New York (Enchanted)",
+      "phim": {
+        "tieuDe": "Chuyện thần tiên ở New York (Enchanted)",
+        "daoDien": "Kevin Lima",
+        "hang": "Disney",
+        "nam": 2007,
+        "dongHienThi": "Kevin Lima, Disney, 2007"
+      },
+      "truyenGoc": {
+        "tieuDe": "Cổ tích công chúa quen thuộc",
+        "tacGia": null,
+        "ghiChu": "Bạch Tuyết, Lọ Lem, Người đẹp ngủ",
+        "dongHienThi": "Truyện gốc: Cổ tích công chúa quen thuộc (Bạch Tuyết, Lọ Lem, Người đẹp ngủ)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-05.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-05.pdf",
+      "truyenGocKe": "Trong những truyện như Bạch Tuyết, Lọ Lem hay Người đẹp ngủ trong rừng, nàng công chúa thường xinh đẹp, hiền lành và gặp hoàng tử như gặp định mệnh.\n\nBạch Tuyết và Người đẹp ngủ trong rừng đều rơi vào giấc ngủ vì phép thuật độc ác, rồi được đánh thức. Lọ Lem được nhận ra nhờ chiếc hài để lại sau vũ hội.\n\nCâu chuyện thường khép lại ở đám cưới và lời hứa \"sống hạnh phúc mãi mãi\".",
+      "phimDaDoi": "Giselle, cô gái ở vương quốc hoạt hình Andalasia, vừa gặp hoàng tử Edward đã định cưới ngay hôm sau. Nhưng mụ hoàng hậu độc ác đẩy nàng xuống giếng, và nàng rơi vào New York của thế giới thật.\n\nỞ New York, Giselle gặp Robert, một luật sư chuyên về li hôn, người không tin vào chuyện cổ tích. Nàng dần hiểu rằng muốn yêu thì cần thời gian để hiểu nhau.\n\nKhi Giselle cắn quả táo độc và ngủ say, nụ hôn của Edward không đánh thức được nàng. Chính nụ hôn của Robert mới làm nàng tỉnh lại.\n\nSau đó, Giselle cầm kiếm đuổi theo mụ hoàng hậu đã hóa rồng để cứu Robert. Cuối phim, nàng mở một cửa hàng thiết kế thời trang.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Phim mượn nhiều mô típ quen thuộc của cổ tích công chúa: cuộc gặp định mệnh, quả táo độc, nụ hôn đánh thức giấc ngủ. Trong số đó, em thấy phim đã thay đổi mô típ nào nhiều nhất? Vì sao?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao một hãng phim vốn nổi tiếng với những nàng công chúa cổ tích lại làm một bộ phim tự đem chính những mô típ ấy ra để đùa vui và xem lại? Theo em, điều đó phản ánh cách khán giả hôm nay nhìn về tình yêu và hôn nhân thế nào?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Khi để Giselle tự cầm kiếm cứu người mình yêu, thay vì chờ được cứu, phim đã làm mới cổ tích hay đã làm mất đi vẻ đẹp ngây thơ của cổ tích? Em chọn một phía và bảo vệ nó.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: hãy thử nghĩ như một người rất yêu những nàng công chúa cổ tích xưa, hoặc ngược lại, rồi viết lời phản biện cho ý kiến ở câu 3.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa Giselle và một nàng công chúa trong truyện cổ, chẳng hạn Bạch Tuyết hoặc Lọ Lem. Họ sẽ nói gì với nhau về hoàng tử, về nụ hôn và về hạnh phúc mãi mãi?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-06",
+      "so": 6,
+      "tieuDe": "Khu rừng cổ tích (Into the Woods)",
+      "phim": {
+        "tieuDe": "Khu rừng cổ tích (Into the Woods)",
+        "daoDien": "Rob Marshall",
+        "hang": "Disney",
+        "nam": 2014,
+        "dongHienThi": "Rob Marshall, Disney, 2014"
+      },
+      "truyenGoc": {
+        "tieuDe": "Lọ Lem, Cô bé quàng khăn đỏ, Jack và cây đậu thần, Rapunzel",
+        "tacGia": null,
+        "dongHienThi": "Truyện gốc: Lọ Lem, Cô bé quàng khăn đỏ, Jack và cây đậu thần, Rapunzel"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-06.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-06.pdf",
+      "truyenGocKe": "Lọ Lem được giúp đến vũ hội, được hoàng tử tìm thấy nhờ chiếc hài và kết duyên cùng chàng.\n\nCô bé quàng khăn đỏ và bà được cứu thoát khỏi bụng chó sói. Jack trèo lên cây đậu thần, lấy của cải của người khổng lồ rồi thoát nạn.\n\nRapunzel bị nhốt trên tháp, rồi về với hoàng tử. Mỗi truyện thường dừng ở chiến thắng hoặc đám cưới, ở chỗ \"hạnh phúc mãi mãi\".",
+      "phimDaDoi": "Phim gom các truyện cổ vào một mạch chung: vợ chồng người làm bánh phải tìm bốn món đồ để giải lời nguyền khiến họ chưa thể có con.\n\nNửa đầu phim, các nhân vật lần lượt có kết thúc hạnh phúc như trong cổ tích: Lọ Lem cưới hoàng tử, Jack giàu lên, Rapunzel được giải thoát.\n\nNửa sau hỏi tiếp: rồi sao nữa? Hoàng tử của Lọ Lem hóa ra không chung thủy, bà vợ của người khổng lồ xuống báo thù, nhiều người thân chết.\n\nNhững người còn lại phải thôi đổ lỗi cho nhau và cùng sống tiếp. Lọ Lem rời bỏ hoàng tử, ở lại giúp người làm bánh nuôi hai đứa trẻ mồ côi.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Cổ tích thường dừng lại ở đám cưới hoặc chiến thắng, còn phim lại kể tiếp phần sau đó. Em thấy việc kể tiếp này đã thay đổi điều gì quan trọng nhất trong cách ta hiểu các truyện cổ?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao những người làm phim lại muốn hỏi \"sau hạnh phúc mãi mãi thì sao\"? Theo em, câu hỏi ấy chạm đến điều gì trong đời sống hôm nay, khi người ta cũng hay mong một kết thúc đẹp rồi thôi?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Việc phơi bày những khó khăn sau kết thúc có hậu làm cho cổ tích sâu sắc hơn, hay làm mất đi niềm tin và sự ấm áp mà cổ tích vẫn trao cho người đọc? Em chọn một phía và nêu lí lẽ.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy bảo vệ phía ngược lại với câu 3. Hãy chọn một nhân vật cụ thể trong phim, chẳng hạn Lọ Lem hay Jack, để làm chỗ dựa cho lí lẽ của mình.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa em và một nhân vật cổ tích trong phim, chẳng hạn Lọ Lem, Jack hoặc Cô bé quàng khăn đỏ. Em xưng \"em\" và gọi nhân vật bằng tên. Em sẽ hỏi nhân vật điều gì về phần đời sau cái kết cổ tích?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-07",
+      "so": 7,
+      "tieuDe": "Nàng tiên cá (The Little Mermaid)",
+      "phim": {
+        "tieuDe": "Nàng tiên cá (The Little Mermaid)",
+        "daoDien": "Ron Clements và John Musker",
+        "hang": "Disney",
+        "nam": 1989,
+        "dongHienThi": "Ron Clements và John Musker, Disney, 1989"
+      },
+      "truyenGoc": {
+        "tieuDe": "Nàng tiên cá",
+        "tacGia": "Hans Christian Andersen",
+        "dongHienThi": "Truyện gốc: Nàng tiên cá (Hans Christian Andersen)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-07.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-07.pdf",
+      "truyenGocKe": "Nàng tiên cá út mê thế giới loài người, cứu một hoàng tử bị đắm tàu nhưng chàng không biết ai đã cứu mình.\n\nNàng đổi giọng nói lấy đôi chân từ mụ phù thủy biển. Mỗi bước đi đau như giẫm trên dao sắc. Nếu hoàng tử cưới người khác, sáng hôm sau nàng sẽ chết và hóa thành bọt biển.\n\nHoàng tử cưới công chúa nước láng giềng, người mà chàng tưởng đã cứu mình. Các chị mang đến một con dao: nếu giết hoàng tử, nàng sẽ lại thành tiên cá.\n\nNàng không nỡ giết chàng, ném dao xuống biển rồi gieo mình theo, tan thành bọt nước. Nhưng nhờ sự hi sinh ấy, nàng hóa thành một linh hồn của không trung, có cơ hội làm việc thiện để có được linh hồn bất tử.",
+      "phimDaDoi": "Ariel cũng đổi giọng nói lấy đôi chân, nhưng có ba ngày để nhận được nụ hôn của tình yêu đích thực. Nếu không, nàng sẽ lại thành tiên cá và thuộc về mụ phù thủy Ursula.\n\nUrsula biến thành một cô gái khác, dùng giọng hát của Ariel để mê hoặc hoàng tử Eric. Đám cưới bị phá, giọng nói trở về với Ariel, nhưng mặt trời lặn trước khi hai người kịp hôn nhau.\n\nVua Triton đổi mình cho Ariel, trao cây đinh ba cho Ursula. Cuối cùng, Eric lái một con tàu đâm vào Ursula.\n\nHiểu rằng Ariel thật lòng yêu Eric và thế giới loài người, vua Triton biến nàng thành người và bằng lòng cho hai người cưới nhau. Phim khép lại bằng đám cưới trên thuyền.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Truyện Andersen kết thúc bằng sự tan biến và hóa thân của nàng tiên cá, còn phim Disney kết thúc bằng đám cưới. Em thấy sự thay đổi cái kết này quan trọng thế nào đối với ý nghĩa của câu chuyện?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao Disney năm 1989 có thể đã chọn một cái kết có hậu cho khán giả của mình? Theo em, cái kết ấy phản ánh mong muốn nào của người xem, và nó có làm mất đi điều gì mà Andersen muốn gửi gắm không?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Có người cho rằng đổi cái kết buồn thành cái kết vui là làm nghèo đi chiều sâu của truyện gốc. Người khác lại thấy phim vẫn giữ được khát vọng và lòng dũng cảm của nàng tiên cá. Em đứng về phía nào?",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: hãy viết lời của người không đồng ý với em ở câu 3. Em có thể bắt đầu bằng: \"Nhưng nếu nhìn từ phía...\"",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa nàng tiên cá của Andersen và Ariel trong phim, sau khi mỗi người đã đi đến kết cục của mình. Hai nàng sẽ nói gì với nhau về đôi chân, về giọng hát và về cái giá của ước mơ?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-08",
+      "so": 8,
+      "tieuDe": "Shrek",
+      "phim": {
+        "tieuDe": "Shrek",
+        "daoDien": "Andrew Adamson và Vicky Jenson",
+        "hang": "DreamWorks",
+        "nam": 2001,
+        "dongHienThi": "Andrew Adamson và Vicky Jenson, DreamWorks, 2001"
+      },
+      "truyenGoc": {
+        "tieuDe": "Shrek!",
+        "tacGia": "William Steig",
+        "ghiChu": "sách tranh của William Steig",
+        "dongHienThi": "Truyện gốc: Shrek! (sách tranh của William Steig)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-08.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-08.pdf",
+      "truyenGocKe": "Cổ tích thường gắn công chúa với vẻ đẹp và hoàng tử với vẻ khôi ngô. Chiếc gương, quả táo hay lời nguyền thường khiến cái đẹp trở thành điều đáng ao ước, còn sự xấu xí thường đi cùng nhân vật phản diện.\n\nSách tranh Shrek! của William Steig kể về một gã chằn tinh xấu xí lên đường. Gã gặp một nàng công chúa cũng xấu xí như mình.\n\nHai người quý nhau chính vì cùng xấu xí, rồi cưới nhau và sống \"khủng khiếp mãi mãi\".",
+      "phimDaDoi": "Shrek là chằn tinh thích sống một mình, vì đã chán bị người đời đánh giá qua vẻ ngoài. Lãnh chúa Farquaad muốn cưới công chúa Fiona để được làm vua, nên sai Shrek đi cứu nàng.\n\nFiona bị nguyền: ban ngày là công chúa xinh đẹp, ban đêm lại biến thành chằn tinh. Nàng tin rằng chỉ nụ hôn của tình yêu đích thực mới khiến nàng mang \"hình dạng thật của tình yêu\".\n\nKhi hai người hôn nhau, lời nguyền được giải, nhưng Fiona vẫn giữ hình dạng chằn tinh. Shrek nói với nàng rằng nàng vẫn đẹp.\n\nPhim kết thúc bằng đám cưới của hai người giữa những nhân vật cổ tích, như một lời đáp lại chuẩn mực về cái đẹp.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Cổ tích quen gắn cái đẹp với điều tốt lành. Shrek lại để một chằn tinh làm người hùng và để công chúa ở lại hình dạng chằn tinh. Em thấy sự đảo ngược nào là quan trọng nhất?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao bộ phim lại chọn cách cười vào những quy ước của cổ tích, thay vì kể lại chúng một cách nghiêm trang? Theo em, tiếng cười ấy phản ánh mong muốn nào của con người hôm nay về vẻ ngoài và sự khác biệt?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Có ý kiến cho rằng Shrek giúp người xem nhìn lại chuẩn mực cái đẹp. Ý kiến khác cho rằng biến cổ tích thành trò cười sẽ làm mất đi sự thi vị của nó. Em nghĩ thế nào? Hãy nêu lí lẽ.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy đứng sang phía còn lại và tìm những lí lẽ mà người ở phía ấy sẽ dùng để bác ý kiến của em ở câu 3.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa một nàng công chúa cổ tích quen thuộc, chẳng hạn Bạch Tuyết, và công chúa Fiona trong phim. Hai nàng sẽ nói gì với nhau về sắc đẹp, về chiếc gương và về việc được yêu?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-09",
+      "so": 9,
+      "tieuDe": "Pinocchio của Guillermo del Toro",
+      "phim": {
+        "tieuDe": "Pinocchio của Guillermo del Toro",
+        "daoDien": "Guillermo del Toro và Mark Gustafson",
+        "hang": null,
+        "nam": 2022,
+        "dongHienThi": "Guillermo del Toro và Mark Gustafson, 2022"
+      },
+      "truyenGoc": {
+        "tieuDe": "Những cuộc phiêu lưu của Pinocchio",
+        "tacGia": "Carlo Collodi",
+        "dongHienThi": "Truyện gốc: Những cuộc phiêu lưu của Pinocchio (Carlo Collodi)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-09.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-09.pdf",
+      "truyenGocKe": "Bác thợ mộc Geppetto đẽo một con rối bằng gỗ, đặt tên là Pinocchio. Vừa biết đi, Pinocchio đã bỏ chạy, ham chơi, nói dối và nhiều lần không nghe lời cha.\n\nCậu bị cáo và mèo lừa, bị treo lên cây, lạc đến Xứ đồ chơi rồi biến thành lừa. Sau đó cậu bị con cá nhám khổng lồ nuốt, gặp lại Geppetto trong bụng cá và cùng cha thoát ra.\n\nVề sau, Pinocchio chăm chỉ làm việc, nuôi Geppetto đang ốm. Một đêm, cậu mơ thấy bà tiên tóc xanh đến hôn mình. Sáng dậy, cậu đã thành một cậu bé thật, còn thân gỗ nằm lại trên ghế.",
+      "phimDaDoi": "Phim đặt câu chuyện vào nước Ý thời phát xít. Geppetto làm ra Pinocchio từ cây thông trồng trên mộ đứa con trai đã mất, và một nàng tiên gỗ cho con rối sự sống.\n\nPinocchio bướng bỉnh, nghịch ngợm, bị cuốn vào rạp xiếc và trại huấn luyện của quân đội. Cậu không chết hẳn mà nhiều lần gặp Thần Chết rồi sống lại.\n\nĐể cứu Geppetto khỏi chết đuối, Pinocchio từ bỏ sự bất tử của mình. Cậu được hồi sinh nhưng vẫn là một con rối gỗ, không biến thành người thật.\n\nPhim kết thúc khi Pinocchio sống lâu hơn tất cả những người thân yêu, rồi lên đường đi khắp thế gian để tìm chỗ đứng của riêng mình.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Ở truyện Collodi, Pinocchio trở thành cậu bé thật sau khi biết chăm chỉ và biết nghĩ cho cha. Ở phim, Pinocchio vẫn là con rối gỗ đến cuối. Em thấy sự thay đổi này có ý nghĩa gì?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Đạo diễn từng nói rằng phim của ông không đứng về phía sự vâng lời, và rằng người ta không nhất thiết phải thay đổi mới được yêu thương. Theo em, cách hiểu ấy phản ánh điều gì trong cách nhìn của con người hôm nay về việc sống là chính mình?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Việc Pinocchio không cần hóa thành người thật là một cách đọc mới mẻ, giàu ý nghĩa, hay là đã bỏ đi bài học trưởng thành của truyện gốc? Em chọn một phía và bảo vệ nó bằng chi tiết.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: hãy viết lời phản biện cho ý kiến em vừa nêu ở câu 3, như thể em đang nói trước lớp và muốn thuyết phục những bạn nghĩ khác mình.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa Pinocchio của Collodi, lúc đã thành cậu bé thật, và Pinocchio của phim, vẫn là con rối gỗ. Hai cậu sẽ nói gì với nhau về việc thay đổi, về Geppetto và về thế nào là một đứa trẻ ngoan?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-10",
+      "so": 10,
+      "tieuDe": "Ever After",
+      "phim": {
+        "tieuDe": "Ever After",
+        "daoDien": "Andy Tennant",
+        "hang": null,
+        "nam": 1998,
+        "dongHienThi": "Andy Tennant, 1998"
+      },
+      "truyenGoc": {
+        "tieuDe": "Lọ Lem",
+        "tacGia": "Charles Perrault",
+        "dongHienThi": "Truyện gốc: Lọ Lem (Charles Perrault)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-10.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-10.pdf",
+      "truyenGocKe": "Lọ Lem bị dì ghẻ và hai người chị cùng cha khác mẹ bắt làm việc quần quật, tối đến lại ngồi bên bếp lửa nên người đầy tro.\n\nKhi hai chị đi dự vũ hội, Lọ Lem khóc. Bà tiên đỡ đầu hiện ra, biến quả bí ngô thành cỗ xe, chuột thành ngựa, áo rách thành váy đẹp và đôi hài pha lê, dặn nàng phải về trước nửa đêm.\n\nNàng đánh rơi một chiếc hài. Hoàng tử cho thử hài khắp vương quốc và tìm được nàng. Lọ Lem tha thứ cho hai người chị, rồi cưới hoàng tử.\n\nPerrault khép truyện bằng lời răn: sắc đẹp là một kho báu, nhưng sự duyên dáng, lòng tốt mới là vô giá.",
+      "phimDaDoi": "Phim kể câu chuyện như một chuyện có thật ở nước Pháp thời Phục hưng, và không có bà tiên đỡ đầu. Danielle là cô gái ham đọc sách, thông minh và có chính kiến.\n\nNàng gặp hoàng tử Henry khi đang tìm cách chuộc lại người hầu bị dì ghẻ định bán đi. Hai người dần hiểu nhau qua những lần trò chuyện, có lần ở thư viện của tu viện.\n\nBị dì ghẻ vạch trần thân phận giữa vũ hội, Danielle bị hoàng tử giận dữ quay lưng. Sau đó nàng bị dì ghẻ bán đi, nhưng đã tự thoát ra trước khi hoàng tử đến.\n\nKhi triều đình định phạt dì ghẻ, Danielle xin hãy đối xử với bà như bà đã đối xử với nàng. Dì ghẻ và người con gái độc ác bị đưa vào làm việc trong nhà giặt của cung điện.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Lọ Lem của Perrault chờ bà tiên giúp, còn Danielle trong phim tự tìm đường đến vũ hội và tự thoát khỏi cảnh bị bán. Em thấy sự thay đổi nào quan trọng nhất ở nhân vật cô gái?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao bộ phim năm 1998 lại bỏ phép màu và cho Lọ Lem tự cứu mình? Theo em, lựa chọn ấy phản ánh cách nhìn nào của thời nay về người phụ nữ và về số phận?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Bỏ bà tiên và phép màu khiến câu chuyện gần với đời thực hơn, hay khiến nó mất đi chất thơ và niềm an ủi mà cổ tích vẫn mang lại? Em chọn một phía và nêu lí lẽ.",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy bảo vệ phía ngược lại với câu 3. Nếu em từng thích cảnh bà tiên hiện ra, hoặc từng mong nhân vật tự đứng lên, hãy dùng chính cảm xúc ấy làm một lí lẽ.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa Lọ Lem của Perrault và Danielle trong phim. Hai cô gái cùng cảnh mẹ mất, bị dì ghẻ đày đọa, họ sẽ nói gì với nhau về sự nhẫn nhịn, về phép màu và về cách giành lấy hạnh phúc?",
+          "soDongGoiY": 8
+        }
+      ]
+    },
+    {
+      "id": "doi-thoai-11",
+      "so": 11,
+      "tieuDe": "Tấm Cám: Chuyện chưa kể",
+      "phim": {
+        "tieuDe": "Tấm Cám: Chuyện chưa kể",
+        "daoDien": "Ngô Thanh Vân",
+        "hang": null,
+        "nam": 2016,
+        "dongHienThi": "Ngô Thanh Vân, 2016"
+      },
+      "truyenGoc": {
+        "tieuDe": "Tấm Cám",
+        "tacGia": "truyện cổ tích Việt Nam",
+        "dongHienThi": "Truyện gốc: Tấm Cám (truyện cổ tích Việt Nam)"
+      },
+      "anh": "doi-thoai-co-tich/anh/dt-11.jpg",
+      "pdf": "doi-thoai-co-tich/pdf/doi-thoai-11.pdf",
+      "truyenGocKe": "Tấm bị dì ghẻ và em cùng cha khác mẹ là Cám đày đọa. Con cá bống Tấm nuôi bị mẹ con Cám bắt ăn thịt. Được Bụt giúp, Tấm đi xem hội, đánh rơi chiếc giày, được vua nhận ra và rước về cung.\n\nNgày giỗ cha, Tấm về nhà, bị dì ghẻ lừa trèo cây cau rồi bị đẵn gốc mà chết. Tấm lần lượt hóa thành chim vàng anh, cây xoan đào, khung cửi, rồi cây thị.\n\nTừ quả thị, Tấm trở lại làm người và được vua đón về cung. Ở bản phổ thông, Tấm lừa Cám để bị dội nước sôi, rồi làm mắm gửi cho dì ghẻ. Dì ghẻ ăn hết hũ mắm, thấy đầu lâu con gái thì lăn ra chết.\n\nMột số bản in cho trẻ em đã lược bỏ hoặc thay đổi đoạn kết trả thù này.",
+      "phimDaDoi": "Phim giữ những mô típ quen thuộc như cá bống, ông Bụt, chiếc giày và những lần hóa thân của Tấm, nhưng thêm vào chuyện triều đình, âm mưu của lão Thừa tướng và cuộc xâm lăng của nước láng giềng.\n\nLinh hồn Tấm hóa chim vàng anh, rồi cây xoan đào, và mỗi lần đều che chở cho Thái tử trước những kẻ muốn ám hại chàng.\n\nThái tử bị kẻ phản bội xô xuống núi, được một cây thị đỡ lấy. Tấm hiện ra từ quả thị và gặp lại Thái tử.\n\nCuối phim, Thái tử đánh bại lão Thừa tướng, Cám bị giam vào ngục tối, còn Thái tử và Tấm sống hạnh phúc bên nhau. Tấm không tự tay trả thù như trong bản phổ thông.",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Bản phổ thông của truyện kết thúc bằng cuộc trả thù ghê gớm của Tấm, còn phim để Cám bị giam vào ngục và đặt câu chuyện vào một cuộc chiến bảo vệ đất nước. Em thấy thay đổi nào quan trọng nhất?",
+          "soDongGoiY": 3
+        },
+        {
+          "so": 2,
+          "noiDung": "Vì sao những người làm phim có thể đã chọn không để Tấm tự tay trả thù, và biến câu chuyện thành một thiên cổ tích có chiến trận? Theo em, cách kể ấy phản ánh mong muốn nào của khán giả hôm nay?",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 3,
+          "noiDung": "Đoạn kết trả thù của truyện dân gian từng gây tranh cãi: có người thấy đó là sự trỗi dậy của người hiền lành trước cái ác, có người lại thấy nó làm mất hình ảnh cô Tấm hiền hậu. Phim đã làm dịu đoạn kết ấy. Theo em, như vậy là làm giàu thêm hay làm mất đi điều gì của truyện gốc?",
+          "soDongGoiY": 6
+        },
+        {
+          "so": 4,
+          "noiDung": "Đổi phe: em hãy đứng sang phía đối lập với câu 3 và bảo vệ phía ấy. Hãy thử nghĩ xem một người lớn lên cùng bản truyện phổ thông sẽ nói gì.",
+          "soDongGoiY": 4
+        },
+        {
+          "so": 5,
+          "noiDung": "Viết một đoạn đối thoại 6 đến 8 lượt lời giữa cô Tấm trong truyện cổ và nàng Tấm trong phim. Hai người cùng chịu cảnh dì ghẻ và Cám hãm hại, cùng hóa thân rồi trở về, họ sẽ nói gì với nhau về sự tha thứ và sự trừng phạt?",
+          "soDongGoiY": 8
+        }
+      ]
+    }
+  ],
+  "doi-thoai-loi-mo-dau": {
+    "id": "doi-thoai-00-loi-mo-dau",
+    "tieuDe": "Đối thoại với cổ tích",
+    "pdf": "doi-thoai-co-tich/pdf/doi-thoai-00-loi-mo-dau.pdf",
+    "noiDung": [
+      "Các em thân mến,",
+      "Cổ tích không chỉ được kể một lần. Mỗi thời, người ta lại kể lại theo cách của mình: trên sân khấu, trong sách, trên màn ảnh. Có khi bản kể lại chỉ thay áo mới cho câu chuyện cũ. Có khi nó đổi hẳn một chi tiết, một cái kết, một nhân vật, và từ đó câu chuyện mang một ý nghĩa khác.",
+      "Bộ phiếu này gồm 11 phiếu. Mỗi phiếu đặt một bộ phim cạnh truyện cổ mà nó kể lại hoặc lấy cảm hứng. Tranh trên phiếu vẽ mô típ của truyện gốc. Hai ô bên dưới tóm tắt truyện gốc kể gì và phim đã đổi gì. Năm câu hỏi sau đó mời em so sánh, nhận xét và lên tiếng đối thoại với tác phẩm kinh điển."
+    ],
+    "cachDung": {
+      "tieuDe": "Cách dùng phiếu",
+      "noiDung": [
+        "Đọc truyện gốc trước, hoặc đọc kĩ ô \"Truyện gốc kể…\". Nếu có thể, em xem phim trước khi làm phiếu.",
+        "Mỗi phiếu gồm hai trang, in hai mặt trên một tờ. Em ghi họ tên, lớp, nhóm và ngày ở đầu trang đầu.",
+        "Viết bằng lời của mình. Ở câu 3 và câu 4, em sẽ phải đứng ở hai phía khác nhau của cùng một vấn đề, nên đừng vội chọn phía dễ nói.",
+        "Ở câu 5, hãy để nhân vật nói bằng giọng của họ. Chú ý cách họ xưng hô với nhau cho đúng quan hệ.",
+        "Không có câu trả lời đúng duy nhất. Điều đáng giá là lí lẽ em đưa ra và chi tiết em dựa vào."
+      ]
+    },
+    "cauHoiDinhHuong": {
+      "tieuDe": "Bốn câu hỏi nên tự đặt mỗi khi gặp một tác phẩm được kể lại",
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "Bản kể lại giữ những gì của bản gốc, và bỏ đi những gì?"
+        },
+        {
+          "so": 2,
+          "noiDung": "Chi tiết nào được thay đổi nhiều nhất, và sự thay đổi ấy làm ý nghĩa câu chuyện khác đi ra sao?"
+        },
+        {
+          "so": 3,
+          "noiDung": "Vì sao người kể lại ở thời của họ lại chọn cách kể như vậy?"
+        },
+        {
+          "so": 4,
+          "noiDung": "Nếu được nói với tác giả hoặc nhân vật của bản gốc, em sẽ nói gì, hỏi gì?"
+        }
+      ]
+    },
+    "loiKet": "Cổ tích sống lâu vì mỗi thế hệ lại dám hỏi lại nó. Mong những trang viết của em cũng là một lần hỏi như thế."
+  },
+  "buoi": [
+    {
+      "id": "buoi-05-ban-tron-1",
+      "so": 1,
+      "buoi": 5,
+      "tieuDe": "Khi máy trả lời được mọi thứ, mình còn cần hỏi nữa không?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 1",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-1.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-1.jpg",
+        "buoi/anh/buoi-05-ban-tron-1-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-1.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2024: “Khi Internet được phổ cập và trí tuệ nhân tạo được ứng dụng, ngày càng nhiều câu hỏi được trả lời rất nhanh. Vậy câu hỏi của chúng ta có vì thế mà ngày càng ít đi không?”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Socrates (khoảng 470–399 TCN). “…một cuộc sống không được tự vấn thì không đáng để sống…” (Plato, Biện hộ, 38a) Ý chính: Một câu trả lời đến nhanh chỉ khép lại được một câu hỏi nhỏ. Còn câu hỏi mình nên sống thế nào thì không ai, cũng không cỗ máy nào, trả lời thay mình được; thôi hỏi những câu ấy là sống theo câu trả lời của người khác.\n\nKhổng Tử (551–479 TCN). “Học mà không nghĩ thì mờ mịt; nghĩ mà không học thì chông chênh, nguy hiểm.” (Luận ngữ, Vi chính, 15) Ý chính: Cỗ máy giúp phần “học” nhanh hơn, nhưng phần “nghĩ” vẫn là của mỗi người. Đọc một câu trả lời xong, mình cần gấp lại và tự hỏi điều ấy đúng đến đâu, dùng vào việc của mình ra sao.\n\nImmanuel Kant (1724–1804). “Hãy dám biết! Hãy can đảm sử dụng trí tuệ của chính mình!” (Kant, Trả lời câu hỏi: Khai sáng là gì?, 1784) Ý chính: Sự tiện lợi dễ khiến người ta để người khác nghĩ thay mình. Câu hỏi không ít đi mà đổi chỗ: không chỉ là “đáp án là gì”, mà còn là “mình có dám tự xem xét đáp án ấy không”.\n\nMột bạn lớp 10 hỏi lại: “Nhưng hỏi mãi thì mệt lắm. Có những việc chỉ cần biết đáp án là đủ, ví dụ công thức tính diện tích hình tròn.”",
+        "cacDoan": [
+          {
+            "noiDung": "Socrates (khoảng 470–399 TCN). “…một cuộc sống không được tự vấn thì không đáng để sống…” (Plato, Biện hộ, 38a) Ý chính: Một câu trả lời đến nhanh chỉ khép lại được một câu hỏi nhỏ. Còn câu hỏi mình nên sống thế nào thì không ai, cũng không cỗ máy nào, trả lời thay mình được; thôi hỏi những câu ấy là sống theo câu trả lời của người khác.",
+            "trichDan": "Socrates (khoảng 470–399 TCN). “…một cuộc sống không được tự vấn thì không đáng để sống…”",
+            "nguon": "(Plato, Biện hộ, 38a)",
+            "yChinh": "Ý chính: Một câu trả lời đến nhanh chỉ khép lại được một câu hỏi nhỏ. Còn câu hỏi mình nên sống thế nào thì không ai, cũng không cỗ máy nào, trả lời thay mình được; thôi hỏi những câu ấy là sống theo câu trả lời của người khác."
+          },
+          {
+            "noiDung": "Khổng Tử (551–479 TCN). “Học mà không nghĩ thì mờ mịt; nghĩ mà không học thì chông chênh, nguy hiểm.” (Luận ngữ, Vi chính, 15) Ý chính: Cỗ máy giúp phần “học” nhanh hơn, nhưng phần “nghĩ” vẫn là của mỗi người. Đọc một câu trả lời xong, mình cần gấp lại và tự hỏi điều ấy đúng đến đâu, dùng vào việc của mình ra sao.",
+            "trichDan": "Khổng Tử (551–479 TCN). “Học mà không nghĩ thì mờ mịt; nghĩ mà không học thì chông chênh, nguy hiểm.”",
+            "nguon": "(Luận ngữ, Vi chính, 15)",
+            "yChinh": "Ý chính: Cỗ máy giúp phần “học” nhanh hơn, nhưng phần “nghĩ” vẫn là của mỗi người. Đọc một câu trả lời xong, mình cần gấp lại và tự hỏi điều ấy đúng đến đâu, dùng vào việc của mình ra sao."
+          },
+          {
+            "noiDung": "Immanuel Kant (1724–1804). “Hãy dám biết! Hãy can đảm sử dụng trí tuệ của chính mình!” (Kant, Trả lời câu hỏi: Khai sáng là gì?, 1784) Ý chính: Sự tiện lợi dễ khiến người ta để người khác nghĩ thay mình. Câu hỏi không ít đi mà đổi chỗ: không chỉ là “đáp án là gì”, mà còn là “mình có dám tự xem xét đáp án ấy không”.",
+            "trichDan": "Immanuel Kant (1724–1804). “Hãy dám biết! Hãy can đảm sử dụng trí tuệ của chính mình!”",
+            "nguon": "(Kant, Trả lời câu hỏi: Khai sáng là gì?, 1784)",
+            "yChinh": "Ý chính: Sự tiện lợi dễ khiến người ta để người khác nghĩ thay mình. Câu hỏi không ít đi mà đổi chỗ: không chỉ là “đáp án là gì”, mà còn là “mình có dám tự xem xét đáp án ấy không”."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Nhưng hỏi mãi thì mệt lắm. Có những việc chỉ cần biết đáp án là đủ, ví dụ công thức tính diện tích hình tròn.”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Plato, Biện hộ, 38a)",
+          "(Luận ngữ, Vi chính, 15)",
+          "(Kant, Trả lời câu hỏi: Khai sáng là gì?, 1784)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Trước khi gặp các nhà tư tưởng, em ghi lại suy nghĩ của mình: từ khi có máy tìm kiếm và trợ lí trí tuệ nhân tạo, em hỏi nhiều hơn hay ít hơn? Em nghĩ vì sao? Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-2",
+      "so": 2,
+      "buoi": 5,
+      "tieuDe": "Nói thật lòng có làm mất lòng nhau không?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 2",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-2.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-2.jpg",
+        "buoi/anh/buoi-05-ban-tron-2-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-2.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2024: “Con người phải học cách sống chung với người khác. Để tránh xung đột, nhiều người chọn cách không nói ra suy nghĩ thật của mình. Nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến một cuộc gặp gỡ thật sự.”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Martin Buber (1878–1965). “Mọi sự sống thật đều là gặp gỡ.” (Buber, Tôi và Người, 1923) Ý chính: Khi mình giấu suy nghĩ thật để giữ hòa khí, người bạn chỉ gặp một phiên bản dễ chịu của mình. Nói thật không phải để hả giận, mà để hai người được gặp nhau trọn vẹn.\n\nMichel de Montaigne (1533–1592). “Bị phản bác không làm tôi bực bội, mà đánh thức sự chú ý của tôi; tôi hỏi tới người phản bác mình và tận dụng lí lẽ của họ.” (Montaigne, Tiểu luận, quyển III, chương 8) Ý chính: Bị phản bác khiến ông tỉnh ra và học được điều mình chưa thấy. Điều làm mất lòng không phải là sự thật, mà là cách nói chỉ muốn thắng bằng mọi giá.\n\nTrang Tử (khoảng 369–286 TCN). “Huệ Tử hỏi: “Ông không phải là cá, sao biết được niềm vui của cá?” Trang Tử đáp: “Ông không phải là tôi, sao biết được tôi không biết niềm vui của cá?”” (Trang Tử, thiên Thu thủy) Ý chính: Ông và Huệ Tử cãi nhau mà vẫn là bạn. Không ai đứng được hoàn toàn vào chỗ của người khác, nên càng phải hỏi nhau, nói ra với nhau, thay vì đoán thay nhau.\n\nMột bạn lớp 10 hỏi lại: “Có những sự thật nói ra chỉ làm người khác đau, ví dụ nhận xét về ngoại hình của bạn.”",
+        "cacDoan": [
+          {
+            "noiDung": "Martin Buber (1878–1965). “Mọi sự sống thật đều là gặp gỡ.” (Buber, Tôi và Người, 1923) Ý chính: Khi mình giấu suy nghĩ thật để giữ hòa khí, người bạn chỉ gặp một phiên bản dễ chịu của mình. Nói thật không phải để hả giận, mà để hai người được gặp nhau trọn vẹn.",
+            "trichDan": "Martin Buber (1878–1965). “Mọi sự sống thật đều là gặp gỡ.”",
+            "nguon": "(Buber, Tôi và Người, 1923)",
+            "yChinh": "Ý chính: Khi mình giấu suy nghĩ thật để giữ hòa khí, người bạn chỉ gặp một phiên bản dễ chịu của mình. Nói thật không phải để hả giận, mà để hai người được gặp nhau trọn vẹn."
+          },
+          {
+            "noiDung": "Michel de Montaigne (1533–1592). “Bị phản bác không làm tôi bực bội, mà đánh thức sự chú ý của tôi; tôi hỏi tới người phản bác mình và tận dụng lí lẽ của họ.” (Montaigne, Tiểu luận, quyển III, chương 8) Ý chính: Bị phản bác khiến ông tỉnh ra và học được điều mình chưa thấy. Điều làm mất lòng không phải là sự thật, mà là cách nói chỉ muốn thắng bằng mọi giá.",
+            "trichDan": "Michel de Montaigne (1533–1592). “Bị phản bác không làm tôi bực bội, mà đánh thức sự chú ý của tôi; tôi hỏi tới người phản bác mình và tận dụng lí lẽ của họ.”",
+            "nguon": "(Montaigne, Tiểu luận, quyển III, chương 8)",
+            "yChinh": "Ý chính: Bị phản bác khiến ông tỉnh ra và học được điều mình chưa thấy. Điều làm mất lòng không phải là sự thật, mà là cách nói chỉ muốn thắng bằng mọi giá."
+          },
+          {
+            "noiDung": "Trang Tử (khoảng 369–286 TCN). “Huệ Tử hỏi: “Ông không phải là cá, sao biết được niềm vui của cá?” Trang Tử đáp: “Ông không phải là tôi, sao biết được tôi không biết niềm vui của cá?”” (Trang Tử, thiên Thu thủy) Ý chính: Ông và Huệ Tử cãi nhau mà vẫn là bạn. Không ai đứng được hoàn toàn vào chỗ của người khác, nên càng phải hỏi nhau, nói ra với nhau, thay vì đoán thay nhau.",
+            "trichDan": "Trang Tử (khoảng 369–286 TCN). “Huệ Tử hỏi: “Ông không phải là cá, sao biết được niềm vui của cá?” Trang Tử đáp: “Ông không phải là tôi, sao biết được tôi không biết niềm vui của cá?””",
+            "nguon": "(Trang Tử, thiên Thu thủy)",
+            "yChinh": "Ý chính: Ông và Huệ Tử cãi nhau mà vẫn là bạn. Không ai đứng được hoàn toàn vào chỗ của người khác, nên càng phải hỏi nhau, nói ra với nhau, thay vì đoán thay nhau."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Có những sự thật nói ra chỉ làm người khác đau, ví dụ nhận xét về ngoại hình của bạn.”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Buber, Tôi và Người, 1923)",
+          "(Montaigne, Tiểu luận, quyển III, chương 8)",
+          "(Trang Tử, thiên Thu thủy)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Em nhớ lại một lần em đã im lặng để bạn khỏi buồn, hoặc một lần em nói thẳng điều mình nghĩ. Lần ấy mọi chuyện ra sao? Em ghi lại vài dòng. Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-3",
+      "so": 3,
+      "buoi": 5,
+      "tieuDe": "Mình làm chủ thời gian, hay thời gian làm chủ mình?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 3",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-3.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-3.jpg",
+        "buoi/anh/buoi-05-ban-tron-3-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-3.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2023: “Nhờ sự phát triển của công nghệ, con người có thể làm chủ thời gian tốt hơn, nhưng cũng có người vì thế mà trở thành đầy tớ của thời gian.”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Seneca (khoảng 4 TCN – năm 65). “Không phải chúng ta có ít thời gian, mà là chúng ta đã để mất quá nhiều.” (Seneca, Về sự ngắn ngủi của đời người, chương 1) Ý chính: Đời người đủ dài nếu biết dùng. Thời gian máy móc giúp tiết kiệm được lại nhanh chóng bị lấp đầy, nên điều cần hỏi là ai đang tiêu thời gian của mình.\n\nKhổng Tử (551–479 TCN). “Khổng Tử đứng bên bờ sông, nói: “Cái trôi đi cũng như thế này chăng! Ngày đêm không ngừng.”” (Luận ngữ, Tử Hãn, 17) Ý chính: Thời gian trôi như nước, không chờ ai, nhưng dòng sông vẫn có hướng của nó. Người học nên đều đặn, không vội, không bỏ dở; nhanh mà không biết mình đi về đâu thì chỉ là xoay vòng.\n\nHenry David Thoreau (1817–1862). “Tôi vào rừng vì muốn sống một cách có chủ ý, chỉ đối diện với những điều cốt yếu của cuộc sống…” (Thoreau, Walden, chương 2) Ý chính: Con người hay bận rộn với nhiều việc nhỏ mà quên mất mình sống để làm gì. Làm chủ thời gian là sống có chủ ý, mỗi việc mình làm đều là việc mình đã chọn.\n\nMột bạn lớp 10 hỏi lại: “Nhưng nghỉ ngơi, lướt mạng một chút cũng cần chứ, đâu phải phút nào cũng phải làm việc có ích.”",
+        "cacDoan": [
+          {
+            "noiDung": "Seneca (khoảng 4 TCN – năm 65). “Không phải chúng ta có ít thời gian, mà là chúng ta đã để mất quá nhiều.” (Seneca, Về sự ngắn ngủi của đời người, chương 1) Ý chính: Đời người đủ dài nếu biết dùng. Thời gian máy móc giúp tiết kiệm được lại nhanh chóng bị lấp đầy, nên điều cần hỏi là ai đang tiêu thời gian của mình.",
+            "trichDan": "Seneca (khoảng 4 TCN – năm 65). “Không phải chúng ta có ít thời gian, mà là chúng ta đã để mất quá nhiều.”",
+            "nguon": "(Seneca, Về sự ngắn ngủi của đời người, chương 1)",
+            "yChinh": "Ý chính: Đời người đủ dài nếu biết dùng. Thời gian máy móc giúp tiết kiệm được lại nhanh chóng bị lấp đầy, nên điều cần hỏi là ai đang tiêu thời gian của mình."
+          },
+          {
+            "noiDung": "Khổng Tử (551–479 TCN). “Khổng Tử đứng bên bờ sông, nói: “Cái trôi đi cũng như thế này chăng! Ngày đêm không ngừng.”” (Luận ngữ, Tử Hãn, 17) Ý chính: Thời gian trôi như nước, không chờ ai, nhưng dòng sông vẫn có hướng của nó. Người học nên đều đặn, không vội, không bỏ dở; nhanh mà không biết mình đi về đâu thì chỉ là xoay vòng.",
+            "trichDan": "Khổng Tử (551–479 TCN). “Khổng Tử đứng bên bờ sông, nói: “Cái trôi đi cũng như thế này chăng! Ngày đêm không ngừng.””",
+            "nguon": "(Luận ngữ, Tử Hãn, 17)",
+            "yChinh": "Ý chính: Thời gian trôi như nước, không chờ ai, nhưng dòng sông vẫn có hướng của nó. Người học nên đều đặn, không vội, không bỏ dở; nhanh mà không biết mình đi về đâu thì chỉ là xoay vòng."
+          },
+          {
+            "noiDung": "Henry David Thoreau (1817–1862). “Tôi vào rừng vì muốn sống một cách có chủ ý, chỉ đối diện với những điều cốt yếu của cuộc sống…” (Thoreau, Walden, chương 2) Ý chính: Con người hay bận rộn với nhiều việc nhỏ mà quên mất mình sống để làm gì. Làm chủ thời gian là sống có chủ ý, mỗi việc mình làm đều là việc mình đã chọn.",
+            "trichDan": "Henry David Thoreau (1817–1862). “Tôi vào rừng vì muốn sống một cách có chủ ý, chỉ đối diện với những điều cốt yếu của cuộc sống…”",
+            "nguon": "(Thoreau, Walden, chương 2)",
+            "yChinh": "Ý chính: Con người hay bận rộn với nhiều việc nhỏ mà quên mất mình sống để làm gì. Làm chủ thời gian là sống có chủ ý, mỗi việc mình làm đều là việc mình đã chọn."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Nhưng nghỉ ngơi, lướt mạng một chút cũng cần chứ, đâu phải phút nào cũng phải làm việc có ích.”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Seneca, Về sự ngắn ngủi của đời người, chương 1)",
+          "(Luận ngữ, Tử Hãn, 17)",
+          "(Thoreau, Walden, chương 2)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Em nhìn lại ngày hôm qua của mình. Có khoảng thời gian nào trôi qua mà em không nhớ mình đã làm gì không? Em ghi lại và thử đoán vì sao. Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-4",
+      "so": 4,
+      "buoi": 5,
+      "tieuDe": "Mình có cần một khoảng riêng cho mình không?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 4",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-4.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-4.jpg",
+        "buoi/anh/buoi-05-ban-tron-4-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-4.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2023: “Tuổi thiếu niên đôi khi mong có một không gian riêng của mình để thư giãn, lắng lại và lớn lên.”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Virginia Woolf (1882–1941). “…một người phụ nữ phải có tiền và một căn phòng của riêng mình, nếu muốn viết tiểu thuyết…” (Woolf, Căn phòng riêng, chương 1) Ý chính: Khoảng riêng là điều kiện rất bình thường để một người nghĩ trọn một ý mà không bị ngắt quãng. Nó không để tách khỏi mọi người, mà để nghe được giọng của chính mình trước khi trò chuyện với người khác.\n\nBlaise Pascal (1623–1662). “…mọi nỗi bất hạnh của con người đến từ một điều duy nhất, ấy là không biết ngồi yên trong một căn phòng.” (Pascal, Suy tưởng, đoạn 139) Ý chính: Con người sợ ngồi yên, nên tìm đủ trò tiêu khiển để khỏi phải ở lại một mình với những câu hỏi về chính mình. Khoảng riêng là lúc mình dám ngồi yên đủ lâu để nhìn vào lòng mình.\n\nMichel de Montaigne (1533–1592). “…phải giữ cho mình một gian phòng phía sau, hoàn toàn của riêng ta, hoàn toàn tự do, nơi ta dựng nên sự tự do thật sự của mình…” (Montaigne, Tiểu luận, quyển I, Về sự cô độc) Ý chính: Mỗi người nên có một “gian phòng phía sau” trong tâm hồn: sống hết lòng giữa bạn bè, gia đình mà vẫn giữ một góc nhỏ để tự trò chuyện với mình, để còn có chỗ trở về.\n\nMột bạn lớp 10 hỏi lại: “Ở trường nội trú ai cũng phải sống chung. Đòi có khoảng riêng có phải là ích kỉ không?”",
+        "cacDoan": [
+          {
+            "noiDung": "Virginia Woolf (1882–1941). “…một người phụ nữ phải có tiền và một căn phòng của riêng mình, nếu muốn viết tiểu thuyết…” (Woolf, Căn phòng riêng, chương 1) Ý chính: Khoảng riêng là điều kiện rất bình thường để một người nghĩ trọn một ý mà không bị ngắt quãng. Nó không để tách khỏi mọi người, mà để nghe được giọng của chính mình trước khi trò chuyện với người khác.",
+            "trichDan": "Virginia Woolf (1882–1941). “…một người phụ nữ phải có tiền và một căn phòng của riêng mình, nếu muốn viết tiểu thuyết…”",
+            "nguon": "(Woolf, Căn phòng riêng, chương 1)",
+            "yChinh": "Ý chính: Khoảng riêng là điều kiện rất bình thường để một người nghĩ trọn một ý mà không bị ngắt quãng. Nó không để tách khỏi mọi người, mà để nghe được giọng của chính mình trước khi trò chuyện với người khác."
+          },
+          {
+            "noiDung": "Blaise Pascal (1623–1662). “…mọi nỗi bất hạnh của con người đến từ một điều duy nhất, ấy là không biết ngồi yên trong một căn phòng.” (Pascal, Suy tưởng, đoạn 139) Ý chính: Con người sợ ngồi yên, nên tìm đủ trò tiêu khiển để khỏi phải ở lại một mình với những câu hỏi về chính mình. Khoảng riêng là lúc mình dám ngồi yên đủ lâu để nhìn vào lòng mình.",
+            "trichDan": "Blaise Pascal (1623–1662). “…mọi nỗi bất hạnh của con người đến từ một điều duy nhất, ấy là không biết ngồi yên trong một căn phòng.”",
+            "nguon": "(Pascal, Suy tưởng, đoạn 139)",
+            "yChinh": "Ý chính: Con người sợ ngồi yên, nên tìm đủ trò tiêu khiển để khỏi phải ở lại một mình với những câu hỏi về chính mình. Khoảng riêng là lúc mình dám ngồi yên đủ lâu để nhìn vào lòng mình."
+          },
+          {
+            "noiDung": "Michel de Montaigne (1533–1592). “…phải giữ cho mình một gian phòng phía sau, hoàn toàn của riêng ta, hoàn toàn tự do, nơi ta dựng nên sự tự do thật sự của mình…” (Montaigne, Tiểu luận, quyển I, Về sự cô độc) Ý chính: Mỗi người nên có một “gian phòng phía sau” trong tâm hồn: sống hết lòng giữa bạn bè, gia đình mà vẫn giữ một góc nhỏ để tự trò chuyện với mình, để còn có chỗ trở về.",
+            "trichDan": "Michel de Montaigne (1533–1592). “…phải giữ cho mình một gian phòng phía sau, hoàn toàn của riêng ta, hoàn toàn tự do, nơi ta dựng nên sự tự do thật sự của mình…”",
+            "nguon": "(Montaigne, Tiểu luận, quyển I, Về sự cô độc)",
+            "yChinh": "Ý chính: Mỗi người nên có một “gian phòng phía sau” trong tâm hồn: sống hết lòng giữa bạn bè, gia đình mà vẫn giữ một góc nhỏ để tự trò chuyện với mình, để còn có chỗ trở về."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Ở trường nội trú ai cũng phải sống chung. Đòi có khoảng riêng có phải là ích kỉ không?”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Woolf, Căn phòng riêng, chương 1)",
+          "(Pascal, Suy tưởng, đoạn 139)",
+          "(Montaigne, Tiểu luận, quyển I, Về sự cô độc)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Ở trường nội trú, em có chỗ nào hoặc lúc nào em thấy là “của riêng mình” không? Em tả lại chỗ ấy hoặc lúc ấy trong vài câu. Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-5",
+      "so": 5,
+      "buoi": 5,
+      "tieuDe": "Một từ ngữ có thể đổi nghĩa khi mình lớn lên không?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 5",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-5.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-5.jpg",
+        "buoi/anh/buoi-05-ban-tron-5-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-5.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2026: “Từ ngữ là phương tiện biểu đạt tư tưởng, tình cảm, cũng là cửa sổ cho thấy sự đổi thay của đời sống xã hội. Trong quá trình lớn lên, em hiểu khác đi về từ ngữ nào?”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Ludwig Wittgenstein (1889–1951). “Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi.” (Wittgenstein, Luận văn logic triết học, 5.6) Ý chính: Khi một từ rộng nghĩa ra trong mình, thế giới của mình cũng rộng ra theo. Điều chưa có từ để gọi tên thì khó nghĩ cho rõ, nên đọc nhiều, trò chuyện nhiều là cách để thế giới lớn lên.\n\nLão Tử (khoảng thế kỉ VI TCN). “Đạo mà nói ra được thì không phải là Đạo thường hằng; tên mà gọi ra được thì không phải là tên thường hằng.” (Đạo đức kinh, chương 1) Ý chính: Từ ngữ nào cũng hẹp hơn điều nó muốn gọi, giống như một đường biên. Lớn lên là lúc thấy đường biên ấy không còn vừa và vẽ lại; hãy giữ từ ngữ của mình mềm như nước.\n\nHeraclitus (khoảng 535–475 TCN). “Không thể bước hai lần xuống cùng một dòng sông.” (Heraclitus, đoạn B91, Plutarch dẫn lại (tương truyền, cần kiểm tra thêm)) Ý chính: Mình hôm nay không còn là mình năm lên mười, nên mỗi lần gặp lại một từ là một cuộc gặp mới. Điều đáng ngạc nhiên là có người nghĩ mình hiểu một từ một lần là xong.\n\nMột bạn lớp 10 hỏi lại: “Từ ngữ chỉ là cái nhãn. Mình vẫn cảm được, dù không gọi được tên mà.”",
+        "cacDoan": [
+          {
+            "noiDung": "Ludwig Wittgenstein (1889–1951). “Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi.” (Wittgenstein, Luận văn logic triết học, 5.6) Ý chính: Khi một từ rộng nghĩa ra trong mình, thế giới của mình cũng rộng ra theo. Điều chưa có từ để gọi tên thì khó nghĩ cho rõ, nên đọc nhiều, trò chuyện nhiều là cách để thế giới lớn lên.",
+            "trichDan": "Ludwig Wittgenstein (1889–1951). “Giới hạn ngôn ngữ của tôi là giới hạn thế giới của tôi.”",
+            "nguon": "(Wittgenstein, Luận văn logic triết học, 5.6)",
+            "yChinh": "Ý chính: Khi một từ rộng nghĩa ra trong mình, thế giới của mình cũng rộng ra theo. Điều chưa có từ để gọi tên thì khó nghĩ cho rõ, nên đọc nhiều, trò chuyện nhiều là cách để thế giới lớn lên."
+          },
+          {
+            "noiDung": "Lão Tử (khoảng thế kỉ VI TCN). “Đạo mà nói ra được thì không phải là Đạo thường hằng; tên mà gọi ra được thì không phải là tên thường hằng.” (Đạo đức kinh, chương 1) Ý chính: Từ ngữ nào cũng hẹp hơn điều nó muốn gọi, giống như một đường biên. Lớn lên là lúc thấy đường biên ấy không còn vừa và vẽ lại; hãy giữ từ ngữ của mình mềm như nước.",
+            "trichDan": "Lão Tử (khoảng thế kỉ VI TCN). “Đạo mà nói ra được thì không phải là Đạo thường hằng; tên mà gọi ra được thì không phải là tên thường hằng.”",
+            "nguon": "(Đạo đức kinh, chương 1)",
+            "yChinh": "Ý chính: Từ ngữ nào cũng hẹp hơn điều nó muốn gọi, giống như một đường biên. Lớn lên là lúc thấy đường biên ấy không còn vừa và vẽ lại; hãy giữ từ ngữ của mình mềm như nước."
+          },
+          {
+            "noiDung": "Heraclitus (khoảng 535–475 TCN). “Không thể bước hai lần xuống cùng một dòng sông.” (Heraclitus, đoạn B91, Plutarch dẫn lại (tương truyền, cần kiểm tra thêm)) Ý chính: Mình hôm nay không còn là mình năm lên mười, nên mỗi lần gặp lại một từ là một cuộc gặp mới. Điều đáng ngạc nhiên là có người nghĩ mình hiểu một từ một lần là xong.",
+            "trichDan": "Heraclitus (khoảng 535–475 TCN). “Không thể bước hai lần xuống cùng một dòng sông.”",
+            "nguon": "(Heraclitus, đoạn B91, Plutarch dẫn lại (tương truyền, cần kiểm tra thêm))",
+            "yChinh": "Ý chính: Mình hôm nay không còn là mình năm lên mười, nên mỗi lần gặp lại một từ là một cuộc gặp mới. Điều đáng ngạc nhiên là có người nghĩ mình hiểu một từ một lần là xong."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Từ ngữ chỉ là cái nhãn. Mình vẫn cảm được, dù không gọi được tên mà.”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Wittgenstein, Luận văn logic triết học, 5.6)",
+          "(Đạo đức kinh, chương 1)",
+          "(Heraclitus, đoạn B91, Plutarch dẫn lại (tương truyền, cần kiểm tra thêm))"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Em chọn một từ mà em từng hiểu khác bây giờ, ví dụ “thành công”, “bạn thân”, “quê hương” hay “trưởng thành”. Hồi nhỏ em hiểu từ ấy thế nào, còn bây giờ thì sao? Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-6",
+      "so": 6,
+      "buoi": 5,
+      "tieuDe": "Gặp lúc khó khăn, làm sao giữ được mình?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 6",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-6.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-6.jpg",
+        "buoi/anh/buoi-05-ban-tron-6-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-6.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2026: “Mặt trời, mặt trăng không mất bản thể, nên bị che rồi lại sáng; sông Trường Giang, sông Hán không mất nguồn, nên gặp chỗ cùng rồi lại thông.” (Ứng Thiệu, Phong tục thông nghĩa). Trong sự trưởng thành của con người, sự phát triển của xã hội và cả tiến trình văn minh, luôn có lúc khốn khó, vấp ngã.",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Mạnh Tử (khoảng 372–289 TCN). “Giàu sang không làm cho mê muội, nghèo hèn không làm cho đổi lòng, uy lực không làm cho khuất phục, như thế mới gọi là bậc đại trượng phu.” (Mạnh Tử, Đằng Văn Công hạ, 2) Ý chính: Người vững vàng là người giàu sang không làm hư, nghèo khó không làm đổi lòng, sức ép không làm cúi đầu. Phần thiện và chí hướng có thể bị che đi một lúc, nhưng sẽ sáng lại nếu mình không tự bỏ nó.\n\nNguyễn Trãi (1380–1442). “Như nước Đại Việt ta từ trước, / Vốn xưng nền văn hiến đã lâu. / Núi sông bờ cõi đã chia, / Phong tục Bắc Nam cũng khác.” (Bình Ngô đại cáo, bản dịch thơ) Ý chính: Đất nước từng bị đô hộ mà vẫn trở lại được, vì có gốc văn hiến, núi sông và phong tục riêng. Con người cũng cần biết gốc của mình ở đâu, để khi bị cuốn đi vẫn tìm được đường về.\n\nEpictetus (khoảng 50–135). “…phân biệt rằng có những điều nằm trong quyền của ta, và có những điều không.” (Epictetus, Các bài giảng, quyển I, chương 22) Ý chính: Điều người khác làm với mình, mình không quyết định được; điều mình quyết định được là cách mình nhìn và cách mình đáp lại. Giữ được mình là đặt sức lực vào đúng phần thuộc về mình.\n\nMột bạn lớp 10 hỏi lại: “Nhưng giữ gốc quá chặt thì có khó thích nghi với cái mới không?”",
+        "cacDoan": [
+          {
+            "noiDung": "Mạnh Tử (khoảng 372–289 TCN). “Giàu sang không làm cho mê muội, nghèo hèn không làm cho đổi lòng, uy lực không làm cho khuất phục, như thế mới gọi là bậc đại trượng phu.” (Mạnh Tử, Đằng Văn Công hạ, 2) Ý chính: Người vững vàng là người giàu sang không làm hư, nghèo khó không làm đổi lòng, sức ép không làm cúi đầu. Phần thiện và chí hướng có thể bị che đi một lúc, nhưng sẽ sáng lại nếu mình không tự bỏ nó.",
+            "trichDan": "Mạnh Tử (khoảng 372–289 TCN). “Giàu sang không làm cho mê muội, nghèo hèn không làm cho đổi lòng, uy lực không làm cho khuất phục, như thế mới gọi là bậc đại trượng phu.”",
+            "nguon": "(Mạnh Tử, Đằng Văn Công hạ, 2)",
+            "yChinh": "Ý chính: Người vững vàng là người giàu sang không làm hư, nghèo khó không làm đổi lòng, sức ép không làm cúi đầu. Phần thiện và chí hướng có thể bị che đi một lúc, nhưng sẽ sáng lại nếu mình không tự bỏ nó."
+          },
+          {
+            "noiDung": "Nguyễn Trãi (1380–1442). “Như nước Đại Việt ta từ trước, / Vốn xưng nền văn hiến đã lâu. / Núi sông bờ cõi đã chia, / Phong tục Bắc Nam cũng khác.” (Bình Ngô đại cáo, bản dịch thơ) Ý chính: Đất nước từng bị đô hộ mà vẫn trở lại được, vì có gốc văn hiến, núi sông và phong tục riêng. Con người cũng cần biết gốc của mình ở đâu, để khi bị cuốn đi vẫn tìm được đường về.",
+            "trichDan": "Nguyễn Trãi (1380–1442). “Như nước Đại Việt ta từ trước, / Vốn xưng nền văn hiến đã lâu. / Núi sông bờ cõi đã chia, / Phong tục Bắc Nam cũng khác.”",
+            "nguon": "(Bình Ngô đại cáo, bản dịch thơ)",
+            "yChinh": "Ý chính: Đất nước từng bị đô hộ mà vẫn trở lại được, vì có gốc văn hiến, núi sông và phong tục riêng. Con người cũng cần biết gốc của mình ở đâu, để khi bị cuốn đi vẫn tìm được đường về."
+          },
+          {
+            "noiDung": "Epictetus (khoảng 50–135). “…phân biệt rằng có những điều nằm trong quyền của ta, và có những điều không.” (Epictetus, Các bài giảng, quyển I, chương 22) Ý chính: Điều người khác làm với mình, mình không quyết định được; điều mình quyết định được là cách mình nhìn và cách mình đáp lại. Giữ được mình là đặt sức lực vào đúng phần thuộc về mình.",
+            "trichDan": "Epictetus (khoảng 50–135). “…phân biệt rằng có những điều nằm trong quyền của ta, và có những điều không.”",
+            "nguon": "(Epictetus, Các bài giảng, quyển I, chương 22)",
+            "yChinh": "Ý chính: Điều người khác làm với mình, mình không quyết định được; điều mình quyết định được là cách mình nhìn và cách mình đáp lại. Giữ được mình là đặt sức lực vào đúng phần thuộc về mình."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Nhưng giữ gốc quá chặt thì có khó thích nghi với cái mới không?”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Mạnh Tử, Đằng Văn Công hạ, 2)",
+          "(Bình Ngô đại cáo, bản dịch thơ)",
+          "(Epictetus, Các bài giảng, quyển I, chương 22)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Em nhớ lại một lúc khó khăn của mình, ví dụ một lần thi không như ý hay những ngày đầu xa nhà quá nhớ. Điều gì đã giúp em đứng vững, hoặc em ước lúc ấy mình có thêm điều gì? Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-05-ban-tron-7",
+      "so": 7,
+      "buoi": 5,
+      "tieuDe": "Giữ chữ tín có phải lúc nào cũng dễ?",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 5 · BÀN TRÒN 7",
+      "chuDe": "Đối thoại với nhà tư tưởng · Đứng ở phía đối diện",
+      "ngay": "Tối thứ Ba, 05/01/2027",
+      "ngayISO": "2027-01-05",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-05-ban-tron-7.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-05-ban-tron-7.jpg",
+        "buoi/anh/buoi-05-ban-tron-7-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-05-ban-tron-7.pdf",
+      "deBai": "Câu hỏi của bàn tròn được gợi từ đề Viết Cao khảo năm 2001: “Một chàng trai mang bảy chiếc ba lô qua sông: sắc đẹp, sức khỏe, tiền bạc, danh vọng, tài năng, cơ hội và thành tín. Thuyền gặp sóng lớn, ông lái đò bảo phải bỏ bớt một thứ, và chàng trai bỏ chiếc ba lô thành tín xuống sông.”",
+      "nguLieu": {
+        "tieuDe": "2. Nghe ba nhà tư tưởng và một bạn lớp 10 (khoảng 4 phút)",
+        "ghiChu": "Câu trích là lời của các nhà tư tưởng, có ghi nguồn. Phần “ý chính” là lời diễn giải của học liệu theo tinh thần tư tưởng của từng người, không phải lời của họ.",
+        "noiDung": "Khổng Tử (551–479 TCN). “Người mà không có chữ tín thì không biết làm sao được. Xe lớn không có chốt ách, xe nhỏ không có chốt càng, thì làm sao mà đi được?” (Luận ngữ, Vi chính, 22) Ý chính: Chữ tín giống cái chốt nhỏ nối càng xe với con vật kéo: rất bé, ít ai để ý, nhưng thiếu nó thì sắc đẹp, tiền bạc hay tài năng cũng không dùng được với người khác.\n\nAristotle (384–322 TCN). “…chúng ta trở nên công chính nhờ làm những việc công chính, trở nên điều độ nhờ làm những việc điều độ, trở nên can đảm nhờ làm những việc can đảm.” (Aristotle, Đạo đức học Nicomachus, quyển II, chương 1) Ý chính: Không ai sinh ra đã có chữ tín. Người ta giữ được chữ tín vì đã giữ lời rất nhiều lần, từ những lời hứa nhỏ như nộp bài đúng hẹn hay trả lại đồ đã mượn.\n\nMạnh Tử (khoảng 372–289 TCN). “Nếu đã biết việc ấy là sai thì hãy thôi ngay, cần gì phải đợi đến năm sau?” (Mạnh Tử, Đằng Văn Công hạ, 8) Ý chính: Biết việc mình làm là sai thì sửa ngay, đừng bớt dần như người trộm gà hẹn sang năm mới thôi. Biết sai mà sửa ngay là lúc chữ tín được nhặt lên lại.\n\nMột bạn lớp 10 hỏi lại: “Nhưng có lúc giữ lời hứa lại làm hại người khác, ví dụ đã hứa giữ bí mật mà bạn đang gặp nguy hiểm.”",
+        "cacDoan": [
+          {
+            "noiDung": "Khổng Tử (551–479 TCN). “Người mà không có chữ tín thì không biết làm sao được. Xe lớn không có chốt ách, xe nhỏ không có chốt càng, thì làm sao mà đi được?” (Luận ngữ, Vi chính, 22) Ý chính: Chữ tín giống cái chốt nhỏ nối càng xe với con vật kéo: rất bé, ít ai để ý, nhưng thiếu nó thì sắc đẹp, tiền bạc hay tài năng cũng không dùng được với người khác.",
+            "trichDan": "Khổng Tử (551–479 TCN). “Người mà không có chữ tín thì không biết làm sao được. Xe lớn không có chốt ách, xe nhỏ không có chốt càng, thì làm sao mà đi được?”",
+            "nguon": "(Luận ngữ, Vi chính, 22)",
+            "yChinh": "Ý chính: Chữ tín giống cái chốt nhỏ nối càng xe với con vật kéo: rất bé, ít ai để ý, nhưng thiếu nó thì sắc đẹp, tiền bạc hay tài năng cũng không dùng được với người khác."
+          },
+          {
+            "noiDung": "Aristotle (384–322 TCN). “…chúng ta trở nên công chính nhờ làm những việc công chính, trở nên điều độ nhờ làm những việc điều độ, trở nên can đảm nhờ làm những việc can đảm.” (Aristotle, Đạo đức học Nicomachus, quyển II, chương 1) Ý chính: Không ai sinh ra đã có chữ tín. Người ta giữ được chữ tín vì đã giữ lời rất nhiều lần, từ những lời hứa nhỏ như nộp bài đúng hẹn hay trả lại đồ đã mượn.",
+            "trichDan": "Aristotle (384–322 TCN). “…chúng ta trở nên công chính nhờ làm những việc công chính, trở nên điều độ nhờ làm những việc điều độ, trở nên can đảm nhờ làm những việc can đảm.”",
+            "nguon": "(Aristotle, Đạo đức học Nicomachus, quyển II, chương 1)",
+            "yChinh": "Ý chính: Không ai sinh ra đã có chữ tín. Người ta giữ được chữ tín vì đã giữ lời rất nhiều lần, từ những lời hứa nhỏ như nộp bài đúng hẹn hay trả lại đồ đã mượn."
+          },
+          {
+            "noiDung": "Mạnh Tử (khoảng 372–289 TCN). “Nếu đã biết việc ấy là sai thì hãy thôi ngay, cần gì phải đợi đến năm sau?” (Mạnh Tử, Đằng Văn Công hạ, 8) Ý chính: Biết việc mình làm là sai thì sửa ngay, đừng bớt dần như người trộm gà hẹn sang năm mới thôi. Biết sai mà sửa ngay là lúc chữ tín được nhặt lên lại.",
+            "trichDan": "Mạnh Tử (khoảng 372–289 TCN). “Nếu đã biết việc ấy là sai thì hãy thôi ngay, cần gì phải đợi đến năm sau?”",
+            "nguon": "(Mạnh Tử, Đằng Văn Công hạ, 8)",
+            "yChinh": "Ý chính: Biết việc mình làm là sai thì sửa ngay, đừng bớt dần như người trộm gà hẹn sang năm mới thôi. Biết sai mà sửa ngay là lúc chữ tín được nhặt lên lại."
+          },
+          {
+            "noiDung": "Một bạn lớp 10 hỏi lại: “Nhưng có lúc giữ lời hứa lại làm hại người khác, ví dụ đã hứa giữ bí mật mà bạn đang gặp nguy hiểm.”",
+            "nguon": ""
+          }
+        ],
+        "nguon": [
+          "(Luận ngữ, Vi chính, 22)",
+          "(Aristotle, Đạo đức học Nicomachus, quyển II, chương 1)",
+          "(Mạnh Tử, Đằng Văn Công hạ, 8)"
+        ]
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử (khoảng 2 phút). Nếu em là chàng trai trên thuyền, em sẽ bỏ chiếc ba lô nào? Em ghi lựa chọn và lí do thật của mình, không cần chọn cho “đẹp”. Sau đó, em trả lời câu hỏi của bàn tròn bằng một câu của riêng mình.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1"
+        },
+        {
+          "so": 2,
+          "noiDung": "3. Đứng ở phía đối diện (khoảng 6 phút). Trong bốn người trên, em chọn người có ý khác với em nhiều nhất. Em viết lại lập luận của người ấy bằng lời của mình, thật công bằng, như thể em được nhờ nói thay họ trước cả lớp.",
+          "soDongGoiY": 5,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 3,
+          "noiDung": "Người em chọn:",
+          "soDongGoiY": 1,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 4,
+          "noiDung": "Em tự kiểm tra:   ☐ Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.   ☐ Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”   ☐ Mình không dùng từ chê bai hay giễu cợt.",
+          "soDongGoiY": 0,
+          "nhanGoc": "3",
+          "luaChon": [
+            "Mình nêu được lí do mạnh nhất của họ, không chỉ lí do yếu nhất.",
+            "Nếu đọc đoạn này, người ấy sẽ gật đầu: “Đúng là tôi nghĩ như vậy.”",
+            "Mình không dùng từ chê bai hay giễu cợt."
+          ],
+          "chonNhieu": true,
+          "chiChon": true
+        },
+        {
+          "so": 5,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi nói thay người ấy, em  ☐ giữ ý ban đầu   ☐ đổi một phần   ☐ đổi hẳn. Điều gì khiến em giữ hoặc đổi? Câu hỏi của bàn tròn có còn là câu hỏi em đang trả lời không?",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "giữ ý ban đầu",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 6,
+          "noiDung": "Tuần này, có ý kiến nào của bạn bè hoặc thầy cô khác với suy nghĩ của em không? Em hãy thử viết lại ý kiến ấy bằng lời của mình, sao cho thật công bằng với người nói.",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 5",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Ba, 05/01/2027 · Câu 5",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-05-nhat-ky"
+        }
+      ],
+      "loiKet": "Chia sẻ, nếu em muốn: đọc đoạn ở mục 3 cho bạn bên cạnh nghe để bạn đoán em đang nói thay ai. Sau đó em lật sang mặt sau viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-1",
+      "so": 1,
+      "buoi": 6,
+      "tieuDe": "Khi máy đọc giỏi hơn mình",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 1",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-1.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-1.jpg",
+        "buoi/anh/buoi-06-doc-sau-1-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-1.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2024 (Tân khóa tiêu I, bản dịch của học liệu): “Khi Internet được phổ cập và trí tuệ nhân tạo được ứng dụng, ngày càng nhiều câu hỏi được trả lời rất nhanh. Vậy câu hỏi của chúng ta có vì thế mà ngày càng ít đi không? Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.”",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Máy móc càng đọc giỏi, con người càng ít phải đọc. Một báo cáo 100 trang có thể được tóm tắt trong vài giây, một bài nghiên cứu dài có thể biến thành năm gạch đầu dòng, học sinh có thể hỏi AI \"đoạn này nói gì?\" mà không cần vật lộn với chính đoạn văn đó. […]\n\nNghịch lý vì thế là: AI càng thông minh thì con người càng cần khả năng đọc hiểu, kiểm chứng thông tin và phản biện. […]\n\nTrong thời đại máy móc có thể đọc hàng triệu trang trong vài giây, lợi thế của con người không nằm ở việc đọc nhanh hơn máy. Đó là khả năng đọc đủ chậm để biết điều gì đáng tin, đủ sâu để hiểu điều gì đang được nói, và đủ tư duy độc lập để không giao luôn việc suy nghĩ và phản biện cho máy.",
+        "nguon": "Hồ Quốc Tuấn, “Đọc lướt, hiểu hời hợt”, mục Góc nhìn, VnExpress, 17/9/2026 (trích)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: nhanh và chậm, câu trả lời và câu hỏi, máy đọc và người đọc, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-2",
+      "so": 2,
+      "buoi": 6,
+      "tieuDe": "Những vết đạn không nhìn thấy",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 2",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-2.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-2.jpg",
+        "buoi/anh/buoi-06-doc-sau-2-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-2.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2018 (Toàn quốc II, bản dịch của học liệu): “Trong chiến tranh, người ta thống kê vết đạn trên những chiếc máy bay trở về và định gia cố những chỗ trúng nhiều đạn. Một nhà thống kê lại cho rằng nên gia cố chỗ ít vết đạn, vì những máy bay trúng đạn ở đó đã không trở về. Hãy viết một bài văn từ câu chuyện này.”",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Chân lý là đích đến của việc tìm kiếm tri thức. Nhưng chân lý không bất biến, vĩnh cửu. Chân lý luôn được cập nhật cùng sự phát triển của nhận thức. Và một trong những cách thức chủ yếu để cập nhật chân lý là hoài nghi chân lý đó. Hiểu như thế thì hoài nghi là bổ trợ của chân lý chứ không phải là chống đối chân lý.\n\nThực tế trong khoa học và triết học cho thấy, biết đặt câu hỏi thậm chí còn quan trọng hơn biết câu trả lời. Vì biết đặt câu hỏi là biết xúc tiến một hành trình đi tìm chân lý, còn biết câu trả lời là tạm thời chấm dứt hành trình đó.",
+        "nguon": "“Hoài nghi và Chân lý”, Tia Sáng, 14/6/2011, trang không hiển thị tên tác giả (trích)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: điều nhìn thấy và điều bị bỏ sót, hoài nghi và chân lý, câu hỏi và câu trả lời, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-3",
+      "so": 3,
+      "buoi": 6,
+      "tieuDe": "Người con khôn và ông hàng xóm",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 3",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-3.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-3.jpg",
+        "buoi/anh/buoi-06-doc-sau-3-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-3.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2003 (Toàn quốc) đi từ một ngụ ngôn trong sách Hàn Phi Tử. Một nhà giàu nước Tống bị mưa làm đổ tường. Người con nói nếu không xây lại thì sẽ có trộm, ông hàng xóm cũng nói như thế. Đêm ấy nhà mất trộm thật. Cả nhà khen người con khôn, còn ông hàng xóm thì bị nghi. Đề bàn về việc tình cảm thân hay sơ chi phối cách ta nhận định sự việc.",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Bởi ưa phán xét là một trong những căn bệnh góp phần hủy hoại sức sống của mỗi cá nhân và cộng đồng nên trong mọi nền văn hóa, văn minh, người ta đều đã gắng răn dạy con người, nhằm hạn chế sự phát tác của nó. Và nếu coi phán xét như một thứ quyền năng tự nhiên của mỗi con người, thì cũng chính thông qua việc tự do được sử dụng cái quyền này, mà con người tự bộc lộ nhiều phẩm chất, cũng như nhân cách và độ trưởng thành của mình. […]\n\nAlbert Camus nhận xét rằng: \"Người ta vội vã phán xét người khác để tránh chính mình bị phán xét\". Như vậy, từ nỗi sợ hãi hay hèn nhát mà người ta cũng có thể trở thành kẻ phán xét.",
+        "nguon": "Dương Quốc Việt, “Phán xét”, Tia Sáng, 9/3/2020 (trích)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: thân và sơ, phán xét và thấu hiểu, xét người và xét mình, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-4",
+      "so": 4,
+      "buoi": 6,
+      "tieuDe": "Nói thật để gặp nhau",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 4",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-4.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-4.jpg",
+        "buoi/anh/buoi-06-doc-sau-4-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-4.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2024 (Toàn quốc Giáp, bản dịch của học liệu): “Con người phải học cách sống chung với người khác. Để tránh xung đột, nhiều người chọn cách không nói ra suy nghĩ thật của mình. Nhưng chỉ có trao đổi thẳng thắn mới có thể dẫn đến một cuộc gặp gỡ thật sự. Điều này gợi cho em những liên tưởng và suy nghĩ gì? Hãy viết một bài văn.”",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Câu hỏi đặt ra: làm thế nào các bên tham gia tranh luận có thể có cuộc đối thoại và, tương thoại? Trả lời: thái độ sẵn sàng đến với nhau. Đòi hỏi trước tiên với bạn và tôi là: cần học biết từ bỏ. […] Tôi chớ đến với bạn với cái khuôn đúc sẵn mang theo, và đòi hỏi bạn chui qua cái khuôn ấy. Đòi hỏi người khác chấp nhận \"cái có sẵn\", như vậy là mình yêu ý kiến của mình, chứ không phải yêu sự thật. Kết quả: rất khó đối thoại. […]\n\nCuối rốt, yêu cầu cốt yếu của tinh thần đối thoại là: biết lắng nghe. Khi bạn không học biết lắng nghe, mọi thiện chí đều đổ sông đổ biển.",
+        "nguon": "“Thói tật và vượt qua thói tật trong tranh luận”, Tia Sáng, 26/4/2015, trang không hiển thị tên tác giả (trích)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: nói thật và lắng nghe, ý kiến của mình và sự thật, giữ lại và từ bỏ, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-5",
+      "so": 5,
+      "buoi": 6,
+      "tieuDe": "Nước cờ cơ bản và nước cờ tài tình",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 5",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-5.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-5.jpg",
+        "buoi/anh/buoi-06-doc-sau-5-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-5.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2022 (Tân Cao khảo I, bản dịch của học liệu): “Trong cờ vây có ba khái niệm: bản thủ là nước đi hợp với nguyên tắc cơ bản; diệu thủ là nước đi tài tình bất ngờ; tục thủ là nước đi trông như hợp lí nhưng xét toàn cục thì thường bị thiệt. Người mới học nếu chưa nắm chắc bản thủ mà chỉ chăm chăm tìm diệu thủ thì dễ thành tục thủ. Hãy viết một bài văn về suy nghĩ của em.”",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Những người bạn Mỹ không nhớ nhiều bằng sinh viên Việt Nam, nhưng khi phải đem kiến thức ra sử dụng, họ linh hoạt hơn. Từ đó tôi dần hiểu ra: biết nhiều và biết sử dụng những gì mình biết là hai khả năng khác nhau. […]\n\nKhông thể tư duy nếu trong đầu hoàn toàn không có kiến thức. Muốn đặt một câu hỏi tốt, phải biết đủ để nhận ra đâu là vấn đề. Muốn biết AI trả lời đúng hay sai, phải có kiến thức nền để kiểm chứng. Muốn sáng tạo, phải có đủ những ý tưởng trong đầu để kết nối những điều tưởng như không liên quan với nhau. Một bộ xử lý cũng không thể hoạt động nếu không có dữ liệu.",
+        "nguon": "Võ Tá Hân, “Bộ óc không phải nhà kho”, mục Góc nhìn, VnExpress, 15/9/2026 (trích)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: nền tảng và sáng tạo, biết nhiều và biết dùng, ghi nhớ và tư duy, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    },
+    {
+      "id": "buoi-06-doc-sau-6",
+      "so": 6,
+      "buoi": 6,
+      "tieuDe": "Một khoảng riêng giữa những kết nối",
+      "nhanPhieu": "PHIẾU HỌC TẬP · BUỔI 6 · ĐỌC SÂU 6",
+      "chuDe": "Một đề lạ và một trang báo · Đọc chậm, đọc sâu",
+      "ngay": "Tối thứ Tư, 06/01/2027",
+      "ngayISO": "2027-01-06",
+      "lop": "10A4",
+      "anh": "buoi/anh/buoi-06-doc-sau-6.jpg",
+      "anhCacTrang": [
+        "buoi/anh/buoi-06-doc-sau-6.jpg",
+        "buoi/anh/buoi-06-doc-sau-6-mat-sau.jpg"
+      ],
+      "pdf": "buoi/pdf/buoi-06-doc-sau-6.pdf",
+      "deBai": "Đề bài. Đề Viết Cao khảo năm 2023 (Tân khóa tiêu II) bàn về điều này: tuổi thiếu niên đôi khi mong có một không gian riêng của mình để thư giãn, lắng lại và lớn lên.",
+      "nguLieu": {
+        "tieuDe": "Ngữ liệu đi kèm (đọc sau lượt 1)",
+        "noiDung": "Con người sẽ thích nhắn tin hơn là nói chuyện, vì người ta có thể làm chủ lượng thời gian được sử dụng đến. […] Những mối quan hệ trong vòng kiểm soát là tinh thần cơ bản của việc liên lạc qua công nghệ số. Và chính điều này khiến có lúc con người cảm thấy cùng nhau cô độc – vì những mối quan hệ trong vòng kiểm soát không nhất thiết là những mối quan hệ khiến người ta cảm thấy gần gũi. […]\n\nĐiều chắc chắn bạn không có là thời gian để chiêm nghiệm sự cô đơn. Một trong những điều quan trọng mà chúng ta đang mất là khả năng cảm thấy sự cô đơn theo cách được hồi sinh. Nếu bạn không biết cách cô đơn, bạn sẽ mãi cô đơn. Nếu bạn không dạy con mình cách cô đơn, chúng sẽ mãi cô đơn.",
+        "nguon": "Phỏng vấn Sherry Turkle (Meredith Melnick thực hiện, tạp chí Time; Trần Lê dịch), “Công nghệ có làm con người cô đơn hơn?”, Tia Sáng, 24/1/2011 (trích lời Sherry Turkle)."
+      },
+      "hienNguLieuSauCau": 1,
+      "cauHoi": [
+        {
+          "so": 1,
+          "noiDung": "1. Thử: đọc đề lượt 1 (khoảng 2 phút). Em chỉ đọc đề, chưa đọc ngữ liệu. Theo em, đề đang hỏi về điều gì? Em viết một câu, rồi khoanh mức độ:   ☐ hiểu ngay   ☐ hơi bí   ☐ rất bí.",
+          "soDongGoiY": 2,
+          "nhanGoc": "1",
+          "luaChon": [
+            "hiểu ngay",
+            "hơi bí",
+            "rất bí"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 2,
+          "noiDung": "2. Đọc sâu (khoảng 5 phút). Bây giờ em đọc ngữ liệu thật chậm và gạch chân một câu em thấy là chìa khóa để mở đề.",
+          "soDongGoiY": 1,
+          "nhanGoc": "2",
+          "soDongTrenGiay": 0
+        },
+        {
+          "so": 3,
+          "noiDung": "a) Từ ngữ: từ hay cụm từ quan trọng nhất trong đề là gì, và câu em gạch chân giúp em hiểu nó rõ hơn ra sao?",
+          "soDongGoiY": 2,
+          "nhanGoc": "2a"
+        },
+        {
+          "so": 4,
+          "noiDung": "b) Ý: đề và ngữ liệu cùng đặt hai điều nào cạnh nhau? (Gợi ý: một mình và bên nhau, kết nối và gần gũi, khoảng riêng và cô độc, hoặc một cặp khác do em tìm ra.)",
+          "soDongGoiY": 1,
+          "nhanGoc": "2b"
+        },
+        {
+          "so": 5,
+          "noiDung": "c) Điều chưa nói: em đặt một câu hỏi mà cả đề lẫn ngữ liệu đều chưa trả lời.",
+          "soDongGoiY": 2,
+          "nhanGoc": "2c"
+        },
+        {
+          "so": 6,
+          "noiDung": "3. Nghe một góc nhìn khác (khoảng 3 phút). Em và bạn bên cạnh lần lượt đọc cho nhau nghe câu chìa khóa và câu hỏi của mình. Góc nhìn của bạn giúp em thấy thêm điều gì?",
+          "soDongGoiY": 2,
+          "nhanGoc": "3"
+        },
+        {
+          "so": 7,
+          "noiDung": "4. Giữ trục (khoảng 2 phút). Sau khi đọc ngữ liệu và nghe bạn, cách hiểu đề của em   ☐ vẫn giữ   ☐ đổi một phần   ☐ đổi hẳn. Em viết lại câu “đề đang hỏi về điều gì” theo cách hiểu bây giờ.",
+          "soDongGoiY": 2,
+          "nhanGoc": "4",
+          "luaChon": [
+            "vẫn giữ",
+            "đổi một phần",
+            "đổi hẳn"
+          ],
+          "chonNhieu": false
+        },
+        {
+          "so": 8,
+          "noiDung": "Góc nhìn của người khác đã giúp em hiểu thêm điều gì? Có điều gì khiến em đổi ý, hoặc khiến em tin chắc hơn vào ý của mình không, và vì sao?",
+          "soDongGoiY": 17,
+          "loai": "nhat-ky",
+          "nhanGoc": "Câu 6",
+          "tieuDe": "XOAY CHIỀU · NHẬT KÍ PHẢN TƯ",
+          "dongNgay": "Tối thứ Tư, 06/01/2027 · Câu 6",
+          "lop": "10A4",
+          "huongDanMa": "Em ghi lại đúng mã em đã tạo khi làm khảo sát tối 28/12 (hai chữ cái đầu trong tên của mẹ, ngày sinh hai chữ số, gạch nối, chữ cái đầu của tên đệm, ví dụ HO07-T). Em không ghi họ tên.",
+          "huongDanViet": "Em cứ viết thật theo suy nghĩ của mình, không có câu trả lời đúng hay sai. Em nên viết khoảng 5 đến 10 câu.",
+          "loiKet": "Viết xong, em nộp cả tờ cho người trông lớp. Phiếu và bài nhật kí sẽ được kẹp riêng theo mã của em.",
+          "maNhatKyChung": "buoi-06-nhat-ky"
+        }
+      ],
+      "loiKet": "Ngữ liệu là chìa khóa để mở đề, không phải một đề mới, nên câu trả lời của em vẫn phải bám vào câu hỏi của đề. Làm xong, em lật sang mặt sau để viết nhật kí."
+    }
+  ]
+}

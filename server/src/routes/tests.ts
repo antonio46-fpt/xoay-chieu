@@ -12,6 +12,7 @@ import { phienHienTai, type PhuThuocRoute } from '../auth/routes.ts';
 import { ghiNhatKy, yeuCauQuyen } from '../auth/guard.ts';
 import { query, queryOne, transaction } from '../db.ts';
 import { maTuTaoKhop } from '../maTuTao.ts';
+import { quaHanNopMoi, thongBaoHetHan } from '../hocLieuHan.ts';
 import {
   cauChuaTraLoi,
   cauHoiChoHocSinh,
@@ -101,7 +102,7 @@ function testAdminApi(r: HangTest): Record<string, unknown> {
 // =====================================================================
 
 export async function studentTestRoutes(app: FastifyInstance, opts: PhuThuocRoute): Promise<void> {
-  const { db } = opts;
+  const { db, config } = opts;
 
   app.get('/', async (request: FastifyRequest, reply: FastifyReply) => {
     const hs = await layHocSinh(request, db);
@@ -185,6 +186,9 @@ export async function studentTestRoutes(app: FastifyInstance, opts: PhuThuocRout
   app.post('/:id/submit', async (request: FastifyRequest, reply: FastifyReply) => {
     const hs = await layHocSinh(request, db);
     if (!hs) return reply.code(401).send({ error: 'CHUA_DANG_NHAP', message: 'Chưa đăng nhập.' });
+    if (quaHanNopMoi(config)) {
+      return reply.code(403).send({ error: 'DA_HET_HAN_NOP_BAI', message: thongBaoHetHan(config) });
+    }
 
     const { id } = request.params as { id: string };
     if (!UUID_RE.test(id)) {

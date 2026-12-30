@@ -228,3 +228,128 @@ export type HocLieu = {
 export const hocLieuApi = {
   list: () => api<{ items: HocLieu[] }>('/api/me/resources')
 };
+
+// =====================================================================
+//  Học liệu Nhật ký — 32 trạm, Đối thoại với cổ tích, phiếu Buổi 5–6
+// =====================================================================
+
+export type CauHoiHocLieuNhatKy = {
+  so: number;
+  noiDung: string;
+  soDongGoiY?: number;
+  nhanGoc?: string;
+  luaChon?: string[];
+  chonNhieu?: boolean;
+  chiChon?: boolean;
+  loai?: string;
+  tieuDe?: string;
+  dongNgay?: string;
+  lop?: string;
+  huongDanMa?: string;
+  huongDanViet?: string;
+  loiKet?: string;
+  maNhatKyChung?: string | null;
+  soDongTrenGiay?: number;
+};
+
+export type Phieu32Tram = {
+  id: string;
+  so: number;
+  tieuDe: string;
+  chuDe?: string;
+  anh?: string;
+  pdf?: string;
+  cauHoi: CauHoiHocLieuNhatKy[];
+};
+
+export type PhieuDoiThoai = {
+  id: string;
+  so: number;
+  tieuDe: string;
+  phim?: { tieuDe?: string; daoDien?: string; hang?: string; nam?: number; dongHienThi?: string };
+  truyenGoc?: { tieuDe?: string; tacGia?: string; dongHienThi?: string };
+  anh?: string;
+  pdf?: string;
+  truyenGocKe?: string;
+  phimDaDoi?: string;
+  cauHoi: CauHoiHocLieuNhatKy[];
+};
+
+export type LoiMoDauHocLieu = {
+  id: string;
+  tieuDe: string;
+  pdf?: string;
+  noiDung?: string[];
+  cachDung?: { tieuDe?: string; noiDung?: string[] };
+  cauHoiDinhHuong?: { tieuDe?: string; cauHoi?: { so: number; noiDung: string }[] };
+  loiKet?: string;
+};
+
+export type DoanNguLieu = {
+  noiDung?: string;
+  trichDan?: string;
+  nguon?: string;
+  yChinh?: string;
+};
+
+export type NguLieuBuoi = {
+  tieuDe?: string;
+  ghiChu?: string;
+  noiDung?: string;
+  /** Buổi 6: chuỗi nguồn; Buổi 5: mảng nguồn (đã có trong từng đoạn). */
+  nguon?: string | string[];
+  cacDoan?: DoanNguLieu[];
+};
+
+export type PhieuBuoi = {
+  id: string;
+  so: number;
+  buoi: number;
+  tieuDe: string;
+  nhanPhieu?: string;
+  chuDe?: string;
+  ngay?: string;
+  ngayISO?: string;
+  lop?: string;
+  anh?: string;
+  anhCacTrang?: string[];
+  pdf?: string;
+  deBai?: string;
+  nguLieu?: NguLieuBuoi;
+  hienNguLieuSauCau?: number;
+  cauHoi: CauHoiHocLieuNhatKy[];
+  loiKet?: string;
+};
+
+export type BaiLamHocLieuNhatKy = {
+  idHocLieu: string;
+  soCau: number;
+  noiDungTraLoi: string;
+  luaChon: string[];
+  trangThai: 'nhap' | 'nop' | string;
+  thoiGian: string;
+  diemMuc: number | null;
+  nhanXetGv: string | null;
+};
+
+export type DuLieuHocLieuNhatKy = {
+  boHocLieu: Record<string, { ten?: string; soLuong?: number; pdfToanBo?: string }>;
+  '32-tram': Phieu32Tram[];
+  'doi-thoai-co-tich': PhieuDoiThoai[];
+  'doi-thoai-loi-mo-dau': LoiMoDauHocLieu;
+  buoi: PhieuBuoi[];
+  baiLam: BaiLamHocLieuNhatKy[];
+  quaHan: boolean;
+  thongBaoHan: string;
+};
+
+export type CauTraLoiGui = { soCau: number; noiDungTraLoi: string; luaChon: string[] };
+
+export const hocLieuNhatKyApi = {
+  get: () => api<DuLieuHocLieuNhatKy>('/api/me/hoc-lieu-nhat-ky'),
+  luu: (idHocLieu: string, trangThai: 'nhap' | 'nop', cauTraLoi: CauTraLoiGui[]) =>
+    api<{ ok: true; idHocLieu: string; trangThai: string; baiLam: BaiLamHocLieuNhatKy[] }>(
+      '/api/me/hoc-lieu-nhat-ky',
+      { method: 'POST', body: { idHocLieu, trangThai, cauTraLoi } }
+    )
+};

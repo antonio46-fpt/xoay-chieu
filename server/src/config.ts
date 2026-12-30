@@ -11,7 +11,9 @@ const Schema = z.object({
   COOKIE_SECRET: z.string().min(32, 'COOKIE_SECRET phải dài ít nhất 32 ký tự'),
   SESSION_HOURS: z.coerce.number().int().min(1).max(72).default(12),
   TRUST_PROXY: z.coerce.boolean().default(false),
-  CORS_ORIGIN: z.string().default('http://localhost:5173')
+  CORS_ORIGIN: z.string().default('http://localhost:5173'),
+  /** Hết hạn nộp bài mới (giờ Việt Nam). Không đặt = mặc định hết ngày 09/01/2027. */
+  HAN_NOP_MOI: z.string().optional()
 });
 
 export type AppConfig = z.infer<typeof Schema>;

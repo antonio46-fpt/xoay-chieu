@@ -18,6 +18,9 @@ const TraLoiSchema = z
 
 export const BaiTranhBienSchema = z.object({
   loai: z.enum(LOAI_TRANH_BIEN).default('tram'),
+  /** Học sinh chọn lớp + nhập mã như khi đăng nhập Nhật kí. */
+  classId: z.string().uuid('Lớp không hợp lệ'),
+  maHocSinh: z.string().trim().min(3).max(24),
   tramSo: z
     .string()
     .trim()
@@ -29,6 +32,9 @@ export const BaiTranhBienSchema = z.object({
   ketThuc: z.string().trim().max(120).default(''),
   maTuDat: z.string().trim().max(30).default(''),
   traLoi: TraLoiSchema.default({}),
+  /** Mức thẻ gợi ý đã mở: 0 chưa mở, 1 gợi ý hai phe, 2 gợi ý phe kia. */
+  mucGoiY: z.coerce.number().int().min(0).max(5).default(0),
+  goiYDaMo: z.array(z.string().trim().max(40)).max(10).default([]),
   /** Ô bẫy chống bot: người thật để trống. */
   botField: z.string().max(200).optional()
 });
@@ -37,12 +43,16 @@ export type BaiTranhBienInput = z.infer<typeof BaiTranhBienSchema>;
 
 export type BaiTranhBienDaChuanHoa = {
   loai: LoaiTranhBien;
+  classId: string;
+  maHocSinh: string;
   tramSo: string;
   tramTen: string;
   pheDau: string;
   ketThuc: string;
   maTuDat: string;
   traLoi: Record<string, string>;
+  mucGoiY: number;
+  goiYDaMo: string[];
 };
 
 export function chuanHoaBaiTranhBien(v: BaiTranhBienInput): BaiTranhBienDaChuanHoa {
@@ -53,12 +63,16 @@ export function chuanHoaBaiTranhBien(v: BaiTranhBienInput): BaiTranhBienDaChuanH
   }
   return {
     loai: v.loai,
+    classId: v.classId,
+    maHocSinh: v.maHocSinh.trim().toUpperCase(),
     tramSo: v.tramSo,
     tramTen: v.tramTen.trim(),
     pheDau: v.pheDau.trim(),
     ketThuc: v.ketThuc.trim(),
     maTuDat: v.maTuDat.trim(),
-    traLoi
+    traLoi,
+    mucGoiY: v.mucGoiY,
+    goiYDaMo: [...new Set(v.goiYDaMo.map(x => x.trim()).filter(Boolean))]
   };
 }
 

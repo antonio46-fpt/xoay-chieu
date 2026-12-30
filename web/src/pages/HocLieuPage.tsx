@@ -1,11 +1,13 @@
 /**
- * Kho học liệu mở rộng — 4 danh mục: Hoạt hình / Sổ tay / Truyện tranh / Game.
+ * Kho học liệu mở rộng — Học liệu nhật ký (32 trạm, Đối thoại với cổ tích,
+ * phiếu Buổi 5–6) + 4 danh mục: Hoạt hình / Sổ tay / Truyện tranh / Game.
  *
  * Tối ưu cho điện thoại yếu:
  *   - Danh sách chỉ tải ảnh bìa (lazy) và không nhúng iframe.
  *   - Video/PDF/Game chỉ dựng iframe/video khi học sinh bấm mở.
  *   - Truyện tranh: ảnh từng trang dùng loading="lazy"; chế độ lật trang chỉ
  *     dựng đúng ảnh trang hiện tại.
+ *   - Học liệu nhật ký chỉ tải JSON + bài đã lưu khi học sinh mở tab này.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -18,6 +20,7 @@ import {
 } from '../api/client';
 import { MUC_HOC_SINH } from '../lib/menu';
 import AppShell from '../components/AppShell';
+import HocLieuNhatKy from './HocLieuNhatKy';
 import {
   chuanHoaAnh,
   chuanHoaGame,
@@ -33,11 +36,18 @@ type Props = {
   onLoggedOut: () => void;
 };
 
+type TabHocLieu = DanhMucHocLieu | 'nhat_ky';
+
 const DANH_MUC: { key: DanhMucHocLieu; nhan: string; icon: string }[] = [
   { key: 'hoat_hinh', nhan: 'Hoạt hình', icon: '▶' },
   { key: 'so_tay', nhan: 'Sổ tay', icon: '▤' },
   { key: 'truyen_tranh', nhan: 'Truyện tranh', icon: '❏' },
   { key: 'game', nhan: 'Game', icon: '✦' }
+];
+
+const CAC_TAB: { key: TabHocLieu; nhan: string; icon: string }[] = [
+  { key: 'nhat_ky', nhan: 'Học liệu nhật ký', icon: '✎' },
+  ...DANH_MUC
 ];
 
 function nhanDanhMuc(key: DanhMucHocLieu): string {
@@ -322,7 +332,7 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
   const [danhSach, setDanhSach] = useState<HocLieu[] | null>(null);
   const [dangTai, setDangTai] = useState(true);
   const [loi, setLoi] = useState<string | null>(null);
-  const [danhMuc, setDanhMuc] = useState<DanhMucHocLieu>('hoat_hinh');
+  const [danhMuc, setDanhMuc] = useState<TabHocLieu>('nhat_ky');
   const [dangXem, setDangXem] = useState<HocLieu | null>(null);
 
   const taiDanhSach = useCallback(async (): Promise<void> => {
@@ -350,7 +360,7 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
     window.scrollTo(0, 0);
   }, [dangXem, danhMuc]);
 
-  const dsTheoMuc = (danhSach ?? []).filter(x => x.danhMuc === danhMuc);
+  const dsTheoMuc = danhMuc === 'nhat_ky' ? [] : (danhSach ?? []).filter(x => x.danhMuc === danhMuc);
   const demTheoMuc = (muc: DanhMucHocLieu): number => (danhSach ?? []).filter(x => x.danhMuc === muc).length;
 
   return (
@@ -396,13 +406,15 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
       ) : (
         <>
           <p className="mb-4 text-[13px] font-medium leading-relaxed text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
-            Học liệu mở rộng để học thêm theo nhịp của em: xem hoạt hình, đọc sổ tay, xem truyện tranh và chơi game học
-            tập. Nội dung mới sẽ được giáo viên bổ sung dần.
+            Học liệu mở rộng để học thêm theo nhịp của em: Học liệu nhật ký (32 trạm nghị luận, Đối thoại với cổ tích,
+            phiếu Buổi 5–6), xem hoạt hình, đọc sổ tay, xem truyện tranh và chơi game học tập. Nội dung mới sẽ được giáo
+            viên bổ sung dần.
           </p>
 
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {DANH_MUC.map(muc => {
+          <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {CAC_TAB.map(muc => {
               const chon = muc.key === danhMuc;
+              const phu = muc.key === 'nhat_ky' ? '56 phiếu · 3 bộ' : `${demTheoMuc(muc.key)} mục`;
               return (
                 <button
                   key={muc.key}
@@ -422,31 +434,33 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
                     {muc.icon}
                   </span>
                   <span>{muc.nhan}</span>
-                  <span className="text-[11px] font-normal text-ink-muted">{demTheoMuc(muc.key)} mục</span>
+                  <span className="text-[11px] font-normal text-ink-muted">{phu}</span>
                 </button>
               );
             })}
           </div>
 
-          {loi && (
+          {danhMuc === 'nhat_ky' && <HocLieuNhatKy onLoggedOut={onLoggedOut} />}
+
+          {danhMuc !== 'nhat_ky' && loi && (
             <p role="alert" className="mb-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-ink-strong">
               {loi}
             </p>
           )}
 
-          {dangTai && danhSach === null && (
+          {danhMuc !== 'nhat_ky' && dangTai && danhSach === null && (
             <p className="text-sm font-medium text-white/85" role="status">
               Đang tải học liệu…
             </p>
           )}
 
-          {!dangTai && danhSach !== null && dsTheoMuc.length === 0 && (
+          {danhMuc !== 'nhat_ky' && !dangTai && danhSach !== null && dsTheoMuc.length === 0 && (
             <div className="card text-center text-sm text-ink-muted">
               Mục “{nhanDanhMuc(danhMuc)}” chưa có nội dung. Giáo viên sẽ bổ sung dần.
             </div>
           )}
 
-          {dsTheoMuc.length > 0 && (
+          {danhMuc !== 'nhat_ky' && dsTheoMuc.length > 0 && (
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {dsTheoMuc.map(item => (
                 <li key={item.id} className="card flex flex-col p-0">
