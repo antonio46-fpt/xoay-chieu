@@ -82,7 +82,7 @@ export type CheDo = 'N' | 'G';
 
 export type PhienNguoiDung = {
   user: { username: string; role: Vai; phaiDoiMatKhau: boolean };
-  student: { ma: string; truong: string; lop: string; lopMa?: string; cheDo?: CheDo } | null;
+  student: { classId?: string; ma: string; truong: string; lop: string; lopMa?: string; cheDo?: CheDo } | null;
 };
 
 export type TuanTrangThai = {

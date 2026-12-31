@@ -117,6 +117,8 @@ export type PhienHopLe = {
     ma: string;
     truong: string;
     lop: string;
+    /** ID lớp — dùng để nhận diện học sinh khi mở học liệu tương tác (Phòng tranh 3D...). */
+    classId: string;
     /** Mã lớp — khoá cấu hình chế độ N/G. */
     lopMa: string;
     /** Chế độ của lớp: 'N' (nâng cấp) hoặc 'G' (gốc). */
@@ -138,13 +140,14 @@ export async function docPhien(db: pg.Pool, token: string): Promise<PhienHopLe |
     ma: string | null;
     truong: string | null;
     lop: string | null;
+    class_id: string | null;
     lop_ma: string | null;
     che_do: string | null;
   }>(
     db,
     `select s.id as session_id, u.id, u.username, u.role, u.student_id,
             u.dang_hoat_dong, u.phai_doi_mat_khau, u.so_lan_sai, u.khoa_den,
-            st.ma, sc.ten as truong, c.ten as lop, c.ma as lop_ma, c.che_do
+            st.ma, sc.ten as truong, c.ten as lop, c.id as class_id, c.ma as lop_ma, c.che_do
        from sessions s
        join users u on u.id = s.user_id
        left join students st on st.id = u.student_id
@@ -180,6 +183,7 @@ export async function docPhien(db: pg.Pool, token: string): Promise<PhienHopLe |
             ma: row.ma,
             truong: row.truong ?? '',
             lop: row.lop ?? '',
+            classId: row.class_id ?? '',
             lopMa: row.lop_ma ?? '',
             cheDo: row.che_do === 'N' ? 'N' : 'G'
           }

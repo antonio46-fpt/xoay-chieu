@@ -1,6 +1,7 @@
 /**
  * Học liệu Nhật ký — 3 bộ phiếu tĩnh (32 trạm nghị luận, Đối thoại với cổ
- * tích, phiếu học tập Buổi 5–6), nằm trong mục “Học liệu mở rộng”.
+ * tích, phiếu học tập Buổi 5–6) và lối vào Phòng tranh 3D, nằm trong mục
+ * “Học liệu mở rộng”.
  *
  * Luồng: chọn bộ → danh sách phiếu (kèm trạng thái đã lưu) → mở phiếu.
  * Mỗi phiếu hiển thị theo thứ tự: ảnh → tiêu đề → thông tin/nội dung dẫn →
@@ -20,10 +21,11 @@ import {
   type NguLieuBuoi,
   type Phieu32Tram,
   type PhieuBuoi,
-  type PhieuDoiThoai
+  type PhieuDoiThoai,
+  type PhienNguoiDung
 } from '../api/client';
 
-type Props = { onLoggedOut: () => void };
+type Props = { onLoggedOut: () => void; hocSinh: PhienNguoiDung['student'] };
 
 type BoKey = '32-tram' | 'doi-thoai-co-tich' | 'buoi';
 type Phieu = Phieu32Tram | PhieuDoiThoai | PhieuBuoi;
@@ -33,6 +35,12 @@ type BangTraLoi = Record<number, TraLoi>;
 // Phiên bản tài nguyên tĩnh: đổi khi cần bỏ qua bản lưu trong bộ nhớ đệm CDN.
 const GOC_TINH = '/hoc-lieu-nhat-ky/';
 const PHIEN_BAN_TEP_TINH = '1';
+
+// Phòng tranh 3D đóng gói kèm web Nhật ký (web/public/phong-tranh-3d). Trang 3D
+// dùng chung localStorage xc-hs-dinh-danh với học liệu ngoài, nên khi mở từ đây
+// em không phải nhập lại lớp + mã lúc gửi bài.
+const DUONG_DAN_PHONG_TRANH_3D = '/phong-tranh-3d/index.html';
+const KHOA_DINH_DANH_HS = 'xc-hs-dinh-danh';
 
 const TEN_BO: Record<BoKey, { ten: string; moTa: string; icon: string }> = {
   '32-tram': {
@@ -649,7 +657,70 @@ function LoiMoDauChiTiet({ loiMoDau, onQuayLai }: { loiMoDau: LoiMoDauHocLieu; o
 //  Khung chính: tổng quan 3 bộ → danh sách → phiếu
 // ---------------------------------------------------------------------
 
-export default function HocLieuNhatKy({ onLoggedOut }: Props): JSX.Element {
+function luuDinhDanhPhongTranh(hocSinh: PhienNguoiDung['student']): void {
+  if (!hocSinh?.classId) return;
+  try {
+    window.localStorage.setItem(
+      KHOA_DINH_DANH_HS,
+      JSON.stringify({
+        classId: hocSinh.classId,
+        ma: hocSinh.ma,
+        lop: hocSinh.lop,
+        lopMa: hocSinh.lopMa ?? '',
+        truong: hocSinh.truong ?? ''
+      })
+    );
+  } catch {
+    // Trình duyệt chặn localStorage: trang 3D sẽ tự hỏi lớp + mã khi gửi bài.
+  }
+}
+
+function ThePhongTranh3D({ hocSinh }: { hocSinh: PhienNguoiDung['student'] }): JSX.Element {
+  return (
+    <section className="card mb-4 border-accent/40" aria-labelledby="phong-tranh-3d-tieu-de">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex shrink-0 -space-x-3 self-start sm:self-center" aria-hidden="true">
+          {['monalisa', 'kiss', 'starry'].map((key, i) => (
+            <img
+              key={key}
+              src={`/phong-tranh-3d/assets/img/${key}-thumb.webp`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`h-16 w-16 rounded-xl border-2 border-surface object-cover shadow-pop sm:h-[72px] sm:w-[72px] ${
+                i === 1 ? 'translate-y-1.5' : ''
+              }`}
+            />
+          ))}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-accent">Phòng tranh 3D · 18 kiệt tác hội hoạ</p>
+          <h2
+            id="phong-tranh-3d-tieu-de"
+            className="mt-0.5 font-display text-[17px] font-bold leading-snug text-ink-strong"
+          >
+            Em nghĩ gì về tranh danh hoạ?
+          </h2>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink">
+            Tham quan phòng tranh 3D: đi lại trong phòng, mở từng tranh và viết cảm nhận. Bài được lưu theo mã học sinh.
+            Hạn nộp bài mới: hết ngày 09/01/2027.
+          </p>
+        </div>
+        <a
+          href={DUONG_DAN_PHONG_TRANH_3D}
+          target="_blank"
+          rel="noopener"
+          onClick={() => luuDinhDanhPhongTranh(hocSinh)}
+          className="btn-primary min-h-[42px] shrink-0 self-start px-4 py-2 text-[13.5px] sm:self-center"
+        >
+          Vào phòng tranh 3D ↗
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export default function HocLieuNhatKy({ onLoggedOut, hocSinh }: Props): JSX.Element {
   const [duLieu, setDuLieu] = useState<DuLieuHocLieuNhatKy | null>(null);
   const [dangTai, setDangTai] = useState(true);
   const [loi, setLoi] = useState<string | null>(null);
@@ -903,6 +974,8 @@ export default function HocLieuNhatKy({ onLoggedOut }: Props): JSX.Element {
         </span>
         <span className="rounded-full bg-surface/90 px-3 py-1 text-ink-muted">Hạn nộp bài mới: hết ngày 09/01/2027</span>
       </div>
+
+      <ThePhongTranh3D hocSinh={hocSinh} />
 
       <div className="grid gap-4 md:grid-cols-3">
         {THU_TU_BO.map(bo => {

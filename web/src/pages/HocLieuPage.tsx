@@ -407,8 +407,8 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
         <>
           <p className="mb-4 text-[13px] font-medium leading-relaxed text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
             Học liệu mở rộng để học thêm theo nhịp của em: Học liệu nhật ký (32 trạm nghị luận, Đối thoại với cổ tích,
-            phiếu Buổi 5–6), xem hoạt hình, đọc sổ tay, xem truyện tranh và chơi game học tập. Nội dung mới sẽ được giáo
-            viên bổ sung dần.
+            phiếu Buổi 5–6 và Phòng tranh 3D), xem hoạt hình, đọc sổ tay, xem truyện tranh và chơi game học tập. Nội
+            dung mới sẽ được giáo viên bổ sung dần.
           </p>
 
           <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -440,7 +440,7 @@ export default function HocLieuPage({ phien, onNavigate, onLoggedOut }: Props): 
             })}
           </div>
 
-          {danhMuc === 'nhat_ky' && <HocLieuNhatKy onLoggedOut={onLoggedOut} />}
+          {danhMuc === 'nhat_ky' && <HocLieuNhatKy hocSinh={phien.student} onLoggedOut={onLoggedOut} />}
 
           {danhMuc !== 'nhat_ky' && loi && (
             <p role="alert" className="mb-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-ink-strong">

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Phòng tranh 3D · Em nghĩ gì về tranh danh hoạ?</title>
+<meta name="description" content="Phòng tranh 3D với 18 bức tranh danh hoạ, dành cho học sinh THPT. Chạy ngoại tuyến.">
+<meta name="theme-color" content="#B9573B">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Phòng tranh 3D"></canvas>
+
+<!-- Thanh công cụ khi đang ở trong phòng -->
+<div id="hud" hidden>
+  <div class="hud-top">
+    <div class="hud-brand"><b>Phòng tranh 3D</b><span id="hud-progress">Đã viết 0/18 tranh</span></div>
+    <div class="hud-actions">
+      <button type="button" class="hbtn" id="btn-tour">▶ Tham quan tự động</button>
+      <button type="button" class="hbtn" id="btn-list">Danh sách tranh</button>
+      <button type="button" class="hbtn" id="btn-answers">Bài đã viết</button>
+      <button type="button" class="hbtn" id="btn-help" aria-label="Hướng dẫn">?</button>
+    </div>
+  </div>
+  <div class="hud-map" id="hud-map" aria-hidden="true"></div>
+  <div class="near" id="near" hidden>
+    <span id="near-name"></span>
+    <button type="button" class="btn btn-main" id="btn-near">Xem tranh <kbd>E</kbd></button>
+  </div>
+  <div class="tour-bar" id="tour-bar" hidden>
+    <button type="button" class="hbtn" id="tour-prev" aria-label="Tranh trước">‹</button>
+    <div class="tour-info"><b id="tour-title"></b><span id="tour-count"></span></div>
+    <button type="button" class="hbtn" id="tour-pause">Tạm dừng</button>
+    <button type="button" class="hbtn" id="tour-open">Xem tranh</button>
+    <button type="button" class="hbtn" id="tour-next" aria-label="Tranh sau">›</button>
+    <button type="button" class="hbtn" id="tour-stop">Dừng</button>
+  </div>
+  <div class="joy" id="joy" hidden><div class="joy-knob" id="joy-knob"></div></div>
+  <div class="touch-hint" id="touch-hint" hidden>Dùng cần gạt để đi · Vuốt để nhìn quanh · Chạm vào tranh để mở</div>
+</div>
+
+<!-- Màn hình mở đầu -->
+<div class="screen" id="start">
+  <div class="start-card">
+    <div class="kicker">18 KIỆT TÁC HỘI HOẠ THẾ GIỚI</div>
+    <h1>Phòng tranh 3D</h1>
+    <p class="start-sub">Em nghĩ gì về tranh danh hoạ?</p>
+    <p class="start-lead">Mời bạn bước vào phòng tranh. 18 bức danh hoạ đang treo sẵn trên tường, chờ bạn dừng lại ngắm thật lâu, rồi viết ra điều bạn nghĩ.</p>
+    <div class="how">
+      <div class="how-col">
+        <h2>Trên máy tính</h2>
+        <ul>
+          <li><b>Đi lại:</b> phím W A S D hoặc các phím mũi tên.</li>
+          <li><b>Nhìn quanh:</b> giữ chuột và kéo.</li>
+          <li><b>Mở tranh:</b> bấm vào bức tranh, hoặc lại gần rồi bấm nút “Xem tranh” (phím E).</li>
+        </ul>
+      </div>
+      <div class="how-col">
+        <h2>Trên điện thoại, máy tính bảng</h2>
+        <ul>
+          <li><b>Đi lại:</b> kéo cần gạt ở góc dưới bên trái.</li>
+          <li><b>Nhìn quanh:</b> vuốt trên màn hình.</li>
+          <li><b>Mở tranh:</b> chạm vào bức tranh.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="start-note">Mỗi bức tranh có phần giới thiệu ngắn và các câu hỏi của phiếu. Bạn viết đến đâu, máy lưu đến đó. Xong buổi, bạn có thể tải hoặc in toàn bộ bài đã viết.</p>
+    <div class="profile">
+      <label>Mã học sinh (không ghi họ tên): <input type="text" id="pf-name" autocomplete="off"></label>
+      <label>Lớp: <input type="text" id="pf-klass" autocomplete="off"></label>
+    </div>
+    <div class="start-buttons">
+      <button type="button" class="btn btn-main btn-big" id="btn-enter">Vào phòng tranh</button>
+      <button type="button" class="btn btn-big" id="btn-enter-tour">▶ Tham quan tự động</button>
+      <button type="button" class="btn btn-big" id="btn-enter-list">Xem danh sách tranh</button>
+    </div>
+    <p class="slogan">Thử cách mới – Nghĩ khác đi – Học không giới hạn</p>
+  </div>
+</div>
+
+<!-- Danh sách 2D -->
+<div class="panel" id="list-panel" hidden role="dialog" aria-modal="true" aria-label="Danh sách tranh">
+  <div class="panel-bar">
+    <div><b>Danh sách 18 bức tranh</b><span id="list-note" class="panel-sub">Chọn một bức để xem và viết.</span></div>
+    <button type="button" class="btn" id="list-close">Đóng</button>
+  </div>
+  <div class="panel-body">
+    <p class="fallback-note" id="fallback-note" hidden>Máy này chưa bật được chế độ 3D, nên phòng tranh hiện dưới dạng danh sách. Bạn vẫn xem được từng bức tranh, trả lời câu hỏi, lưu và tải bài như bình thường.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- Bài đã viết -->
+<div class="panel" id="answers-panel" hidden role="dialog" aria-modal="true" aria-label="Bài đã viết">
+  <div class="panel-bar">
+    <div><b>Bài đã viết</b><span class="panel-sub" id="answers-sub"></span></div>
+    <div class="panel-tools">
+      <button type="button" class="btn" id="btn-download">Tải bài (.txt)</button>
+      <button type="button" class="btn" id="btn-print">In</button>
+      <button type="button" class="btn" id="answers-close">Đóng</button>
+    </div>
+  </div>
+  <div class="panel-body" id="answers-body"></div>
+</div>
+
+<!-- Lớp phủ một bức tranh -->
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ov-title">
+  <div class="ov-bar">
+    <button type="button" class="btn" id="ov-prev" aria-label="Tranh trước">‹ Tranh trước</button>
+    <div class="ov-bar-title"><span id="ov-num"></span> <span id="ov-bar-name"></span></div>
+    <button type="button" class="btn" id="ov-next" aria-label="Tranh sau">Tranh sau ›</button>
+    <button type="button" class="btn btn-main" id="ov-close">Đóng</button>
+  </div>
+  <div class="ov-body" id="ov-body">
+    <div class="ov-art">
+      <div class="zoom" id="zoom">
+        <img id="zoom-img" alt="" draggable="false">
+      </div>
+      <div class="zoom-tools">
+        <button type="button" class="vbtn" id="z-out" aria-label="Thu nhỏ">−</button>
+        <span id="z-level">100%</span>
+        <button type="button" class="vbtn" id="z-in" aria-label="Phóng to">+</button>
+        <button type="button" class="vbtn" id="z-reset">Vừa khung</button>
+        <button type="button" class="vbtn" id="z-full">Toàn màn hình</button>
+      </div>
+      <p class="zoom-hint">Kéo để di chuyển tranh · Lăn chuột hoặc chụm hai ngón tay để phóng to · Bấm đúp để phóng to nhanh</p>
+    </div>
+    <div class="ov-text" id="ov-text"></div>
+  </div>
+</div>
+
+<!-- Xem tranh toàn màn hình -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Xem tranh toàn màn hình">
+  <div class="viewer-bar">
+    <span id="viewer-title"></span>
+    <div class="zoom-tools">
+      <button type="button" class="vbtn" id="fv-out" aria-label="Thu nhỏ">−</button>
+      <span id="fv-level">100%</span>
+      <button type="button" class="vbtn" id="fv-in" aria-label="Phóng to">+</button>
+      <button type="button" class="vbtn" id="fv-reset">Vừa khung</button>
+      <button type="button" class="vbtn" id="fv-close">Đóng</button>
+    </div>
+  </div>
+  <div class="zoom viewer-stage" id="fzoom"><img id="fzoom-img" alt="" draggable="false"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<div id="print-area"></div>
+
+<script src="assets/lib/three.iife.min.js"></script>
+<script src="data/content.js"></script>
+<script src="data/images.js"></script>
+<script src="../js/dinh-danh-hs.js?v=20261230a"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
